@@ -1,0 +1,47 @@
+/* Atributos da ficha view — cartões mais largos e arejados.
+   Carregado depois de color/midnight/experience para vencer suas regras. */
+body .attr-plates{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:12px;
+}
+body .attr-plate{
+  --ac-soft:color-mix(in srgb,var(--ac,var(--gold)) 16%,transparent);
+  display:grid;grid-template-columns:1fr auto;grid-template-areas:"name name" "val mod" "note note";
+  align-items:end;align-content:start;column-gap:8px;row-gap:6px;
+  min-width:0;padding:14px 12px 13px 14px;text-align:left;border-radius:14px;
+  overflow:hidden;
+}
+body .attr-plate::after{ /* filete de cor do atributo */
+  content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;
+  background:var(--ac,var(--gold));opacity:.85;
+}
+body .attr-plate .sa-name{
+  grid-area:name;display:flex;align-items:center;gap:6px;min-width:0;
+  font-size:12.5px;letter-spacing:0;line-height:1.2;text-align:left;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body .attr-plate .sa-name::before{
+  flex:0 0 auto;display:block;width:18px;height:18px;margin:0;
+}
+body .attr-plate .sa-val{
+  grid-area:val;justify-self:start;margin:0;
+  font-size:38px;line-height:1;text-align:left;font-variant-numeric:tabular-nums;
+}
+body .attr-plate .ap-mod{
+  grid-area:mod;align-self:end;justify-self:end;margin:0 0 3px;
+  display:inline-flex;align-items:center;justify-content:center;
+  min-width:40px;padding:0 10px;border-radius:999px;
+  font-size:13px;font-weight:600;line-height:26px;white-space:nowrap;
+  background:var(--ac-soft);
+}
+body .attr-plate .ap-note{
+  grid-area:note;margin:2px 0 0;padding:7px 0 0;
+  border-top:1px dashed color-mix(in srgb,var(--ac,var(--gold)) 30%,transparent);
+  font-size:11.5px;line-height:1.35;font-style:normal;color:var(--ink-dim);
+  text-align:left;overflow-wrap:anywhere;
+}
+@media(max-width:520px){
+  body .attr-plates{gap:10px}
+  body .attr-plate{padding:13px 12px 12px}
+  body .attr-plate .sa-val{font-size:34px}
+}
+body .attr-plate:hover{transform:translateY(-2px)}

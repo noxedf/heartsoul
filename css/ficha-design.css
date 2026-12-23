@@ -1,0 +1,483 @@
+/* HeartSoul — design das fichas (v18).
+   Carregar DEPOIS de css/heartsoul-design.css nas telas de ficha: ficha-view, ficha-editor e minhas-fichas.
+   Tudo usa os tokens --hs-* (que seguem o tema escolhido pelo jogador), então as cores continuam personalizáveis.
+
+   Ideias desta camada
+   1. A ficha é um painel de jogo: o que muda na mesa (HP, sanidade, estamina, energia, moedas) e os
+      atributos ficam no topo, sempre à vista. Perícias, habilidades e história ficam abaixo, em cartões.
+   2. Um único motivo gráfico, tirado do selo da marca: o losango. Ele aparece nos modificadores de
+      atributo, nos bônus de perícia e no número das etapas do editor.
+   3. Cinzel só para nome, títulos e números grandes. Todo o resto em Hanken Grotesk, sem itálicos. */
+
+:root{
+  --fd-gem:polygon(50% 0,100% 50%,50% 100%,0 50%);
+  --fd-hp:#e8665e;
+  --fd-card:linear-gradient(180deg,color-mix(in srgb,var(--hs-surface,#1b1928) 74%,var(--hs-bg,#09090f)),color-mix(in srgb,var(--hs-surface,#1b1928) 58%,var(--hs-bg,#09090f)));
+  --fd-well:color-mix(in srgb,var(--hs-bg,#09090f) 82%,var(--hs-surface,#1b1928));
+}
+
+/* ====================================================================
+   1. VISUALIZAÇÃO — cabeçalho do personagem
+   ==================================================================== */
+html body:not(.editor-page) .shell.wide{max-width:1240px}
+
+html body .sheet-hero{
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;
+  gap:18px 32px;margin:0 0 18px;padding:clamp(22px,3vw,36px) clamp(20px,3.4vw,40px);
+  border:1px solid color-mix(in srgb,var(--hs-pri) 26%,var(--hs-line));border-radius:24px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 55% 130% at 100% 0,color-mix(in srgb,var(--hs-sec) 17%,transparent),transparent 72%),
+    var(--fd-card);
+  box-shadow:var(--hs-lift);
+}
+html body .sheet-hero::before{ /* selo da marca, em linha, ao fundo */
+  content:"";position:absolute;right:clamp(-70px,-4vw,-30px);top:50%;width:300px;height:300px;margin-top:-150px;
+  border:1px solid color-mix(in srgb,var(--hs-pri) 22%,transparent);border-radius:34px;transform:rotate(45deg);
+  box-shadow:inset 0 0 0 26px transparent,inset 0 0 0 27px color-mix(in srgb,var(--hs-sec) 14%,transparent);
+  pointer-events:none;
+}
+html body .sheet-hero::after{display:none}
+html body .sheet-hero>*{position:relative;z-index:1}
+html body .sheet-hero>.cover14{grid-column:1/-1}
+
+html body .sh-sub{
+  display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;
+  font:500 13px/1.2 var(--hs-body);font-style:normal;letter-spacing:0;text-transform:none;color:var(--hs-muted);
+}
+html body .sh-sub>span{
+  padding:6px 13px;border-radius:999px;color:var(--hs-text);
+  border:1px solid color-mix(in srgb,var(--hs-pri) 30%,var(--hs-line));
+  background:color-mix(in srgb,var(--hs-pri) 8%,transparent);
+}
+html body .sh-sub>span.lv{
+  border-color:transparent;color:#fff;font-weight:600;
+  background:var(--hs-grad);box-shadow:inset 0 1px 0 #ffffff30;
+}
+html body .sheet-hero h1{
+  margin:0;font:600 clamp(34px,5.2vw,58px)/1.04 var(--hs-display);letter-spacing:.01em;color:var(--hs-text);
+  text-shadow:0 0 44px color-mix(in srgb,var(--hs-pri) 38%,transparent);overflow-wrap:anywhere;
+}
+html body .sh-facts{display:flex;flex-wrap:wrap;gap:10px 30px;margin:18px 0 0}
+html body .sh-facts dt{font:500 12px/1.3 var(--hs-body);font-style:normal;letter-spacing:0;color:var(--hs-muted)}
+html body .sh-facts dd{font:600 15px/1.35 var(--hs-body);color:var(--hs-text)}
+
+html body .sh-xp{max-width:480px;margin-top:22px}
+html body .sh-xp-label{margin-bottom:8px;font:500 12.5px/1.2 var(--hs-body);font-style:normal;color:var(--hs-muted)}
+html body .sh-xp-label b{font:600 12.5px/1.2 var(--hs-body);font-variant-numeric:tabular-nums;color:var(--hs-text)}
+html body .sh-xp-track{height:8px;border-radius:99px;background:var(--fd-well);border:1px solid var(--hs-line)}
+html body .sh-xp-track i{border-radius:99px;background:var(--hs-grad);box-shadow:0 0 14px -2px var(--hs-sec)}
+
+html body .sh-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;padding:0}
+html body .sh-actions .btn{width:auto;min-width:0}
+html body .sh-actions .btn.danger{background:transparent;border:1px solid color-mix(in srgb,var(--fd-hp) 50%,var(--hs-line));color:color-mix(in srgb,var(--fd-hp) 78%,#fff);box-shadow:none}
+html body .sh-actions .btn.danger:hover{background:color-mix(in srgb,var(--fd-hp) 14%,transparent);filter:none}
+
+/* ====================================================================
+   2. VISUALIZAÇÃO — estrutura da página
+   Retrato + vitais no topo, atributos em faixa, depois o conteúdo.
+   ==================================================================== */
+html body .sheet-layout{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:stretch;
+  grid-template-areas:"portrait" "vitals" "attrs" "main";
+}
+html body .sheet-side{display:contents}
+html body .sheet-side>.sheet-portrait{grid-area:portrait}
+html body .sheet-side>.panel:has(>.attr-plates){grid-area:attrs}
+html body .sheet-side>.panel:not(:has(>.attr-plates)){grid-area:vitals}
+html body .sheet-main{grid-area:main;min-width:0}
+
+@media (min-width:1180px){
+  html body .sheet-layout{
+    grid-template-columns:252px minmax(0,1fr);
+    grid-template-areas:"portrait vitals" "attrs attrs" "main main";
+  }
+  html body .sheet-layout:has(.sheet-portrait .no-img){
+    grid-template-columns:minmax(0,1fr);grid-template-areas:"vitals" "attrs" "main";
+  }
+  html body .sheet-layout:has(.sheet-portrait .no-img) .sheet-portrait{display:none}
+}
+
+/* retrato (sem imagem, não ocupa espaço) */
+html body .sheet-layout .sheet-portrait:has(.no-img){display:none}
+html body .sheet-portrait{
+  display:flex;margin:0 auto;padding:6px;border-radius:50%;
+  background:var(--fd-card);border:1px solid color-mix(in srgb,var(--hs-pri) 40%,var(--hs-line));
+  box-shadow:var(--hs-lift),0 0 40px -18px var(--hs-pri);
+}
+@media (min-width:1180px){
+  html body .sheet-portrait{margin:0;border-radius:22px;max-width:none}
+  html body .sheet-portrait img,html body .sheet-portrait .no-img{
+    width:100%;height:100%;min-height:300px;max-height:none;aspect-ratio:auto;border-radius:16px;
+    object-fit:cover;object-position:50% 18%;border:0;
+  }
+}
+@media (max-width:1179px){
+  html body .sheet-portrait{width:148px;max-width:148px}
+  html body .sheet-portrait img,html body .sheet-portrait .no-img{
+    width:100%;aspect-ratio:1/1;max-height:none;border-radius:50%;object-fit:cover;object-position:50% 20%;border:0;
+  }
+}
+
+/* painéis da ficha */
+html body .sheet-side>.panel,html body .sheet-main>.panel{
+  padding:clamp(18px,2.4vw,28px);border-radius:22px;
+  border:1px solid var(--hs-line);background:var(--fd-card);box-shadow:var(--hs-lift);
+}
+html body .sheet-side>.panel>h2,html body .sheet-main>.panel>h2{
+  margin:0 0 18px;padding:0 0 14px;font:600 clamp(18px,1.8vw,21px)/1.2 var(--hs-display);letter-spacing:.02em;color:var(--hs-text);
+  border-bottom:1px solid color-mix(in srgb,var(--hs-line) 75%,transparent);
+}
+html body .sheet-main .sheet-section-title,html body .sheet-side .sheet-section-title{
+  margin:22px 0 12px;padding:0;border:0;display:flex;align-items:center;gap:12px;
+  font:600 13.5px/1.3 var(--hs-body);letter-spacing:.01em;text-transform:none;color:var(--hs-muted);
+}
+html body .sheet-main .sheet-section-title::after,html body .sheet-side .sheet-section-title::after{
+  content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--hs-line),transparent);
+}
+html body .sheet-main .sheet-section-title:first-of-type{margin-top:0}
+
+/* ====================================================================
+   3. VISUALIZAÇÃO — vitais (HP por partes, sanidade, estamina, energia, moedas)
+   ==================================================================== */
+html body .sheet-side>.panel:not(:has(>.attr-plates)){display:flex;flex-direction:column;min-width:0}
+html body .sheet-side>.panel:not(:has(>.attr-plates)) .sheet-section-title{margin:0 0 12px}
+
+/* corpo: seis partes com uma linha-guia no meio */
+html body .body-map{gap:8px;margin:0 0 4px;grid-template-columns:1fr 1.2fr 1fr}
+html body .body-map::before{
+  top:6%;bottom:6%;background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--hs-pri) 30%,var(--hs-line)) 18%,color-mix(in srgb,var(--hs-pri) 30%,var(--hs-line)) 82%,transparent);
+}
+html body .bp{
+  padding:10px 8px 11px;border-radius:14px;text-align:center;
+  background:color-mix(in srgb,var(--hs-surface) 80%,var(--hs-bg));border:1px solid var(--hs-line);
+}
+html body .bp .sa-name{font:500 12px/1.2 var(--hs-body);font-style:normal;color:var(--hs-muted)}
+html body .bp .sa-val{margin-top:3px}
+html body .bp .sa-val b{font:600 24px/1.1 var(--hs-display);color:var(--hs-text);font-variant-numeric:tabular-nums}
+html body .bp .sa-val small{font:500 12px/1 var(--hs-body);color:var(--hs-muted)}
+html body .bp .resource-bar{height:5px;margin-top:8px;border-radius:99px}
+html body .body-map .rb-fill{background:linear-gradient(90deg,color-mix(in srgb,var(--fd-hp) 70%,#000),var(--fd-hp))}
+html body .body-map .resource-bar.low .rb-fill{background:linear-gradient(90deg,#9a7430,#e1ac49)}
+html body .body-map .resource-bar.crit .rb-fill{background:linear-gradient(90deg,#8d221d,#ff6a5c);box-shadow:0 0 10px rgba(255,106,92,.6)}
+html body .body-map.is-armor .bp{background:color-mix(in srgb,var(--hs-surface) 70%,#8d9cb3 6%)}
+
+/* medidores */
+html body .gauge-stack{gap:10px;margin:0}
+html body .gauge{
+  padding:12px 14px 13px;border-radius:14px;border:1px solid var(--hs-line);border-left:3px solid var(--g);
+  background:color-mix(in srgb,var(--hs-surface) 80%,var(--hs-bg));
+}
+html body .gauge-label{font:600 13px/1.2 var(--hs-body);letter-spacing:.01em;color:var(--hs-muted)}
+html body .gauge-num{font:500 12.5px/1 var(--hs-body);color:var(--hs-muted);font-variant-numeric:tabular-nums}
+html body .gauge-num b{font:600 22px/1 var(--hs-display);color:var(--hs-text)}
+html body .gauge .resource-bar{height:8px;margin-top:10px;border-radius:99px;background:var(--fd-well)}
+html body .gauge .rb-fill{border-radius:99px;box-shadow:0 0 12px -3px var(--g)}
+
+/* moedas */
+html body .coin-row{gap:8px}
+html body .coin{padding:12px 4px 11px;border-radius:14px;border:1px solid var(--hs-line);background:color-mix(in srgb,var(--hs-surface) 80%,var(--hs-bg));text-align:center}
+html body .coin::before{width:15px;height:15px;margin-bottom:6px}
+html body .coin .sa-name{font:500 12px/1.2 var(--hs-body);font-style:normal;color:var(--hs-muted)}
+html body .coin .sa-val{font:600 18px/1.2 var(--hs-display);color:var(--hs-text);font-variant-numeric:tabular-nums}
+html body .coin-total{margin:12px 0 0;font:500 12.5px/1.3 var(--hs-body);font-style:normal;color:var(--hs-muted);text-align:left}
+html body .coin-total b{font:600 12.5px var(--hs-body);color:var(--hs-text)}
+
+/* faixa larga: HP | medidores | moedas lado a lado */
+@media (min-width:1180px){
+  html body .sheet-side>.panel:has(>.gauge-stack){
+    display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) minmax(0,.8fr);column-gap:34px;row-gap:0;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;align-content:start;
+  }
+  html body .sheet-side>.panel:has(>.gauge-stack)>h2{grid-column:1/-1;grid-row:1}
+  html body .sheet-side>.panel:has(>.gauge-stack)>h2+.sheet-section-title{grid-column:1;grid-row:2}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.body-map:not(.is-armor){grid-column:1;grid-row:3;align-self:start}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.body-map+.sheet-section-title{grid-column:1;grid-row:4;margin-top:18px}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.body-map.is-armor{grid-column:1;grid-row:5}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.gauge-stack{grid-column:2;grid-row:2/span 2;align-self:stretch;display:flex;flex-direction:column;gap:10px}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.gauge-stack::before{
+    content:"Reservas";display:flex;align-items:center;gap:12px;margin:0 0 2px;
+    font:600 13.5px/1.3 var(--hs-body);letter-spacing:.01em;color:var(--hs-muted);
+  }
+  html body .sheet-side>.panel:has(>.gauge-stack)>.gauge-stack>.gauge{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.gauge-stack+.sheet-section-title{grid-column:3;grid-row:2}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.coin-row{grid-column:3;grid-row:3;align-self:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.coin-total{grid-column:3;grid-row:3;align-self:end;margin:0}
+}
+@media (min-width:600px) and (max-width:1179px){
+  html body .gauge-stack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.gauge-stack{margin:18px 0 22px}
+  html body .body-map{max-width:560px;margin-inline:auto}
+}
+@media (max-width:1179px){
+  html body .sheet-side>.panel:has(>.gauge-stack)>.body-map+.sheet-section-title,
+  html body .sheet-side>.panel:has(>.gauge-stack)>.gauge-stack+.sheet-section-title{margin-top:4px}
+  html body .sheet-side>.panel:has(>.gauge-stack)>.gauge-stack{margin-block:18px 22px}
+}
+
+/* ====================================================================
+   4. VISUALIZAÇÃO — atributos (faixa larga, modificador em losango)
+   ==================================================================== */
+html body .attr-plates,html.is-spirit body .sheet-side .attr-plates{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,168px),1fr));gap:12px;
+}
+html body .attr-plate{
+  --ac-soft:color-mix(in srgb,var(--ac,var(--hs-pri)) 30%,var(--hs-surface));
+  position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name name" "val mod" "note note";
+  align-items:center;column-gap:8px;row-gap:4px;min-width:0;padding:14px 12px 13px 16px;text-align:left;
+  border-radius:16px;overflow:hidden;
+  background:
+    radial-gradient(circle at 100% 0,color-mix(in srgb,var(--ac,var(--hs-pri)) 13%,transparent),transparent 62%),
+    color-mix(in srgb,var(--hs-surface) 78%,var(--hs-bg));
+}
+html body .attr-plate:hover{transform:none}
+html body .attr-plate .sa-name{
+  grid-area:name;display:flex;align-items:center;gap:7px;min-width:0;
+  font:600 13px/1.2 var(--hs-body);letter-spacing:.01em;text-transform:none;color:var(--hs-muted);
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+html body .attr-plate .sa-val{
+  grid-area:val;justify-self:start;margin:0;font:600 clamp(38px,3.6vw,46px)/1 var(--hs-display);
+  color:var(--hs-text);font-variant-numeric:tabular-nums;text-shadow:0 0 22px color-mix(in srgb,var(--ac,var(--hs-pri)) 42%,transparent);
+}
+html body .attr-plate .ap-mod{
+  grid-area:mod;justify-self:end;align-self:center;margin:0;
+  display:grid;place-items:center;width:46px;height:46px;padding:0;border:0;border-radius:0;
+  clip-path:var(--fd-gem);background:var(--ac-soft);
+  font:700 13px/1 var(--hs-body);color:var(--hs-text);font-variant-numeric:tabular-nums;
+}
+html body .attr-plate .ap-note{
+  grid-area:note;margin:4px 0 0;padding:7px 0 0;border-top:1px dashed color-mix(in srgb,var(--ac,var(--hs-pri)) 30%,transparent);
+  font:500 11.5px/1.35 var(--hs-body);font-style:normal;color:var(--hs-muted);
+}
+
+/* ====================================================================
+   5. VISUALIZAÇÃO — navegação rápida e conteúdo
+   ==================================================================== */
+html body .sheet-quicknav{
+  gap:6px;padding:6px;margin:0 0 16px;border-radius:16px;border:1px solid var(--hs-line);
+  background:color-mix(in srgb,var(--hs-bg) 84%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+}
+html body .sheet-quicknav a{
+  border:0;border-radius:11px;padding:8px 14px;font:600 13px/1.2 var(--hs-body);letter-spacing:.01em;color:var(--hs-muted);
+}
+html body .sheet-quicknav a:hover{background:color-mix(in srgb,var(--hs-pri) 9%,transparent);color:var(--hs-text)}
+html body .sheet-quicknav a.active{background:color-mix(in srgb,var(--hs-pri) 17%,var(--hs-surface));color:var(--hs-text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hs-pri) 38%,transparent)}
+
+html body .sheet-main{display:flex;flex-direction:column;gap:18px}
+html body .sheet-main>.panel,html body .sheet-side>.panel{margin:0}
+html body .sheet-main .hint{font-style:normal}
+html body .sheet-main>.sheet-quicknav{margin:0}
+html body .sheet-main .sheet-item-list{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:12px;align-items:stretch;
+}
+html body .sheet-main .sheet-item-list>.hint{grid-column:1/-1}
+
+html body .sheet-item{padding:14px 18px 16px;border-radius:14px;box-shadow:none}
+html body .sheet-item .si-head{align-items:center;gap:8px 10px}
+html body .sheet-item .si-name{font:600 16px/1.25 var(--hs-display);letter-spacing:.01em}
+html body .sheet-item .si-meta{
+  padding:3px 10px;border-radius:8px;font:600 12.5px/1.3 var(--hs-body);font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+html body .atype,html body .ability-head .atype{
+  padding:3px 11px;border-radius:999px;font:600 12px/1.3 var(--hs-body);font-style:normal;letter-spacing:.01em;
+  color:var(--hs-text);background:color-mix(in srgb,var(--hs-sec) 14%,transparent);border:1px solid color-mix(in srgb,var(--hs-sec) 34%,transparent);
+}
+html body .sheet-item .si-desc{margin-top:10px;line-height:1.62;color:color-mix(in srgb,var(--hs-text) 88%,var(--hs-muted));max-width:70ch}
+
+/* perícias: bônus em losango */
+html body #sec-pericias .sheet-item-list{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+html body #sec-pericias .sheet-item{padding:8px 10px 8px 14px;display:flex;align-items:center;min-height:52px}
+html body #sec-pericias .si-head{width:100%;flex-wrap:nowrap;justify-content:space-between}
+html body #sec-pericias .si-name{font:600 14.5px/1.25 var(--hs-body);letter-spacing:0;min-width:0}
+html body #sec-pericias .si-meta{
+  flex:0 0 auto;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:0;
+  clip-path:var(--fd-gem);background:color-mix(in srgb,var(--hs-pri) 30%,var(--hs-surface));color:var(--hs-text);font-weight:700;
+}
+html body .extra-skills-row{margin-bottom:14px}
+
+/* inventário */
+html body .inv-card{border-radius:14px}
+html body .inv-card-name{font:600 15px/1.25 var(--hs-body)}
+
+/* ====================================================================
+   6. VISUALIZAÇÃO — celular
+   ==================================================================== */
+@media (max-width:780px){
+  html body .sheet-hero{grid-template-columns:minmax(0,1fr);padding:20px 18px 18px;border-radius:20px}
+  html body .sheet-hero::before{opacity:.5;right:-120px}
+  html body .sh-actions{display:grid;grid-template-columns:1fr 1fr;justify-content:stretch}
+  html body .sh-actions .btn{width:100%}
+  html body .sh-actions .btn.danger{grid-column:1/-1}
+  html body #sheetActionMsg{grid-column:1/-1}
+  html body .sheet-hero h1{font-size:clamp(30px,9vw,38px)}
+  html body .sheet-side>.panel,html body .sheet-main>.panel{padding:18px 16px;border-radius:18px}
+  html body .attr-plates,html.is-spirit body .sheet-side .attr-plates{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html body .attr-plate{padding:12px 10px 11px 14px}
+  html body .attr-plate .sa-val{font-size:36px}
+  html body .attr-plate .ap-mod{width:42px;height:42px;font-size:12.5px}
+  html body .sheet-main .sheet-item-list{grid-template-columns:minmax(0,1fr)}
+  html body #sec-pericias .sheet-item-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:420px){
+  html body #sec-pericias .sheet-item-list{grid-template-columns:minmax(0,1fr)}
+  html body .gauge-stack{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ====================================================================
+   7. EDITOR
+   ==================================================================== */
+html body.editor-page .page-head.editor-heading{align-items:flex-end}
+html body.editor-page .page-head .eyebrow{letter-spacing:.12em}
+
+/* navegação das etapas, mais compacta para caber inteira */
+html body.editor-page .wizard-nav-col{gap:10px}
+html body.editor-page .wizard-progress{padding:12px 14px;border-radius:16px;border:1px solid var(--hs-line);background:var(--fd-card)}
+html body.editor-page .wizard-progress-label{font:500 12.5px/1.2 var(--hs-body);font-style:normal;color:var(--hs-muted)}
+html body.editor-page .wizard-progress-label span:last-child{color:var(--hs-text);font-weight:600}
+html body.editor-page .wizard-progress-track{height:6px;border-radius:99px;background:var(--fd-well)}
+html body.editor-page .wizard-progress-fill{border-radius:99px;background:var(--hs-grad)}
+html body.editor-page .wizard-nav{padding:8px;border-radius:18px;border:1px solid var(--hs-line);background:var(--fd-card)}
+html body.editor-page .wizard-nav a{padding:7px 10px;border-radius:11px;font:600 14px/1.2 var(--hs-body);color:var(--hs-muted);gap:9px}
+html body.editor-page .wizard-nav a:hover{background:color-mix(in srgb,var(--hs-pri) 9%,transparent);color:var(--hs-text)}
+html body.editor-page .wizard-nav a.active{background:color-mix(in srgb,var(--hs-pri) 17%,var(--hs-surface));color:var(--hs-text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hs-pri) 38%,transparent)}
+html body.editor-page .wizard-nav-group-label{padding:12px 10px 4px;font:600 11.5px/1.2 var(--hs-body);letter-spacing:.04em;text-transform:none;color:color-mix(in srgb,var(--hs-muted) 80%,transparent)}
+html body.editor-page .wizard-nav-group-label:first-child{padding-top:4px}
+html body.editor-page .wizard-nav .wn-num{
+  width:24px;height:24px;border:0;border-radius:0;clip-path:var(--fd-gem);display:grid;place-items:center;flex:0 0 auto;
+  background:color-mix(in srgb,var(--hs-pri) 22%,var(--hs-surface));color:var(--hs-text);font:700 11px/1 var(--hs-body);
+}
+html body.editor-page .wizard-nav a.active .wn-num{background:var(--hs-grad);color:#fff}
+html body.editor-page .wizard-numpad-hint{font:500 12px/1.4 var(--hs-body);color:var(--hs-muted)}
+
+/* painéis das etapas */
+html body.editor-page .wizard-main .panel{border-radius:22px;border:1px solid var(--hs-line);background:var(--fd-card);box-shadow:var(--hs-lift)}
+html body.editor-page .panel h2:has(.step-num){gap:14px;align-items:center}
+html body.editor-page .panel h2 .step-num{
+  width:42px;height:42px;border:0;border-radius:0;clip-path:var(--fd-gem);display:grid;place-items:center;flex:0 0 auto;
+  background:var(--hs-grad);color:#fff;box-shadow:none;font:700 16px/1 var(--hs-display);
+}
+html body.editor-page label{font:600 13px/1.3 var(--hs-body);letter-spacing:.01em;color:var(--hs-text)}
+html body.editor-page .hint,html body.editor-page .field .hint{font:400 13px/1.5 var(--hs-body);font-style:normal;color:var(--hs-muted)}
+
+/* pontos disponíveis */
+html body.editor-page .points-bar{border-radius:16px;border:1px solid var(--hs-line);border-left:3px solid var(--hs-sec);background:color-mix(in srgb,var(--hs-pri) 7%,var(--hs-surface))}
+html body.editor-page .points-bar .count{
+  border:0;border-radius:0;clip-path:var(--fd-gem);width:52px;height:52px;min-width:52px;padding:0;box-shadow:none;
+  background:var(--hs-grad);color:#fff;font:700 20px/1 var(--hs-display);
+}
+html body.editor-page .points-bar .count.over{background:linear-gradient(135deg,#a8362f,var(--fd-hp));color:#fff}
+
+/* atributos no editor, no mesmo desenho da visualização */
+html body.editor-page .attr-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+html body.editor-page .attr-box{
+  padding:16px 14px 14px;border-radius:18px;text-align:center;border:1px solid var(--hs-line);
+  background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--ac,var(--hs-pri)) 14%,transparent),transparent 65%),color-mix(in srgb,var(--hs-surface) 78%,var(--hs-bg));
+}
+html body.editor-page .attr-box .attr-name{font:600 13.5px/1.2 var(--hs-body);letter-spacing:.01em;color:var(--hs-muted)}
+html body.editor-page .attr-controls .val{font:600 38px/1 var(--hs-display);color:var(--hs-text);font-variant-numeric:tabular-nums}
+html body.editor-page .attr-controls button{width:36px;height:36px;border-radius:12px;border:1px solid var(--hs-line);background:color-mix(in srgb,var(--hs-surface) 70%,transparent);color:var(--hs-text)}
+html body.editor-page .attr-controls button:hover:not(:disabled){border-color:var(--hs-pri);background:color-mix(in srgb,var(--hs-pri) 14%,var(--hs-surface))}
+html body.editor-page .attr-mod{
+  display:inline-flex;align-items:center;justify-content:center;width:auto;height:auto;min-width:0;margin-top:10px;padding:5px 14px;
+  border:1px solid color-mix(in srgb,var(--ac,var(--hs-pri)) 45%,var(--hs-line));border-radius:999px;clip-path:none;
+  background:color-mix(in srgb,var(--ac,var(--hs-pri)) 22%,var(--hs-surface));
+  font:700 13px/1 var(--hs-body);color:var(--hs-text);
+}
+html body.editor-page .attr-bonus{font:500 12px/1.3 var(--hs-body);font-style:normal}
+
+/* perícias */
+html body.editor-page .skill-row{border-radius:14px;border:1px solid var(--hs-line);background:color-mix(in srgb,var(--hs-surface) 78%,var(--hs-bg))}
+html body.editor-page .skill-pts .val{font:700 16px/1 var(--hs-body);color:var(--hs-text)}
+html body.editor-page .skill-pts button{border-radius:10px;border:1px solid var(--hs-line)}
+html body.editor-page .skill-pts button:hover:not(:disabled){border-color:var(--hs-pri);background:color-mix(in srgb,var(--hs-pri) 14%,var(--hs-surface))}
+
+/* habilidades */
+html body.editor-page .ability-row{border-radius:14px}
+html body.editor-page .ability-head b{font:600 16px/1.25 var(--hs-display)}
+
+/* raças e traços */
+html body.editor-page .race-card{border-radius:16px}
+html body.editor-page .race-card .rname{font:600 15.5px/1.25 var(--hs-display)}
+html body.editor-page .race-detail{border-radius:18px}
+
+/* barra de salvar */
+html body.editor-page .wizard-actions{
+  border-radius:20px;border:1px solid color-mix(in srgb,var(--hs-pri) 34%,var(--hs-line));
+  background:color-mix(in srgb,var(--hs-bg) 88%,transparent);backdrop-filter:blur(20px) saturate(1.4);-webkit-backdrop-filter:blur(20px) saturate(1.4);
+  box-shadow:0 24px 60px -24px #000,0 0 0 1px #ffffff08 inset;
+}
+@media (min-width:781px){html body.editor-page .wizard-nav-col{max-height:calc(100dvh - var(--editor-top,86px) - 150px)}}
+
+/* ====================================================================
+   8. MINHAS FICHAS — cartões de personagem
+   ==================================================================== */
+html body .hs-ui .grid14{grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px}
+html body .hs-ui article.box14{
+  position:relative;gap:14px;padding:18px 20px 20px;border-radius:22px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 80% 90% at 100% 0,color-mix(in srgb,var(--hs-sec) 11%,transparent),transparent 70%),
+    var(--fd-card);
+}
+html body .hs-ui article.box14 .split14>small{font:600 12px/1.2 var(--hs-body);letter-spacing:.01em;text-transform:none;color:var(--hs-muted)}
+html body .hs-ui article.box14 .split14>button{border-radius:12px;border:1px solid var(--hs-line);background:transparent;color:var(--hs-muted)}
+html body .hs-ui article.box14 .split14>button[aria-pressed=true]{color:#ffd36a;border-color:color-mix(in srgb,#ffd36a 45%,var(--hs-line));background:color-mix(in srgb,#ffd36a 10%,transparent);box-shadow:none}
+html body .hs-ui article.box14 a.row14{align-items:center;gap:16px;text-decoration:none}
+html body .hs-ui article.box14 .avatar14{
+  flex:0 0 76px;width:76px;height:76px;min-width:76px;aspect-ratio:1/1;border-radius:50%;object-fit:cover;border:1px solid color-mix(in srgb,var(--hs-pri) 45%,var(--hs-line));
+  background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--hs-pri) 32%,var(--hs-surface)),var(--hs-surface));
+  font:600 30px/1 var(--hs-display);color:var(--hs-text);box-shadow:0 0 30px -12px var(--hs-pri);
+}
+html body .hs-ui article.box14 h3{margin:0 0 6px;font:600 21px/1.15 var(--hs-display);letter-spacing:.01em;color:var(--hs-text);overflow-wrap:anywhere}
+html body .hs-ui article.box14 a.row14 small{display:flex;flex-wrap:wrap;gap:6px;font:500 12.5px/1.2 var(--hs-body);color:var(--hs-muted)}
+html body .hs-ui article.box14 a.row14 small>span{padding:4px 10px;border-radius:999px;border:1px solid color-mix(in srgb,var(--hs-pri) 28%,var(--hs-line));background:color-mix(in srgb,var(--hs-pri) 8%,transparent);color:var(--hs-text)}
+html body .hs-ui article.box14 a.row14 small>span.lv{border-color:transparent;background:var(--hs-grad);color:#fff;font-weight:600}
+html body:has(#find14) .hs-ui article.box14 div.row14:last-of-type{gap:8px}
+html body:has(#find14) .hs-ui article.box14 div.row14:last-of-type>*{flex:1 1 0;justify-content:center;text-align:center}
+html body:has(#find14) .hs-ui article.box14 div.row14:last-of-type>.action14.strong14{flex:1 1 100%}
+html body .hs-ui article.box14 a.row14>div{flex:1 1 auto;min-width:0;text-align:left}
+
+/* ====================================================================
+   9. FICHA ESPIRITUAL (Shinigamis & Hollows) — mesmas classes, reservas em grade
+   ==================================================================== */
+html.is-spirit body .sheet-side>.panel:not(:has(>.attr-plates)){
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;align-content:start;
+}
+html.is-spirit body .sheet-side>.panel:not(:has(>.attr-plates))>:is(h2,p){grid-column:1/-1;margin-bottom:0}
+html.is-spirit body .sheet-side>.panel:not(:has(>.attr-plates))>h2{margin-bottom:6px}
+html.is-spirit body .sheet-side .gauge{margin:0}
+
+html body.editor-page .points-bar{font:600 14px/1.3 var(--hs-body);font-style:normal;color:var(--hs-text)}
+html body.editor-page .points-bar *{font-style:normal}
+
+/* ====================================================================
+   10. ESTADOS DE RISCO — partes do corpo e medidores mudam de cor quando o recurso está baixo
+   ==================================================================== */
+html body .bp:has(.resource-bar.crit){
+  border-color:color-mix(in srgb,var(--fd-hp) 70%,var(--hs-line));
+  background:linear-gradient(180deg,color-mix(in srgb,var(--fd-hp) 16%,transparent),transparent 80%),color-mix(in srgb,var(--hs-surface) 80%,var(--hs-bg));
+  box-shadow:0 0 22px -10px var(--fd-hp);
+}
+html body .bp:has(.resource-bar.crit) .sa-val b{color:color-mix(in srgb,var(--fd-hp) 70%,#fff)}
+html body .bp:has(.resource-bar.low){border-color:color-mix(in srgb,#e1ac49 50%,var(--hs-line))}
+html body .gauge:has(.resource-bar.crit){border-color:color-mix(in srgb,var(--fd-hp) 55%,var(--hs-line));box-shadow:0 0 22px -12px var(--fd-hp)}
+html body .gauge:has(.resource-bar.crit) .gauge-num b{color:color-mix(in srgb,var(--fd-hp) 70%,#fff)}
+
+/* ficha espiritual: a ordem dos painéis é Recursos → Atributos, então os ícones/cores trocam */
+html.is-spirit body .sheet-side .panel:nth-child(2) h2::before{--ic:var(--i-heart)}
+html.is-spirit body .sheet-side .panel:nth-child(3) h2::before{--ic:var(--i-attrs)}
+html.is-spirit body .sheet-side .panel:nth-child(2){--acc:var(--seal-bright)}
+html.is-spirit body .sheet-side .panel:nth-child(3){--acc:var(--orange)}
+html body.editor-page .points-bar,html body.editor-page .points-bar>*:not(.count){font-family:var(--hs-body);font-style:normal;font-size:14.5px;font-weight:600}
+
+/* ====================================================================
+   11. PERFIL — campos sem tipo, dicas e rótulos no mesmo padrão
+   ==================================================================== */
+html body .panel input:not([type]),html body .panel input[type=text]{
+  width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--hs-line);color:var(--hs-text);
+  background:color-mix(in srgb,var(--hs-bg) 72%,var(--hs-surface));font:500 15px/1.3 var(--hs-body);
+}
+html body .panel input[type=file]{font-family:var(--hs-body);font-size:13px;color:var(--hs-muted)}
+html body .panel input[type=file]::file-selector-button{font-family:var(--hs-body);font-weight:600;border-radius:10px}
+html body .panel :is(.hint,small){font-style:normal;font-family:var(--hs-body);color:var(--hs-muted)}
+html body .panel label{text-transform:none;letter-spacing:.01em;font-size:13px;color:var(--hs-text)}
+html body .panel :is(.sheet-section-title,.section-label){text-transform:none;letter-spacing:.01em}

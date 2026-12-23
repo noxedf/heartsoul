@@ -1,0 +1,476 @@
+/* ===== origem: v23-glow.css ===== */
+/* HeartSoul v23 — brilho e movimento.
+   Carregar por último em todas as telas. Usa só os tokens --hs-* (acompanham o tema escolhido em "Tema").
+   Tudo que se mexe é desligado por "reduzir movimento"; efeitos de ponteiro só aparecem com mouse. */
+
+@property --v23-ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+
+:root{
+  --v23-ease:cubic-bezier(.22,.9,.28,1);
+  --v23-spring:cubic-bezier(.34,1.56,.64,1);
+  --v23-glow-pri:color-mix(in srgb,var(--hs-pri,#bc9cff) 55%,transparent);
+  --v23-glow-sec:color-mix(in srgb,var(--hs-sec,#d67bd8) 55%,transparent);
+}
+
+/* ---------- Fundo: aurora + grade de pontos ---------- */
+.v23-aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;contain:strict}
+.v23-aurora i{position:absolute;border-radius:50%;opacity:.26}
+.v23-aurora i:nth-child(1){width:54vmax;height:54vmax;left:-16vmax;top:-20vmax;background:radial-gradient(closest-side,var(--hs-pri,#bc9cff),transparent)}
+.v23-aurora i:nth-child(2){width:46vmax;height:46vmax;right:-14vmax;top:8vh;background:radial-gradient(closest-side,var(--hs-sec,#d67bd8),transparent);opacity:.2}
+.v23-aurora i:nth-child(3){width:40vmax;height:40vmax;left:28vw;bottom:-24vmax;background:radial-gradient(closest-side,color-mix(in srgb,var(--hs-pri,#bc9cff) 50%,var(--hs-sec,#d67bd8)),transparent);opacity:.17}
+.v23-aurora::after{content:'';position:absolute;inset:0;opacity:.55;
+  background:radial-gradient(circle,color-mix(in srgb,var(--hs-pri,#bc9cff) 34%,transparent) 1px,transparent 1.4px) 0 0/30px 30px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 10%,transparent 78%);
+  mask-image:radial-gradient(ellipse 80% 70% at 50% 30%,#000 10%,transparent 78%)}
+
+/* ---------- Barra de progresso de rolagem ---------- */
+.v23-progress{position:fixed;left:0;right:0;top:0;height:3px;z-index:300;pointer-events:none;
+  transform-origin:left;transform:scaleX(var(--p,0));opacity:var(--o,0);transition:opacity .3s;
+  background:linear-gradient(90deg,var(--hs-sec,#d67bd8),var(--hs-pri,#bc9cff),var(--hs-sec,#d67bd8));background-size:200% 100%;
+  box-shadow:0 0 14px var(--v23-glow-sec)}
+
+/* ---------- Luz que segue o cursor (só com mouse) ---------- */
+.v23-cursor{position:fixed;left:0;top:0;width:520px;height:520px;margin:-260px 0 0 -260px;z-index:-1;pointer-events:none;opacity:0;
+  background:radial-gradient(circle,color-mix(in srgb,var(--hs-pri,#bc9cff) 17%,transparent),transparent 65%);transition:opacity .5s}
+.v23-cursor.on{opacity:1}
+
+/* ---------- Cabeçalho ---------- */
+.hub-header::after{background:linear-gradient(90deg,transparent,var(--hs-sec,#d67bd8) 14%,var(--hs-pri,#bc9cff) 50%,var(--hs-sec,#d67bd8) 86%,transparent);background-size:200% 100%;opacity:.7}
+.hub-header .hub-brand{background:linear-gradient(100deg,var(--hs-text,#eeebf7) 30%,var(--hs-pri,#bc9cff) 50%,var(--hs-text,#eeebf7) 70%) 0 0/250% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hub-symbol svg{transition:transform .7s var(--v23-spring)}
+.hub-brand:hover .hub-symbol svg{transform:rotate(180deg) scale(1.1)}
+@media(min-width:901px){
+  .hub-header .hs-nav a{position:relative;overflow:hidden}
+  .hub-header .hs-nav a svg{transition:transform .35s var(--v23-spring)}
+  .hub-header .hs-nav a:hover svg{transform:translateY(-2px) scale(1.15)}
+  .hub-header .hs-nav a:not([aria-current])::before{content:'';position:absolute;left:50%;bottom:4px;width:0;height:2px;border-radius:2px;background:var(--hs-grad);
+    transform:translateX(-50%);transition:width .3s var(--v23-ease)}
+  .hub-header .hs-nav a:not([aria-current]):hover::before{width:46%}
+}
+.hub-header #hsTheme svg{transition:transform .6s var(--v23-spring)}
+.hub-header #hsTheme:hover svg{transform:rotate(-24deg) scale(1.15)}
+
+/* ---------- Títulos de página com degradê vivo ---------- */
+html body .page-head h1,html body .shelf-heading h1,html body .section14>h1{
+  background:linear-gradient(100deg,var(--hs-text,#eeebf7) 0%,color-mix(in srgb,var(--hs-pri,#bc9cff) 80%,#fff) 38%,var(--hs-sec,#d67bd8) 62%,var(--hs-text,#eeebf7) 100%) 0 0/220% 100%;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.shelf-heading h1,.section14>h1{font-family:var(--hs-display);font-weight:600;letter-spacing:.015em}
+.shelf-heading,.section14:has(>h1){position:relative;padding-bottom:18px}
+.shelf-heading{margin-bottom:26px}
+.section14:has(>h1){margin-bottom:22px}
+.shelf-heading::after,.section14:has(>h1)::after{content:'';position:absolute;left:0;bottom:0;width:min(220px,50%);height:2px;border-radius:2px;
+  background:linear-gradient(90deg,var(--hs-pri,#bc9cff),var(--hs-sec,#d67bd8),transparent);box-shadow:0 0 16px var(--v23-glow-sec);transform-origin:left}
+.tag14,.page-head .eyebrow{display:inline-flex;align-items:center;gap:8px}
+.tag14::before,.page-head .eyebrow::before{content:'';width:6px;height:6px;transform:rotate(45deg);background:var(--hs-sec,#d67bd8);box-shadow:0 0 10px var(--hs-sec,#d67bd8)}
+
+/* ---------- Herói da home ---------- */
+.hs-ui .hero14{box-shadow:0 40px 90px -50px #000,0 0 0 1px color-mix(in srgb,var(--hs-pri,#bc9cff) 14%,transparent) inset,0 1px 0 #ffffff1c inset,0 0 70px -34px var(--hs-pri,#bc9cff)}
+.hs-ui .hero14 .action14{position:relative}
+.hs-ui .hero14 .action14.strong14{box-shadow:inset 0 1px 0 #ffffff44,0 14px 34px -12px var(--hs-sec,#d67bd8),0 0 0 0 var(--v23-glow-sec)}
+
+/* ---------- Botões ---------- */
+.btn:not(.secondary):not(.danger):not(:disabled),
+.hs-ui :is(button,.action14).strong14,.hs-ui button[aria-pressed=true]{
+  background-image:linear-gradient(120deg,color-mix(in srgb,var(--hs-pri,#bc9cff) 72%,#14081f),color-mix(in srgb,var(--hs-sec,#d67bd8) 78%,#14081f),color-mix(in srgb,var(--hs-pri,#bc9cff) 72%,#14081f));
+  background-size:220% 100%}
+.books .book-open span{background:linear-gradient(120deg,var(--portal-primary,#bc9cff),color-mix(in srgb,var(--portal-secondary,#d67bd8) 80%,var(--portal-primary,#bc9cff)),var(--portal-primary,#bc9cff));background-size:220% 100%;
+  box-shadow:0 12px 26px -14px var(--hs-sec,#d67bd8),inset 0 1px 0 #ffffff55;transition:background-position .6s var(--v23-ease),box-shadow .3s,transform .3s var(--v23-spring)}
+.books .book-open:hover span{background-position:100% 0;box-shadow:0 16px 32px -12px var(--hs-sec,#d67bd8),inset 0 1px 0 #ffffff66}
+.book-open b{display:inline-block;transition:transform .35s var(--v23-spring)}
+.book-open:hover b{transform:translateX(6px)}
+.books .book-find{transition:color .2s,letter-spacing .3s var(--v23-ease)}
+.books .book-find:hover{color:var(--hs-pri,#bc9cff);letter-spacing:.03em}
+
+/* ---------- Cartões: anel de luz girando + brilho ---------- */
+.box14,.book-card,.patch-card,.table-card,.sheet-card,.hs-ui .quick14 a{position:relative}
+.box14::after,.book-card::after,.patch-card::after,.table-card::after,.sheet-card::after,.hs-ui .quick14 a::after{
+  content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;
+  background:conic-gradient(from var(--v23-ang),transparent 0 55%,var(--hs-pri,#bc9cff) 76%,var(--hs-sec,#d67bd8) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask-composite:exclude;
+  opacity:0;transition:opacity .35s}
+.box14:hover::after,.book-card:hover::after,.book-card:focus-within::after,.patch-card:hover::after,.table-card:hover::after,.sheet-card:hover::after,.hs-ui .quick14 a:hover::after{opacity:1}
+.box14.is-link,a.box14,.book-card,.sheet-card,.table-card,.hs-ui .quick14 a{transition:transform .35s var(--v23-ease),border-color .25s,box-shadow .35s,background .25s}
+.box14 svg,.hs-ui .quick14 a svg{transition:transform .45s var(--v23-spring),filter .3s}
+a.box14:hover>svg{transform:translateY(-3px) scale(1.18) rotate(-6deg);filter:drop-shadow(0 4px 10px var(--v23-glow-pri))}
+a.box14 h3{transition:color .25s,letter-spacing .35s var(--v23-ease)}
+a.box14:hover h3{color:color-mix(in srgb,var(--hs-pri,#bc9cff) 70%,#fff);letter-spacing:.012em}
+.book-card{background:var(--hs-card,color-mix(in srgb,var(--portal-surface,#1b1928) 75%,var(--portal-background,#09090f)))}
+.book-open img{transition:transform 1.1s var(--v23-ease),filter .6s}
+.book-card:hover .book-open img{transform:scale(1.08);filter:saturate(1.15) brightness(1.06)}
+.book-card:hover,.book-card:focus-within{box-shadow:0 30px 60px -30px #000,0 0 50px -20px var(--hs-pri,#bc9cff)}
+.book-card h2{transition:color .3s}
+.book-card:hover h2{color:color-mix(in srgb,var(--hs-pri,#bc9cff) 55%,#fff)}
+.patch-card{transition:transform .35s var(--v23-ease),box-shadow .35s,border-color .25s}
+.patch-card:hover{transform:translateX(4px);box-shadow:0 18px 40px -26px #000,0 0 36px -20px var(--hs-pri,#bc9cff)}
+.patch-card.is-new{box-shadow:0 0 0 1px color-mix(in srgb,var(--hs-sec,#d67bd8) 35%,transparent),0 0 40px -20px var(--hs-sec,#d67bd8)}
+
+/* inclinação 3D guiada pelo JS (só mouse) */
+.v23fx .v23-tilt{transform:perspective(900px) rotateX(var(--v23-ry,0deg)) rotateY(var(--v23-rx,0deg)) translateY(var(--v23-ty,0px));transform-style:preserve-3d}
+.v23fx .v23-tilt.v23-live{transition:transform .08s linear,border-color .25s,box-shadow .35s}
+/* brilho especular passando pelo cartão */
+.v23fx .v23-tilt::before{pointer-events:none}
+
+/* ---------- Detalhes de seção, abas e campos ---------- */
+.hs-ui section>h2::before,.hs-ui .split14>h2::before,.hs-ui .section14>h2::before{background:var(--hs-grad)}
+.tab-btn,.tabs button{transition:color .2s,background .25s,box-shadow .25s,transform .2s var(--v23-spring)}
+.tab-btn:hover{color:var(--hs-text,#eeebf7);transform:translateY(-1px)}
+.tab-btn.active{box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hs-pri,#bc9cff) 40%,transparent),0 8px 22px -12px var(--hs-pri,#bc9cff)}
+.sc-chip,.tag,.chosen-chip{transition:transform .25s var(--v23-spring),box-shadow .25s}
+.sc-chip:hover,.tag:hover,.chosen-chip:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px var(--hs-pri,#bc9cff)}
+.hs-ui .stack14>p:only-child,.hs-ui .empty{background:linear-gradient(120deg,color-mix(in srgb,var(--hs-surface,#1b1928) 40%,transparent),color-mix(in srgb,var(--hs-pri,#bc9cff) 7%,transparent),color-mix(in srgb,var(--hs-surface,#1b1928) 40%,transparent));background-size:220% 100%}
+.center-loading{background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--hs-pri,#bc9cff) 10%,transparent) 50%,transparent 70%) 0 0/220% 100%}
+:where(input,select,textarea):focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--hs-pri,#bc9cff) 26%,transparent),0 10px 28px -14px var(--hs-pri,#bc9cff)}
+
+/* ---------- Login ---------- */
+.auth-card{box-shadow:0 40px 90px -40px #000,0 0 60px -26px var(--hs-pri,#bc9cff),0 1px 0 #ffffff1c inset}
+.auth-card .btn:not(.secondary),.auth-card button[type=submit]{box-shadow:inset 0 1px 0 #ffffff44,0 16px 34px -14px var(--hs-sec,#d67bd8)}
+
+/* ---------- Ficha ---------- */
+html body .sheet-hero{box-shadow:0 40px 90px -50px #000,0 0 60px -34px var(--hs-pri,#bc9cff),0 1px 0 #ffffff18 inset}
+html body .attr-box{transition:transform .3s var(--v23-spring),border-color .25s,box-shadow .3s}
+html body .attr-box:hover{transform:translateY(-4px) scale(1.03);box-shadow:0 16px 34px -18px var(--hs-pri,#bc9cff)}
+html body .portrait,html body .sheet-portrait{transition:transform .5s var(--v23-ease),box-shadow .4s}
+html body .sheet-hero:hover .portrait{box-shadow:0 0 40px -10px var(--hs-sec,#d67bd8)}
+
+/* ---------- Rolagem ---------- */
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--hs-pri,#bc9cff),var(--hs-sec,#d67bd8));border-radius:999px;border:3px solid transparent;background-clip:content-box;opacity:.6}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(var(--hs-sec,#d67bd8),var(--hs-pri,#bc9cff));background-clip:content-box}
+
+/* ---------- Saída suave entre páginas ---------- */
+html.v23-leave body{opacity:0;transform:translateY(-8px);transition:opacity .2s ease,transform .2s ease}
+
+/* ---------- Celular ---------- */
+@media(max-width:900px){
+  .v23-aurora i:nth-child(3){display:none}
+  .v23-aurora::after{opacity:.35}
+  .v23-cursor{display:none}
+  body .hub-header .hs-nav a:active svg{transform:scale(.86)}
+  .book-card:active,.box14:active,.sheet-card:active{transform:scale(.985)}
+}
+@media(hover:none){
+  .patch-card:hover{transform:none}
+  a.box14:hover>svg{transform:none}
+}
+
+/* ---------- Animações (só sem "reduzir movimento") ---------- */
+@media(prefers-reduced-motion:no-preference){
+  @media(min-width:901px){
+  .v23-aurora i:nth-child(1){animation:v23-drift-a 28s ease-in-out infinite alternate;will-change:transform}
+  .v23-aurora i:nth-child(2){animation:v23-drift-b 34s ease-in-out infinite alternate}
+  .v23-aurora i:nth-child(3){animation:v23-drift-c 31s ease-in-out infinite alternate}
+  }
+  @keyframes v23-drift-a{to{transform:translate(14vmax,10vmax) scale(1.18)}}
+  @keyframes v23-drift-b{to{transform:translate(-16vmax,12vmax) scale(.86)}}
+  @keyframes v23-drift-c{to{transform:translate(-12vmax,-14vmax) scale(1.22)}}
+  .shelf-heading::after,.section14:has(>h1)::after{animation:v23-draw 1s var(--v23-ease) .3s both}
+  .tag14::before,.page-head .eyebrow::before{animation:v23-spin-pulse 5s ease-in-out infinite}
+  .hs-ui section>h2::before,.hs-ui .split14>h2::before,.hs-ui .section14>h2::before{animation:v23-diamond 6s ease-in-out infinite}
+
+  .books .book-open:hover span{animation:v23-nudge .6s var(--v23-spring)}
+
+  .box14:hover::after,.book-card:hover::after,.book-card:focus-within::after,.patch-card:hover::after,.table-card:hover::after,.sheet-card:hover::after,.hs-ui .quick14 a:hover::after{animation:v23-ring 2.6s linear infinite}
+
+  .hs-ui .quick14 a svg{animation:v23-bob 5s ease-in-out infinite}
+  .hs-ui .quick14 a:nth-child(2) svg{animation-delay:-1.2s}.hs-ui .quick14 a:nth-child(3) svg{animation-delay:-2.4s}.hs-ui .quick14 a:nth-child(4) svg{animation-delay:-3.6s}
+  .hs-ui .quick14 a:hover svg{animation:none}
+
+  .center-loading{animation:v23-flow 1.8s linear infinite}
+  html body .sheet-hero{animation:v19-rise .7s var(--hs-ease) both}
+
+  /* revelar ao rolar (telas que o v19 não cobre) */
+  .v23fx .v23-rv{opacity:0;transform:translateY(22px) scale(.98)}
+  .v23fx .v23-rv.v23-in{opacity:1;transform:none;transition:opacity .7s var(--v23-ease),transform .8s var(--v23-ease);transition-delay:var(--d,0s)}
+
+  @keyframes v23-flow{to{background-position:200% 0}}
+  @keyframes v23-flow-alt{from{background-position:0 0}to{background-position:100% 0}}
+  @keyframes v23-sheen{0%,50%{background-position:100% 0}100%{background-position:-60% 0}}
+  @keyframes v23-draw{from{transform:scaleX(0);opacity:0}to{transform:scaleX(1);opacity:1}}
+  @keyframes v23-spin-pulse{0%,100%{transform:rotate(45deg) scale(1)}50%{transform:rotate(225deg) scale(1.5)}}
+  @keyframes v23-diamond{0%,70%,100%{transform:rotate(45deg) scale(1)}85%{transform:rotate(225deg) scale(1.35)}}
+  @keyframes v23-btn{0%,100%{background-position:0 0}50%{background-position:100% 0}}
+  @keyframes v23-halo{0%{box-shadow:inset 0 1px 0 #ffffff44,0 14px 34px -12px var(--hs-sec,#d67bd8),0 0 0 0 var(--v23-glow-sec)}70%,100%{box-shadow:inset 0 1px 0 #ffffff44,0 14px 34px -12px var(--hs-sec,#d67bd8),0 0 0 16px transparent}}
+  @keyframes v23-nudge{0%{transform:scale(1)}40%{transform:scale(1.03)}100%{transform:scale(1)}}
+  @keyframes v23-ring{to{--v23-ang:360deg}}
+  @keyframes v23-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  @keyframes v23-newglow{0%,100%{box-shadow:0 0 0 1px color-mix(in srgb,var(--hs-sec,#d67bd8) 30%,transparent),0 0 24px -14px var(--hs-sec,#d67bd8)}50%{box-shadow:0 0 0 1px color-mix(in srgb,var(--hs-sec,#d67bd8) 55%,transparent),0 0 46px -12px var(--hs-sec,#d67bd8)}}
+  @keyframes v23-authglow{from{box-shadow:0 40px 90px -40px #000,0 0 40px -28px var(--hs-pri,#bc9cff),0 1px 0 #ffffff1c inset}to{box-shadow:0 40px 90px -40px #000,0 0 80px -20px var(--hs-sec,#d67bd8),0 1px 0 #ffffff1c inset}}
+
+  /* herói: arte acompanha o mouse e botões "puxados" */
+  .hero14:before{translate:calc(var(--v23-px,0) * -16px) calc(var(--v23-py,0) * -10px);transition:translate .5s var(--v23-ease)}
+  .hs-ui .hero14 .action14{transition:translate .25s var(--v23-ease),border-color .18s,background .18s,color .18s,box-shadow .18s,transform .12s}
+}
+
+@media(prefers-reduced-motion:reduce){
+  .v23-aurora i,.v23-cursor,.v23-progress{animation:none!important}
+  .v23-cursor{display:none}
+  html.v23-leave body{transition:none}
+}
+@media print{.v23-aurora,.v23-progress,.v23-cursor{display:none!important}}
+
+html.v24-hidden *,html.v24-hidden *::before,html.v24-hidden *::after{animation-play-state:paused!important}
+
+/* ===== origem: v24-perf.css ===== */
+/* HeartSoul v24 — desempenho.
+   Carregar DEPOIS de v23-glow.css. Só sobrescreve o que custava caro no navegador:
+   desfoque do que está atrás de barras fixas (recalculado a cada quadro de rolagem) e animações
+   contínuas que repintam texto, barras e sombras. Visual e cores continuam os do tema. */
+
+/* ---------- Barras fixas: fundo quase opaco no lugar de backdrop-filter ---------- */
+body .hub-header,
+html body .hub-header,
+body .topbar,
+html body .sheet-quicknav,
+html body.editor-page .wizard-actions,
+.v-nav,
+.v21-hud{
+  -webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+body .hub-header{background:color-mix(in srgb,var(--hs-bg,#09090f) 95%,transparent)!important}
+body .topbar{background:color-mix(in srgb,var(--bg-alt,#101018) 96%,transparent)!important}
+html body .sheet-quicknav,.v-nav{background:color-mix(in srgb,var(--hs-bg,#09090f) 94%,transparent)!important}
+html body.editor-page .wizard-actions{background:color-mix(in srgb,var(--hs-bg,#09090f) 95%,transparent)!important}
+.v21-hud{background:color-mix(in srgb,var(--portal-surface,#1b1928) 95%,transparent)!important}
+@media(max-width:900px){
+  body .hub-header .hs-nav{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    background:color-mix(in srgb,var(--hs-surface,#1b1928) 94%,transparent)!important}
+}
+
+/* ---------- Animações contínuas: só as baratas continuam ---------- */
+@media(prefers-reduced-motion:no-preference){
+  /* pulso de sombra no símbolo do cabeçalho (box-shadow repinta todo quadro) */
+  .hub-symbol{animation:none}
+  /* brilho que corre pelo título e pelas barras: roda poucas vezes e para */
+  .hs-ui .hero14 h1{animation:v19-rise .8s var(--hs-ease) .08s both,v19-sheen 7s ease-in-out 1.2s 2}
+  .rb-fill::after{animation-iteration-count:2}
+  html body .sh-xp-track i::after{animation-iteration-count:2}
+  .auth-page .welcome-copy h2 em{animation-iteration-count:2}
+  /* halo pulsante do botão de chat e anel do cartão de login */
+  .chat-fab{animation:hs-pop .5s var(--hs-ease) .6s backwards}
+  .hs-card-border{animation-iteration-count:3}
+}
+
+/* ---------- Telas leves: nada de decoração animada em aparelho sem GPU boa ---------- */
+@media(max-width:900px){
+  .v19-spark{display:none}
+  .hero14:before{animation:none}
+}
+@media(update:slow),(prefers-reduced-data:reduce){
+  .v23-aurora i{animation:none!important}
+  .v19-spark,.hs-sparks{display:none!important}
+}
+
+/* ===== origem: v25-fix.css ===== */
+/* HeartSoul v25 — correções de layout (celular, barras superiores e compêndios).
+   Carregado por último, depois de v24-perf.css. */
+
+/* ---------- 1. Barra de navegação inferior (celular) ----------
+   O cabeçalho usava translate + backdrop-filter para recolher/desfocar. As duas
+   propriedades fazem do cabeçalho o "bloco de contenção" dos filhos position:fixed,
+   então a barra de abas (filha do cabeçalho) ficava presa no topo, por cima dele.
+   Aqui o cabeçalho recolhe mudando "top" e não cria bloco de contenção. */
+@media (max-width:900px){
+  body .hub-header{
+    translate:none!important;transform:none!important;filter:none!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    top:0;bottom:auto;
+    transition:top .3s ease,box-shadow .25s,background .3s;
+  }
+  html.v19-hide body .hub-header{top:-80px;box-shadow:none}
+  body .hub-header .hs-nav{
+    position:fixed!important;top:auto!important;
+    left:max(10px,env(safe-area-inset-left))!important;right:max(10px,env(safe-area-inset-right))!important;
+    bottom:calc(8px + env(safe-area-inset-bottom))!important;
+    width:auto;max-width:520px;margin-inline:auto;z-index:90;
+  }
+  html.v19-kb body .hub-header .hs-nav{transform:translateY(160%);opacity:0;pointer-events:none}
+}
+
+/* ---------- 2. Escolha do compêndio (celular) ----------
+   books.css deixa o texto do botão na cor de destaque; v23-glow.css pinta o fundo
+   do botão com essa mesma cor, então "Ler compêndio" ficava ilegível. */
+.books .book-open span{color:var(--portal-on-primary,#171122)}
+@media (max-width:860px){
+  .books .book-open span{color:var(--portal-on-primary,#171122);justify-content:center;gap:10px;min-height:42px;margin:10px 15px 12px;padding:0 12px}
+  .books .book-open div{padding-bottom:0}
+  .books .book-find{margin-top:0}
+}
+
+/* ---------- 3. Barras fixas que seguem o cabeçalho (celular) ----------
+   O cabeçalho recolhe ao rolar para baixo (html.v19-hide), mas as barras presas
+   logo abaixo dele (barra do compêndio, progresso de leitura, menu lateral, mini
+   painel e atalhos da ficha) continuavam no lugar antigo e deixavam uma faixa vazia
+   com o conteúdo aparecendo por cima. --live-top é a altura que o cabeçalho ocupa
+   agora: cheia com ele visível, só a área segura quando recolhido. */
+@media (max-width:900px){
+  html{--live-top:var(--hub-height,54px)}
+  html.v19-hide{--live-top:env(safe-area-inset-top,0px)}
+
+  html body .topbar{top:var(--live-top);transition:top .3s ease}
+  html body .reading-progress,html body .fio{top:var(--live-top);transition:top .3s ease}
+  html body .sidebar{top:var(--live-top);height:calc(100dvh - var(--live-top));transition:top .3s ease,height .3s ease,transform .25s ease}
+
+  /* mini painel da ficha (nome + recursos) */
+  html body .v21-hud{
+    top:calc(var(--live-top) + 8px)!important;transition:top .3s ease;
+    left:8px;right:8px;transform:none;width:auto;max-width:none;margin-inline:auto;
+    justify-content:space-between;gap:10px;
+  }
+  html body .v21-hud strong{max-width:none;flex:1 1 auto;min-width:0}
+  html body .v21-hud .g{flex:0 0 auto;min-width:88px}
+
+  /* atalhos da ficha: gruda logo abaixo do mini painel (ou do cabeçalho) */
+  html body .sheet-quicknav,html[data-system] body .sheet-quicknav{
+    top:calc(var(--live-top) + 8px)!important;transition:top .3s ease;
+  }
+  html body:has(.v21-hud:not([hidden])) .sheet-quicknav,
+  html[data-system] body:has(.v21-hud:not([hidden])) .sheet-quicknav{
+    top:calc(var(--live-top) + 46px)!important;
+  }
+  html:has(.sheet-quicknav){scroll-padding-top:calc(var(--hub-height,54px) + 120px)}
+}
+
+/* Barras fixas da ficha opacas: o texto da página não pode aparecer por baixo. */
+@media (max-width:900px){
+  html body .sheet-quicknav,html body .v-nav,html body .v21-hud{
+    background:var(--hs-surface,#1b1928)!important;
+    -webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    box-shadow:0 10px 24px -14px #000c;
+  }
+  html body .sheet-quicknav{border:1px solid var(--hs-line,#42394f)}
+}
+
+/* Editor da ficha (celular): a faixa das etapas ficava dentro de uma caixa escura
+   translúcida e presa abaixo do cabeçalho mesmo recolhido. */
+@media (max-width:900px){
+  html body.editor-page .wizard-nav-col{
+    top:calc(var(--live-top) + 6px);transition:top .3s ease;
+    background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    padding:0 0 8px;box-shadow:none;border:0;
+  }
+  html body.editor-page .wizard-nav-col .wizard-nav,
+  html body.editor-page .wizard-nav-col>*:first-child{background-color:var(--hs-surface,#1b1928)}
+}
+
+/* Barra do compêndio opaca no celular */
+@media (max-width:900px){
+  html body .topbar{background:var(--bg-alt,#101018)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+}
+
+/* ---------- 4. Ficha de Shinigamis & Hollows: seções em barra lateral (telas largas) ----------
+   O <nav id="sheetQuickNav"> agora é a primeira coluna de .v-layout (js/espiritual.js).
+   No celular continua sendo a faixa horizontal que gruda no topo. */
+.v-layout>.v-nav{min-width:0}
+@media (max-width:860px){
+  .v-layout>.v-side{order:1}
+  .v-layout>.v-nav{order:2}
+  .v-layout>.v-main{order:3}
+}
+@media (min-width:861px) and (hover:hover) and (pointer:fine){
+  html body .v-layout{grid-template-columns:208px minmax(270px,330px) minmax(0,1fr);gap:18px}
+  html body .v-layout>.v-nav{
+    grid-column:1;grid-row:1;align-self:start;
+    position:sticky;top:calc(var(--hub-height,64px) + 16px);
+    display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:3px;
+    max-height:calc(100dvh - var(--hub-height,64px) - 32px);overflow-x:hidden;overflow-y:auto;
+    margin:0;padding:10px;border-radius:18px;scrollbar-width:thin;
+    background:var(--hs-surface,#1b1928)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  }
+  html body .v-layout>.v-nav::before{
+    content:'Seções';display:block;padding:2px 10px 8px;margin-bottom:4px;border-bottom:1px solid var(--hs-line,#42394f);
+    font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--hs-muted,#b3a9c4);
+  }
+  html body .v-layout>.v-nav a{
+    width:100%;justify-content:flex-start;gap:10px;padding:8px 10px;border-radius:12px;
+    white-space:normal;line-height:1.2;transform:none;
+  }
+  html body .v-layout>.v-nav a:hover{transform:none}
+  html body .v-layout>.v-nav a .ico{flex:none}
+  html body .v-layout>.v-nav .v21-all{
+    width:100%;margin-top:8px;padding:9px 12px;border-radius:12px;flex:none;
+    border-top:1px solid var(--hs-line,#42394f);
+  }
+  html body .v-layout>.v-side{grid-column:2;grid-row:1}
+  html body .v-layout>.v-main{grid-column:3;grid-row:1}
+}
+/* telas médias: duas colunas (barra lateral + conteúdo); recursos e atributos acima das seções */
+@media (min-width:861px) and (max-width:1180px) and (hover:hover) and (pointer:fine){
+  html body .v-layout{grid-template-columns:190px minmax(0,1fr)}
+  html body .v-layout>.v-nav{grid-row:1 / span 2}
+  html body .v-layout>.v-side{grid-column:2;grid-row:1;position:static}
+  html body .v-layout>.v-main{grid-column:2;grid-row:2}
+}
+@media (min-width:901px){
+  html body .v21-hud{top:calc(var(--hub-height,64px) + 8px)!important}
+}
+
+/* ---------- 4. Atalhos das fichas como barra lateral (somente no computador) ----------
+   Vale para a ficha HeartSoul (.sheet-quicknav dentro de .sheet-main) e para a ficha de
+   Shinigamis & Hollows (.v-nav dentro de .v-layout). No celular e em telas estreitas
+   continua a faixa horizontal de antes. */
+@media (min-width:1181px) and (hover:hover) and (pointer:fine){
+  /* ---- aparência comum: coluna vertical ---- */
+  html body .sheet-main>.sheet-quicknav,
+  html body .v-layout>.v-nav{
+    position:sticky!important;top:calc(var(--hub-height,64px) + 64px)!important;
+    display:flex;flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;
+    overflow:visible;max-width:none;width:auto;margin:0;padding:10px;
+    border-radius:18px;z-index:5;
+    max-height:calc(100dvh - var(--hub-height,64px) - 84px);overflow-y:auto;scrollbar-width:thin;
+  }
+  html body .sheet-main>.sheet-quicknav::before,
+  html body .v-layout>.v-nav::before{
+    content:"Seções";display:block;padding:4px 10px 8px;margin-bottom:4px;
+    border-bottom:1px solid var(--hs-line,var(--vl,#42394f));
+    font:700 10.5px/1 system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--hs-muted,var(--vm,#b3a9c4));
+  }
+  html body .sheet-main>.sheet-quicknav a,
+  html body .v-layout>.v-nav a{
+    width:100%;justify-content:flex-start;border-radius:12px;padding:10px 12px;
+    min-height:0;white-space:normal;text-align:left;flex:none;
+  }
+  html body .sheet-main>.sheet-quicknav a:hover{transform:none}
+  html body .sheet-main>.sheet-quicknav .v21-all,
+  html body .v-layout>.v-nav .v21-all{
+    flex:none;width:100%;margin:8px 0 0;padding:9px 12px;border-radius:12px;text-align:center;
+  }
+
+  /* ---- ficha HeartSoul: nav na 1ª coluna, painéis na 2ª ---- */
+  html body .sheet-layout .sheet-main{
+    display:grid;grid-template-columns:200px minmax(0,1fr);column-gap:20px;row-gap:0;
+    align-items:start;
+  }
+  html body .sheet-layout .sheet-main>*{grid-column:2;margin-bottom:18px}
+  html body .sheet-layout .sheet-main>.sheet-quicknav{grid-column:1;grid-row:1 / span 60;margin-bottom:0}
+  html body .sheet-layout .sheet-main>.panel[id]{scroll-margin-top:calc(var(--hub-height,64px) + 24px)}
+
+  /* ---- ficha Shinigamis & Hollows: nav | recursos/atributos | conteúdo ---- */
+  html body .v-layout{grid-template-columns:184px minmax(290px,340px) minmax(0,1fr)}
+  html body .v-layout>.v-nav{grid-column:1;align-self:start}
+  html body .v-layout>.v-main .v-panel[id]{scroll-margin-top:calc(var(--hub-height,64px) + 24px)}
+}
+
+/* Tablet/toque em tela larga: a barra de seções fica na horizontal, ocupando a linha toda. */
+@media (min-width:861px) and (hover:none), (min-width:861px) and (pointer:coarse){
+  html body .v-layout>.v-nav{grid-column:1/-1;flex-wrap:wrap}
+}
+
+/* v29 — ficha no celular: os botões (Voltar, Combate, Editar, Excluir) ficavam numa fileira
+   rolável sem barra, e o "Editar" saía da tela. Agora ficam em grade, todos visíveis. */
+@media (max-width:900px){
+  html body .sheet-hero .sh-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;overflow:visible;margin-inline:0;padding-inline:0}
+  html body .sheet-hero .sh-actions .btn{width:100%;min-width:0;min-height:44px;justify-content:center}
+  html body .sheet-hero .sh-actions .btn.danger{grid-column:1/-1}
+  html body .sheet-hero .sh-actions>span:empty{display:none}
+}
+
+/* v34 — editor no celular: campos com 16px evitam o zoom automático do iPhone ao tocar */
+@media (max-width:900px){
+  html body.editor-page input:not([type=range]):not([type=checkbox]):not([type=radio]),
+  html body.editor-page select,
+  html body.editor-page textarea,
+  html body.editor-page .spirit-editor #fxEditor :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px!important}
+}

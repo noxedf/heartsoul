@@ -1,0 +1,113 @@
+/* Heartsoul — símbolos da ficha (ficha-editor + ficha-view).
+   Cada símbolo é um SVG usado como máscara, então herda a cor da seção/atributo.
+   Carregar depois de color.css. */
+
+:root{
+  --i-id:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%228%22 r=%223.6%22/%3E%3Cpath d=%22M5 20.5c0-4 3-6.5 7-6.5s7 2.5 7 6.5%22/%3E%3C/svg%3E");
+  --i-heart:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 20.5s-7.5-4.6-7.5-10.3A4.2 4.2 0 0 1 12 7.6a4.2 4.2 0 0 1 7.5 2.6c0 5.700-7.500 10.300-7.500 10.300z%22/%3E%3C/svg%3E");
+  --i-attrs:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l7.500 4.300v9.400L12 21l-7.500-4.300V7.300z%22/%3E%3Cpath d=%22M12 8l3.500 2v4L12 16l-3.500-2v-4z%22/%3E%3C/svg%3E");
+  --i-skills:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l2.300 6.700L21 12l-6.700 2.300L12 21l-2.300-6.700L3 12l6.700-2.300z%22/%3E%3C/svg%3E");
+  --i-bolt:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M13.500 3L5 13.500h6L10 21l9-10.500h-6z%22/%3E%3C/svg%3E");
+  --i-crest:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l8 3v6c0 4.800-3.400 7.800-8 9-4.600-1.200-8-4.200-8-9V6z%22/%3E%3Cpath d=%22M12 8v8M9 11h6%22/%3E%3C/svg%3E");
+  --i-traits:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%228.500%22/%3E%3Cpath d=%22M12 3.500a4.250 4.250 0 0 1 0 8.500 4.250 4.250 0 0 0 0 8.500%22/%3E%3Ccircle cx=%2212%22 cy=%227.800%22 r=%22.9%22/%3E%3C/svg%3E");
+  --i-book:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 4.500h11a3 3 0 0 1 3 3V20H8a3 3 0 0 1-3-3z%22/%3E%3Cpath d=%22M8 17h11M9 8.500h6M9 12h6%22/%3E%3C/svg%3E");
+  --i-bag:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 9h10l1.200 11.500H5.800z%22/%3E%3Cpath d=%22M9 9V7a3 3 0 0 1 6 0v2%22/%3E%3Cpath d=%22M9.500 13.500h5%22/%3E%3C/svg%3E");
+  --i-plus:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Crect x=%224%22 y=%224%22 width=%2216%22 height=%2216%22 rx=%223.500%22/%3E%3Cpath d=%22M12 8v8M8 12h8%22/%3E%3C/svg%3E");
+  --i-str:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12%22/%3E%3C/svg%3E");
+  --i-focus:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%226.500%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%221.800%22/%3E%3Cpath d=%22M12 2.500v4M12 17.500v4M2.500 12h4M17.500 12h4%22/%3E%3C/svg%3E");
+  --i-will:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3c.8 4.200 5.500 5.600 5.500 10.500a5.500 5.500 0 0 1-11 0c0-2.200 1-3.500 2.300-4.700.1 2 .9 3.200 2.200 3.500C10.200 9.500 10.500 6.500 12 3z%22/%3E%3C/svg%3E");
+  --i-mind:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 18.500h6M10 21h4%22/%3E%3Cpath d=%22M12 3a6 6 0 0 0-3.600 10.800c.7.600 1.100 1.300 1.100 2.200h5c0-.9.400-1.600 1.100-2.200A6 6 0 0 0 12 3z%22/%3E%3C/svg%3E");
+  --i-dex:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M20 4C11.500 4 6.500 8.500 6.500 15.500V20%22/%3E%3Cpath d=%22M20 4c0 8.500-4.200 12.500-11.500 12.500%22/%3E%3Cpath d=%22M6.500 20l8-8%22/%3E%3C/svg%3E");
+  --i-con:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3l7 3v6c0 4.500-3 7.500-7 9-4-1.500-7-4.500-7-9V6z%22/%3E%3Cpath d=%22M12 9v6M9 12h6%22/%3E%3C/svg%3E");
+  --i-head:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M12 3a8 8 0 0 0-5 14.200V20h10v-2.800A8 8 0 0 0 12 3z%22/%3E%3Ccircle cx=%229.300%22 cy=%2211%22 r=%221.400%22/%3E%3Ccircle cx=%2214.700%22 cy=%2211%22 r=%221.400%22/%3E%3Cpath d=%22M10.500 16.500v2M13.500 16.500v2%22/%3E%3C/svg%3E");
+  --i-torso:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 4L4 7l2 4 2-1v10h8V10l2 1 2-4-4-3c-1 1.600-2.200 2.200-4 2.200S9 5.600 8 4z%22/%3E%3C/svg%3E");
+  --i-hand:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M7 11V6.500M10 11V4.500M13 11V5.500M16 11V7.500%22/%3E%3Cpath d=%22M6 11h11v3.500a5.500 5.500 0 0 1-5.500 5.500A5.500 5.500 0 0 1 6 14.500z%22/%3E%3C/svg%3E");
+  --i-boot:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M9 3h5v8.500l5.500 3.500V20H7v-5l2-1.200z%22/%3E%3Cpath d=%22M9 7h5%22/%3E%3C/svg%3E");
+  --i-moon:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M19.500 14.500A8.500 8.500 0 0 1 9.500 4.500a8.500 8.500 0 1 0 10 10z%22/%3E%3C/svg%3E");
+  --i-pulse:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12h4l2-6 4 12 2-6h6%22/%3E%3C/svg%3E");
+  --i-gem:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22black%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6.500 4h11l3.500 5-9 11L3 9z%22/%3E%3Cpath d=%22M3 9h18M9.500 4L8 9l4 11 4-11-1.500-5%22/%3E%3C/svg%3E");
+}
+
+/* base do símbolo */
+.panel h2::before,.attr-plate .sa-name::before,.attr-box .attr-name::before,
+.bp .sa-name::before,.gauge-label::before,.sheet-quicknav a::before,.wizard-nav a::after{
+  content:"";flex-shrink:0;
+  -webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;
+}
+
+/* ---- títulos de painel ---- */
+.panel h2::before{display:none;width:26px;height:26px;order:-1;background:var(--acc,var(--gold));
+  filter:drop-shadow(0 0 7px color-mix(in srgb,var(--acc,var(--gold)) 70%,transparent))}
+.panel h2 .step-num{order:-2}
+.sheet-side .panel h2::before{width:22px;height:22px}
+.sheet-side .panel:nth-child(2) h2::before{display:block;--ic:var(--i-attrs)}
+.sheet-side .panel:nth-child(3) h2::before{display:block;--ic:var(--i-heart)}
+#sec-pericias h2::before{display:block;--ic:var(--i-skills)}
+#sec-habilidades h2::before{display:block;--ic:var(--i-bolt)}
+#sec-tracos h2::before{display:block;--ic:var(--i-traits)}
+#sec-antecedente h2::before{display:block;--ic:var(--i-book)}
+#sec-detalhes h2::before{display:block;--ic:var(--i-bag)}
+#sec-complementos h2::before{display:block;--ic:var(--i-plus)}
+.master-notes-box h2::before{display:block;--ic:var(--i-book)}
+.master-trait-editor h2::before{display:block;--ic:var(--i-traits)}
+#step-1 h2::before{display:block;--ic:var(--i-id)}
+#step-2 h2::before{display:block;--ic:var(--i-heart)}
+#step-3 h2::before{display:block;--ic:var(--i-attrs)}
+#step-4 h2::before{display:block;--ic:var(--i-skills)}
+#step-5 h2::before{display:block;--ic:var(--i-bolt)}
+#step-6 h2::before{display:block;--ic:var(--i-crest)}
+#step-7 h2::before{display:block;--ic:var(--i-traits)}
+#step-8 h2::before{display:block;--ic:var(--i-book)}
+#step-9 h2::before{display:block;--ic:var(--i-bag)}
+#step-10 h2::before{display:block;--ic:var(--i-plus)}
+
+/* ---- atributos ---- */
+.attr-plate .sa-name::before,.attr-box .attr-name::before{display:block;width:22px;height:22px;margin:0 auto 5px;background:var(--ac,var(--gold));filter:drop-shadow(0 0 6px color-mix(in srgb,var(--ac,var(--gold)) 60%,transparent))}
+.attr-forca .sa-name::before,.attr-forca .attr-name::before{--ic:var(--i-str)}
+.attr-foco .sa-name::before,.attr-foco .attr-name::before{--ic:var(--i-focus)}
+.attr-vontade .sa-name::before,.attr-vontade .attr-name::before{--ic:var(--i-will)}
+.attr-intelecto .sa-name::before,.attr-intelecto .attr-name::before{--ic:var(--i-mind)}
+.attr-destreza .sa-name::before,.attr-destreza .attr-name::before{--ic:var(--i-dex)}
+.attr-constituicao .sa-name::before,.attr-constituicao .attr-name::before{--ic:var(--i-con)}
+
+/* ---- partes do corpo ---- */
+.bp .sa-name::before{display:block;width:17px;height:17px;margin:0 auto 3px;background:var(--hp)}
+.body-map.is-armor .bp .sa-name::before{background:var(--steel)}
+.bp-cabeca .sa-name::before{--ic:var(--i-head)}
+.bp-tronco .sa-name::before{--ic:var(--i-torso)}
+.bp-braco_esq .sa-name::before{--ic:var(--i-hand)}
+.bp-braco_dir .sa-name::before{--ic:var(--i-hand)}
+.bp-perna_esq .sa-name::before{--ic:var(--i-boot)}
+.bp-perna_dir .sa-name::before{--ic:var(--i-boot)}
+.bp-braco_esq .sa-name::before,.bp-perna_esq .sa-name::before{transform:scaleX(-1)}
+
+/* ---- medidores ---- */
+.gauge-label::before{display:inline-block;width:16px;height:16px;margin-right:7px;vertical-align:-3px;background:var(--g)}
+.gauge-san .gauge-label::before{--ic:var(--i-moon)}
+.gauge-sta .gauge-label::before{--ic:var(--i-pulse)}
+.gauge-ene .gauge-label::before{--ic:var(--i-gem)}
+
+/* ---- navegação rápida da ficha ---- */
+.sheet-quicknav a::before{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-3px;transform:none;background:var(--acc)}
+.sheet-quicknav a[data-target="sec-pericias"]::before{--ic:var(--i-skills)}
+.sheet-quicknav a[data-target="sec-habilidades"]::before{--ic:var(--i-bolt)}
+.sheet-quicknav a[data-target="sec-raca"]::before{--ic:var(--i-crest)}
+.sheet-quicknav a[data-target="sec-tracos"]::before{--ic:var(--i-traits)}
+.sheet-quicknav a[data-target="sec-antecedente"]::before{--ic:var(--i-book)}
+.sheet-quicknav a[data-target="sec-detalhes"]::before{--ic:var(--i-bag)}
+.sheet-quicknav a[data-target="sec-complementos"]::before{--ic:var(--i-plus)}
+
+/* ---- menu lateral do editor ---- */
+.wizard-nav a::after{display:block;width:17px;height:17px;margin-left:auto;background:var(--acc,var(--gold));opacity:.65;transition:opacity .15s}
+.wizard-nav a:hover::after,.wizard-nav a.active::after{opacity:1}
+.wizard-nav a[href="#step-1"]::after{--ic:var(--i-id)}
+.wizard-nav a[href="#step-2"]::after{--ic:var(--i-heart)}
+.wizard-nav a[href="#step-3"]::after{--ic:var(--i-attrs)}
+.wizard-nav a[href="#step-4"]::after{--ic:var(--i-skills)}
+.wizard-nav a[href="#step-5"]::after{--ic:var(--i-bolt)}
+.wizard-nav a[href="#step-6"]::after{--ic:var(--i-crest)}
+.wizard-nav a[href="#step-7"]::after{--ic:var(--i-traits)}
+.wizard-nav a[href="#step-8"]::after{--ic:var(--i-book)}
+.wizard-nav a[href="#step-9"]::after{--ic:var(--i-bag)}
+.wizard-nav a[href="#step-10"]::after{--ic:var(--i-plus)}
+@media (max-width:780px){.wizard-nav a::after{display:none}.panel h2::before{width:22px;height:22px}}

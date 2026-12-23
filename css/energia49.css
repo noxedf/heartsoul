@@ -1,0 +1,20 @@
+.e49card,.e49form{border:1px solid color-mix(in srgb,currentColor 22%,transparent);border-radius:14px;padding:14px;margin-block:12px;background:color-mix(in srgb,var(--gold,#b19655) 5%,transparent);overflow-wrap:anywhere;min-width:0}
+.e49card progress{display:block;height:6px;width:100%;margin:10px 0;accent-color:var(--gold,#b19655)}
+.e49nums,.e49actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-block:10px}
+.e49nums span{border-radius:7px;background:color-mix(in srgb,currentColor 6%,transparent);padding:6px 9px;font-size:.87rem}
+.e49nums b,.e49form summary,.e49card strong{color:var(--gold,#ae884c)}
+.e49grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));margin-block:10px}
+.e49form [hidden],.e49grid [hidden]{display:none!important}
+.e49form summary{cursor:pointer;font-weight:600}
+.e49grid label,.e49form label{min-width:0;display:grid;gap:5px;font-size:.89rem;align-content:start}
+.e49grid :is(input,select),.e49form :is(input,select,textarea){width:100%;min-width:0;max-width:100%;min-height:40px;margin:0}
+.e49desc,.e49card small,.e49form small{font-size:.86rem;line-height:1.55;overflow-wrap:anywhere;display:block}
+.e49actions button{flex:1 1 auto;white-space:normal;max-width:100%;min-height:40px}
+.e49actions button:disabled{opacity:.5;cursor:default}
+.e49book{overflow:auto;margin:1rem 0;border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:10px}
+.e49book table{width:100%;border-collapse:collapse;font-size:.91rem}
+.e49book th,.e49book td{text-align:left;padding:.64rem;border-bottom:1px solid color-mix(in srgb,currentColor 12%,transparent)}
+.e49book th,.e49book tr:nth-child(even){background:color-mix(in srgb,currentColor 5%,transparent)}
+.e49book th{white-space:nowrap}
+@media(max-width:540px){.e49card,.e49form{padding:10px}.e49book td,.e49book th{padding:.45rem;font-size:.83rem}}
+main.main:has(.e49book),.content:has(.e49book){min-width:0;overflow-wrap:anywhere}.e49book{contain:inline-size;max-width:100%}

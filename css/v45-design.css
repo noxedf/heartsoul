@@ -1,0 +1,62 @@
+/* v45: acabamento das fichas (HeartSoul e S&H). Só aparência; usa as cores do tema. */
+#content{--a:var(--seal-bright,#a77bd8);--line:color-mix(in srgb,var(--a) 24%,transparent)}
+
+/* cabeçalho */
+html body #content>.sheet-hero{border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);background-image:radial-gradient(120% 140% at 0 0,color-mix(in srgb,var(--a) 20%,transparent),transparent 60%);box-shadow:0 18px 40px -28px #000}
+html body #content>.sheet-hero h1{line-height:1.1;text-wrap:balance}
+
+/* seções */
+html body #content :is(.panel,.v-panel){border-radius:18px;border:1px solid var(--line);box-shadow:0 14px 32px -26px #000}
+html body #content :is(.panel,.v-panel)>h2{padding-bottom:12px;letter-spacing:.03em;border-bottom:1px solid var(--line)}
+html body #content .sheet-section-title{margin-top:22px;padding:4px 0 4px 12px;border:0;border-left:3px solid var(--a);font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+
+/* retrato */
+html body #content .sheet-side .sheet-portrait{border-radius:18px;border:1px solid var(--line);box-shadow:0 0 0 4px color-mix(in srgb,var(--a) 10%,transparent)}
+
+/* atributos */
+html body #content .attr-plate{border-radius:14px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--a) 14%,transparent),transparent 80%);padding-block:12px}
+html body #content .attr-plate .sa-val{font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+
+/* barras de vida e energia */
+html body #content .resource-bar{height:10px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,currentColor 10%,transparent)}
+html body #content .resource-bar .rb-fill{height:100%;border-radius:99px;box-shadow:inset 0 1px 0 #ffffff40}
+html body #content .gauge-num{font-variant-numeric:tabular-nums}
+
+/* habilidades, traços e perícias */
+html body #content :is(.sheet-item-list){gap:12px}
+html body #content :is(.sheet-item,.v-card){border-radius:14px;border:1px solid var(--line);border-left:3px solid var(--a);background:color-mix(in srgb,var(--a) 6%,transparent);line-height:1.65}
+html body #content .sheet-item{padding:14px 16px}
+html body #content .sheet-item .si-name{font-size:17px}
+
+/* atalhos de seção */
+html body #content .sheet-quicknav a{border-radius:10px;min-height:40px;display:flex;align-items:center;gap:8px}
+html body #content .sheet-quicknav a.active{background:color-mix(in srgb,var(--a) 22%,transparent);box-shadow:inset 0 0 0 1px var(--line)}
+
+@media (hover:hover){
+ html body #content :is(.sheet-item,.v-card){transition:border-color .2s,translate .2s}
+ html body #content :is(.sheet-item,.v-card):hover{border-color:var(--a);translate:0 -2px}
+}
+@media (max-width:600px){
+ html body #content :is(.panel,.v-panel){border-radius:14px;padding-inline:14px}
+ html body #content .sheet-item{padding:12px}
+ html body #content .attr-plate .sa-val{font-size:26px}
+}
+@media (prefers-reduced-motion:reduce){html body #content :is(.sheet-item,.v-card){transition:none}}
+@media print{html body #content :is(.panel,.v-panel,.sheet-item,.v-card,.sheet-hero){box-shadow:none!important;background:none!important}}
+
+/* v46: Shinigamis & Hollows (--ic é a cor de cada atributo/recurso) */
+html body #content .v-hero{border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 40px -28px #000}
+html body #content .v-hero h1{line-height:1.1;text-wrap:balance}
+html body #content .v-portrait .v-pimg{border-radius:18px;box-shadow:0 0 0 4px color-mix(in srgb,var(--rc,var(--a)) 18%,transparent)}
+html body #content .v-attr{border-radius:14px;border:1px solid color-mix(in srgb,var(--ic,var(--a)) 40%,transparent);border-top:3px solid var(--ic,var(--a));background:linear-gradient(180deg,color-mix(in srgb,var(--ic,var(--a)) 16%,transparent),transparent 80%)}
+html body #content .v-attr .v{font-size:30px;line-height:1.15;font-variant-numeric:tabular-nums}
+html body #content .v-gauge{padding:12px 14px;border-radius:14px;border:1px solid color-mix(in srgb,var(--ic,var(--a)) 35%,transparent);background:color-mix(in srgb,var(--ic,var(--a)) 8%,transparent)}
+html body #content .v-gauge .bar{height:10px;border-radius:99px;overflow:hidden;background:color-mix(in srgb,currentColor 10%,transparent)}
+html body #content .v-gauge .bar>i{border-radius:99px;box-shadow:inset 0 1px 0 #ffffff40}
+html body #content .v-card{padding:14px 16px;border-left-color:var(--ic,var(--a))}
+html body #content .v-card h3{font-size:17px;margin-top:0}
+html body #content .v-list{gap:12px}
+@media (max-width:600px){
+ html body #content .v-card{padding:12px}
+ html body #content .v-attr .v{font-size:26px}
+}

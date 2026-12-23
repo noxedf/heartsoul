@@ -1,0 +1,126 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+/* HeartSoul — camada de design v17.
+   Carregar por último. Refina a identidade do HeartSoul (violeta + magenta, brilho suave,
+   títulos serifados) sobre os tokens do tema; tudo acompanha as cores escolhidas em "Tema". */
+
+:root{
+  --hs-display:'Cinzel','Cormorant Garamond',Georgia,serif;
+  --hs-body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --hs-pri:var(--portal-primary,#bc9cff);
+  --hs-sec:var(--portal-secondary,#d67bd8);
+  --hs-bg:var(--portal-background,#09090f);
+  --hs-surface:var(--portal-surface,#1b1928);
+  --hs-text:var(--portal-text,#eeebf7);
+  --hs-muted:var(--portal-muted,#b3a9c4);
+  --hs-line:var(--portal-line,#42394f);
+  --hs-r-sm:10px; --hs-r-md:14px; --hs-r-lg:20px;
+  --hs-grad:linear-gradient(135deg,color-mix(in srgb,var(--hs-pri) 70%,#14081f),color-mix(in srgb,var(--hs-sec) 74%,#14081f));
+  --hs-card:linear-gradient(180deg,color-mix(in srgb,var(--hs-surface) 94%,#fff),color-mix(in srgb,var(--hs-surface) 90%,var(--hs-bg)));
+  --hs-lift:0 18px 38px -26px #000,0 1px 0 color-mix(in srgb,#fff 5%,transparent) inset;
+  --hs-ease:cubic-bezier(.22,.8,.25,1);
+}
+
+/* ---------- Tipografia ---------- */
+:where(.shell,.hs-ui,.panel,.auth-card,.hs-theme-dialog){font-family:var(--hs-body)}
+:where(button,input,select,textarea){font-family:inherit}
+.page-head h1,.sheet-hero h1,.auth-title,.hs-ui h1,.hs-ui h2,.panel h2{font-family:var(--hs-display);letter-spacing:.02em}
+.hs-ui h2{font-weight:600;font-size:clamp(20px,2.4vw,26px)}
+.page-head h1{font-weight:600;font-size:clamp(28px,4.2vw,40px);line-height:1.12}
+.page-head .eyebrow,.eyebrow{color:var(--hs-sec);font:600 11px/1.4 var(--hs-body);letter-spacing:.22em}
+.page-head p{font-family:var(--hs-body);font-style:normal;color:var(--hs-muted);max-width:60ch}
+.page-head h1::after{opacity:.9;background:linear-gradient(var(--hs-sec),var(--hs-sec)) left center/34px 1px no-repeat,linear-gradient(var(--hs-sec),var(--hs-sec)) right center/34px 1px no-repeat,linear-gradient(45deg,var(--hs-pri),var(--hs-pri)) center/7px 7px no-repeat}
+::selection{background:color-mix(in srgb,var(--hs-sec) 80%,#000);color:#fff}
+
+/* ---------- Cabeçalho ---------- */
+.hub-header{background:color-mix(in srgb,var(--hs-bg) 80%,transparent);backdrop-filter:blur(22px) saturate(1.5);-webkit-backdrop-filter:blur(22px) saturate(1.5);border-bottom:0;box-shadow:0 1px 0 var(--hs-line),0 10px 30px -22px #000}
+.hub-header::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg,transparent,var(--hs-sec) 14%,var(--hs-pri) 50%,transparent);opacity:.5}
+.hub-header .hub-brand{font-family:var(--hs-display);font-weight:600;letter-spacing:.22em;color:var(--hs-text)}
+.hub-symbol{border-color:color-mix(in srgb,var(--hs-pri) 40%,var(--hs-line));background:linear-gradient(150deg,color-mix(in srgb,var(--hs-pri) 24%,var(--hs-surface)),var(--hs-surface));box-shadow:0 0 24px -8px var(--hs-pri)}
+.hub-header #hsMore,.hub-header #hsTheme{min-height:44px;border-radius:12px;border:1px solid var(--hs-line);background:color-mix(in srgb,var(--hs-surface) 70%,transparent);color:var(--hs-text);cursor:pointer;transition:border-color .18s,background .18s,color .18s}
+.hub-header #hsTheme{display:grid;place-items:center;width:44px;padding:0;margin:0 0 0 auto}
+.hub-header #hsTheme + #hsMore{margin-left:0}
+.hub-header #hsMore:hover,.hub-header #hsTheme:hover,.hub-header #hsMore[aria-expanded=true]{border-color:var(--hs-pri);color:var(--hs-pri);background:color-mix(in srgb,var(--hs-pri) 10%,var(--hs-surface))}
+.hub-header #hsLinks{background:color-mix(in srgb,var(--hs-surface) 94%,var(--hs-bg));border-color:var(--hs-line);border-radius:var(--hs-r-md);box-shadow:0 24px 60px -20px #000c}
+@media(min-width:901px){
+  .hub-header .hs-nav{gap:4px}
+  .hub-header .hs-nav a{border-radius:999px;padding:10px 16px;color:var(--hs-muted);transition:color .18s,background .18s,box-shadow .18s}
+  .hub-header .hs-nav a:hover{color:var(--hs-text);background:color-mix(in srgb,var(--hs-pri) 9%,transparent)}
+  .hub-header .hs-nav a[aria-current]{color:var(--hs-pri);background:color-mix(in srgb,var(--hs-pri) 15%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hs-pri) 36%,transparent)}
+}
+@media(max-width:900px){
+  .hub-header .hs-nav{background:color-mix(in srgb,var(--hs-bg) 88%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:0;box-shadow:0 -1px 0 var(--hs-line)}
+  .hub-header .hs-nav a{border-radius:12px;color:var(--hs-muted)}
+  .hub-header .hs-nav a[aria-current]{color:var(--hs-pri);background:color-mix(in srgb,var(--hs-pri) 14%,transparent)}
+}
+
+/* ---------- Superfícies ---------- */
+.panel,.box14,.sheet-card,.auth-card,.master-toolbar,.player-group{border-radius:var(--hs-r-lg);border:1px solid var(--hs-line);background:var(--hs-card);box-shadow:var(--hs-lift)}
+.panel{padding:clamp(18px,3vw,30px)}
+.panel::before{height:1px;opacity:.7}
+.panel h2{font-size:clamp(17px,2vw,20px);font-weight:600;padding-bottom:14px}
+.box14{padding:20px 22px;transition:border-color .18s,box-shadow .18s}
+.sheet-card:hover,.box14:is(a):hover{border-color:color-mix(in srgb,var(--hs-pri) 50%,var(--hs-line));box-shadow:var(--hs-lift),0 0 34px -18px var(--hs-pri);transform:none}
+a.box14:hover{transform:none}
+.race-card,.trait-pick,.attr-box,.complemento-card,.sheet-item,.entry{border-radius:var(--hs-r-md)}
+.race-card:hover,.trait-pick:hover,.attr-box:hover,.complemento-card:hover{transform:none;border-color:color-mix(in srgb,var(--hs-pri) 55%,var(--hs-line));box-shadow:0 0 28px -16px var(--hs-pri)}
+.race-card.selected,.trait-pick.selected{border-color:var(--hs-pri);background:color-mix(in srgb,var(--hs-pri) 11%,var(--hs-surface));box-shadow:0 0 0 1px var(--hs-pri),0 14px 30px -18px var(--hs-pri)}
+.sc-chip,.tag,.chosen-chip,.extra-skill-chip,.folder-badge{border-radius:999px}
+.empty-state,.complemento-empty,.npc-lib-empty{border:1px dashed color-mix(in srgb,var(--hs-pri) 28%,var(--hs-line));border-radius:var(--hs-r-lg);background:color-mix(in srgb,var(--hs-pri) 4%,transparent)}
+.center-loading::before{border-top-color:var(--hs-pri)}
+
+/* ---------- Botões ---------- */
+.btn{border-radius:12px;font:600 14px/1.2 var(--hs-body);letter-spacing:.01em;text-transform:none;min-height:44px}
+.btn:not(.secondary):not(.danger):not(:disabled){background:var(--hs-grad);color:#fff;box-shadow:inset 0 1px 0 #ffffff33,0 12px 26px -14px var(--hs-sec)}
+.btn:not(.secondary):not(.danger)::after{display:none}
+.btn:hover:not(:disabled){transform:translateY(-1px);filter:brightness(1.08)}
+.btn.secondary{background:color-mix(in srgb,var(--hs-surface) 60%,transparent);border:1px solid color-mix(in srgb,var(--hs-pri) 45%,var(--hs-line));color:var(--hs-text)}
+.btn.secondary:hover{border-color:var(--hs-pri);background:color-mix(in srgb,var(--hs-pri) 12%,var(--hs-surface))}
+.btn-link{border-radius:10px;font-family:var(--hs-body);font-weight:500}
+.hs-ui :is(button,.action14){border-radius:12px}
+.hs-ui :is(button,.action14).strong14,.hs-ui button[aria-pressed=true]{background:var(--hs-grad);color:#fff;border-color:transparent;box-shadow:inset 0 1px 0 #ffffff33,0 12px 26px -14px var(--hs-sec)}
+.hs-ui :is(button,.action14):hover{border-color:var(--hs-pri)}
+
+/* ---------- Campos ---------- */
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],textarea,select{border-radius:12px;background:color-mix(in srgb,var(--hs-bg) 72%,var(--hs-surface));border-color:var(--hs-line);font-family:var(--hs-body)}
+input:focus,textarea:focus,select:focus{border-color:var(--hs-pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--hs-pri) 22%,transparent);outline:none}
+label{font-family:var(--hs-body);font-weight:600;letter-spacing:.06em}
+
+/* ---------- Abas ---------- */
+.tabs{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--hs-line);border-radius:14px;background:color-mix(in srgb,var(--hs-bg) 60%,var(--hs-surface));margin-bottom:24px}
+.tab-btn{border:0;margin:0;border-radius:10px;font:600 13px/1.2 var(--hs-body);letter-spacing:.02em;color:var(--hs-muted);padding:10px 16px}
+.tab-btn.active{background:color-mix(in srgb,var(--hs-pri) 18%,var(--hs-surface));color:var(--hs-text);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--hs-pri) 40%,transparent)}
+
+/* ---------- Início ---------- */
+.hs-ui .hero14{border-color:color-mix(in srgb,var(--hs-pri) 28%,var(--hs-line));border-radius:28px;background:linear-gradient(120deg,color-mix(in srgb,var(--hs-bg) 92%,#000),color-mix(in srgb,var(--hs-surface) 70%,var(--hs-bg)));box-shadow:0 30px 70px -40px #000,0 0 80px -50px var(--hs-pri)}
+.hero14:before{inset:0 0 0 auto;width:62%;background:url('../assets/races/raca-nephilim-angelical.webp') 50% 22%/cover no-repeat;filter:saturate(.85) brightness(.82) contrast(1.05);-webkit-mask-image:linear-gradient(90deg,transparent,#000 55%);mask-image:linear-gradient(90deg,transparent,#000 55%)}
+.hero14:after{background:linear-gradient(90deg,color-mix(in srgb,var(--hs-bg) 96%,transparent) 0%,color-mix(in srgb,var(--hs-bg) 80%,transparent) 38%,transparent 78%),radial-gradient(ellipse at 100% 0,color-mix(in srgb,var(--hs-sec) 22%,transparent),transparent 60%)}
+.hs-ui .hero14 h1{font-family:var(--hs-display);font-weight:600;letter-spacing:.01em;max-width:18ch;line-height:1.08}
+.hs-ui .hero14 .tag14{color:var(--hs-sec)}
+.hs-ui .hero14 .action14.strong14{color:#fff}
+.hs-ui .tag14{font-family:var(--hs-body);letter-spacing:.2em;color:var(--hs-sec)}
+.hs-ui .quick14 a{border-radius:var(--hs-r-md);transition:border-color .18s,background .18s}
+.hs-ui .quick14 a:hover{border-color:color-mix(in srgb,var(--hs-pri) 55%,var(--hs-line));background:color-mix(in srgb,var(--hs-pri) 9%,var(--hs-surface))}
+@media(max-width:700px){.hero14:before{width:100%;opacity:.55;-webkit-mask-image:linear-gradient(180deg,transparent,#000 70%);mask-image:linear-gradient(180deg,transparent,#000 70%)}.hs-ui .hero14 h1{max-width:100%}}
+
+/* ---------- Tela de tema ---------- */
+.hs-theme-dialog{border-radius:26px;border-color:#5b4a6b;background:linear-gradient(180deg,#1f1b27,#17141d);box-shadow:0 30px 120px #000a,0 0 0 1px #ffffff0d inset;overflow:hidden}
+.hs-theme-dialog::before{content:'';position:absolute;inset:0 0 auto;height:2px;z-index:1;background:linear-gradient(90deg,transparent,#d67bd8,#bc9cff 55%,transparent)}
+.hs-theme-dialog::backdrop{background:#0001}
+.hs-theme-dialog header small{color:#d67bd8;letter-spacing:.2em}
+.hs-theme-dialog :is(h2,h3){font:600 22px/1.2 'Cinzel',Georgia,serif;letter-spacing:.02em}
+.hs-theme-dialog header button[data-close]{min-height:40px;min-width:40px;border-radius:12px;font-size:14px;line-height:1}
+.hs-theme-dialog [data-save]{background:linear-gradient(135deg,#bc9cff,#d67bd8);border-color:transparent;color:#1d1226}
+.hs-theme-dialog [data-save]:hover{filter:brightness(1.08);background:linear-gradient(135deg,#bc9cff,#d67bd8)}
+.hs-theme-dialog .hs-preset{transition:border-color .15s,background .15s}
+@media(max-width:640px){
+  .hs-theme-dialog{inset:auto 0 0 0;margin:0;width:100%;max-width:100%;height:min(90dvh,780px);max-height:90dvh;border-radius:26px 26px 0 0}
+  .hs-theme-dialog::backdrop{background:#0007}
+}
+body:has(dialog.hs-theme-dialog[open]){overflow:hidden}
+
+/* ---------- Acessibilidade ---------- */
+:where(a,button,input,select,textarea,summary,[tabindex]):focus-visible{outline:2px solid var(--hs-pri);outline-offset:3px;border-radius:8px}
+html{scrollbar-color:color-mix(in srgb,var(--hs-pri) 30%,var(--hs-line)) transparent}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media(max-width:560px){.page-head{margin-bottom:22px}.panel{border-radius:var(--hs-r-md)}}

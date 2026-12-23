@@ -1,0 +1,60 @@
+/* Heartsoul — ícones coloridos (usa js/icons.js) */
+.hs-ic{--c:var(--hs-primary-259-806-1000-1000, #bc9cff);--s:28px;position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:var(--s);height:var(--s);border-radius:32%;color:var(--c);vertical-align:middle;isolation:isolate;overflow:hidden;
+  background:linear-gradient(150deg,color-mix(in srgb,var(--c) 30%,var(--hs-background-252-120-246-1000, #1a1726)) 0%,var(--hs-background-246-86-227-1000, #12111b) 62%,color-mix(in srgb,var(--c) 14%,var(--hs-background-247-69-257-1000, #0e0d16)) 100%);
+  border:1px solid color-mix(in srgb,var(--c) 46%,var(--hs-surface-258-180-217-1000, #2a2438));
+  box-shadow:0 6px 16px -8px color-mix(in srgb,var(--c) 80%,transparent),inset 0 1px 0 #ffffff1a,inset 0 -8px 12px -8px color-mix(in srgb,var(--c) 40%,transparent)}
+.hs-ic::before{content:'';position:absolute;inset:0 0 55% 0;background:linear-gradient(180deg,#ffffff14,transparent);pointer-events:none;z-index:-1}
+.hs-ic::after{content:'';position:absolute;right:13%;top:13%;width:13%;height:13%;border-radius:50%;background:var(--c);opacity:.8;box-shadow:0 0 6px var(--c)}
+.hs-ic svg{position:relative;z-index:1;width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
+  filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c) 60%,transparent))}
+.hs-ic svg .f{fill:currentColor;fill-opacity:.2}
+.hs-ic svg .d{fill:currentColor;stroke:none}
+.hs-ic.ic-xs{--s:20px}.hs-ic.ic-xs::after{display:none}
+.hs-ic.ic-sm{--s:26px}
+.hs-ic.ic-md{--s:34px}
+.hs-ic.ic-lg{--s:46px}
+.hs-ic.ic-xl{--s:60px}
+.hs-ic.ic-xl::after,.hs-ic.ic-lg::after{width:10%;height:10%}
+
+/* Tons temáticos */
+.tn-gold{--c:#D9B26A}.tn-amber{--c:#E8A33D}.tn-fire{--c:#F0703F}.tn-blood{--c:#E0524E}
+.tn-rose{--c:#EE8DA0}.tn-life{--c:#6DCB7C}.tn-nature{--c:#8BCB5A}.tn-water{--c:#3FB0D6}
+.tn-ice{--c:#9BE0F0}.tn-wind{--c:#7FD6C2}.tn-sky{--c:#8FB6F0}.tn-storm{--c:#F2D24B}
+.tn-light{--c:#F6E08A}.tn-mind{--c:#6F93EA}.tn-arcane{--c:var(--hs-primary-258-743-771-1000, #A98BF0)}.tn-shadow{--c:var(--hs-primary-256-627-421-1000, #8E78C8)}
+.tn-curse{--c:#C5558F}.tn-death{--c:var(--hs-primary-145-647-211-1000, #92B8A2)}.tn-poison{--c:#A6D14B}.tn-earth{--c:#C08F5A}
+.tn-metal{--c:var(--hs-text-212-757-210-1000, #B4C0CE)}.tn-steel{--c:#5CBFD0}.tn-social{--c:#E8985A}.tn-fairy{--c:var(--hs-secondary-317-753-794-1000, #F28ED6)}
+.tn-orc{--c:#8DB654}.tn-teal{--c:#52D3B5}
+
+/* Verbetes: borda e nome na cor do tema */
+.entry[class*="tn-"]{border-left-color:color-mix(in srgb,var(--c) 75%,transparent)}
+.entry[class*="tn-"] .entry-name{color:color-mix(in srgb,var(--c) 62%,#f3e6c4)}
+.entry-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.entry-head .entry-name{margin:0}
+
+/* Títulos de seção, mini-títulos e avisos */
+.subsection-title.has-ic,.chapter-title-row,.mini-heading.has-ic,.callout-title.has-ic,.label-line.has-ic{display:flex;align-items:center;gap:10px}
+.mini-heading.has-ic,.callout-title.has-ic,.label-line.has-ic{gap:8px}
+.chapter-title-row h1{margin:0}
+.callout[class*="tn-"]{border-color:color-mix(in srgb,var(--c) 55%,transparent)}
+.callout[class*="tn-"] .callout-title{color:color-mix(in srgb,var(--c) 65%,#f3e6c4)}
+
+/* Navegação lateral e cartões de capítulo */
+.nav-ic{margin-right:8px}
+.chapter-card .hs-ic{position:absolute;top:12px;right:12px}
+
+/* Raças: chips e cartões */
+.race-chip .hs-ic,.race-card .hs-ic{margin-right:8px}
+.trait-ic{margin-right:6px}
+
+@media (max-width:640px){.hs-ic.ic-lg{--s:38px}.hs-ic.ic-xl{--s:48px}}
+
+/* Editor e ficha: raças e traços */
+.race-card{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.race-card .hs-ic{margin:0;transition:transform .2s}
+.race-card:hover .hs-ic{transform:translateY(-2px) scale(1.06)}
+.trait-rich-name.has-ic,h2.has-ic{display:flex;align-items:center;gap:10px}
+.trait-pick .tname .hs-ic,.sheet-item .si-head .hs-ic{margin-right:6px}
+.sheet-item.race[class*="tn-"],.sheet-item[class*="tn-"]{border-left-color:color-mix(in srgb,var(--c) 75%,transparent)}
+.sheet-item[class*="tn-"] .si-name{color:color-mix(in srgb,var(--c) 62%,#f3e6c4)}
+.fixed-trait .hs-ic{margin-right:0}

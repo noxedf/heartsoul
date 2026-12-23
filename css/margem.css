@@ -1,0 +1,4 @@
+.margin48{grid-column:1/-1;flex-basis:100%;min-width:0;overflow-wrap:anywhere;margin:10px 0;padding:12px;border:1px solid currentColor;border-radius:12px;background:rgba(135,85,35,.08);line-height:1.5;font-size:.92rem}
+.margin48 strong,.margin48 small{display:block}
+.margin48 p{margin:.45rem 0}
+.margin48 button{margin:4px 5px 4px 0;max-width:100%;width:auto;white-space:normal;min-height:38px;cursor:pointer}

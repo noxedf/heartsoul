@@ -1,0 +1,80 @@
+/* v42 — visual das fichas (HeartSoul e Shinigamis & Hollows). Carregado por último em ficha-view. */
+
+/* ===== HeartSoul: cabeçalho com retrato ===== */
+html body #content>.sheet-hero:not(.v-hero){display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 24px;align-items:center}
+html body #content>.sheet-hero:not(.v-hero)>.sheet-portrait{grid-column:1;grid-row:1;position:relative;z-index:1;display:block!important;width:clamp(92px,14vw,156px);aspect-ratio:3/4;margin:0;padding:0;border-radius:16px;overflow:hidden;border:2px solid color-mix(in srgb,var(--seal-bright,#a77bd8) 70%,transparent);background:#0006}
+html body #content>.sheet-hero>.sheet-portrait img{width:100%;height:100%;object-fit:cover;display:block;border:0;border-radius:0;max-width:none;max-height:none}
+html body #content>.sheet-hero>.sheet-portrait .no-img{width:100%;height:100%;display:grid;place-items:center;align-content:center;padding:0;margin:0;border:0;font:600 clamp(40px,7vw,68px)/1 'EB Garamond',Georgia,serif;color:var(--gold,#c9a7ff);background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--seal-bright,#a77bd8) 35%,transparent),transparent 75%)}
+html body #content>.sheet-hero:not(.v-hero)>.sh-main{grid-column:2;grid-row:1;min-width:0}
+html body #content>.sheet-hero:not(.v-hero)>.sh-actions{grid-column:3;grid-row:1;align-self:start}
+
+/* atributos antes dos recursos (o retrato agora fica no cabeçalho) */
+html body #content .sheet-layout>.sheet-side{display:flex!important;flex-direction:column;gap:18px;grid-column:1/-1;position:static;max-height:none!important;overflow:visible!important}
+html body #content .sheet-side>.panel{margin:0}
+html body #content .sheet-side>.panel:has(>.attr-plates){order:-1}
+
+/* reservas compactas: − barra + na mesma linha */
+html body #content .sheet-side .gauge-stack{align-content:start}
+html body #content .sheet-side .gauge:has(.vt-row){display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px 10px;align-items:center;padding:10px 12px;min-height:0;height:auto}
+html body #content .sheet-side .gauge:has(.vt-row)>*{grid-column:1/-1;margin:0}
+html body #content .sheet-side .gauge:has(.vt-row)>.resource-bar{grid-column:2;grid-row:2}
+html body #content .sheet-side .gauge>.vt-row{display:contents}
+html body #content .sheet-side .gauge .vt-btn{grid-row:2;min-width:0;width:40px;height:36px;min-height:36px;margin:0;padding:0}
+html body #content .sheet-side .gauge .vt-btn:first-of-type{grid-column:1}
+html body #content .sheet-side .gauge .vt-btn:nth-of-type(2){grid-column:3}
+html body #content .sheet-side .gauge .vt-msg:empty{display:none}
+
+/* seções sem conteúdo ocupam menos */
+html body #content .sheet-section-title:has(+.sheet-item-list:empty){display:none}
+html body #content .sheet-main>.panel .hint{margin-block:0 8px}
+
+/* ===== Shinigamis & Hollows ===== */
+html body #content .v-sheet .v-hero{grid-template-columns:max-content minmax(0,1fr)!important;justify-content:start!important;justify-items:start}
+html body #content .v-sheet .v-hero>.v-id{width:100%;margin:0;text-align:left}
+html body #content .v-sheet .v-hero>.v-actions{justify-self:stretch;margin:0;justify-content:flex-end}
+/* o traço inclinado sobre os ícones dos títulos */
+html body #content .v-sheet .v-panel>h2{position:relative}
+html body #content .v-sheet .v-panel>h2::after{display:none!important}
+/* ícones de Kidō (o estilo só existia no compêndio, por isso saíam pretos) */
+.v-sheet .ki{display:block;width:44px;height:44px;fill:none;stroke:var(--k);stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 5px color-mix(in srgb,var(--k) 55%,transparent))}
+.v-sheet .ki-hado{--k:#ff7a45}.v-sheet .ki-bakudo{--k:#5ab8ff}.v-sheet .ki-kaido{--k:#5be39a}
+.v-sheet .ki .kf{stroke-width:1.4;fill:color-mix(in srgb,var(--k) 12%,transparent)}
+.v-sheet .ki .kg{stroke-width:2.2}
+.v-sheet .ki .kd{fill:var(--k);stroke:none}
+/* proficiências em grade */
+.v-sheet #sec-habilidades .v-sub:first-of-type+.v-list{grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr))}
+
+/* ===== celular ===== */
+@media(max-width:600px){
+ html body #content>.sheet-hero:not(.v-hero){grid-template-columns:auto minmax(0,1fr);gap:14px}
+ html body #content>.sheet-hero:not(.v-hero)>.sheet-portrait{width:88px}
+ html body #content>.sheet-hero:not(.v-hero) h1{font-size:30px;overflow-wrap:anywhere}
+ html body #content>.sheet-hero:not(.v-hero)>.sh-actions{grid-column:1/-1;grid-row:2}
+ html body #content .sheet-hero>.sh-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+ html body #content .sheet-hero>.sh-actions>.btn{width:100%;margin:0;min-width:0}
+ html body #content .sheet-hero>.sh-actions>span{grid-column:1/-1}
+ html body #content .sheet-hero>.sh-actions>span:empty{display:none}
+ html body #content .v-sheet .v-hero{grid-template-columns:auto minmax(0,1fr)!important;gap:14px;align-items:start}
+ html body #content .v-sheet .v-portrait{width:100px}
+ html body #content .v-sheet .v-portrait figcaption{display:none}
+ html body #content .v-sheet .v-pimg{border-radius:14px 14px 40px 14px}
+ html body #content .v-sheet .v-id h1{font-size:28px}
+ html body #content .v-sheet .v-id :is(.v-chips,.v-kicker){justify-content:flex-start}
+ html body #content .v-sheet .v-xp{grid-column:1/-1}
+ html body #content .v-sheet .v-hero>.v-actions{grid-column:1/-1}
+ .v-sheet .v-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v-sheet .v-facts[data-block=historia]{grid-template-columns:minmax(0,1fr)}
+ .v-sheet #sec-habilidades .v-sub:first-of-type+.v-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v-sheet #sec-habilidades .v-sub:first-of-type+.v-list .v-card{gap:8px}
+ .v-sheet .ki{width:36px;height:36px}
+ html body #content .sheet-side .coin-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ html body #content .sheet-side .body-map{width:100%;max-width:360px;margin-inline:auto;grid-template-columns:repeat(3,minmax(0,1fr))}
+ html body #content .sheet-side .body-map .vt-btn{min-width:0;min-height:36px;flex:1}
+}
+@media(max-width:860px){
+ html body #content .v-sheet .v-side>.v-panel:has(.v-attrs){order:-1}
+}
+@media(max-width:600px){
+ html body #content .sheet-hero.sheet-hero>.sh-actions>*{grid-column:auto!important}
+ html body #content .sheet-hero.sheet-hero>.sh-actions>span[role=status]{grid-column:1/-1!important}
+}

@@ -1,0 +1,174 @@
+/* Heartsoul — acabamento geral do site.
+   Carregar DEPOIS de style.css e polish.css (e ANTES de ficha.css nas páginas de ficha).
+   Usado em: index, minhas-fichas, master, perfil, dados, patch-notes, ficha-editor, ficha-view.
+   Não é usado em mesa.html nem livro-de-regras.html (têm layout e variáveis próprios). */
+
+:root{
+  color-scheme:dark;
+  --gold-hi:var(--hs-primary-263-924-1000-1000, #e7d8ff);
+  --well:var(--hs-background-248-59-267-1000, #0c0b13);
+  --plate:linear-gradient(180deg,var(--hs-background-254-127-262-1000, #1c1829),var(--hs-background-253-80-220-1000, #121019));
+}
+a:hover{color:var(--gold-hi)}
+
+/* ---------- Barra superior ---------- */
+.topbar{padding:14px 28px}
+.topbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;
+  background:linear-gradient(90deg,transparent,var(--hs-primary-259-806-1000-550, rgba(188,156,255,.55)) 20%,var(--hs-primary-259-806-1000-550, rgba(188,156,255,.55)) 80%,transparent);pointer-events:none}
+.brand-title{font-size:18px;letter-spacing:.14em}
+.brand-sub{font-size:12.5px;letter-spacing:.03em;text-transform:none;font-style:italic}
+.btn-link{padding:7px 15px;border-radius:6px}
+.btn-link.active{background:var(--hs-primary-264-594-652-140, rgba(137,84,219,.14))}
+
+/* ---------- Cabeçalho de página ---------- */
+.page-head .eyebrow{
+  font-size:15.5px;letter-spacing:.02em;text-transform:none;font-style:italic;color:var(--gold-dim);margin-bottom:8px;
+}
+.page-head{margin-bottom:30px}
+.page-head h1{font-weight:600;letter-spacing:.01em}
+
+/* ---------- Painéis e títulos de seção ---------- */
+.panel{padding:30px 32px;border-radius:8px}
+.panel::after{content:"";position:absolute;inset:5px;border:1px solid var(--hs-primary-259-806-1000-70, rgba(188,156,255,.07));border-radius:4px;pointer-events:none}
+.panel h2{font-size:21px;margin-bottom:22px;padding-bottom:14px;letter-spacing:.01em}
+.sheet-section-title{
+  display:flex;align-items:center;gap:12px;
+  margin:26px 0 12px;font-size:14.5px;letter-spacing:.05em;text-transform:none;color:var(--gold);
+}
+.sheet-section-title::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--hairline),transparent)}
+.panel > h2 + .sheet-section-title,.sheet-section-title:first-child{margin-top:4px}
+.sheet-side .sheet-section-title{padding-top:0;border-top:none}
+.panel .hint{color:var(--ink-mute);font-size:14.5px;line-height:1.5}
+
+/* ---------- Campos ---------- */
+.field > label{
+  font-family:'Cinzel',serif;font-size:12.5px;font-weight:500;text-transform:none;letter-spacing:.05em;
+  color:var(--ink-dim);margin-bottom:7px;
+}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],textarea,select{
+  background-color:var(--well);box-shadow:inset 0 1px 3px rgba(0,0,0,.5);
+}
+input[type=text],input[type=email],input[type=password],input[type=number],input[type=search],textarea{padding:11px 13px}
+input:focus,textarea:focus,select:focus{background-color:var(--hs-background-256-108-273-1000, #181423)}
+
+/* ---------- Botões ---------- */
+.btn{border-radius:6px;padding:12px 24px;letter-spacing:.05em}
+.btn.small{padding:8px 16px}
+.btn.secondary{border-color:var(--hs-primary-259-806-1000-550, rgba(188,156,255,.55))}
+
+/* ---------- Alternadores (login, abas) ---------- */
+.who-tabs,.mode-toggle{display:flex;gap:4px;padding:4px;background:var(--well);border:1px solid var(--hairline);border-radius:8px}
+.who-tabs button,.mode-toggle button{
+  flex:1;background:transparent;border:1px solid transparent;color:var(--ink-mute);padding:10px 8px;border-radius:5px;
+  font-family:'Cinzel',serif;font-size:13.5px;letter-spacing:.03em;cursor:pointer;
+}
+.who-tabs button:hover,.mode-toggle button:hover{color:var(--gold)}
+.who-tabs button.active,.mode-toggle button.active{
+  background:linear-gradient(180deg,var(--hs-surface-259-175-281-1000, #282039),var(--hs-background-260-108-273-1000, #191423));color:var(--gold-hi);border-color:var(--hairline);
+  box-shadow:inset 0 -2px 0 var(--seal-bright)}
+.mode-toggle{margin-bottom:18px}
+.who-tabs{margin-bottom:20px}
+.tabs{border-bottom-color:var(--hairline)}
+.tab-btn{letter-spacing:.03em}
+.tab-btn.active{color:var(--gold-hi);border-bottom-color:var(--seal-bright)}
+
+/* ---------- Minhas fichas / Mestre ---------- */
+.sheet-card{position:relative;padding:20px 24px 20px 28px;border-radius:8px;overflow:hidden}
+.sheet-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,var(--gold),var(--seal))}
+.sheet-card h3{font-size:21px;letter-spacing:.01em}
+.sheet-card .sc-meta{font-size:14px;font-style:italic}
+.sc-chip{padding:2px 11px;font-size:12.5px}
+.player-group{border-radius:8px}
+.player-group-head{font-family:'Cinzel',serif;color:var(--gold)}
+.folder-group-head{font-family:'Cinzel',serif;color:var(--gold);padding-bottom:8px;border-bottom:1px solid var(--hairline-soft)}
+.master-toolbar{border-radius:8px;box-shadow:0 14px 28px -22px #000}
+.empty-state{padding:56px 24px;border:1px dashed var(--hairline);border-radius:10px;background:rgba(0,0,0,.16)}
+.empty-state .es-icon{opacity:.75}
+
+/* ---------- Perfil ---------- */
+.pi-email{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--ink-dim);overflow-wrap:anywhere}
+
+/* ---------- Patch notes ---------- */
+.patch-card{background:var(--plate);border-radius:8px}
+.patch-card.is-new{border-color:var(--seal-bright);box-shadow:0 0 0 1px var(--hs-primary-286-647-633-300, rgba(195,108,222,.3)),0 0 30px -14px var(--hs-primary-286-647-633-600, rgba(195,108,222,.6))}
+.patch-date{font-family:'JetBrains Mono',monospace}
+
+/* =====================================================================
+   Segunda passada.
+   Várias páginas têm <style> próprio no <head>, que vem DEPOIS deste arquivo;
+   por isso os seletores abaixo levam o prefixo "body" (mais específicos) para
+   valerem sobre esses estilos locais.
+   ===================================================================== */
+
+/* controles nativos */
+input[type=checkbox],input[type=radio],input[type=range]{accent-color:var(--seal-bright)}
+kbd,code{font-family:'JetBrains Mono',monospace;font-size:.88em;color:var(--gold);background:var(--well);
+  border:1px solid var(--hairline);border-radius:4px;padding:1px 6px}
+hr{border:none;height:1px;margin:28px 0;background:linear-gradient(90deg,transparent,var(--hairline),transparent)}
+
+/* mensagens */
+.error-msg,.ok-msg{border-radius:6px;border-left-width:3px;padding:12px 16px;line-height:1.45}
+.tag{text-transform:none;letter-spacing:.02em;font-size:12px;padding:2px 10px}
+
+/* marca: o selo gira ao passar o mouse */
+.seal-icon{transition:transform .7s cubic-bezier(.22,.7,.2,1)}
+.brand:hover .seal-icon,.brand-link:hover .seal-icon{transform:rotate(90deg)}
+
+/* botão principal com relevo */
+.btn:not(.secondary):not(.danger):not(:disabled){
+  background:linear-gradient(180deg,var(--hs-primary-266-684-851-1000, #a66af3),var(--hs-primary-264-494-500-1000, #713fbd));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 10px 20px -12px var(--hs-primary-264-594-652-950, rgba(137,84,219,.95));
+  text-shadow:0 1px 0 rgba(0,0,0,.35)}
+.btn.danger{box-shadow:inset 0 1px 0 rgba(255,255,255,.1),0 8px 18px -12px rgba(107,38,38,.9)}
+
+/* cartões */
+.sheet-card:hover{border-color:var(--gold-dim);box-shadow:0 18px 34px -18px rgba(0,0,0,.7),0 0 0 1px var(--hs-primary-259-806-1000-120, rgba(188,156,255,.12))}
+
+/* entrada das páginas internas: um único fade ao carregar */
+.shell{animation:hs-fade-up .4s ease-out backwards}
+
+/* login */
+body .auth-wrap{max-width:470px}
+body .auth-card{border-radius:10px;padding:46px 40px 38px;
+  box-shadow:0 40px 80px -40px #000,0 0 0 1px var(--hs-primary-259-806-1000-100, rgba(188,156,255,.1)),0 0 110px -44px var(--hs-primary-286-647-633-400, rgba(195,108,222,.4))}
+body .auth-eyebrow{font-size:16px;letter-spacing:.02em;text-transform:none;font-style:italic;color:var(--gold-dim)}
+body .auth-title{font-size:clamp(30px,8vw,42px);letter-spacing:.18em}
+body .auth-sub{font-size:17px;line-height:1.45;color:var(--ink-dim)}
+body .who-tabs,body .mode-toggle{display:flex;gap:4px;padding:4px;background:var(--well);border:1px solid var(--hairline);border-radius:8px}
+body .who-tabs{margin-bottom:20px}
+body .mode-toggle{margin-bottom:22px}
+body .who-tabs button,body .mode-toggle button{
+  flex:1;padding:10px 8px;background:transparent;border:1px solid transparent;border-radius:5px;
+  font-family:'Cinzel',serif;font-size:13.5px;letter-spacing:.03em;color:var(--ink-mute);cursor:pointer}
+body .who-tabs button:hover,body .mode-toggle button:hover{color:var(--gold)}
+body .who-tabs button.active,body .mode-toggle button.active{
+  background:linear-gradient(180deg,var(--hs-surface-259-175-281-1000, #282039),var(--hs-background-260-108-273-1000, #191423));color:var(--gold-hi);border-color:var(--hairline);
+  box-shadow:inset 0 -2px 0 var(--seal-bright)}
+
+/* dados */
+body .roll-log{padding:12px;background:var(--well);border:1px solid var(--hairline);border-radius:8px;
+  box-shadow:inset 0 2px 10px rgba(0,0,0,.55)}
+body .roll-entry{border-radius:6px}
+body .quick-btn{border-radius:6px}
+body .roll-cmd-row input{border-radius:6px}
+
+/* patch notes */
+body .patch-card{border-radius:8px}
+body .patch-card h3{font-size:20px}
+body .patch-changes{line-height:1.55}
+
+/* perfil */
+body .profile-head{border-radius:8px}
+
+/* listas de pasta / jogador */
+body .folder-group-head h3,body .player-group-head h3{font-size:18px}
+
+/* ---------- Responsivo ---------- */
+@media (max-width:780px){
+  .topbar{padding:12px 16px}
+  .brand-title{font-size:16px}
+}
+@media (max-width:700px){
+  .panel{padding:20px 16px}
+  .sheet-card{padding:18px 16px 18px 20px}
+}

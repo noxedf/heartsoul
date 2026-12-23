@@ -1,0 +1,134 @@
+/* Compêndio de HeartSoul — camada de leitura (v52).
+   Carregada por último em livro-de-regras.html. Para desfazer, remova o <link>.
+   Usa as cores do tema (--portal-*), então acompanha os temas claros e escuros. */
+html[data-system=heartsoul]{
+  --rd-pri:var(--portal-primary,#bc9cff);
+  --rd-bg:var(--portal-background,#09090f);
+  --rd-surface:var(--portal-surface,#1b1928);
+  --rd-text:var(--portal-text,#eeebf7);
+  --rd-soft:color-mix(in srgb,var(--rd-text) 86%,var(--rd-bg));
+  --rd-mute:color-mix(in srgb,var(--rd-text) 70%,var(--rd-bg));
+  --rd-card:color-mix(in srgb,var(--rd-surface) 70%,var(--rd-bg));
+  --rd-line:color-mix(in srgb,var(--rd-text) 14%,transparent);
+  --rd-serif:'Shippori Mincho',Georgia,serif;
+}
+
+/* ---- Coluna de leitura: texto, cartões e tabelas com a mesma largura ---- */
+html[data-system=heartsoul] body .content{max-width:900px;font-size:calc(17px * var(--font-scale,1))}
+@media(min-width:1001px){html[data-system=heartsoul] body .content{padding-inline:40px}}
+
+/* Texto em "em": é o que faz os botões A− e A+ funcionarem */
+html[data-system=heartsoul] body .content .prose>:is(p,ul,ol){font-size:1em;line-height:1.75;max-width:none;color:var(--rd-soft)}
+html[data-system=heartsoul] body .content .prose>p{margin:0 0 1.1em}
+html[data-system=heartsoul] body .content .prose .rule-list li{color:var(--rd-soft);line-height:1.7;margin-bottom:.45em}
+html[data-system=heartsoul] body .content :is(.entry-body,.callout-body,.ante-desc,.deity-card-body p,.kingdom-section p){font-size:1em;line-height:1.7;color:var(--rd-soft)}
+html[data-system=heartsoul] body .content strong{color:var(--rd-text)}
+
+/* ---- Cabeçalho do capítulo ---- */
+html[data-system=heartsoul] body .content .crumb{font-size:13px;color:var(--rd-mute);text-transform:none}
+html[data-system=heartsoul] body .content .chapter-header{display:flex;flex-direction:column;gap:12px;padding:26px 28px;margin-bottom:28px;border-color:var(--rd-line);background:linear-gradient(135deg,color-mix(in srgb,var(--rd-pri) 14%,var(--rd-card)),var(--rd-card) 65%)}
+html[data-system=heartsoul] body .content .chapter-header::after{content:none}
+html[data-system=heartsoul] body .content .chapter-number{font-size:13px;letter-spacing:0;color:var(--rd-pri)}
+html[data-system=heartsoul] body .content .chapter-title-row{display:flex;align-items:center;gap:16px;margin:0}
+html[data-system=heartsoul] body .content .chapter-title-row>:not(h1){flex:0 0 auto}
+html[data-system=heartsoul] body .content .chapter-title-row h1{margin:0;min-width:0;font-size:clamp(26px,4vw,40px);line-height:1.2;color:var(--rd-text);text-wrap:balance}
+html[data-system=heartsoul] body .content .chapter-header .subtitle{font-size:15px;line-height:1.6;color:var(--rd-mute)}
+
+/* ---- Sumário "Nesta página" ---- */
+html[data-system=heartsoul] body .content .page-toc{padding:0;margin-bottom:32px;background:var(--rd-card);border-color:var(--rd-line)}
+html[data-system=heartsoul] body .content summary.page-toc-label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;margin:0;cursor:pointer;list-style:none;font-size:14px;color:var(--rd-text)}
+html[data-system=heartsoul] body .content summary.page-toc-label::-webkit-details-marker{display:none}
+html[data-system=heartsoul] body .content summary.page-toc-label::after{content:'';margin-left:auto;width:8px;height:8px;border:solid var(--rd-pri);border-width:0 2px 2px 0;transform:rotate(45deg)}
+html[data-system=heartsoul] body .content .page-toc[open]>summary::after{transform:rotate(225deg)}
+html[data-system=heartsoul] body .content .page-toc-count{font-weight:400;color:var(--rd-mute)}
+html[data-system=heartsoul] body .content .page-toc-list{display:block;columns:230px;column-gap:24px;padding:4px 18px 14px;border-top:1px solid var(--rd-line)}
+html[data-system=heartsoul] body .content .page-toc-list a{display:block;break-inside:avoid;padding:6px 0;line-height:1.4;font-size:14.5px;color:var(--rd-soft)}
+html[data-system=heartsoul] body .content .page-toc-list a:hover{color:var(--rd-pri)}
+
+/* ---- Hierarquia: seção > subtítulo > verbete ---- */
+html[data-system=heartsoul] body .content .prose h4.mini-heading{font-size:1.3em;line-height:1.35;margin:2.1em 0 .8em;padding-bottom:10px;border-bottom:1px solid var(--rd-line);color:var(--rd-text)}
+html[data-system=heartsoul] body .content .prose>h4.mini-heading:first-child{margin-top:0}
+html[data-system=heartsoul] body .content .subsection-title{font-size:1.6em;color:var(--rd-text);border-top-color:var(--rd-line)}
+html[data-system=heartsoul] body .content .prose p.label-line{font:700 1em/1.5 var(--hs-body,system-ui);text-transform:none;letter-spacing:0;color:var(--rd-pri);margin:1.6em 0 .7em;border-bottom:0}
+
+/* ---- Verbetes ---- */
+html[data-system=heartsoul] body .content .entry{padding:14px 18px 16px;margin:0 0 10px;background:var(--rd-card);border-color:var(--rd-line);border-left-width:3px;border-radius:12px}
+html[data-system=heartsoul] body .content .entry:hover{transform:none}
+/* Cor do tipo misturada com a cor do texto: legível no tema claro e no escuro */
+html[data-system=heartsoul] body .content .entry[class*="tn-"]{border-left-color:color-mix(in srgb,var(--c) 75%,transparent)}
+html[data-system=heartsoul] body .content :is(.entry[class*="tn-"] .entry-name,.callout[class*="tn-"] .callout-title){color:color-mix(in srgb,var(--c) 48%,var(--rd-text))}
+html[data-system=heartsoul] body .content .entry.note .entry-head .entry-name{color:var(--rd-pri)}
+html[data-system=heartsoul] body .content .tag.benign{color:color-mix(in srgb,#4fa862 60%,var(--rd-text))}
+html[data-system=heartsoul] body .content .tag.malign{color:color-mix(in srgb,#d0505c 65%,var(--rd-text))}
+html[data-system=heartsoul] body .content .entry.benign{border-left-color:#6fae78}
+html[data-system=heartsoul] body .content .entry.malign{border-left-color:#d0626b}
+html[data-system=heartsoul] body .content .entry.cost{border-left-color:var(--rd-pri)}
+html[data-system=heartsoul] body .content .entry-head{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
+html[data-system=heartsoul] body .content .entry-name{font-size:1.04em;line-height:1.4}
+html[data-system=heartsoul] body .content .entry-cost{margin:0;font-size:13px;white-space:normal}
+html[data-system=heartsoul] body .content .entry-body{margin-top:6px}
+html[data-system=heartsoul] body .content .entry.note{margin:0 0 18px 18px;background:transparent;border-style:dashed;border-left-style:solid}
+html[data-system=heartsoul] body .content .entry.note .entry-head>:not(.entry-name){display:none}
+html[data-system=heartsoul] body .content .entry.note .entry-name{font:700 .92em/1.4 var(--hs-body,system-ui);color:var(--rd-pri)}
+html[data-system=heartsoul] body .content .entry.note .entry-body{font-size:.94em}
+html[data-system=heartsoul] body .content .prose .callout{background:color-mix(in srgb,var(--rd-pri) 9%,var(--rd-card));border-color:var(--rd-line);border-left-color:var(--rd-pri);border-radius:12px}
+html[data-system=heartsoul] body .content .prose .callout-title{font-size:.95em;text-transform:none;letter-spacing:0}
+
+/* ---- Tabelas: ocupam toda a largura, inclusive no celular ---- */
+html[data-system=heartsoul] body .content .e49book{width:100%;margin:0 0 24px;border-color:var(--rd-line);border-radius:12px;background:var(--rd-card);overflow-x:auto}
+html[data-system=heartsoul] body .content .e49book table{display:table;width:100%;margin:0;font-size:.92em;line-height:1.5;overflow-wrap:normal}
+html[data-system=heartsoul] body .content .e49book :is(thead){display:table-header-group}
+html[data-system=heartsoul] body .content .e49book tbody{display:table-row-group}
+html[data-system=heartsoul] body .content .e49book tr{display:table-row}
+html[data-system=heartsoul] body .content .e49book :is(th,td){display:table-cell;padding:11px 14px;vertical-align:top;overflow-wrap:normal;word-break:normal}
+html[data-system=heartsoul] body .content .e49book th{white-space:normal;color:var(--rd-pri);font-weight:700}
+
+/* ---- Antecedentes, raças e panteão ---- */
+html[data-system=heartsoul] body .content .race-chip{font-size:13.5px;min-height:38px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;color:var(--rd-soft);background:var(--rd-card);border-color:var(--rd-line)}
+html[data-system=heartsoul] body .content .race-chip.active{color:var(--rd-text);border-color:var(--rd-pri);background:color-mix(in srgb,var(--rd-pri) 22%,var(--rd-card))}
+html[data-system=heartsoul] body .content .ante-card{background:var(--rd-card);border-color:var(--rd-line);border-radius:14px;margin-bottom:22px}
+html[data-system=heartsoul] body .content :is(.ante-meta-item .mk,.ante-skills-label,.kingdom-section .ks-label){font:700 13.5px/1.4 var(--hs-body,system-ui);letter-spacing:0;text-transform:none;color:var(--rd-pri)}
+html[data-system=heartsoul] body .content .ante-meta-item .mv{font-size:.94em;color:var(--rd-soft)}
+html[data-system=heartsoul] body .content .ante-skill-chip{font-size:13.5px;color:var(--rd-soft);border-color:var(--rd-line);background:transparent}
+html[data-system=heartsoul] body .content :is(.deity-epithet,.kingdom-epithet){font-size:14px;line-height:1.5;color:var(--rd-mute)}
+html[data-system=heartsoul] body .content .race-reference .reference-note{font-size:13px;color:var(--rd-mute)}
+html[data-system=heartsoul] body .content :is(.reference-action,.atlas-kicker){font-size:13px;letter-spacing:0;text-transform:none}
+html[data-system=heartsoul] body .content .atlas-feature p{font-size:15px}
+html[data-system=heartsoul] body .content .race-atlas-card strong{font-size:13.5px}
+
+/* ---- Página inicial do livro ---- */
+html[data-system=heartsoul] body .content .hero{padding:32px 20px}
+html[data-system=heartsoul] body .content .hero-seal{width:84px;height:84px;margin-bottom:18px}
+html[data-system=heartsoul] body .content .hero .tagline{text-wrap:balance}
+html[data-system=heartsoul] body .content .hero-divider{margin:22px 0}
+html[data-system=heartsoul] body .content .stats-row{display:flex;flex-wrap:wrap;justify-content:center;gap:16px 34px;margin:0}
+html[data-system=heartsoul] body .content .stat span{font-size:13px;letter-spacing:0;text-transform:none}
+html[data-system=heartsoul] body .content .home-part-head h2{font:700 15px/1.4 var(--hs-body,system-ui);letter-spacing:0;text-transform:none;color:var(--rd-pri)}
+html[data-system=heartsoul] body .content .chapter-card{padding:20px;background:var(--rd-card);border-color:var(--rd-line)}
+html[data-system=heartsoul] body .content .chapter-card:hover{border-color:var(--rd-pri)}
+html[data-system=heartsoul] body .content .chapter-card h3{padding-right:52px;color:var(--rd-text)}
+html[data-system=heartsoul] body .content .chapter-card p{font-size:14px;line-height:1.6;color:var(--rd-mute)}
+html[data-system=heartsoul] body .content .chapter-card .cc-num{font-size:12.5px;letter-spacing:0;color:var(--rd-mute)}
+html[data-system=heartsoul] body .content .nav-footer-btn{border-radius:12px}
+html[data-system=heartsoul] body .content .nav-footer-btn .fk{font-size:13px;letter-spacing:0;text-transform:none}
+
+/* ---- Menu lateral e busca ---- */
+html[data-system=heartsoul] body .sidebar .font-ctrl button{width:34px;height:34px}
+html[data-system=heartsoul] body .sidebar .font-ctrl span{font-size:12.5px}
+html[data-system=heartsoul] body .sidebar .search-hit{line-height:1.55;border-bottom:1px solid var(--rd-line)}
+html[data-system=heartsoul] body .sidebar mark{background:color-mix(in srgb,var(--rd-pri) 34%,transparent);color:var(--rd-text)}
+
+/* ---- Celular ---- */
+@media(max-width:600px){
+  html[data-system=heartsoul] body .content .hero .tagline .sep{display:block;height:4px;overflow:hidden;color:transparent}
+  html[data-system=heartsoul] body .content{font-size:calc(16.5px * var(--font-scale,1));padding:20px 14px 130px}
+  html[data-system=heartsoul] body .content .chapter-header{padding:18px 16px}
+  html[data-system=heartsoul] body .content .chapter-title-row{gap:12px}
+  html[data-system=heartsoul] body .content .entry{padding:13px 14px 14px}
+  html[data-system=heartsoul] body .content .entry.note{margin-left:10px}
+  html[data-system=heartsoul] body .content .e49book :is(th,td){padding:9px 8px;font-size:13.5px}
+  html[data-system=heartsoul] body .content .ante-card{padding:18px 16px}
+  html[data-system=heartsoul] body .content .stats-row{gap:16px 22px}
+  html[data-system=heartsoul] body .content .deity-card-body p{padding-left:18px}
+}
+@media print{html[data-system=heartsoul] body .content .page-toc{display:none}}

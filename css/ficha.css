@@ -1,0 +1,260 @@
+/* Heartsoul — visual da Ficha (ficha-editor.html + ficha-view.html).
+   Carregar DEPOIS de style.css / icons.css / polish.css. Só é usado nessas duas páginas.
+   Ideia: a ficha é um grimório — molduras duplas em ouro velho, números grandes em Cinzel,
+   e o HP desenhado como um corpo (cabeça, braços, tronco, pernas). */
+
+:root{
+  --hp:#b3443b; --san:var(--hs-primary-260-643-330-1000, #9a86c2); --sta:var(--hs-primary-101-535-241-1000, #7ea56c); --ene:#6f9bd0;
+}
+
+/* ============ Base ============ */
+/* (painéis, campos, títulos de seção: ver css/site.css) */
+
+/* barras de recurso (usadas na view) */
+.resource-bar{height:5px;background:var(--hs-background-240-47-250-1000, #09090f);border-color:var(--hs-surface-257-173-205-1000, #282335);box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
+.resource-bar .rb-fill{background:var(--gold-dim)}
+.resource-bar.low .rb-fill{background:linear-gradient(90deg,#9a7430,#d9a441)}
+.resource-bar.crit .rb-fill{background:linear-gradient(90deg,#b3302a,#ef5b4f);box-shadow:0 0 8px rgba(239,91,79,.55)}
+
+/* ============ VIEW — cabeçalho ============ */
+
+.sheet-hero{
+  position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+  padding:4px 0 28px;margin-bottom:28px;border-bottom:1px solid var(--hairline);
+}
+.sheet-hero::after{content:"";position:absolute;left:0;bottom:-1px;width:110px;height:1px;background:var(--gold)}
+.sh-main{min-width:0;flex:1}
+.sh-sub{margin:0 0 6px;font-style:italic;font-size:18px;color:var(--ink-dim);line-height:1.35}
+.sheet-hero h1{
+  margin:0;font-family:'Cinzel',serif;font-weight:600;color:var(--gold);
+  font-size:clamp(32px,6vw,54px);line-height:1.05;letter-spacing:.01em;overflow-wrap:anywhere;
+  text-shadow:0 0 34px var(--hs-primary-259-806-1000-220, rgba(188,156,255,.22));
+}
+.sh-facts{display:flex;flex-wrap:wrap;gap:12px 28px;margin:18px 0 0;padding:0}
+.sh-facts > div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sh-facts dt{font-style:italic;font-size:13.5px;color:var(--ink-mute)}
+.sh-facts dd{margin:0;font-family:'Cinzel',serif;font-size:16px;color:var(--ink);overflow-wrap:anywhere}
+.sh-xp{max-width:420px;margin-top:20px}
+.sh-xp-label{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:7px;font-style:italic;font-size:13.5px;color:var(--ink-mute)}
+.sh-xp-label b{font-family:'JetBrains Mono',monospace;font-style:normal;font-weight:400;font-size:12.5px;color:var(--gold)}
+.sh-xp-track{height:5px;border-radius:5px;background:var(--hs-background-240-47-250-1000, #09090f);border:1px solid var(--hairline-soft);overflow:hidden}
+.sh-xp-track i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--seal),var(--gold))}
+.sh-actions{display:flex;gap:10px;flex-shrink:0;padding-top:6px}
+.sh-actions .btn{width:auto;min-width:0}
+
+/* ============ VIEW — coluna lateral ============ */
+
+.sheet-side{gap:18px}
+.sheet-portrait{padding:6px;background:var(--panel);border:1px solid var(--gold-dim);border-radius:4px;
+  box-shadow:0 18px 34px -20px #000,0 0 0 4px var(--bg),0 0 0 5px var(--hs-primary-259-806-1000-250, rgba(188,156,255,.25))}
+.sheet-portrait img,.sheet-portrait .no-img{border-radius:2px}
+.sheet-portrait img{border:1px solid var(--hs-primary-259-806-1000-300, rgba(188,156,255,.3))}
+.sheet-portrait .no-img{background:var(--well)}
+@media (min-width:901px){
+  .sheet-side{max-height:calc(100vh - 104px);overflow-y:auto;padding:0 6px 4px 2px;margin-right:-6px;scrollbar-width:thin}
+}
+
+.sheet-side .panel{padding:22px 18px 20px}
+.sheet-side .panel h2{font-size:18px;margin-bottom:16px;padding-bottom:11px}
+
+/* atributos */
+.attr-plates{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.attr-plate{padding:10px 4px 11px;background:var(--plate);border:1px solid var(--hairline);border-radius:5px;position:relative}
+.attr-plate .sa-name{font-family:'Cinzel',serif;font-size:11.5px;letter-spacing:.03em;text-transform:none;color:var(--ink-dim)}
+.attr-plate .sa-val{font-size:32px;line-height:1.15;margin:2px 0 4px;color:var(--gold);text-shadow:0 0 18px var(--hs-primary-259-806-1000-250, rgba(188,156,255,.25))}
+.ap-mod{display:inline-block;padding:0 9px;border:1px solid var(--gold-dim);border-radius:999px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.7;color:var(--ink)}
+.ap-note{margin-top:6px;padding:0 4px;font-size:10.5px;font-style:italic;line-height:1.25;color:var(--ink-mute);overflow-wrap:anywhere}
+
+/* HP como corpo */
+.body-map{
+  position:relative;display:grid;gap:8px;margin:12px 0 4px;
+  grid-template-columns:1fr 1.15fr 1fr;
+  grid-template-areas:". head ." "armL torso armR" "legL . legR";
+}
+.body-map::before{content:"";position:absolute;left:50%;top:8%;bottom:8%;width:1px;transform:translateX(-.5px);
+  background:linear-gradient(180deg,transparent,var(--hairline) 15%,var(--hairline) 85%,transparent)}
+.bp{position:relative;z-index:1;min-width:0;padding:8px 5px 9px;background:var(--plate);border:1px solid var(--hairline);border-radius:5px}
+.bp-cabeca{grid-area:head}.bp-tronco{grid-area:torso}
+.bp-braco_esq{grid-area:armL}.bp-braco_dir{grid-area:armR}
+.bp-perna_esq{grid-area:legL}.bp-perna_dir{grid-area:legR}
+.bp .sa-name{font-size:11.5px;letter-spacing:.01em;text-transform:none;color:var(--ink-mute);font-style:italic}
+.bp .sa-val{margin-top:1px;line-height:1.2;display:flex;align-items:baseline;justify-content:center;gap:1px;flex-wrap:wrap}
+.bp .sa-val b{font-weight:400;font-size:20px;color:var(--ink)}
+.bp .sa-val small{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--ink-mute)}
+.bp .resource-bar{margin-top:6px;height:4px}
+.body-map .rb-fill{background:linear-gradient(90deg,#8f2f29,var(--hs-primary-286-647-633-1000, #c36cde))}
+.body-map .resource-bar.steel .rb-fill{background:linear-gradient(90deg,var(--hs-primary-215-367-166-1000, #4e5b6d),var(--hs-primary-216-627-200-1000, #8d9cb3))}
+.body-map.is-armor .bp .sa-val b{color:var(--hs-text-215-808-224-1000, #c3ccd9)}
+.bp.is-broken{border-color:var(--malign)}
+.bp-warn{margin-left:3px;font-size:12px;color:var(--seal-bright)}
+
+/* medidores: sanidade / estamina / energia */
+.gauge-stack{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.gauge{--g:var(--gold);padding:10px 12px 11px;background:var(--bg-alt);border:1px solid var(--hairline-soft);border-left:3px solid var(--g);border-radius:5px}
+.gauge-san{--g:var(--san)}.gauge-sta{--g:var(--sta)}.gauge-ene{--g:var(--ene)}
+.gauge-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.gauge-label{font-family:'Cinzel',serif;font-size:13px;letter-spacing:.03em;color:var(--ink-dim)}
+.gauge-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--ink-mute)}
+.gauge-num b{font-family:'Cinzel',serif;font-weight:400;font-size:19px;color:var(--ink)}
+.gauge .resource-bar{height:7px;margin-top:8px}
+.gauge .rb-fill{background:var(--g);background:linear-gradient(90deg,color-mix(in srgb,var(--g) 65%,#000),var(--g))}
+.gauge .resource-bar.low .rb-fill{background:linear-gradient(90deg,#9a7430,#d9a441)}
+.gauge .resource-bar.crit .rb-fill{background:linear-gradient(90deg,#b3302a,#ef5b4f)}
+
+/* moedas */
+.coin-row{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.coin{padding:9px 2px 8px;background:var(--plate);border:1px solid var(--hairline-soft);border-radius:5px}
+.coin::before{content:"";display:block;width:13px;height:13px;margin:0 auto 5px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2));box-shadow:0 0 0 1px rgba(0,0,0,.5),0 0 8px -2px var(--c2)}
+.coin .sa-name{font-size:11px;letter-spacing:.01em;text-transform:none;font-style:italic}
+.coin .sa-val{font-size:16px;color:var(--ink)}
+.coin-bronze{--c1:#d39a69;--c2:#7a4a27}.coin-prata{--c1:var(--hs-text-214-947-259-1000, #eef1f5);--c2:var(--hs-primary-215-604-119-1000, #8e98a6)}
+.coin-ouro{--c1:#f6d77a;--c2:#a67c1c}.coin-platina{--c1:#e2f6f9;--c2:#6fa3b3}
+.coin-total{margin:10px 0 0;font-size:13.5px;font-style:italic;color:var(--ink-mute);text-align:center}
+.coin-total b{font-style:normal;font-weight:400;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:var(--gold)}
+
+/* ============ VIEW — coluna principal ============ */
+
+.sheet-quicknav{gap:6px;padding:8px 10px;border-radius:6px;background:var(--hs-background-253-73-243-900, rgba(16,14,23,.9));
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);margin-bottom:18px}
+.sheet-quicknav a{padding:5px 14px;font-size:14px}
+.sheet-quicknav a.active{background:var(--hs-primary-264-594-652-200, rgba(137,84,219,.2));border-color:var(--seal-bright);color:var(--gold-hi)}
+
+.sheet-item{padding:12px 16px;background:linear-gradient(90deg,var(--hs-primary-259-806-1000-40, rgba(188,156,255,.04)),transparent 55%),var(--bg-alt)}
+.sheet-item .si-head{justify-content:flex-start;gap:8px 10px}
+.sheet-item .si-name{margin-right:auto;font-family:'Cinzel',serif;font-size:15.5px;letter-spacing:.01em}
+.sheet-item .si-meta{padding:1px 9px;border-radius:4px;background:var(--hs-primary-259-806-1000-100, rgba(188,156,255,.1));color:var(--gold)}
+.atype,.ability-head .atype{padding:1px 11px;border-radius:999px;font-family:'EB Garamond',serif;font-style:italic;font-size:13px;color:var(--ink-dim)}
+.sheet-item .si-desc{margin-top:8px;line-height:1.6;max-width:72ch}
+
+#sec-pericias .sheet-item-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#sec-pericias .sheet-item{padding:8px 12px 8px 14px}
+#sec-pericias .si-head{flex-wrap:nowrap}
+#sec-pericias .si-name{font-family:'EB Garamond',serif;font-size:16px;color:var(--ink);font-weight:400;min-width:0;overflow-wrap:anywhere}
+#sec-pericias .si-meta{flex-shrink:0;width:30px;height:30px;padding:0;display:inline-flex;align-items:center;justify-content:center;
+  border:1px solid var(--gold-dim);border-radius:50%;background:transparent;font-size:13px}
+
+.tabs{margin-bottom:26px}
+.tab-btn{font-size:14px;letter-spacing:.03em}
+
+/* ============ EDITOR ============ */
+
+.page-head{margin-bottom:28px}
+.page-head h1{font-size:clamp(28px,4.4vw,40px)}
+
+.wizard-layout{grid-template-columns:230px 1fr}
+.wizard-nav a{padding:9px 12px 9px 10px;border-radius:6px;border-left:none;font-size:15px;color:var(--ink-dim);
+  transition:background-color .15s,color .15s}
+.wizard-nav a:hover{background:var(--hs-primary-259-806-1000-60, rgba(188,156,255,.06));color:var(--gold)}
+.wizard-nav a.active{background:var(--hs-primary-259-806-1000-90, rgba(188,156,255,.09));color:var(--gold-hi);box-shadow:inset 2px 0 0 var(--seal-bright)}
+.wizard-nav .wn-num{width:22px;height:22px;font-family:'Cinzel',serif;font-size:12px}
+.wizard-nav a.active .wn-num{background:var(--seal);border-color:var(--seal-bright);color:#fff}
+.wizard-nav-group-label{padding:16px 6px 5px 42px;font-size:12px;letter-spacing:.06em;text-transform:none;color:var(--gold-dim)}
+.wizard-nav-group-label:first-child{padding-top:0}
+@media (min-width:781px){
+  .wizard-nav::before{left:21px}
+  .wizard-nav a.active .wn-num::after{display:none}
+}
+.wizard-progress-label{font-size:13px;text-transform:none;letter-spacing:.03em;font-family:'EB Garamond',serif;font-style:italic}
+.wizard-progress-track{height:5px;background:var(--hs-background-240-47-250-1000, #09090f);border:1px solid var(--hairline-soft)}
+
+/* cabeçalho de etapa */
+.panel h2 .step-num{
+  width:34px;height:34px;font-family:'Cinzel',serif;font-size:16px;color:var(--gold-hi);
+  border:1px solid var(--gold-dim);background:var(--well);
+  box-shadow:0 0 0 3px var(--panel),0 0 0 4px var(--hairline);
+}
+.panel h2:has(.step-num){gap:16px}
+
+/* reserva de pontos */
+.points-bar{
+  gap:14px;padding:10px 12px 10px 24px;margin-bottom:20px;font-size:14.5px;color:var(--ink-dim);
+  background:linear-gradient(90deg,var(--hs-primary-259-806-1000-90, rgba(188,156,255,.09)),transparent 75%),var(--bg-alt);
+  border-left:2px solid var(--gold);border-radius:6px;
+}
+.points-bar .count{
+  margin-left:auto;min-width:46px;height:46px;padding:0 6px;display:grid;place-items:center;
+  font-size:24px;line-height:1;color:var(--gold-hi);background:var(--well);
+  border:1px solid var(--gold-dim);border-radius:50%;box-shadow:0 0 0 4px var(--bg-alt),0 0 0 5px var(--hairline);
+}
+.points-bar .count.over{color:#fff;background:var(--seal);border-color:var(--seal-bright)}
+
+/* atributos */
+.attr-grid{gap:12px}
+.attr-box{padding:16px 12px 14px;background:var(--plate);border-radius:6px}
+.attr-box .attr-name{margin-bottom:10px;font-family:'Cinzel',serif;font-size:14px;letter-spacing:.05em;text-transform:none;color:var(--gold)}
+.attr-controls{gap:8px}
+.attr-controls button{width:32px;height:32px;border-radius:8px;background:var(--bg-alt);font-size:18px;transition:background-color .15s,border-color .15s,color .15s,transform .12s}
+.attr-controls button:hover{background:var(--hs-primary-259-806-1000-120, rgba(188,156,255,.12));color:var(--gold-hi);border-color:var(--gold-dim)}
+.attr-controls .val{width:46px;font-size:34px;line-height:1.1;color:var(--ink);text-shadow:0 0 18px var(--hs-primary-259-806-1000-200, rgba(188,156,255,.2))}
+.attr-mod{display:inline-block;margin-top:8px;padding:0 10px;border:1px solid var(--hairline);border-radius:999px;
+  font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.8;color:var(--gold)}
+.attr-bonus{margin-top:6px;font-size:12px;font-style:italic;color:var(--ink-mute)}
+.attr-manual{margin-top:12px;padding-top:10px;border-top:1px dashed var(--hairline-soft)}
+.attr-manual label{margin-bottom:4px;font-size:12px;font-style:italic;text-transform:none;letter-spacing:0;color:var(--ink-mute)}
+.attr-manual input{display:block;width:72px;margin:0 auto;padding:5px 6px}
+
+/* HP, recursos, economia */
+.hp-part-row,.resource-row{padding:11px 16px;background:var(--plate);border-radius:6px}
+.hp-part-row{border-left:3px solid #a8362f}
+.resource-row{border-left:3px solid var(--gold-dim)}
+.hp-part-name,.resource-label{font-size:14.5px;letter-spacing:.02em}
+.hp-part-inputs label{font-size:12px;font-style:italic;text-transform:none;letter-spacing:0}
+
+/* perícias */
+.skill-row{padding:8px 8px 8px 14px;background:var(--bg-alt);border:1px solid var(--hairline-soft);border-radius:6px}
+.skill-pts{gap:10px}
+.skill-pts button{width:28px;height:28px;border-radius:8px;background:var(--panel);font-size:16px}
+.skill-pts .val{width:24px;font-size:16px}
+
+/* habilidades e técnicas */
+.ability-row{padding:14px 16px;background:var(--plate);border-left:3px solid var(--seal);border-radius:6px}
+.ability-head{flex-wrap:wrap;gap:8px 10px}
+.ability-head b{font-family:'Cinzel',serif;font-size:15.5px}
+.ability-desc{margin-top:8px;line-height:1.6}
+.new-ability-form{padding:16px;margin-top:18px;border:1px dashed var(--hairline);border-radius:8px;background:rgba(0,0,0,.18)}
+
+/* raça, traços */
+.race-grid{gap:12px}
+.race-card{position:relative;padding:14px 16px;background:var(--plate);border-radius:6px}
+.race-card .rname{font-size:15.5px}
+.race-card.selected{background:linear-gradient(180deg,var(--hs-primary-264-594-652-140, rgba(137,84,219,.14)),var(--hs-primary-264-594-652-50, rgba(137,84,219,.05)))}
+.race-card.selected::after{content:"";position:absolute;top:11px;right:11px;width:8px;height:8px;
+  background:var(--seal-bright);transform:rotate(45deg);box-shadow:0 0 8px var(--hs-primary-286-647-633-800, rgba(195,108,222,.8))}
+.race-detail{padding:20px 22px;line-height:1.6}
+.trait-cat-title{padding-bottom:7px;border-bottom:1px solid var(--hairline-soft);font-size:15px;letter-spacing:.04em;text-transform:none}
+.chosen-chip{padding:6px 14px}
+
+/* barra de salvar fixa no rodapé */
+.wizard-actions{
+  position:sticky;bottom:0;z-index:15;
+  padding:16px 0 calc(16px + env(safe-area-inset-bottom,0px));
+  background:linear-gradient(180deg,transparent,var(--hs-background-30-59-200-950, rgba(18,15,12,.95)) 40%);
+}
+
+/* ============ Responsivo ============ */
+
+@media (max-width:900px){
+  .sheet-hero{flex-direction:column;gap:18px}
+  .sh-actions{padding-top:0}
+}
+@media (max-width:780px){
+  .wizard-layout{grid-template-columns:1fr}
+  .wizard-nav a{font-size:14px;padding:8px 10px}
+  .wizard-nav a.active{box-shadow:inset 0 -2px 0 var(--seal-bright)}
+}
+@media (max-width:700px){
+  .panel{padding:20px 16px}
+  .panel h2 .step-num{width:30px;height:30px;font-size:14px}
+  .attr-controls button{width:40px;height:40px;font-size:20px}
+  .attr-controls .val{font-size:32px}
+  .skill-pts button{width:36px;height:36px}
+  .points-bar .count{min-width:42px;height:42px;font-size:22px}
+}
+@media (max-width:520px){
+  .sh-actions{width:100%}
+  .sh-actions .btn{flex:1}
+  .sheet-side .panel{padding:20px 14px 18px}
+  .coin-row{grid-template-columns:repeat(2,1fr)}
+}

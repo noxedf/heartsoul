@@ -1,0 +1,149 @@
+/* ==========================================================================
+   Barra de navegação do app (Painel do Mestre, Fichas, Mesa, Dados…)
+   Carregue DEPOIS de style/midnight/atlas/experience. Só apresentação:
+   o HTML vem de renderTopbar() em js/firebase-init.js.
+   ========================================================================== */
+:root{--topbar-h:58px;--nav-font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif}
+
+body .topbar{
+  min-height:var(--topbar-h);
+  padding:8px 28px;
+  gap:18px;
+  justify-content:flex-start;
+  background:color-mix(in srgb,var(--bg-alt) 90%,transparent);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--hairline-soft);
+  box-shadow:none;
+}
+body .topbar::after{
+  content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;opacity:.85;
+  background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--gold) 38%,transparent) 30%,color-mix(in srgb,var(--seal-bright) 38%,transparent) 70%,transparent);
+}
+body .topbar.hs-scrolled{box-shadow:0 12px 26px -18px rgba(0,0,0,.85)}
+
+/* ---- Links de navegação ---- */
+body .topbar .btn-link{
+  position:relative;display:inline-flex;align-items:center;gap:8px;
+  padding:9px 13px;min-height:0;border-radius:10px;
+  border:1px solid transparent;background:transparent;
+  font:500 13.5px/1.1 var(--nav-font);letter-spacing:.005em;white-space:nowrap;
+  color:var(--ink-mute);
+  transform:none;
+  transition:color .18s,background .18s,border-color .18s;
+}
+body .topbar .btn-link .uic{width:17px;height:17px;opacity:.75;transition:opacity .18s,color .18s,transform .25s}
+body .topbar .btn-link::after{display:none}
+body .topbar .btn-link:hover{
+  color:var(--ink);background:color-mix(in srgb,var(--gold) 9%,transparent);
+  border-color:transparent;transform:none;
+}
+body .topbar .btn-link:hover .uic{opacity:1}
+body .topbar .btn-link.active{
+  color:var(--ink);
+  background:color-mix(in srgb,var(--gold) 15%,transparent);
+  border-color:color-mix(in srgb,var(--gold) 30%,transparent);
+  box-shadow:inset 0 -2px 0 color-mix(in srgb,var(--gold) 65%,transparent);
+}
+body .topbar .btn-link.active .uic{opacity:1;color:var(--gold)}
+body .topbar .btn-link .new-dot{position:absolute;top:6px;right:6px;margin:0;width:7px;height:7px}
+
+/* ---- Chip do usuário ---- */
+body .topbar .topbar-user{
+  display:flex;align-items:center;gap:9px;min-width:0;max-width:330px;
+  padding:4px 10px 4px 4px;
+  border:1px solid var(--hairline-soft);border-radius:999px;
+  background:linear-gradient(180deg,var(--panel),var(--bg-alt));
+  font:500 13px/1.1 var(--nav-font);color:var(--ink-dim);
+}
+body .topbar .topbar-avatar{
+  width:30px;height:30px;margin:0;border-radius:50%;flex-shrink:0;object-fit:cover;
+  border:2px solid color-mix(in srgb,var(--gold) 55%,transparent);
+}
+body .topbar .topbar-avatar.ph{
+  display:grid;place-items:center;
+  font:700 13px/1 var(--nav-font);color:var(--ink);
+  background:linear-gradient(135deg,var(--seal),var(--seal-bright));
+}
+body .topbar .user-text{min-width:0;display:block}
+body .topbar .user-text .who{
+  display:inline-block;max-width:200px;vertical-align:bottom;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  color:var(--ink);font-weight:600;
+}
+body .topbar .badge-master{
+  flex-shrink:0;padding:5px 9px;border-radius:999px;
+  font:700 9.5px/1 var(--nav-font);letter-spacing:.12em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(135deg,var(--seal-bright),var(--seal));
+  box-shadow:0 4px 12px -6px var(--seal-bright);
+}
+
+/* ---- Desktop ---- */
+@media (min-width:781px){
+  body .topbar .brand{display:none}           /* o portal já mostra a marca logo acima */
+  body .topbar .topbar-right{flex:1;min-width:0;gap:0;font:inherit}
+  body .topbar .topbar-menu{width:100%;flex-wrap:nowrap;gap:4px}
+  body .topbar .topbar-group{gap:2px}
+  body .topbar .topbar-divider{height:22px;margin:0 10px;background:var(--hairline-soft)}
+  body .topbar .topbar-user{order:10;margin-left:auto}
+  body .topbar .user-text .hello{display:none}
+}
+/* telas médias: só ícones (o ativo mantém o rótulo) */
+@media (min-width:781px) and (max-width:1200px){
+  body .topbar{padding:8px 18px}
+  body .topbar .btn-link{padding:9px 11px}
+  body .topbar .btn-link:not(.active) .nav-label{display:none}
+  body .topbar .btn-link .uic{width:19px;height:19px}
+  body .topbar .topbar-divider{margin:0 6px}
+  body .topbar .user-text .who{max-width:110px}
+}
+@media (min-width:781px) and (max-width:900px){
+  body .topbar .user-text{display:none}
+  body .topbar .topbar-user{padding-right:6px}
+}
+
+body .topbar .topbar-user.topbar-user-m{display:none}
+
+/* ---- Mobile: faixa fina no topo + barra de abas fixa embaixo ---- */
+@media (max-width:780px){
+  body .topbar{
+    min-height:46px;padding:6px 14px;justify-content:flex-start;
+    -webkit-backdrop-filter:none;backdrop-filter:none;animation:none;transform:none; /* senão o menu fixo prende no topbar */
+  }
+  body .topbar .brand,body .topbar .topbar-toggle{display:none}
+  body .topbar .topbar-right{flex:1;min-width:0}
+  body .topbar .topbar-user.topbar-user-m{display:flex;max-width:100%;padding:3px 10px 3px 3px;gap:8px}
+  body .topbar .topbar-user .who{max-width:none;flex:1;min-width:0}
+  body .topbar .topbar-avatar{width:28px;height:28px}
+  body .topbar .topbar-menu .topbar-user{display:none}
+
+  body .topbar .topbar-menu{
+    display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;
+    flex-direction:row;align-items:stretch;justify-content:space-around;gap:0;
+    width:auto;max-height:none;overflow:visible;animation:none;
+    padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));
+    border-radius:0;border-top:1px solid var(--hairline-soft);border-bottom:0;
+    background:color-mix(in srgb,var(--bg-alt) 94%,transparent);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    box-shadow:0 -12px 28px -18px rgba(0,0,0,.85);
+  }
+  body .topbar .topbar-group{display:contents}
+  body .topbar .topbar-group::before{content:none}
+  body .topbar .topbar-divider{display:none}
+  body .topbar .topbar-menu .btn-link{
+    flex:1 1 0;min-width:0;width:auto;min-height:52px;padding:7px 2px 5px;gap:4px;
+    flex-direction:column;justify-content:center;text-align:center;border-radius:12px;
+    font-size:0;
+  }
+  body .topbar .btn-link .nav-label{font-size:0;line-height:1}
+  body .topbar .btn-link .nav-label::after{
+    content:attr(data-short);display:block;font:600 10.5px/1 var(--nav-font);letter-spacing:.01em;
+    max-width:100%;overflow:hidden;text-overflow:ellipsis;
+  }
+  body .topbar .topbar-menu .btn-link .uic{width:22px;height:22px;opacity:.85}
+  body .topbar .btn-link.active{box-shadow:none;background:color-mix(in srgb,var(--gold) 15%,transparent);border-color:transparent}
+  body .topbar .btn-link .new-dot{top:7px;left:calc(50% + 7px);right:auto;transform:none}
+
+  body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+  body .chat-fab{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+}
+@media (prefers-reduced-motion:reduce){body .topbar .btn-link,body .topbar .btn-link .uic{transition:none}}

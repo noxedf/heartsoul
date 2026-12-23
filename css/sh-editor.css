@@ -1,0 +1,9 @@
+/* Editor Shinigamis & Hollows — acabamento extra (carregado depois de ficha6.css) */
+.spirit-editor #fxEditor>.fx-sec,.spirit-editor #fxRacaHead{background:linear-gradient(170deg,color-mix(in srgb,var(--portal-primary) 7%,var(--panel)),var(--panel));transition:border-color .2s,box-shadow .2s}
+.spirit-editor #fxEditor>.fx-sec:focus-within{border-color:color-mix(in srgb,var(--portal-primary) 60%,var(--portal-line));box-shadow:0 10px 30px -18px var(--portal-primary)}
+.spirit-editor #fxEditor .fx-sec>.st{display:flex;align-items:center;gap:10px}
+.spirit-editor #fxEditor .fx-sec>.st .ico-h{flex:none;margin:0;vertical-align:0}
+.spirit-editor #fxEditor .cat-it,.spirit-editor #fxEditor .cat-r{border-radius:14px}
+.spirit-editor #fxEditor .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.spirit-editor #fxEditor .gal-i{border-radius:14px;overflow:hidden;border:1px solid var(--portal-line)}
+@media(max-width:600px){.spirit-editor #fxEditor .st .ico-h{width:24px;height:24px}}
