@@ -1,0 +1,5 @@
+(()=>{
+ const list=[['minhas-fichas.html','Minhas fichas','card','Crie ou edite seus personagens.'],['mesa.html','Minhas mesas','map','Encontre a próxima sessão.'],['dados.html','Rolar dados','dice','Monte e faça uma rolagem.'],['ferramentas.html','Ferramentas','sword',''],['murim/index.html#destinos','Sortear destinos','star','Filtre por raridade ou faça um sorteio.'],['murim/index.html#sistema','Cultivo e Qi','moon','Consulte requisitos e calcule o treinamento.'],['murim/index.html#materiais','Materiais','map','Encontre metais, madeiras e essências.'],['livro-de-regras.html','Livro de regras','book','Explore as regras do HeartSoul.'],['shinigamis-hollows/index.html#sistema','Regras espirituais','book','Consulte técnicas, raças e transformações.'],['master.html','Painel do mestre','sword','Organize suas campanhas de HeartSoul e Shinigamis & Hollows.']];
+ const q=document.getElementById('quick14');
+ (q||document.getElementById('tools14')).innerHTML=(q?list.slice(0,4):list.filter(a=>a[3])).map(([url,name,ico,desc])=>'<a href="'+url+'" class="box14">'+HSIcon(ico)+(q?name+HSIcon('arrow'):'<h3>'+name+'</h3><p>'+desc+'</p>')+'</a>').join('');
+})();

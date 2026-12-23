@@ -1,0 +1,70 @@
+/* Design comum dos três compêndios (HeartSoul, Shinigamis & Hollows, Murim Login).
+   Carregue depois de hub.css. Para desfazer, remova o <link> das três páginas. */
+
+/* 1. Fontes locais: funcionam offline e iguais nos três livros */
+@font-face{font-family:'Shippori Mincho';font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho';font-weight:600;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho';font-weight:700;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Shippori Mincho';font-weight:800;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:400;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:600;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Hanken Grotesk';font-weight:700;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-700-normal.woff2) format('woff2')}
+/* O HeartSoul pedia Cinzel, Garamond e JetBrains Mono. Esses nomes agora apontam para as fontes comuns, sem mexer nas centenas de regras antigas. */
+@font-face{font-family:'Cinzel';font-weight:500;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel';font-weight:600;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel Decorative';font-weight:700;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Cinzel Decorative';font-weight:900;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:600;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'JetBrains Mono';font-weight:400;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-500-normal.woff2) format('woff2')}
+
+:root{--cmp-serif:'Shippori Mincho','Hiragino Mincho ProN','Noto Serif CJK JP',Georgia,serif;--cmp-sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif}
+
+/* Shinigamis: o portal trocava as fontes por Georgia e system-ui; volta ao par comum */
+html[data-system=shinigamis]{--f-head:var(--cmp-serif);--f-body:var(--cmp-sans)}
+html[data-system=shinigamis] body{font-family:var(--cmp-sans)}
+html[data-system=shinigamis] .hero-t h1,html[data-system=shinigamis] .login-h h3,html[data-system=shinigamis] .brand-title{font-family:var(--cmp-serif)}
+
+/* 2. Leitura confortável: texto maior e linhas de até ~72 caracteres */
+html[data-system=heartsoul] .prose,html[data-system=heartsoul] .entry-body{font-family:var(--cmp-sans)}
+html[data-system=heartsoul] .prose>p,html[data-system=heartsoul] .prose>ul,html[data-system=heartsoul] .prose>ol{font-size:1.06rem;line-height:1.85;max-width:72ch}
+html[data-system=heartsoul] .entry-body{font-size:1.02rem;line-height:1.75}
+html[data-system=heartsoul] .prose p:first-of-type::first-letter{font-family:inherit;font-size:inherit;float:none;line-height:inherit;padding:0;color:inherit}
+html[data-system=shinigamis] .col-c p{max-width:74ch}
+html[data-system=shinigamis] .col-c :is(td,th,li,.tile,.card,.note) p{max-width:none}
+html[data-system=shinigamis] .col-c p,html[data-system=shinigamis] .col-c li{line-height:1.8}
+
+/* 3. Títulos de capítulo: serifa forte, sem rótulo técnico por cima */
+html[data-system=heartsoul] .chapter-title-row h1,html[data-system=heartsoul] .home-hero h1,html[data-system=heartsoul] .hero h1{font-family:var(--cmp-serif);font-weight:700;letter-spacing:0}
+html[data-system=heartsoul] .chapter-number{font:600 14px/1.4 var(--cmp-sans);letter-spacing:0;text-transform:none;opacity:.85}
+html[data-system=heartsoul] :is(.entry-name,.mini-heading,.brand-title){font-family:var(--cmp-serif);font-weight:700;letter-spacing:0}
+html[data-system=heartsoul] .entry-name{font-size:1.1rem}
+
+/* 4. Rótulos pequenos: frase normal, tamanho legível, sem espaçamento largo */
+html[data-system=heartsoul] :is(.brand-sub,.crumb,.hero-eyebrow,.nav-part-label,.page-toc-label,.search-meta,.stat span,.atlas-kicker,.prose .callout-title,.subsection-title .tag,.font-ctrl span,.search-group-label,.search-hit .sh-chapter),
+html[data-system=shinigamis] :is(.brand-sub,.crumb,.nav-group-label,.nav-part-label,.page-toc-label,.font-ctrl span){text-transform:none;letter-spacing:.01em;font-family:var(--cmp-sans);font-weight:600}
+html[data-system=heartsoul] :is(.nav-part-label,.page-toc-label,.crumb,.brand-sub,.atlas-kicker,.stat span,.hero-eyebrow),
+html[data-system=shinigamis] :is(.nav-group-label,.nav-part-label,.page-toc-label,.crumb,.brand-sub){font-size:13px}
+html[data-system=heartsoul] .page-toc-list a{font-size:14.5px}
+
+/* 5. Menus laterais e busca mais confortáveis para tocar e ler */
+html[data-system=heartsoul] .nav-chapter,html[data-system=heartsoul] .nav-item,html[data-system=shinigamis] .nav-chapter{font-family:var(--cmp-sans)}
+html[data-system=heartsoul] .search-wrap input{font-family:var(--cmp-sans);font-style:normal;font-size:15px}
+
+/* 6. Murim: abas e títulos com a mesma serifa dos outros livros */
+html[data-system=murim]{--disp:var(--cmp-serif);--ui:var(--cmp-sans)}
+
+@media(max-width:650px){
+  html[data-system=heartsoul] .prose>p,html[data-system=heartsoul] .prose>ul,html[data-system=heartsoul] .prose>ol{font-size:1.02rem;line-height:1.8}
+  html[data-system=shinigamis] .col-c p{max-width:none}
+}
+
+/* 7. Menu lateral: botão de recolher fora da barra de rolagem, rolagem fina e discreta */
+html[data-system=shinigamis] .sidebar-toggle{transform:none;margin-top:-23px;border-left:none;border-radius:0 8px 8px 0}
+html[data-system=shinigamis] .app.collapsed .sidebar-toggle{transform:none}
+:is(html[data-system=shinigamis],html[data-system=heartsoul]) .sidebar-nav{scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--portal-primary,#bc9cff) 35%,transparent) transparent}
+:is(html[data-system=shinigamis],html[data-system=heartsoul]) .sidebar-nav::-webkit-scrollbar{width:6px}
+:is(html[data-system=shinigamis],html[data-system=heartsoul]) .sidebar-nav::-webkit-scrollbar-track{background:transparent}
+:is(html[data-system=shinigamis],html[data-system=heartsoul]) .sidebar-nav::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--portal-primary,#bc9cff) 35%,transparent);border-radius:6px}
+:is(html[data-system=shinigamis],html[data-system=heartsoul]) .sidebar-nav::-webkit-scrollbar-thumb:hover{background:color-mix(in srgb,var(--portal-primary,#bc9cff) 60%,transparent)}
