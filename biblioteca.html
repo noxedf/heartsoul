@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR" data-system="portal">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#09090f">
+  <title>Compêndios · HeartSoul</title>
+  <meta name="description" content="Escolha o compêndio de HeartSoul, Shinigamis & Hollows ou Murim para ler e pesquisar.">
+  <link rel="icon" href="assets/favicon-32.png">
+  <link rel="stylesheet" href="css/portal.css?v=41">
+  
+  <link rel="stylesheet" href="shared/portal-2.css?v=41">
+  
+  <link rel="stylesheet" href="shared/play.css">
+  <link rel="stylesheet" href="shared/books.css">
+  <script src="js/theme-palette.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="shared/hub.js" defer></script>
+  <script src="shared/library.js?v=52" defer></script>
+  <script src="shared/register.js" defer></script>
+<link rel="stylesheet" href="css/heartsoul-design.css"><link rel="stylesheet" href="css/visual.css?v=41"><script defer src="js/v19-mobile.js"></script><script defer src="js/v19-motion.js"></script><link rel="stylesheet" href="css/acabamento.css?v=41"><script defer src="js/v23-fx.js"></script></head>
+<body class="portal-page">
+<main class="portal-main hs-ui books">
+  <section id="shelf" aria-labelledby="shelfTitle">
+    <header class="shelf-heading">
+      <span class="tag14">Biblioteca</span>
+      <h1 id="shelfTitle">Compêndios</h1>
+      <p id="shelfHelp">Escolha o RPG que você quer ler.</p>
+    </header>
+    <div class="book-grid">
+      <article class="book-card" data-book="heartsoul">
+        <a class="book-open" href="livro-de-regras.html" aria-label="Ler o compêndio de HeartSoul">
+          <img src="assets/races/raca-nephilim-angelical.webp" alt="">
+          <div><h2>HeartSoul</h2><p>Raças, atributos, combate e criação de personagens.</p></div>
+          <span>Ler compêndio <b aria-hidden="true">→</b></span>
+        </a>
+        <a class="book-find" href="biblioteca.html?system=heartsoul" aria-label="Pesquisar em HeartSoul">Pesquisar neste livro</a>
+      </article>
+      <article class="book-card" data-book="shinigamis">
+        <a class="book-open" href="shinigamis-hollows/index.html#inicio" aria-label="Ler o compêndio de Shinigamis e Hollows">
+          <img src="shinigamis-hollows/banner.webp" alt="">
+          <div><h2>Shinigamis &amp; Hollows</h2><p>Raças espirituais, técnicas, transformações e Kidō.</p></div>
+          <span>Ler compêndio <b aria-hidden="true">→</b></span>
+        </a>
+        <a class="book-find" href="biblioteca.html?system=shinigamis" aria-label="Pesquisar em Shinigamis e Hollows">Pesquisar neste livro</a>
+      </article>
+      <article class="book-card" data-book="murim">
+        <a class="book-open" href="murim/index.html#destinos" aria-label="Ler o compêndio de Murim">
+          <img src="shinigamis-hollows/bg.webp" alt="">
+          <div><h2>Murim</h2><p>Destinos de origem, cultivo de Qi, metais e materiais.</p></div>
+          <span>Ler compêndio <b aria-hidden="true">→</b></span>
+        </a>
+        <a class="book-find" href="biblioteca.html?system=murim" aria-label="Pesquisar em Murim">Pesquisar neste livro</a>
+      </article>
+    </div>
+  </section>
+  <section id="bookSearch" hidden aria-labelledby="bookTitle">
+    <div class="row14 split14 book-bar">
+      <a href="biblioteca.html" id="changeBook">← Trocar compêndio</a>
+      <a class="action14 strong14" id="openBook">Ler compêndio →</a>
+    </div>
+    <header class="library-head"><span class="tag14">Pesquisa no compêndio</span><h1 id="bookTitle"></h1></header>
+    <form class="library-tools" role="search" id="libraryForm">
+      <label class="library-search">O que você procura?<input type="search" id="libraryQuery" autocomplete="off" maxlength="200"></label>
+    </form>
+    <div class="row14 filters14">
+      <select id="category14" aria-label="Categoria"><option value="">Todas as categorias</option></select>
+      <select id="rarity14" aria-label="Raridade"><option value="">Todas as raridades</option></select>
+      <select id="view14" aria-label="Lista"><option value="">Todos os resultados</option><option value="stars">Favoritos</option><option value="history">Histórico</option></select>
+    </div>
+    <dialog id="detail14"></dialog>
+    <p class="library-status" id="libraryStatus" role="status" aria-live="polite">Carregando o compêndio…</p>
+    <ul class="grid14" style="list-style:none;padding:0" id="libraryResults"></ul>
+    <button id="more14" hidden>Ver mais resultados</button>
+    <div id="libraryEmpty" class="library-empty" hidden>Nenhum resultado neste livro. Tente outra palavra ou ajuste os filtros.</div>
+  </section>
+</main>
+<footer class="portal-footer"><a href="index.html">Voltar ao início</a></footer>
+<link rel="stylesheet" href="css/v38-anim.css">
+</body></html>

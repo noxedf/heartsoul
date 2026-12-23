@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-system="heartsoul">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Minhas Fichas — Heartsoul</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#09090f">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/color.css">
+<style>
+  .folder-group{ margin-bottom:28px; }
+  /* O cabeçalho de cada pasta era um título com uma linha reta embaixo —
+     genérico perto do resto do site, que já usa losango dourado + linha que
+     esmaece (mesmo motivo de .page-head h1::after e .npc-lib-section-head).
+     Aqui a linha vira degradê e o título ganha o losango do selo, deixando
+     a página com a mesma "assinatura" das outras. */
+  .folder-group-head{
+    position:relative;
+    display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    margin-bottom:12px; padding-bottom:9px; border-bottom:none;
+  }
+  .folder-group-head::after{
+    content:''; position:absolute; left:0; right:0; bottom:0; height:1px;
+    background:linear-gradient(90deg, var(--hairline), var(--hairline) 55%, transparent);
+  }
+  .folder-group-head h3{
+    font-family:'Cinzel',serif; color:var(--gold); font-size:17px; margin:0; min-width:0;
+    display:flex; align-items:center; gap:9px;
+  }
+  .folder-group-head h3::before{
+    content:''; width:6px; height:6px; flex-shrink:0;
+    background:var(--seal-bright); transform:rotate(45deg); opacity:.85;
+  }
+  .folder-group-head .count{
+    font-size:12px; color:var(--ink-mute); background:var(--bg-alt); border:1px solid var(--hairline);
+    border-radius:20px; padding:3px 11px; flex-shrink:0;
+  }
+</style>
+<link rel="stylesheet" href="css/fundacao.css?v=41">
+
+
+
+
+<script src="js/animations.js" defer></script>
+<link rel="stylesheet" href="css/portal.css?v=41">
+<script src="js/theme-palette.js"></script>
+<script src="js/theme.js"></script>
+
+<link rel="stylesheet" href="css/topbar.css">
+<script src="shared/hub.js" defer></script>
+<link rel="stylesheet" href="shared/play.css"><link rel="stylesheet" href="css/heartsoul-design.css"><link rel="stylesheet" href="css/ficha-design.css"><link rel="stylesheet" href="css/visual.css?v=41"><link rel="stylesheet" href="css/ficha-extra.css?v=41"><script defer src="js/v19-mobile.js"></script><script defer src="js/v19-motion.js"></script><script defer src="js/v20-ficha.js"></script><link rel="stylesheet" href="css/acabamento.css?v=41"><script defer src="js/v23-fx.js"></script><script src="js/progressao.js"></script></head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="seal-icon" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="54" stroke="#bc9cff" stroke-width="2" opacity="0.5"/>
+      <circle cx="60" cy="60" r="4" fill="#bc9cff"/>
+      <path d="M60 24 L84 60 L60 96 L36 60 Z" stroke="#7747ce" stroke-width="2" opacity="0.55" fill="none"/>
+    </svg>
+    <div>
+      <div class="brand-title">HEARTSOUL</div>
+      <div class="brand-sub">Minhas Fichas</div>
+    </div>
+  </div>
+  <div class="topbar-right" id="topbarRight"></div>
+</div>
+
+<div class="shell wide">
+  <div class="page-head">
+    <div class="eyebrow">Seus personagens</div>
+    <h1>Minhas Fichas</h1>
+    <p>Encontre seus personagens por nome, raça ou campanha.</p>
+  </div>
+
+  <div class="hs-ui"><div class="row14">
+  <a class="action14 strong14" href="ficha-editor.html">+ Ficha HeartSoul</a>
+  <a class="action14" href="ficha-editor.html?tipo=sh">+ Ficha Shinigamis &amp; Hollows</a>
+  <button type="button" id="importBtn">Importar JSON</button>
+  <input type="file" id="importFile" accept="application/json,.json" hidden>
+  <button id="vaultBtn">Histórico e lixeira</button></div><div id="vault14" hidden class="box14 section14"></div>
+  <div class="row14 section14"><input id="find14" class="search14" type="search" aria-label="Buscar personagem" placeholder="Buscar personagem…"><select id="filter14" aria-label="Filtrar fichas"><option value="">Todas as fichas</option><option value="fav">Favoritas</option><option value="hs">HeartSoul</option><option value="sh">Shinigamis &amp; Hollows</option></select></div><div id="recent14" class="grid14"></div></div><div id="importMsg"></div>
+
+  
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/ui-icons.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="shared/vault.js"></script><script src="js/espiritual.js"></script><script src="shared/players.js?v=47"></script><script>
+// Qualquer usuário logado pode acessar — inclusive contas de Mestre, que
+// também podem criar e jogar seus próprios personagens ("modo jogador").
+// A consulta abaixo já filtra só pelas fichas do próprio usuário (ownerId),
+// então mesmo o Mestre só vê aqui as fichas que ELE criou — nunca as dos
+// outros jogadores (isso continua exclusivo do Painel do Mestre).
+guardPage(null, async (user, profile) => {
+  renderTopbar(profile);
+  const importMsg=document.getElementById('importMsg');
+  // ---- Importar ficha (lê um .json exportado daqui e cria uma ficha nova) ----
+  // Ligado antes do "return" de lista vazia, pra funcionar mesmo sem nenhuma ficha ainda.
+  document.getElementById('importBtn').addEventListener('click', () => {
+    document.getElementById('importFile').click();
+  });
+  document.getElementById('importFile').addEventListener('change', async (e) => {
+    const file = e.target.files[0];
+    e.target.value = ''; // permite re-selecionar o mesmo arquivo depois
+    if (!file) return;
+    importMsg.innerHTML = '';
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if(data?.tipo?.startsWith?.('shinigamis-hollows')||data?.attrs||Array.isArray(data?.fichas)){
+        importMsg.textContent='Importando fichas…';
+        const ids=await HSSpirit.importar(data,user,profile);
+        location.href=ids.length===1?'ficha-view.html?tipo=sh&id='+encodeURIComponent(ids[0]):'minhas-fichas.html';
+        return;
+      }
+      if (!data || typeof data !== 'object' || !('characterName' in data) || !('attributes' in data)) {
+        throw new Error('Esse arquivo não parece ser uma ficha exportada do Heartsoul.');
+      }
+      delete data.id;
+      delete data.ownerId;
+      delete data.createdAt;
+      delete data.updatedAt;
+      // Ficha importada de outra campanha/mesa entra sem pasta vinculada —
+      // o jogador escolhe a pasta certa depois, editando a ficha.
+      delete data.masterNotes; data.masterId=null; data.folderId = null;
+      data.folderName = null;
+      data.ownerId = user.uid;
+      data.createdAt = firebase.firestore.FieldValue.serverTimestamp();
+      data.updatedAt = firebase.firestore.FieldValue.serverTimestamp();
+      const ref = await db.collection('hsSheets').add(data);
+      location.href = 'ficha-view.html?id=' + ref.id;
+    } catch (err) {
+      importMsg.innerHTML = `<div class="error-msg">Erro ao importar ficha: ${escapeHtml(err.message)}</div>`;
+    }
+  });
+
+  await HSPlayers(user,profile);
+});
+</script><link rel="stylesheet" href="css/v38-anim.css">
+</body></html>

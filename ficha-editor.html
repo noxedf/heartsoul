@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-system="heartsoul">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Criar Ficha — Heartsoul</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#09090f">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/icons.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/ficha.css">
+<link rel="stylesheet" href="css/color.css">
+<link rel="stylesheet" href="css/ficha-icons.css">
+<link rel="stylesheet" href="css/fundacao.css?v=41">
+
+
+
+
+<script src="js/animations.js" defer></script>
+<link rel="stylesheet" href="css/portal.css?v=41">
+<script src="js/theme-palette.js"></script>
+<script src="js/theme.js"></script>
+
+<link rel="stylesheet" href="css/topbar.css">
+<script src="shared/hub.js" defer></script>
+<link rel="stylesheet" href="shared/play.css"><script src="shared/vault.js"></script><script>if(new URLSearchParams(location.search).get('tipo')==='sh')document.documentElement.classList.add('is-spirit')</script>
+<style>.is-spirit:not(.spirit-ready) .wizard-layout{display:none}</style>
+<link rel="stylesheet" href="css/heartsoul-design.css"><link rel="stylesheet" href="css/ficha-design.css"><link rel="stylesheet" href="css/visual.css?v=41"><link rel="stylesheet" href="css/ficha-extra.css?v=41"><script defer src="js/v19-mobile.js"></script><script defer src="js/v19-motion.js"></script><script defer src="js/v20-ficha.js"></script><link rel="stylesheet" href="css/acabamento.css?v=41"><script defer src="js/v23-fx.js"></script><script src="js/progressao.js"></script><style>
+.xp47{margin-top:1rem;padding:1rem;border:1px solid var(--gold);border-radius:14px}
+.xp47 summary,#abilityPool,.xp47 strong{color:var(--gold)}
+.xp47 summary{cursor:pointer;font-weight:600}
+.xpFields47{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin-top:12px}
+.xpFields47 label{min-width:0}.xpFields47 [hidden]{display:none!important}
+.xpFields47 :is(input,select),#abilityCost47{width:100%;margin-top:6px;min-height:44px}
+#abilityPool{display:block;margin-bottom:12px}
+</style><link rel="stylesheet" href="css/margem.css"><script src="js/margem.js"></script><link rel="stylesheet" href="css/energia49.css"><script src="js/energia49.js"></script><script src="js/tabelas50.js"></script><script src="js/dano50.js"></script></head>
+<body class="editor-page">
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="seal-icon" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="54" stroke="#bc9cff" stroke-width="2" opacity="0.5"/>
+      <circle cx="60" cy="60" r="4" fill="#bc9cff"/>
+      <path d="M60 24 L84 60 L60 96 L36 60 Z" stroke="#7747ce" stroke-width="2" opacity="0.55" fill="none"/>
+    </svg>
+    <div>
+      <div class="brand-title">HEARTSOUL</div>
+      <div class="brand-sub" id="pageMode">Criação de Ficha</div>
+    </div>
+  </div>
+  <div class="topbar-right" id="topbarRight"></div>
+</div>
+
+<div class="shell wide">
+  <header class="page-head editor-heading"><div><p class="eyebrow">SEU PERSONAGEM, SUA HISTÓRIA</p>
+    <h1 id="headTitle">Criar Personagem</h1>
+    <p>Monte sua ficha no seu ritmo. Use as etapas para encontrar o que precisa.</p></div><a class="editor-guide" href="livro-de-regras.html" target="_blank" rel="noopener"><i class="uic uic-book" aria-hidden="true"></i> Livro de regras <i class="uic uic-arrow-ur" aria-hidden="true"></i></a>
+  </header>
+
+  <div class="wizard-layout">
+  <div class="wizard-nav-col">
+    <div class="editor-section-bar">
+      <button type="button" id="editorSectionsToggle" aria-expanded="false" aria-controls="wizardNav"><i class="uic uic-menu" aria-hidden="true"></i><span><small id="editorMobileProgress">Etapa 1 de 9</small><b id="editorActiveSection">Identificação</b></span><i class="uic uic-chev-down" aria-hidden="true"></i></button>
+      <button type="button" id="editorPrev" aria-label="Etapa anterior"><i class="uic uic-chev-left" aria-hidden="true"></i></button>
+      <button type="button" id="editorNext" aria-label="Próxima etapa"><i class="uic uic-chev-right" aria-hidden="true"></i></button>
+    </div>
+    <div class="wizard-progress" id="wizardProgress">
+      <div class="wizard-progress-label">
+        <span>Navegação da ficha</span>
+        <span id="wizardProgressLabel">Etapa 1 de 9</span>
+      </div>
+      <div class="wizard-progress-track"><div class="wizard-progress-fill" id="wizardProgressFill"></div></div>
+    </div>
+    <nav class="wizard-nav" id="wizardNav" aria-label="Etapas da ficha">
+      <div class="wizard-nav-group-label">Fundamentos</div>
+      <a href="#step-1" title="Atalho: Numpad 1"><span class="wn-num">1</span> <i class="uic uic-person" aria-hidden="true"></i> Identificação</a>
+      <a href="#step-2" title="Atalho: Numpad 2"><span class="wn-num">2</span> <i class="uic uic-heart" aria-hidden="true"></i> Recursos</a>
+      <div class="wizard-nav-group-label">Regras de Jogo</div>
+      <a href="#step-3" title="Atalho: Numpad 3"><span class="wn-num">3</span> <i class="uic uic-target" aria-hidden="true"></i> Atributos</a>
+      <a href="#step-4" title="Atalho: Numpad 4"><span class="wn-num">4</span> <i class="uic uic-star5" aria-hidden="true"></i> Perícias</a>
+      <a href="#step-5" title="Atalho: Numpad 5"><span class="wn-num">5</span> <i class="uic uic-bolt" aria-hidden="true"></i> Habilidades</a>
+      <div class="wizard-nav-group-label">Identidade</div>
+      <a href="#step-6" title="Atalho: Numpad 6"><span class="wn-num">6</span> <i class="uic uic-shield" aria-hidden="true"></i> Raça</a>
+      <a href="#step-7" title="Atalho: Numpad 7"><span class="wn-num">7</span> <i class="uic uic-sparkles" aria-hidden="true"></i> Traços</a>
+      <a href="#step-8" title="Atalho: Numpad 8"><span class="wn-num">8</span> <i class="uic uic-book" aria-hidden="true"></i> Antecedente</a>
+      <div class="wizard-nav-group-label">Finalização</div>
+      <a href="#step-9" title="Atalho: Numpad 9"><span class="wn-num">9</span> <i class="uic uic-backpack" aria-hidden="true"></i> Detalhes</a>
+      <a href="#step-10" id="navComplementos" title="Complementos da campanha" style="display:none;"><span class="wn-num">10</span> <i class="uic uic-plus" aria-hidden="true"></i> Complementos</a>
+    </nav>
+    <p class="wizard-numpad-hint" id="wizardNumpadHint"><i class="uic uic-keyboard" aria-hidden="true"></i> Use o <b>Numpad</b> (1–9) para pular direto de etapa</p>
+  </div>
+  <div class="wizard-main">
+
+  <div id="topMsg" role="status" aria-live="polite"></div>
+
+  <!-- 1. Identificação -->
+  <div class="panel" id="step-1">
+    <h2><span class="step-num">1</span> Identificação</h2>
+    <div class="field-row">
+      <div class="field">
+        <label for="fCharName">Nome do personagem</label>
+        <input type="text" id="fCharName" placeholder="Ex.: Arannis Vento-Sombrio">
+      </div>
+      <div class="field">
+        <label for="fEnergy">Energia (Aura / Mana / Fé)</label>
+        <select id="fEnergy">
+          <option value="">Escolha…</option>
+          <option value="Aura">Aura — Poder</option>
+          <option value="Mana">Mana — Energia</option>
+          <option value="Fé">Fé — Crença</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="fHeight">Altura</label>
+        <input type="text" id="fHeight" placeholder="Ex.: 1,80m">
+      </div>
+      <div class="field">
+        <label for="fAge">Idade</label>
+        <input type="number" id="fAge" min="0" placeholder="Ex.: 27">
+      </div>
+    </div>
+    <div class="field">
+      <label for="fClass">Classe atual</label>
+        <input type="text" id="fClass" placeholder="Ex.: Guerreiro de Aura (Poder)">
+      <p class="hint" style="margin:6px 0 0;">A classe inicial (Poder, Energia ou Crença) evolui nas Mudanças de Classe, nos níveis 20, 40, 60, 80 e 100. Atualize este campo sempre que seu personagem mudar de classe.</p>
+    </div>
+    <div class="field">
+      <label for="fFolder">Campanha (pasta do Mestre)</label>
+        <select id="fFolder">
+        <option value="">Sem pasta / campanha</option>
+      </select>
+      <p class="hint" style="margin:6px 0 0;">Se o seu Mestre já criou uma pasta para a campanha que vocês estão jogando, escolha ela aqui para organizar sua ficha.</p>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="fLevel">Nível</label>
+        <input type="number" id="fLevel" value="1" min="1" max="100">
+      </div>
+      <div class="field">
+        <label for="fHand">Mão dominante</label>
+        <select id="fHand">
+          <option value="Destro">Destro</option>
+          <option value="Canhoto">Canhoto</option>
+        </select>
+      </div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label for="fXP">Pontos de Experiência (XP)</label>
+        <input type="number" id="fXP" value="0" min="0">
+        <p class="hint" id="xpNeededInfo" style="margin:6px 0 0;">O primeiro avanço exige 275 XP. O excedente é mantido.</p>
+      </div>
+      <div class="field">
+        <label for="fInspiration">Pontos de Inspiração</label>
+        <input type="number" id="fInspiration" value="0" min="0">
+        <p class="hint" style="margin:6px 0 0;">Ganhe 1 a cada 5 níveis, mais 3 nas mudanças de classe e recompensas do mestre. Podem ser convertidos em Pontos de Traço na etapa de Traços Adicionais (3 Inspiração → 1 Traço).</p>
+      </div>
+    </div>
+    <section class="xp47">
+      <strong id="stage47" style="display:block;line-height:1.35;margin-bottom:6px"></strong><p id="gains47" class="hint"></p>
+      <details id="calc47">
+        <summary>Calcular e adicionar XP</summary>
+        <div class="xpFields47">
+          <label>Fonte<select id="xpType47"><option>Inimigo</option><option>Missão</option><option>Arco</option><option>Interpretação</option></select></label>
+          <label>Categoria<select id="xpKind47"></select></label>
+          <label>Nível do inimigo<input type="number" id="xpEnemy47" min="1" max="100" value="1"></label>
+          <label hidden>XP definido pelo mestre<input type="number" id="xpAmount47"></label>
+        </div>
+        <p id="xpPreview47" aria-live="polite"></p>
+        <button type="button" class="btn secondary" id="xpAward47">Adicionar à ficha</button>
+        <p class="hint">Adicione cada recompensa uma vez. Salve a ficha para confirmar as alterações.</p>
+      </details>
+    </section>
+  </div>
+
+  <!-- 2. Recursos (HP por parte, Sanidade, Estamina, Energia, Economia, Técnicas) -->
+  <div class="panel" id="step-2">
+    <h2><span class="step-num">2</span> Recursos</h2>
+    <div class="sheet-section-title" style="margin-top:0;">HP por partes do corpo</div>
+    <p class="hint" style="margin:0 0 10px;">O máximo de cada parte é calculado automaticamente (Cabeça: 14 + Constituição · Tronco: 18 + Constituição · Braços: 10 + Constituição cada · Pernas: 12 + Constituição cada), mais o bônus acumulado do dado de vida a cada 5 níveis. Fadas usam os valores reduzidos do próprio traço racial. Ajuste apenas o valor atual conforme o dano sofrido. <span class="dc-only-hint">No complemento Deadly-Cards, a fórmula muda para Cabeça: 12 + mod. Constituição · Tronco: 16 + mod. Constituição · Braços: 10 + mod. Constituição cada · Pernas: 14 + mod. Constituição cada.</span></p>
+    <div id="hpDiceRow"></div>
+    <div id="hpMilestonesBox"></div>
+    <p class="hint">Cabeça e tronco aceitam HP negativo. De 0 a −9, resolva a Margem Distante. Em −10 ou menos, ocorre morte definitiva. Use os campos para registrar o HP após o dano.</p>
+    <div id="hpPartsBox"></div><div id="marginEditor48"></div>
+    <div class="sheet-section-title">Sanidade</div>
+    <p class="hint" style="margin:0 0 10px;">Calculada automaticamente: 10 + modificador de Vontade.</p>
+    <div id="sanityBox"></div>
+    <div class="sheet-section-title">Estamina</div>
+    <p class="hint" style="margin:0 0 10px;" id="estaminaHint">Na criação, role 1d15 + Constituição para definir seu máximo (você pode rolar novamente até 2 vezes no total). Depois de criada a ficha, o dado fica fixo, mas o total volta a subir junto com a Constituição quando ela evoluir, mais o bônus acumulado do dado de nível (1d10 a cada 5 níveis).</p>
+    <div id="estaminaDiceRow"></div>
+    <div id="estaminaBox"></div>
+    <div class="sheet-section-title" id="vigorSectionTitle">Energia</div>
+    <p class="hint" style="margin:0 0 10px;" id="vigorHint">Na criação, role 1d12 + Constituição (Aura), Intelecto (Mana) ou Vontade (Fé). A cada 5 níveis, role o dado do estágio correspondente, de 1d10 a 1d20. As rolagens anteriores são preservadas.</p>
+    <div id="vigorDiceRow"></div>
+    <div id="vigorBox"></div>
+<section id="e49editor">
+ <div class="sheet-section-title">Proficiência energética</div>
+ <div id="e49profile"></div>
+ <div class="e49grid"><label>XP energético acumulado<input type="number" min="0" id="e49xp"></label><label>XP recebido<input type="number" id="e49amount" min="0" placeholder="0"></label><button class="btn secondary" type="button" id="e49add">Somar XP energético</button></div>
+ <p class="hint">O treinamento é independente do nível. <a href="livro-de-regras.html#/energias-classes" target="_blank" rel="noopener">Consultar graus e custos</a></p>
+ <div class="e49grid"><label>Redução temporária da reserva máxima<input type="number" min="0" id="e49loss"></label></div>
+ <p class="hint">Ajuste após sobrecarga espiritual. Quando o efeito terminar, reduza este valor para liberar a capacidade, sem recuperar energia automaticamente.</p>
+</section>
+
+    <div class="sheet-section-title">Economia</div>
+    <p class="hint" style="margin:0 0 10px;">Moedas metálicas do sistema — Bronze &lt; Prata &lt; Ouro &lt; Platina. Cada moeda vale 10 vezes a de nível imediatamente inferior (1 Platina = 10 Ouros = 100 Pratas = 1.000 Bronzes).</p>
+    <div id="economyBox"></div>
+  </div>
+
+  <!-- 3. Atributos -->
+  <div class="panel" id="step-3">
+    <h2><span class="step-num">3</span> Atributos</h2>
+    <p class="hint">Cada atributo começa em 1. Distribua 16 pontos iniciais e mais 2 por avanço. O modificador é o total dividido por 5, arredondado para baixo.</p>
+    <p class="hint" id="attrLimitInfo" style="margin-top:-14px;">Limite no nível 1: 16 pontos.</p>
+    <div class="points-bar">
+      <span>Pontos de atributo restantes</span>
+      <span class="count" id="attrPoolCount">16</span>
+    </div>
+    <div class="attr-grid" id="attrGrid"></div>
+  </div>
+
+  <!-- 4. Perícias -->
+  <div class="panel" id="step-4">
+    <h2><span class="step-num">4</span> Perícias</h2>
+    <p class="hint">Crie perícias livremente (Ex.: Furtividade, Persuasão, Ofício: Ferreiro).</p>
+    <p class="hint" id="skillLimitInfo" style="margin-top:-14px;">Limite no nível 1: 6 pontos, máximo de +3 por perícia.</p>
+    <div id="bgSkillsBox"></div>
+    <div class="points-bar">
+      <span>Pontos de perícia restantes</span>
+      <span class="count" id="skillPoolCount">6</span>
+    </div>
+    <div id="skillsList"></div>
+    <div class="field-row" style="margin-top:10px;">
+      <input type="text" id="newSkillName" placeholder="Nome da nova perícia (Ex.: Investigação)">
+      <button class="btn secondary" id="addSkillBtn" type="button">+ Adicionar perícia</button>
+    </div>
+  </div>
+
+  <!-- 5. Habilidades e Técnicas -->
+  <div class="panel" id="step-5">
+    <h2><span class="step-num">5</span> Habilidades e Técnicas</h2>
+    <strong id="abilityPool"></strong>
+    <label>Pontos usados para adquirir a habilidade<select id="abilityCost47"><option value="0">Inicial, concedida ou já paga · 0 PH</option><option value="1">Simples · 1 PH</option><option value="2">Moderada · 2 PH</option><option value="3">Avançada · 3 PH</option></select></label>
+    <p class="hint">Crie as habilidades do seu personagem (ativas, passivas, magias etc), separadas em nome, custo, ação e descrição.</p>
+    <div id="abilitiesList"></div>
+    <div class="new-ability-form">
+      <div class="field-row">
+        <input type="text" id="newAbilityName" placeholder="Nome da habilidade (Ex.: Golpe Carregado)">
+      </div>
+      <div class="ability-cost-row">
+        <input type="text" id="newAbilityCost" placeholder="Custo (ex: 2 Estamina, 1 HP, 3 Sanidade…)">
+        <select id="newAbilityActionType">
+          <option value="">Tipo de ação…</option>
+          <option value="Ação Principal">Ação Principal</option>
+          <option value="Ação de Suporte">Ação de Suporte</option>
+          <option value="Ação de Movimento">Ação de Movimento</option>
+          <option value="Reação">Reação</option>
+          <option value="Passiva">Passiva (sem ação)</option>
+        </select>
+      </div>
+      <div class="media-uploader" id="abilityMedia">
+        <div class="media-preview" data-media-preview><span aria-hidden="true"><i class="uic uic-sparkles" aria-hidden="true"></i></span></div>
+        <div class="media-controls"><label for="newAbilityImage">Imagem da habilidade <small>opcional</small></label>
+        <input id="newAbilityImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="abilityMediaStatus">
+        <button class="btn secondary small" type="button" data-media-remove hidden>Remover imagem</button>
+        <p class="hint" id="abilityMediaStatus" role="status" aria-live="polite">Escolha uma arte. A imagem será ajustada automaticamente.</p></div>
+      </div>
+      <details class="e49form" id="energyAbility"></details><details class="e49form" id="damageAbility"></details><textarea id="newAbilityDesc" placeholder="Descrição / efeito da habilidade — opcional" rows="3"></textarea>
+      <p class="hint" style="margin:-4px 0 0;">Deixe uma linha em branco para separar parágrafos. Comece uma linha com "-" para criar uma lista de tópicos.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn secondary" id="addAbilityBtn" type="button" style="width:auto;">+ Adicionar habilidade</button>
+        <button class="btn secondary small" id="cancelAbilityEditBtn" type="button" style="width:auto; display:none;">Cancelar edição</button>
+      </div>
+    </div>
+
+    <div class="sheet-section-title">Técnicas</div>
+    <p class="hint" style="margin:0 0 10px;">Técnicas criadas pelo personagem a partir da combinação de habilidades, traços, raça e energia já existentes. Registre aqui as técnicas já aprovadas pelo mestre.</p>
+    <div id="techniquesList"></div>
+    <div class="new-ability-form">
+      <div class="field-row">
+        <input type="text" id="newTechniqueName" placeholder="Nome da técnica (Ex.: Impulso de Balas de Ar)">
+      </div>
+      <div class="ability-cost-row">
+        <input type="text" id="newTechniqueCost" placeholder="Custo (ex: 2 Estamina, 1 HP, 3 Sanidade…)">
+        <select id="newTechniqueActionType">
+          <option value="">Tipo de ação…</option>
+          <option value="Ação Principal">Ação Principal</option>
+          <option value="Ação de Suporte">Ação de Suporte</option>
+          <option value="Ação de Movimento">Ação de Movimento</option>
+          <option value="Reação">Reação</option>
+          <option value="Passiva">Passiva (sem ação)</option>
+        </select>
+      </div>
+      <div class="media-uploader" id="techniqueMedia">
+        <div class="media-preview" data-media-preview><span aria-hidden="true"><i class="uic uic-sparkles" aria-hidden="true"></i></span></div>
+        <div class="media-controls"><label for="newTechniqueImage">Imagem da técnica <small>opcional</small></label>
+        <input id="newTechniqueImage" type="file" accept="image/png,image/jpeg,image/webp,image/gif" aria-describedby="techniqueMediaStatus">
+        <button class="btn secondary small" type="button" data-media-remove hidden>Remover imagem</button>
+        <p class="hint" id="techniqueMediaStatus" role="status" aria-live="polite">Escolha uma arte. A imagem será ajustada automaticamente.</p></div>
+      </div>
+      <details class="e49form" id="energyTechnique"></details><details class="e49form" id="damageTechnique"></details><textarea id="newTechniqueDesc" placeholder="Descrição / efeito da técnica — opcional" rows="3"></textarea>
+      <p class="hint" style="margin:-4px 0 0;">Deixe uma linha em branco para separar parágrafos. Comece uma linha com "-" para criar uma lista de tópicos.</p>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn secondary" id="addTechniqueBtn" type="button" style="width:auto;">+ Adicionar técnica</button>
+        <button class="btn secondary small" id="cancelTechniqueEditBtn" type="button" style="width:auto; display:none;">Cancelar edição</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. Raça -->
+  <div class="panel" id="step-6">
+    <h2><span class="step-num">6</span> Raça</h2>
+    <p class="hint">Escolha uma raça. Ela concede 1 traço fixo automático + 2 traços opcionais à sua escolha (não gastam pontos de traço).</p>
+    <div class="race-grid" id="raceGrid"></div>
+    <div id="raceDetail"></div>
+  </div>
+
+  <!-- 7. Traços adicionais -->
+  <div class="panel" id="step-7">
+    <h2><span class="step-num">7</span> Traços Adicionais</h2>
+    <p class="hint" id="traitLimitInfo" style="margin-bottom:6px;">Limite atual: 6 pontos (6 base).</p>
+    <p class="hint"><b style="color:var(--seal-bright)">É obrigatório escolher pelo menos 1 Traço Maligno.</b></p>
+    <div class="points-bar">
+      <span>Pontos de traço restantes</span>
+      <span class="count" id="traitPoolCount">6</span>
+    </div>
+    <div class="inspiration-convert-box">
+      <span>Inspiração disponível: <b id="inspirationCount" style="color:var(--gold);">0</b></span>
+      <button type="button" class="btn secondary small" id="convertInspirationBtn" style="width:auto;">Converter 3 Inspiração → 1 Ponto de Traço</button>
+    </div>
+    <div id="traitMalignWarning"></div>
+    <div class="trait-search-row">
+      <input type="text" class="trait-search" id="traitSearch" placeholder="Buscar traço por nome ou efeito (ex.: “vontade”, “escuridão”)…">
+      <button type="button" class="trait-filter-toggle" id="traitFilterToggleBtn" aria-expanded="false" aria-controls="traitFilters" title="Mostrar/ocultar filtros avançados">
+        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><polygon points="3,4 21,4 14,12.5 14,20 10,18 10,12.5"></polygon></svg>
+        Filtros
+        <span class="trait-filter-badge" id="traitFilterBadge" hidden>0</span>
+      </button>
+    </div>
+    <div class="trait-filters" id="traitFilters">
+      <div class="trait-filter-field">
+        <label for="traitFilterCost">Custo</label>
+        <select id="traitFilterCost">
+          <option value="">Qualquer</option>
+        </select>
+      </div>
+      <div class="trait-filter-field">
+        <label for="traitFilterAttr">Atributo concedido</label>
+        <select id="traitFilterAttr">
+          <option value="">Qualquer</option>
+        </select>
+      </div>
+      <div class="trait-filter-field">
+        <label for="traitFilterTest">Adicional em testes</label>
+        <select id="traitFilterTest">
+          <option value="">Indiferente</option>
+          <option value="yes">Só com adicional</option>
+        </select>
+      </div>
+      <div class="trait-filter-field">
+        <label for="traitFilterElement">Elemento</label>
+        <select id="traitFilterElement">
+          <option value="">Qualquer</option>
+        </select>
+      </div>
+      <button type="button" class="btn secondary small" id="traitFilterClearBtn" style="width:auto;">Limpar filtros</button>
+    </div>
+    <p class="hint" id="traitFilterResultCount" style="margin:-4px 0 14px;"></p>
+    <div id="traitCategories"></div>
+    <div class="sheet-section-title">Traços escolhidos</div>
+    <div class="chosen-list" id="chosenTraitsList"></div>
+  </div>
+
+  <!-- 8. Antecedente -->
+  <div class="panel" id="step-8">
+    <h2><span class="step-num">8</span> Antecedente <span style="font-size:12px;color:var(--ink-mute); text-transform:none; font-family:'EB Garamond',serif; font-style:italic;">(opcional)</span></h2>
+    <p class="hint">Representa a vida antes da aventura. Concede bônus de atributo e uma lista de perícias temáticas sugeridas.</p>
+    <div class="field">
+      <label for="backgroundFilterAttr">Filtrar por status (atributo)</label>
+      <select id="backgroundFilterAttr"><option value="">Qualquer</option></select>
+    </div>
+    <div class="field">
+      <label for="fBackground">Escolher antecedente</label>
+      <select id="fBackground"><option value="">Nenhum antecedente</option></select>
+    </div>
+    <div id="backgroundDetail"></div>
+  </div>
+
+  <!-- 9. Detalhes finais -->
+  <div class="panel" id="step-9">
+    <h2><span class="step-num">9</span> Detalhes Finais</h2>
+    <div class="field">
+      <label for="fHistory">História / Personalidade</label>
+        <textarea id="fHistory" placeholder="De onde seu personagem veio, o que o move..."></textarea>
+    </div>
+    <div class="field">
+      <label for="fAppearanceImage">Aparência (imagem)</label>
+        <input type="file" id="fAppearanceImage" accept="image/*">
+      <p class="hint" id="appearanceMsg" style="margin:6px 0 0;">Envie uma foto ou arte do personagem (a imagem é redimensionada automaticamente antes de salvar).</p>
+      <div id="appearancePreview"></div>
+    </div>
+    <div class="field">
+      <label>Inventário</label>
+      <div id="fInventory"></div>
+      <div class="sheet-section-title"><i class="uic uic-shield" aria-hidden="true"></i> HP de Armadura equipada</div>
+      <div id="fArmorParts"></div>
+      <p class="hint" style="margin:6px 0 10px;">Peso de cada item conforme a lista de equipamentos (ou definido pelo mestre). A quantidade multiplica o peso unitário. Marque "Consumível" para dar a um item um efeito de Cura, Dano, Buff ou Debuff.</p>
+      <div id="inventoryWeightSummary" class="weight-summary"></div>
+    </div>
+    <div class="field">
+      <label for="fNotes">Anotações</label>
+        <textarea id="fNotes" class="auto-expand" rows="1" placeholder="Anotações livres sobre a ficha, uma por linha..."></textarea>
+      <p class="hint" style="margin:6px 0 0;">Uma anotação por linha. A caixa cresce para baixo conforme você escreve, sem limite de caracteres.</p>
+    </div>
+  </div>
+
+  <!-- 10. Complementos (só aparece se a pasta/campanha escolhida na Etapa 1
+       tiver algum complemento cadastrado pelo Mestre — ver js/complementos.js) -->
+  <div class="panel" id="step-10" style="display:none;">
+    <h2><span class="step-num">10</span> Complementos</h2>
+    <p class="hint">Conteúdo extra liberado pelo Mestre para a campanha/pasta escolhida na Etapa 1.</p>
+    <div id="complementosStepBody"></div>
+  </div>
+
+  <div id="bottomMsg" role="status" aria-live="polite" tabindex="-1"></div>
+  <div class="wizard-actions">
+    <div class="editor-save-context"><span class="editor-save-icon"><i class="uic uic-scroll" aria-hidden="true"></i></span><span><b id="editorCharacterLabel">Novo personagem</b><small id="editorSaveHint">Salve para guardar suas alterações.</small></span></div>
+    <button class="btn" id="saveBtn" type="button" ><i class="uic uic-save" aria-hidden="true"></i> Salvar ficha</button>
+    <a href="minhas-fichas.html" class="btn secondary editor-cancel">Voltar</a>
+  </div>
+
+  </div><!-- /wizard-main -->
+  </div><!-- /wizard-layout -->
+</div>
+
+<!-- defer: eram scripts bloqueantes em sequência (cada um só era buscado
+     depois que o anterior terminava de baixar+executar). Com defer, o
+     navegador busca todos em paralelo assim que os vê no HTML e só executa
+     na ordem depois que o parsing termina — mesmo comportamento de hoje,
+     só que a busca dos ~180KB de races/traits/backgrounds não fica mais
+     serializada. Preserva a ordem entre si, então a dependência
+     (firebase → firebase-config → firebase-init → dados → editor-*) continua
+     garantida. O script inline de navegação lateral, logo abaixo, não depende
+     de nada daqui e por isso não precisa de defer. -->
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/ui-icons.js"></script>
+<script defer src="js/firebase-config.js"></script>
+<script defer src="js/firebase-init.js"></script>
+<script defer src="js/complementos.js"></script>
+<script defer src="js/deadly-cards.js"></script>
+<script defer src="js/icons.js"></script>
+<script defer src="js/data/races.js?v=50"></script>
+<script defer src="js/data/traits.js?v=50"></script>
+<script defer src="js/data/backgrounds.js"></script>
+<script defer src="js/data.js"></script>
+<script defer src="js/editor-core.js?v=47"></script><script defer src="js/editor-progressao.js"></script>
+<script defer src="js/race-art.js"></script>
+<script defer src="js/editor-build.js?v=47"></script>
+<script defer src="js/sheet-media.js"></script>
+<script defer src="js/editor-energia49.js"></script><script defer src="js/editor-abilities.js?v=50"></script>
+<script defer src="js/editor-misc.js?v=50"></script>
+<script defer src="js/editor-protection.js?v=47"></script><script defer src="js/editor-save.js?v=51"></script>
+<script defer src="js/espiritual.js"></script><script defer src="js/editor-init.js?v=50"></script>
+<script defer src="js/editor-experience.js"></script>
+<script src="js/editor-labels.js"></script>
+<link rel="stylesheet" href="css/v38-anim.css">
+</body>
+</html>

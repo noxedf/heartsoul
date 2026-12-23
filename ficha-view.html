@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-system="heartsoul">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ficha — Heartsoul</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#09090f">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="js/animations.js" defer></script>
+
+<script src="js/theme-palette.js"></script>
+<script src="js/theme.js"></script>
+
+
+<script src="shared/hub.js" defer></script>
+<script src="shared/vault.js"></script><script>if(new URLSearchParams(location.search).get('tipo')==='sh')document.documentElement.classList.add('is-spirit')</script>
+<style>.is-spirit:not(.spirit-ready) .wizard-layout{display:none}</style>
+<script defer src="js/v19-mobile.js"></script><script defer src="js/v19-motion.js"></script><script defer src="js/v20-ficha.js"></script><script defer src="js/v21-ficha.js?v=28"></script><link rel="stylesheet" href="css/ficha-view.bundle.css?v=32" id="cssFicha"><script defer src="js/v23-fx.js"></script><script src="js/progressao.js"></script><link rel="stylesheet" href="css/margem.css"><script src="js/margem.js"></script><link rel="stylesheet" href="css/energia49.css"><script src="js/energia49.js"></script><script src="js/tabelas50.js"></script><script src="js/dano50.js"></script></head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <svg class="seal-icon" viewBox="0 0 120 120" fill="none">
+      <circle cx="60" cy="60" r="54" stroke="#bc9cff" stroke-width="2" opacity="0.5"/>
+      <circle cx="60" cy="60" r="4" fill="#bc9cff"/>
+      <path d="M60 24 L84 60 L60 96 L36 60 Z" stroke="#7747ce" stroke-width="2" opacity="0.55" fill="none"/>
+    </svg>
+    <div>
+      <div class="brand-title">HEARTSOUL</div>
+      <div class="brand-sub">Ficha de Personagem</div>
+    </div>
+  </div>
+  <div class="topbar-right" id="topbarRight"></div>
+</div>
+
+<div class="shell wide" id="content">
+  <div class="center-loading">Carregando ficha…</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/ui-icons.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/complementos.js"></script>
+<script src="js/deadly-cards.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/data/races.js?v=50"></script>
+<script src="js/data/traits.js?v=50"></script>
+<script src="js/data/backgrounds.js"></script>
+<script src="js/data.js"></script>
+<script src="js/sheet-media.js"></script>
+<script src="js/espiritual.js?v=41"></script><script src="js/vitals.js?v=48"></script>
+<script src="js/view.js?v=50"></script>
+<link rel="stylesheet" href="css/v38-anim.css">
+<link rel="stylesheet" href="css/v42-fichas.css">
+<link rel="stylesheet" href="css/v43-fichas.css?v=44">
+<link rel="stylesheet" href="css/v45-design.css?v=46">
+<script src="js/v43-fichas.js?v=44" defer></script>
+<script>
+/* Ficha HeartSoul com o visual da v28; Shinigamis & Hollows (?tipo=sh) segue como está. */
+if(new URLSearchParams(location.search).get('tipo')!=='sh'){
+  document.getElementById('cssFicha').href='css/ficha-view-v28.css';
+  document.querySelectorAll('link[href="css/v38-anim.css"],link[href="css/v42-fichas.css"]').forEach(function(l){l.remove()});
+}
+</script>
+</body>
+</html>

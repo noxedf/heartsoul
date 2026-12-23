@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-system="heartsoul">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Heartsoul — Fichas</title>
+<link rel="icon" href="assets/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#09090f">
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+</script>
+<link rel="preconnect" href="https://www.gstatic.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@500;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/polish.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/color.css">
+
+<link rel="stylesheet" href="css/fundacao.css?v=41">
+
+
+
+
+<script src="js/animations.js" defer></script>
+<link rel="stylesheet" href="css/portal.css?v=41">
+<script src="js/theme-palette.js"></script>
+<script src="js/theme.js"></script>
+
+<script src="shared/hub.js" defer></script>
+<link rel="stylesheet" href="css/heartsoul-design.css"><link rel="stylesheet" href="css/visual.css?v=41"><script defer src="js/v19-mobile.js"></script><script defer src="js/v19-motion.js"></script><link rel="stylesheet" href="css/acabamento.css?v=41"><script defer src="js/v23-fx.js"></script></head>
+<body class="auth-page">
+
+<main class="auth-wrap">
+  <section class="welcome-story" aria-labelledby="welcomeTitle">
+    <a class="welcome-brand" href="login.html"><span aria-hidden="true"><i class="uic uic-sparkles" aria-hidden="true"></i></span> HEARTSOUL <small>RPG</small></a>
+    <div class="welcome-copy"><p class="welcome-kicker">SEU UNIVERSO. SUA HISTÓRIA.</p>
+    <h2 id="welcomeTitle">Toda lenda <br>começa com <br><em>uma alma.</em></h2>
+    <p>Personagens, encontros e infinitas possibilidades. O próximo capítulo da sua aventura começa aqui.</p></div>
+    <div class="soul-art" aria-hidden="true"><i class="soul-orbit orbit-one"></i><i class="soul-orbit orbit-two"></i><i class="soul-orbit orbit-three"></i><span class="soul-core"><i class="uic uic-sparkles" aria-hidden="true"></i></span><b class="soul-star star-one"><i class="uic uic-sparkles" aria-hidden="true"></i></b><b class="soul-star star-two"><i class="uic uic-sparkles" aria-hidden="true"></i></b></div>
+    <div class="welcome-features"><div><i class="uic uic-scroll" aria-hidden="true"></i><span><b>Personagens com história</b><small>Suas fichas, habilidades e evoluções.</small></span></div><div><i class="uic uic-map" aria-hidden="true"></i><span><b>A mesa sempre por perto</b><small>Encontros, dados e aventuras em grupo.</small></span></div></div><a class="welcome-rules" href="livro-de-regras.html"><i class="uic uic-book" aria-hidden="true"></i> Explore o livro de regras <i class="uic uic-arrow-ur" aria-hidden="true"></i></a>
+  </section>
+  <section class="auth-card" aria-labelledby="authTitle">
+
+  <span class="auth-symbol" aria-hidden="true"><i class="uic uic-sparkles"></i></span>
+  <div class="auth-eyebrow">BEM-VINDO AO HEARTSOUL</div>
+  <h1 class="auth-title" id="authTitle">Sua aventura continua.</h1>
+  <p class="auth-sub" id="authSubtitle">Entre para encontrar seus personagens e sua mesa.</p>
+  
+
+  <div class="who-tabs" role="group" aria-label="Tipo de acesso">
+    <button type="button" id="tabPlayer" class="active" aria-pressed="true"><i class="uic uic-swords" aria-hidden="true"></i> Jogador</button>
+    <button type="button" id="tabMaster" aria-pressed="false"><i class="uic uic-book" aria-hidden="true"></i> Mestre</button>
+  </div>
+
+  <div id="errorBox" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- ===== JOGADOR ===== -->
+  <div id="playerPane">
+    <div class="mode-toggle">
+      <button id="pModeLogin" class="active">Entrar</button>
+      <button id="pModeSignup">Criar conta</button>
+    </div>
+
+    <form id="playerLoginForm">
+      <div class="field">
+        <label for="plEmail">E-mail</label>
+        <input type="email" enterkeyhint="next" id="plEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com" required>
+      </div>
+      <div class="field">
+        <label for="plPassword">Senha</label>
+        <div class="password-field"><input type="password" enterkeyhint="go" id="plPassword" required autocomplete="current-password" placeholder="Sua senha"><button type="button" class="password-toggle" data-password="plPassword" aria-label="Mostrar senha" aria-pressed="false"><i class="uic uic-eye" aria-hidden="true"></i></button></div>
+      </div>
+      <button class="btn" type="submit">Entrar</button>
+      <div class="auth-or"><span>ou continue com</span></div>
+      <button class="btn secondary" id="googleLoginBtn" type="button" style="margin-top:8px;"><span class="google-mark" aria-hidden="true">G</span> Google</button>
+      <p class="hint">Já tem conta no Shinigamis &amp; Hollows? Use o mesmo login.</p>
+      <p class="form-toggle" style="text-align:right; margin-top:10px;"><button type="button" class="text-button" id="pForgotLink">Esqueci minha senha</button></p>
+    </form>
+
+    <form id="playerForgotForm" class="hidden">
+      <p class="hint" style="margin-top:0;">Informe o e-mail da sua conta e enviaremos um link para redefinir a senha.</p>
+      <div class="field">
+        <label for="pfEmail">E-mail</label>
+        <input type="email" id="pfEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com" required>
+      </div>
+      <button class="btn" type="submit">Enviar link de redefinição</button>
+      <p class="form-toggle"><button type="button" class="text-button" id="pForgotBack">Voltar para o login</button></p>
+    </form>
+
+    <form id="playerSignupForm" class="hidden">
+      <div class="field">
+        <label for="psName">Seu nome (como o mestre vai te ver)</label>
+        <input type="text" id="psName" autocomplete="name" placeholder="Como você quer ser chamado" required>
+      </div>
+      <div class="field">
+        <label for="psEmail">E-mail</label>
+        <input type="email" id="psEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com" required>
+      </div>
+      <div class="field">
+        <label for="psPassword">Senha (mínimo 6 caracteres)</label>
+        <div class="password-field"><input type="password" enterkeyhint="go" id="psPassword" required minlength="6" autocomplete="new-password" placeholder="Sua senha"><button type="button" class="password-toggle" data-password="psPassword" aria-label="Mostrar senha" aria-pressed="false"><i class="uic uic-eye" aria-hidden="true"></i></button></div>
+      </div>
+      <button class="btn" type="submit">Criar conta e entrar</button>
+    </form>
+  </div>
+
+  <!-- ===== MESTRE ===== -->
+  <div id="masterPane" class="hidden">
+    <div class="mode-toggle">
+      <button id="mModeLogin" class="active">Entrar</button>
+      <button type="button" id="mModeSignup">Como ser Mestre</button>
+    </div>
+
+    <form id="masterLoginForm">
+      <div class="field">
+        <label for="mlEmail">E-mail do mestre</label>
+        <input type="email" enterkeyhint="next" id="mlEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com" required>
+      </div>
+      <div class="field">
+        <label for="mlPassword">Senha</label>
+        <div class="password-field"><input type="password" enterkeyhint="go" id="mlPassword" required autocomplete="current-password" placeholder="Sua senha"><button type="button" class="password-toggle" data-password="mlPassword" aria-label="Mostrar senha" aria-pressed="false"><i class="uic uic-eye" aria-hidden="true"></i></button></div>
+      </div>
+      <button class="btn" type="submit">Entrar como Mestre</button>
+      <p class="form-toggle" style="text-align:right; margin-top:10px;"><button type="button" class="text-button" id="mForgotLink">Esqueci minha senha</button></p>
+    </form>
+
+    <form id="masterForgotForm" class="hidden">
+      <p class="hint" style="margin-top:0;">Informe o e-mail da sua conta de mestre e enviaremos um link para redefinir a senha.</p>
+      <div class="field">
+        <label for="mfEmail">E-mail</label>
+        <input type="email" id="mfEmail" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" placeholder="voce@exemplo.com" required>
+      </div>
+      <button class="btn" type="submit">Enviar link de redefinição</button>
+      <p class="form-toggle"><button type="button" class="text-button" id="mForgotBack">Voltar para o login</button></p>
+    </form>
+
+    <div id="masterInfoPanel" class="hidden">
+      <p class="hint" style="margin-top:0">Crie sua conta como jogador e peça ao administrador do grupo para liberar o acesso de Mestre. Depois, entre aqui com o mesmo e-mail e senha.</p>
+    </div>
+  </div>
+
+  </section>
+
+  <div class="auth-footer"><p class="footer-note">Heartsoul RPG — sistema de fichas do grupo</p>
+  <p class="footer-note"><a href="livro-de-regras.html" target="_blank" rel="noopener" style="color:var(--gold-dim);"><i class="uic uic-book" aria-hidden="true"></i> Consultar o Livro de Regras</a></p></div>
+</main>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/ui-icons.js"></script>
+<script src="js/firebase-config.js"></script>
+<script src="js/firebase-init.js"></script>
+<script src="js/login.js"></script>
+<link rel="stylesheet" href="css/v38-anim.css">
+</body>
+</html>
