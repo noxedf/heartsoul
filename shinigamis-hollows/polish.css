@@ -1,0 +1,106 @@
+/* Shinigamis & Hollows — polimento visual geral.
+   Carregado por último: só ajusta aparência, não muda regras nem conteúdo. */
+html[data-system=shinigamis]{
+  --sh-r:16px;--sh-line:color-mix(in srgb,var(--portal-primary) 22%,var(--portal-line));
+  --sh-glow:color-mix(in srgb,var(--portal-primary) 14%,transparent);
+}
+
+/* ---- Texto e leitura ---- */
+html[data-system=shinigamis] .surface :is(h1,h2,h3,h4){text-wrap:balance}
+html[data-system=shinigamis] .surface :is(p,li){text-wrap:pretty}
+html[data-system=shinigamis] .surface a:not(.go):not(.btn){text-underline-offset:3px;text-decoration-thickness:1px}
+html[data-system=shinigamis] ::selection{background:color-mix(in srgb,var(--portal-primary) 40%,transparent)}
+html[data-system=shinigamis] :is(a,button,summary,[role=link],[tabindex="0"]):focus-visible{outline:2px solid var(--portal-primary);outline-offset:3px;border-radius:8px}
+
+/* ---- Banner ---- */
+html[data-system=shinigamis] .banner{border-bottom:1px solid var(--portal-line)}
+html[data-system=shinigamis] .hero-t h1{letter-spacing:.01em;text-wrap:balance}
+html[data-system=shinigamis] .hero-t>span{opacity:.85;letter-spacing:.5em}
+html[data-system=shinigamis] .hero-t p{letter-spacing:.14em;font-size:clamp(.72rem,1.4vw,.9rem)}
+html[data-system=shinigamis] .hero-t::after{width:180px;height:3px;opacity:.95}
+
+/* ---- Painéis e cartões ---- */
+html[data-system=shinigamis] .card{border-radius:14px;transition:border-color .2s,transform .2s,background .2s,box-shadow .2s}
+@media(hover:hover){
+  html[data-system=shinigamis] .card:hover{border-color:color-mix(in srgb,var(--portal-primary) 55%,var(--portal-line));transform:translateY(-2px);box-shadow:0 12px 28px #0006}
+}
+html[data-system=shinigamis] .card .tag{letter-spacing:.08em}
+html[data-system=shinigamis] .card h4{margin-top:6px}
+
+/* ---- Números do sistema ---- */
+html[data-system=shinigamis] .stats{gap:14px}
+html[data-system=shinigamis] .tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:118px;padding:18px 14px;text-align:center;transition:border-color .2s,transform .2s}
+html[data-system=shinigamis] .tile{overflow:hidden}
+html[data-system=shinigamis] .tile b{font-size:1.3rem;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+html[data-system=shinigamis] .tile span{font-size:.78rem;letter-spacing:.06em;color:var(--portal-muted)}
+@media(hover:hover){html[data-system=shinigamis] .tile:hover{border-color:var(--sh-line);transform:translateY(-2px)}}
+
+/* ---- Avisos e citações: uma borda de destaque, sem gradiente cortado ---- */
+html[data-system=shinigamis] .note,
+html[data-system=shinigamis] .blk blockquote,
+html[data-system=shinigamis] .blk .callout{
+  background:color-mix(in srgb,var(--portal-primary) 7%,var(--portal-surface));
+  border:1px solid var(--portal-line);border-left:3px solid var(--portal-primary);
+  border-radius:4px 12px 12px 4px;box-shadow:none;max-width:78ch;padding:14px 18px;line-height:1.7;
+}
+html[data-system=shinigamis] .status{
+  background:color-mix(in srgb,var(--warn,#e0a24a) 9%,var(--portal-surface));
+  border:1px solid color-mix(in srgb,var(--warn,#e0a24a) 28%,var(--portal-line));
+  border-left:3px solid var(--warn,#e0a24a);border-radius:4px 12px 12px 4px;
+  padding:14px 18px;color:var(--portal-text);box-shadow:none;max-width:78ch;line-height:1.65;
+}
+html[data-system=shinigamis] .note.warn{border-left-color:var(--warn,#e0a24a)}
+
+/* ---- Gavetas (accordions) ---- */
+html[data-system=shinigamis] .gav{border-radius:14px}
+html[data-system=shinigamis] .gav[open]{border-color:var(--sh-line);box-shadow:0 10px 30px #0005}
+html[data-system=shinigamis] .gav > summary{min-height:54px;padding:12px 18px}
+html[data-system=shinigamis] .gav > summary::after{color:var(--portal-primary)}
+html[data-system=shinigamis] .gav-body{padding:6px 18px 18px}
+html[data-system=shinigamis] .gav-bar{display:flex;justify-content:flex-end;gap:8px;margin:14px 0 6px}
+html[data-system=shinigamis] .gav-bar button{min-height:40px;padding:8px 14px;border-radius:10px;font:600 13px system-ui,sans-serif;background:transparent;color:var(--portal-text);border:1px solid var(--portal-line);cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+html[data-system=shinigamis] .gav-bar button:hover{background:color-mix(in srgb,var(--portal-primary) 14%,transparent);border-color:var(--portal-primary);color:var(--portal-primary)}
+
+/* ---- Selos e legenda ---- */
+html[data-system=shinigamis] .badge{font-weight:600;letter-spacing:.02em}
+html[data-system=shinigamis] .legend{gap:10px 18px}
+
+/* ---- Botões de chamada ---- */
+html[data-system=shinigamis] .go{min-height:46px;display:inline-flex;align-items:center;justify-content:center;padding:11px 20px;font-weight:600;transition:transform .15s,filter .2s,background .2s,border-color .2s}
+@media(hover:hover){html[data-system=shinigamis] .go:hover{transform:translateY(-1px);filter:brightness(1.08)}}
+html[data-system=shinigamis] .go:active{transform:none}
+
+/* ---- Índice "Nesta página" ---- */
+html[data-system=shinigamis] .page-toc{border-radius:var(--sh-r)}
+html[data-system=shinigamis] .page-toc-list a{transition:border-color .2s,background .2s,color .2s}
+html[data-system=shinigamis] .page-toc-list a:hover{border-color:var(--portal-primary);background:color-mix(in srgb,var(--portal-primary) 12%,transparent);color:var(--portal-primary)}
+
+/* ---- Barra lateral ---- */
+html[data-system=shinigamis] .sidebar-head{box-shadow:0 8px 14px -10px #000c;position:relative;z-index:1}
+html[data-system=shinigamis] .nav-chapter{border-radius:10px;transition:background .15s,color .15s}
+html[data-system=shinigamis] .nav-chapter:hover{background:color-mix(in srgb,var(--portal-primary) 10%,transparent)}
+html[data-system=shinigamis] .nav-part-label{letter-spacing:.12em;text-transform:uppercase;font-size:.68rem}
+html[data-system=shinigamis] .sidebar-foot{line-height:1.5}
+
+/* ---- Rodapé ---- */
+html[data-system=shinigamis] footer a{transition:color .2s}
+html[data-system=shinigamis] footer a:hover{color:var(--portal-primary)}
+
+/* ---- Celular ---- */
+@media(max-width:700px){
+  html[data-system=shinigamis] .banner{height:150px}
+  html[data-system=shinigamis] .hero-t>span{letter-spacing:.35em;font-size:.8rem}
+  html[data-system=shinigamis] .stats{gap:10px}
+  html[data-system=shinigamis] .tile{min-height:104px;padding:14px 10px}
+  html[data-system=shinigamis] .tile b{font-size:1.2rem}
+  html[data-system=shinigamis] .gav > summary{padding:12px 14px}
+  html[data-system=shinigamis] .gav-body{padding:4px 12px 14px}
+  html[data-system=shinigamis] .gav-bar{justify-content:stretch}
+  html[data-system=shinigamis] .gav-bar button{flex:1}
+  html[data-system=shinigamis] .note,html[data-system=shinigamis] .blk blockquote{padding:12px 14px}
+  html[data-system=shinigamis] .go{width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html[data-system=shinigamis] :is(.card,.tile,.go){transition:none}
+  html[data-system=shinigamis] :is(.card,.tile,.go):hover{transform:none}
+}

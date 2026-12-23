@@ -1,0 +1,947 @@
+/* ===== origem: design.css ===== */
+/* Fontes hospedadas localmente (pasta fonts/): o site não depende do Google Fonts. */
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/hanken-grotesk-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/hanken-grotesk-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/hanken-grotesk-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/hanken-grotesk-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Hanken Grotesk"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/shippori-mincho-latin-ext-500-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/shippori-mincho-latin-500-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/shippori-mincho-latin-ext-600-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/shippori-mincho-latin-600-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/shippori-mincho-latin-ext-700-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/shippori-mincho-latin-700-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/shippori-mincho-latin-ext-800-normal.woff2) format("woff2"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Shippori Mincho"; font-style: normal; font-weight: 800; font-display: swap; src: url(fonts/shippori-mincho-latin-800-normal.woff2) format("woff2"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
+
+/* =====================================================================
+   Shinigamis & Hollows — design.css (leva 1)
+   Carregado por último: cada seção do site ganha a sua própria cor,
+   uma imagem de abertura e capas nos cartões da página inicial.
+   Para mudar uma cor de seção, edite os tokens no bloco "cores por seção".
+   ===================================================================== */
+
+/* ---------- cores por seção ---------- */
+:root {
+  --acc: 212, 168, 63;            /* r,g,b do destaque atual (usado em rgba) */
+  --hue: 0deg;                    /* giro de matiz aplicado ao fundo */
+  --hero: url(art/hero/mundo.svg);
+
+  --c-inicio: #f6d77c; --c-sistema: #cfd5e2; --c-shinigamis: #ffd633; --c-kido: #b98aff; --c-regras: #34dcc9;
+  --c-hollows: #ff5a63; --c-fullbringers: #45e096; --c-quincys: #5cc8ff; --c-mundo: #a396ff; --c-forum: #ffa04f; --c-sobre: #ff93bd;
+
+  --shadow-lg: 0 18px 50px rgba(0, 0, 0, .55);
+  --f-head: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, "Times New Roman", serif;
+  --f-body: "Hanken Grotesk", "Noto Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+body[data-page="inicio"]       { --blood:#d4a83f; --blood-l:#f6d77c; --blood-d:#8a6a1f; --acc:212,168,63;  --hue:0deg;    --gold-grad:linear-gradient(180deg,#f6d77c,#b8892c); }
+body[data-page="sistema"]      { --blood:#c4cbda; --blood-l:#f4f6fb; --blood-d:#5d6577; --acc:196,203,218; --hue:0deg; --gold-grad:linear-gradient(180deg,#f4f6fb,#a9b2c4); --hero:url(art/hero/sistema.svg); }
+body[data-page="shinigamis"]   { --blood:#ffd633; --blood-l:#fff3a8; --blood-d:#9a7a06; --acc:255,214,51; --hue:0deg; --gold-grad:linear-gradient(180deg,#fff3a8,#f0bd12); --hero:url(art/hero/shinigamis.svg); }
+body[data-page="kido"]         { --blood:#b57bff; --blood-l:#e6ccff; --blood-d:#5a2d99; --acc:181,123,255; --hue:230deg;  --gold-grad:linear-gradient(180deg,#e6ccff,#9a5ee6); --hero:url(art/hero/kido.svg); }
+body[data-page="regras"]       { --blood:#2fd6c4; --blood-l:#bffcf3; --blood-d:#0f7a70; --acc:47,214,196;  --hue:130deg;  --gold-grad:linear-gradient(180deg,#bffcf3,#1fb3a3); --hero:url(art/hero/regras.svg); }
+body[data-page="hollows"]      { --blood:#e8454f; --blood-l:#ffb0a6; --blood-d:#8a1f2b; --acc:232,69,79;   --hue:-50deg;  --gold-grad:linear-gradient(180deg,#ffb0a6,#d1303c); --hero:url(art/hero/hollows.svg); }
+body[data-page="fullbringers"] { --blood:#3fd98f; --blood-l:#c9ffe4; --blood-d:#14724a; --acc:63,217,143;  --hue:105deg;  --gold-grad:linear-gradient(180deg,#c9ffe4,#27b872); --hero:url(art/hero/fullbringers.svg); }
+body[data-page="quincys"]     { --blood:#5cc8ff; --blood-l:#d2efff; --blood-d:#1d6aa3; --acc:92,200,255;  --hue:190deg;  --gold-grad:linear-gradient(180deg,#d2efff,#3aa6ee); --hero:url(art/hero/quincys.svg); }
+body[data-page="mundo"]        { --blood:#9b8cff; --blood-l:#e1daff; --blood-d:#4a3d99; --acc:155,140,255; --hue:205deg;  --gold-grad:linear-gradient(180deg,#e1daff,#7d6bf0); --hero:url(art/hero/mundo.svg); }
+body[data-page="forum"]        { --blood:#ff9d4a; --blood-l:#ffd9ab; --blood-d:#9a5516; --acc:255,157,74;  --hue:-17deg;  --gold-grad:linear-gradient(180deg,#ffd9ab,#ef7f20); --hero:url(art/hero/forum.svg); }
+body[data-page="sobre"]        { --blood:#ff8fb8; --blood-l:#ffd9e6; --blood-d:#9a3d63; --acc:255,143,184; --hue:-70deg;  --gold-grad:linear-gradient(180deg,#ffd9e6,#f0679b); --hero:url(art/hero/sobre.svg); }
+
+/* superfícies tingidas pela cor da seção (com reserva para navegadores antigos) */
+:root { --surf-a: #100c06; --surf-b: #060504; --surf-c: #17120a; }
+@supports (color: color-mix(in srgb, red, blue)) {
+  :root {
+    --surf-a: color-mix(in srgb, var(--blood) 9%, #07060b);
+    --surf-b: color-mix(in srgb, var(--blood) 3%, #040307);
+    --surf-c: color-mix(in srgb, var(--blood) 11%, #0a0810);
+    --line:   color-mix(in srgb, var(--blood) 26%, #15121c);
+    --line-soft: color-mix(in srgb, var(--blood) 13%, #0d0b12);
+  }
+}
+
+/* ---------- base ---------- */
+html { scrollbar-color: var(--blood-d) #050407; }
+body { background: #04030a; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: var(--blood-l); }
+
+/* fundo: a mesma arte, colorizada com a cor da seção (mistura "color" mantém o claro/escuro da imagem) */
+.bgfix { filter: saturate(1.1); }
+.bgfix::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgb(var(--acc)); mix-blend-mode: color; opacity: .95; transition: background .6s; }
+.bgfix::after { z-index: 2; background: radial-gradient(900px 520px at 88% -6%, rgba(var(--acc), .26), transparent 62%), radial-gradient(760px 520px at 0% 102%, rgba(var(--acc), .16), transparent 66%), linear-gradient(rgba(4,3,10,.78), rgba(4,3,10,.58) 40%, rgba(4,3,10,.88)); }
+
+/* barra de leitura e botão de topo */
+.reading-progress { background: linear-gradient(90deg, var(--blood-d), var(--blood), var(--blood-l)); box-shadow: 0 0 12px rgba(var(--acc), .7); }
+.totop { border-color: var(--blood); color: var(--blood-l); box-shadow: 0 0 18px rgba(var(--acc), .35); }
+
+/* ---------- barra lateral ---------- */
+.sidebar { background: linear-gradient(180deg, color-mix(in srgb, var(--blood) 10%, #08060d), #040308 60%); border-right-color: var(--blood-d); box-shadow: 8px 0 40px rgba(0,0,0,.45); transition: background .5s; }
+.sidebar-head { background: linear-gradient(180deg, rgba(var(--acc), .10), transparent); }
+.brand-title { background: linear-gradient(180deg, #fff, var(--blood-l)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav-part-label { display: flex; align-items: center; gap: 8px; }
+.nav-part-label::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+.nav-chapter { border-left-width: 3px; }
+.nav-chapter .nav-num { color: var(--rc, var(--muted)); opacity: 1; font-weight: 600; }
+.nav-chapter:hover { background: color-mix(in srgb, var(--rc, var(--blood)) 12%, transparent); }
+.nav-chapter.active { border-left-color: var(--rc, var(--blood)); color: #fff; }
+.nav-chapter.active .nav-num { color: var(--rc); }
+.nav-sub { border-left-color: color-mix(in srgb, var(--rc, var(--blood)) 40%, transparent); }
+.nav-sub-item.active { color: var(--rc, var(--blood-l)); }
+.nav-chapter[data-route="inicio"]       { --rc: var(--c-inicio); }
+.nav-chapter[data-route="sistema"]      { --rc: var(--c-sistema); }
+.nav-chapter[data-route="shinigamis"]   { --rc: var(--c-shinigamis); }
+.nav-chapter[data-route="kido"]         { --rc: var(--c-kido); }
+.nav-chapter[data-route="regras"]       { --rc: var(--c-regras); }
+.nav-chapter[data-route="hollows"]      { --rc: var(--c-hollows); }
+.nav-chapter[data-route="fullbringers"] { --rc: var(--c-fullbringers); }
+.nav-chapter[data-route="quincys"]      { --rc: var(--c-quincys); }
+.nav-chapter[data-route="mundo"]        { --rc: var(--c-mundo); }
+.nav-chapter[data-route="forum"]        { --rc: var(--c-forum); }
+.nav-chapter[data-route="sobre"]        { --rc: var(--c-sobre); }
+.search-wrap input, .font-ctrl button { border-radius: 10px; }
+.search-wrap input:focus { border-color: var(--blood); box-shadow: 0 0 0 3px rgba(var(--acc), .18); }
+.topbar { background: linear-gradient(180deg, color-mix(in srgb, var(--blood) 12%, #050309), #050309); border-bottom-color: var(--blood-d); }
+
+/* ---------- abertura de cada página (imagem + título) ---------- */
+body:not([data-page="inicio"]) .page-head {
+  position: relative; overflow: hidden; isolation: isolate;
+  display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; text-align: left;
+  min-height: clamp(190px, 24vw, 270px); margin: 0 0 26px; padding: clamp(18px, 3.4vw, 36px) clamp(18px, 4vw, 44px);
+  border: 1px solid var(--blood-d); border-radius: 20px; box-shadow: var(--shadow-lg), 0 0 40px rgba(var(--acc), .14);
+  background: #05040a var(--hero) 80% center / cover no-repeat;
+}
+body:not([data-page="inicio"]) .page-head::before { display: block; content: ""; position: absolute; inset: 0; z-index: -1; width: auto; height: auto; background: linear-gradient(90deg, rgba(3,2,8,.82) 0%, rgba(3,2,8,.42) 40%, rgba(3,2,8,0) 72%), linear-gradient(0deg, rgba(3,2,8,.55), transparent 55%); transform: none; border-radius: 0; box-shadow: none; }
+body:not([data-page="inicio"]) .page-head::after { content: ""; display: block; position: static; width: 120px; height: 3px; margin: 14px 0 0; background: linear-gradient(90deg, var(--blood), transparent); }
+body:not([data-page="inicio"]) .page-head h2 { font-size: clamp(2.1rem, 5.2vw, 3.6rem); background: linear-gradient(180deg, #ffffff 10%, var(--blood-l)); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 18px rgba(0,0,0,.8)); }
+.crumb { text-align: left; color: var(--blood-l); opacity: .85; letter-spacing: .12em; }
+.crumb a { color: var(--blood-l); }
+
+/* índice da página */
+.page-toc { border: 1px solid var(--line); border-top: 2px solid var(--blood); border-radius: 16px; background: linear-gradient(180deg, var(--surf-a), var(--surf-b)); padding: 18px 22px 20px; }
+.page-toc-label { color: var(--blood); letter-spacing: .16em; }
+.page-toc-list a { position: relative; padding: 5px 0 5px 18px; }
+.page-toc-list a::before { content: ""; position: absolute; left: 3px; top: 50%; width: 6px; height: 6px; margin-top: -3px; background: var(--blood); transform: rotate(45deg); opacity: .55; transition: opacity .15s, transform .15s; }
+.page-toc-list a:hover { color: #fff; }
+.page-toc-list a:hover::before { opacity: 1; transform: rotate(45deg) scale(1.4); }
+
+/* ---------- seções ---------- */
+.blk, .blk + .blk, .blk:last-child {
+  background: linear-gradient(180deg, var(--surf-a), var(--surf-b));
+  border-color: var(--line); border-top: 3px solid var(--blood); border-radius: 20px;
+  box-shadow: var(--shadow-lg);
+  position: relative; overflow: hidden;
+}
+.blk::before, .blk + .blk::before { content: ""; display: block !important; position: absolute; inset: 0 0 auto 0; height: 160px; pointer-events: none; z-index: 0; background: radial-gradient(520px 150px at 0% 0%, rgba(var(--acc), .16), transparent 70%), radial-gradient(420px 130px at 100% 0%, rgba(var(--acc), .08), transparent 70%); }
+.blk > * { position: relative; z-index: 1; }
+.ref { display: inline-flex; align-items: center; gap: 8px; color: var(--blood-l); }
+.ref::before { content: ""; width: 7px; height: 7px; background: var(--blood); transform: rotate(45deg); }
+.bt { padding-bottom: .6rem; background: linear-gradient(90deg, var(--blood), transparent) left bottom / 140px 2px no-repeat; color: #fff; }
+.st { color: var(--blood-l); }
+.st::before { background: var(--blood); box-shadow: 0 0 10px rgba(var(--acc), .8); }
+.lead { color: #fff; }
+
+/* ---------- cartões ---------- */
+.card { background: linear-gradient(160deg, var(--surf-c), var(--surf-b)); border: 1px solid var(--line); border-top: 2px solid color-mix(in srgb, var(--c, var(--blood)) 75%, transparent); border-radius: 16px; transition: transform .2s, border-color .2s, box-shadow .2s; }
+.card:hover, a.card:hover, button.card:hover { border-color: var(--c, var(--blood)); transform: translateY(-3px); box-shadow: 0 14px 34px rgba(0,0,0,.5), 0 0 26px color-mix(in srgb, var(--c, var(--blood)) 22%, transparent); background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--blood)) 14%, #0b0910), var(--surf-b)); }
+.card h4 { color: #fff; }
+.card .tag, .tag { color: var(--c, var(--blood)); }
+.ib { border-color: var(--c, var(--blood-d)); color: var(--c, var(--blood-l)); }
+
+/* cores fixas por raça e por tipo de Kidō */
+.card[data-kanji="死神"] { --c: var(--c-shinigamis); }
+.card[data-kanji="虚"] { --c: var(--c-hollows); }
+.card[data-kanji="完現術"] { --c: var(--c-fullbringers); }
+.card[data-kanji="滅却師"] { --c: var(--c-quincys); }
+.card[data-kanji]::after { color: var(--c); opacity: .2; }
+.card[data-kanji] .race-art { border-color: color-mix(in srgb, var(--c) 55%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--c) 28%, transparent); }
+.card:has(img[src$="hado.svg"]) { --c: #ff7a45; }
+.card:has(img[src$="bakudo.svg"]) { --c: #5ab8ff; }
+.card:has(img[src$="kaido.svg"]) { --c: #5be39a; }
+.race-art, .section-art { border-color: color-mix(in srgb, var(--c, var(--blood)) 50%, #000); background: #05040a; }
+
+/* seções de Kidō herdam a cor do tipo de técnica */
+.blk[data-t*="Hadō"], .blk:has(#hdQ), .blk:has(#hdRev) { --blood:#ff7a45; --blood-l:#ffd0b8; --blood-d:#a8431e; --acc:255,122,69;  --gold-grad:linear-gradient(180deg,#ffd0b8,#f0602a); }
+.blk[data-t*="Bakudō"], .blk:has(#bkQ)                { --blood:#5ab8ff; --blood-l:#cfeaff; --blood-d:#1f6aa6; --acc:90,184,255;  --gold-grad:linear-gradient(180deg,#cfeaff,#3a9cec); }
+.blk[data-t*="Kaidō"], .blk:has(#kdQ)                 { --blood:#5be39a; --blood-l:#d3ffe6; --blood-d:#1f8a55; --acc:91,227,154;  --gold-grad:linear-gradient(180deg,#d3ffe6,#33c97a); }
+#hdList .hd, #hdList .hd:first-child { border-left-color: #ff7a45 !important; }
+#bkList .hd, #bkList .hd:first-child { border-left-color: #5ab8ff !important; }
+#kdList .hd, #kdList .hd:first-child { border-left-color: #5be39a !important; }
+.hd { transition: background .15s; }
+#hdList .hd:hover { background: rgba(255,122,69,.08); }
+#bkList .hd:hover { background: rgba(90,184,255,.08); }
+#kdList .hd:hover { background: rgba(91,227,154,.08); }
+.hd-n { color: var(--blood-l); }
+.hd h4 { color: #fff; }
+.pips.pw i.on { background: var(--blood); box-shadow: 0 0 8px rgba(var(--acc), .8); }
+
+/* ---------- botões, ferramentas, tabelas ---------- */
+.go { color: #0b0710; font-weight: 700; background: var(--gold-grad); border-color: var(--blood-l); box-shadow: 0 6px 22px rgba(var(--acc), .32); transition: transform .15s, filter .15s, box-shadow .15s; }
+.go:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(var(--acc), .45); }
+.go.alt { color: var(--blood-l); background: rgba(var(--acc), .08); border-color: var(--blood-d); box-shadow: none; }
+.go.alt:hover { border-color: var(--blood); background: rgba(var(--acc), .16); }
+.tool { background: linear-gradient(180deg, color-mix(in srgb, var(--blood) 13%, #0a0810), #05040a 150px); border-color: var(--blood-d); border-top: 3px solid var(--blood); border-radius: 18px; box-shadow: 0 10px 34px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.04); }
+.tool h4 { color: #fff; }
+.stat { background: rgba(4,3,8,.75); border-color: var(--line); border-radius: 14px; }
+.stat strong { color: var(--blood-l); }
+.scroll { border-radius: 14px; }
+th { background: linear-gradient(180deg, color-mix(in srgb, var(--blood) 38%, #120d18), color-mix(in srgb, var(--blood) 22%, #0d0912)); color: #fff; }
+tbody tr:nth-child(even) td { background: rgba(var(--acc), .04); }
+tbody tr:hover td { background: rgba(var(--acc), .12); }
+input, select { border-color: var(--line); border-radius: 12px; }
+input:focus, select:focus { border-color: var(--blood); box-shadow: 0 0 0 3px rgba(var(--acc), .22); }
+.formula { border-left-color: var(--blood); }
+.formula b { color: var(--blood-l); }
+.note { background: linear-gradient(90deg, rgba(var(--acc), .10), transparent 80%); border-left-color: var(--blood); }
+.status { background: linear-gradient(90deg, rgba(var(--acc), .10), transparent 80%); border-left-color: var(--blood); }
+.chip { background: rgba(var(--acc), .08); border-color: var(--line); }
+.chip b { background: rgba(var(--acc), .28); color: #fff; }
+.evo img { box-shadow: 0 0 0 5px #05040a, 0 0 0 6px var(--blood-d), 0 0 30px rgba(var(--acc), .35); }
+.kd-tabs button, .kido-jump button { border-radius: 999px !important; }
+.kd-tabs button:hover, .kido-jump button:hover { border-color: var(--blood) !important; }
+.kd-tabs button[aria-pressed=true] { color: #0b0710 !important; }
+.pager a { background: linear-gradient(160deg, var(--surf-c), var(--surf-b)); border-radius: 14px; }
+.pager a:hover { border-color: var(--blood); box-shadow: 0 0 24px rgba(var(--acc), .25); transform: translateY(-2px); }
+mark { background: var(--blood); color: #0b0710; }
+
+/* ---------- página inicial ---------- */
+.stats .tile { background: linear-gradient(160deg, color-mix(in srgb, var(--tc, var(--blood)) 14%, #0b0910), #05040a); border-color: color-mix(in srgb, var(--tc, var(--blood)) 38%, #1a1722); border-radius: 16px; transition: transform .2s, box-shadow .2s; }
+.stats .tile:hover { transform: translateY(-3px); box-shadow: 0 10px 28px color-mix(in srgb, var(--tc, var(--blood)) 25%, transparent); }
+.stats .tile .ic { color: var(--tc, var(--blood)); filter: drop-shadow(0 0 8px color-mix(in srgb, var(--tc, var(--blood)) 70%, transparent)); }
+.stats .tile b { color: #fff; }
+.stats .tile:nth-child(8n+1) { --tc: var(--c-sistema); }
+.stats .tile:nth-child(8n+2) { --tc: var(--c-hollows); }
+.stats .tile:nth-child(8n+3) { --tc: var(--c-fullbringers); }
+.stats .tile:nth-child(8n+4) { --tc: var(--c-kido); }
+.stats .tile:nth-child(8n+5) { --tc: var(--c-forum); }
+.stats .tile:nth-child(8n+6) { --tc: var(--c-regras); }
+.stats .tile:nth-child(8n+7) { --tc: var(--c-sobre); }
+.stats .tile:nth-child(8n+8) { --tc: var(--c-inicio); }
+
+.hero-t h1 { background: linear-gradient(180deg, #ffffff 25%, #f6d77c); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 4px 24px rgba(0,0,0,.9)); }
+
+/* cartões do índice: capa colorida + cor própria */
+.index { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 18px; }
+.index a { grid-column: span 2; position: relative; overflow: hidden; padding: 0 22px 22px !important; border-color: color-mix(in srgb, var(--c) 40%, #1a1722); background: linear-gradient(170deg, color-mix(in srgb, var(--c) 9%, #0b0910), #05040a); }
+.index a:nth-child(1), .index a:nth-child(2) { grid-column: span 3; }
+.index a::before { content: ""; display: block; align-self: stretch; height: 132px; margin: 0 -22px 16px; background: var(--cover) 78% center / cover no-repeat; border-bottom: 2px solid var(--c); }
+.index a:nth-child(1)::before, .index a:nth-child(2)::before { height: 156px; }
+.index a::after { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 132px; background: linear-gradient(180deg, transparent 40%, rgba(5,4,10,.55)); pointer-events: none; }
+.index a:nth-child(1)::after, .index a:nth-child(2)::after { height: 156px; }
+.index a .ib { position: relative; z-index: 2; margin-top: -42px; background: #07060c; border-color: var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 45%, transparent); }
+.index a .ib .ic { color: var(--c); }
+.index a .tag { color: var(--c); }
+.index a h4 { color: #fff; }
+.index a:hover { border-color: var(--c); }
+.index a[href="#sistema"]      { --c: var(--c-sistema);      --cover: url(art/hero/sistema.svg); }
+.index a[href="#shinigamis"]   { --c: var(--c-shinigamis);   --cover: url(art/hero/shinigamis.svg); }
+.index a[href="#kido"]         { --c: var(--c-kido);         --cover: url(art/hero/kido.svg); }
+.index a[href="#regras"]       { --c: var(--c-regras);       --cover: url(art/hero/regras.svg); }
+.index a[href="#hollows"]      { --c: var(--c-hollows);      --cover: url(art/hero/hollows.svg); }
+.index a[href="#fullbringers"] { --c: var(--c-fullbringers); --cover: url(art/hero/fullbringers.svg); }
+.index a[href="#quincys"]     { --c: var(--c-quincys);     --cover: url(art/hero/quincys.svg); }
+.index a[href="#mundo"]        { --c: var(--c-mundo);        --cover: url(art/hero/mundo.svg); }
+.index a[href="#sobre"]        { --c: var(--c-sobre);        --cover: url(art/hero/sobre.svg); }
+@media (max-width: 820px) { .index { grid-template-columns: 1fr; } .index a, .index a:nth-child(n) { grid-column: auto; } .index a::before { height: 140px !important; } .index a::after { height: 140px !important; } }
+
+/* ---------- rodapé ---------- */
+footer { position: relative; background: linear-gradient(180deg, rgba(3,2,8,.80), #030208 70%), var(--hero) center / cover no-repeat; border-top: 2px solid var(--blood); color: #b8b2c4; }
+footer::before { content: ""; position: absolute; left: 0; right: 0; top: -2px; height: 2px; background: linear-gradient(90deg, transparent, var(--blood-l), transparent); filter: blur(1px); }
+.foot nav a:hover { color: var(--blood-l); }
+
+/* ---------- celular ---------- */
+@media (max-width: 700px) {
+  body:not([data-page="inicio"]) .page-head { min-height: 170px; background-position: 82% center; border-radius: 16px; }
+  body:not([data-page="inicio"]) .page-head::before { background: linear-gradient(0deg, rgba(3,2,8,.92) 0%, rgba(3,2,8,.55) 45%, rgba(3,2,8,.05) 100%); }
+  .blk, .blk + .blk, .blk:last-child { border-radius: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .bgfix::before { transition: none; } .card, .index a, .go, .tile, .pager a { transition: none !important; } }
+
+/* =====================================================================
+   LEVA 2
+   ===================================================================== */
+
+/* Aspectos da Morte: ícone próprio e cor por aspecto */
+.card.asp { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 14px; align-content: start; align-items: center; }
+.card.asp > p:first-of-type { margin-top: 12px; }
+.card.asp > .tag, .card.asp > h4 { grid-column: 2; }
+.card.asp > p { grid-column: 1 / -1; }
+.card.asp .asp-ico { grid-column: 1; grid-row: 1 / span 2; width: 72px; height: 72px; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--c) 55%, transparent)); transition: transform .25s; }
+.card.asp:hover .asp-ico { transform: rotate(-6deg) scale(1.08); }
+.card.asp:nth-child(1)  { --c: #8fa8ff; } .card.asp:nth-child(2) { --c: #e0a64a; } .card.asp:nth-child(3) { --c: #ff7a9a; }
+.card.asp:nth-child(4)  { --c: #b6b0c8; } .card.asp:nth-child(5) { --c: #7a86ff; } .card.asp:nth-child(6) { --c: #ff8a3d; }
+.card.asp:nth-child(7)  { --c: #e86bd8; } .card.asp:nth-child(8) { --c: #4fe0b8; } .card.asp:nth-child(9) { --c: #f2c14a; }
+.card.asp:nth-child(10) { --c: #ff4d4d; }
+@media (max-width: 520px) { .card.asp { grid-template-columns: 56px minmax(0, 1fr); } .card.asp .asp-ico { width: 56px; height: 56px; } }
+
+/* Fullbring: três tipos ilustrados */
+.fb-types { margin: 1.2rem 0; }
+.card.fb { text-align: center; padding-top: 22px; }
+.card.fb .fb-ico { width: 84px; height: 84px; margin: 0 auto 8px; display: block; filter: drop-shadow(0 0 14px color-mix(in srgb, var(--c) 60%, transparent)); transition: transform .25s; }
+.card.fb:hover .fb-ico { transform: translateY(-3px) scale(1.06); }
+.card.fb h4 { color: var(--c); }
+.card.fb p { margin: 0; }
+
+/* Evolução do Hollow: o anel muda de cor a cada estágio */
+.evo:nth-child(1) img { --e: #e9e1d2; } .evo:nth-child(2) img { --e: #ffb347; }
+.evo:nth-child(3) img { --e: #ff5a63; } .evo:nth-child(4) img { --e: #b98aff; }
+.evo img { border-color: var(--e, var(--blood)) !important; box-shadow: 0 0 0 5px #05040a, 0 0 0 6px color-mix(in srgb, var(--e, var(--blood)) 55%, #000), 0 0 34px color-mix(in srgb, var(--e, var(--blood)) 45%, transparent) !important; }
+.evo:nth-child(1) h4 { color: #e9e1d2; } .evo:nth-child(2) h4 { color: #ffb347; }
+.evo:nth-child(3) h4 { color: #ff7b83; } .evo:nth-child(4) h4 { color: #cdaeff; }
+.evo + .evo::before { background: linear-gradient(var(--pe, #666), var(--e2, #999)); }
+.evo:nth-child(2)::before { background: linear-gradient(#e9e1d2, #ffb347) !important; }
+.evo:nth-child(3)::before { background: linear-gradient(#ffb347, #ff5a63) !important; }
+.evo:nth-child(4)::before { background: linear-gradient(#ff5a63, #b98aff) !important; }
+
+/* marca d'água em kanji no canto de cada seção */
+.blk::after { content: var(--kj, ""); position: absolute !important; display: block !important; right: 22px; bottom: 6px; left: auto !important; top: auto !important; width: auto !important; height: auto !important; margin: 0 !important; background: none !important; transform: none !important; font-family: var(--f-jp); font-weight: 700; font-size: clamp(4rem, 12vw, 8rem); line-height: 1; letter-spacing: .05em; color: var(--blood); opacity: .07; pointer-events: none; z-index: 0; white-space: nowrap; }
+body[data-page="sistema"]      { --kj: "体系"; }
+body[data-page="shinigamis"]   { --kj: "死神"; }
+body[data-page="kido"]         { --kj: "鬼道"; }
+body[data-page="regras"]       { --kj: "規則"; }
+body[data-page="hollows"]      { --kj: "虚"; }
+body[data-page="fullbringers"] { --kj: "完現術"; }
+body[data-page="quincys"]      { --kj: "滅却師"; }
+body[data-page="mundo"]        { --kj: "世界"; }
+body[data-page="sobre"]        { --kj: "概要"; }
+body[data-page="forum"]        { --kj: "掲示"; }
+body[data-page="inicio"]       { --kj: "死神と虚"; }
+
+/* divisor ornamental entre o fim de uma seção e a navegação de páginas */
+.pager { border-top: 0; position: relative; padding-top: 38px; }
+.pager::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: linear-gradient(90deg, transparent, var(--blood) 30%, var(--blood-l) 50%, var(--blood) 70%, transparent) center / 100% 1px no-repeat; }
+.pager::after { content: ""; position: absolute; left: 50%; top: -5px; width: 11px; height: 11px; margin-left: -5.5px; background: var(--blood-l); transform: rotate(45deg); box-shadow: 0 0 14px rgba(var(--acc), .9), -34px 0 0 -3px var(--blood), 34px 0 0 -3px var(--blood); }
+
+/* página inicial: faixa das quatro raças sob o título */
+.hero-t::after { content: ""; display: block; width: 220px; height: 4px; margin: 16px auto 0; border-radius: 4px; background: linear-gradient(90deg, var(--c-shinigamis) 0 25%, var(--c-hollows) 25% 50%, var(--c-fullbringers) 50% 75%, var(--c-quincys) 75%); box-shadow: 0 0 18px rgba(255,255,255,.25); }
+
+/* ---- Selos do Kidō (SVG por código) e animações ---- */
+.ki { display:block; width:46px; height:46px; margin:0 auto 2px; fill:none; stroke:var(--k); stroke-linecap:round; stroke-linejoin:round; }
+.ki-hado { --k:#ff7a45; } .ki-bakudo { --k:#5ab8ff; } .ki-kaido { --k:#5be39a; }
+.ki .kf { stroke-width:1.4; fill:color-mix(in srgb, var(--k) 12%, transparent); } .ki .kg { stroke-width:2.2; } .ki .kd { fill:var(--k); stroke:none; }
+.ki path, .ki .kd { transform-origin:24px 24px; }
+#hdList .hd, #bkList .hd, #kdList .hd { grid-template-columns:52px minmax(0,1fr); }
+.hd-n { text-align:center; }
+.kd-seal { display:flex; align-items:center; gap:12px; margin:.5rem 0 .9rem; }
+.kd-seal::before, .kd-seal::after { content:""; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--line), transparent); }
+.kd-seal .ki { width:60px; height:60px; }
+.hd.vis .ki path { stroke-dasharray:1; animation:ki-draw .9s ease both; }
+.hd.vis .ki-hado .kg { animation:ki-draw .9s ease both, ki-flare 2.4s .9s ease-in-out infinite; }
+.hd.vis .ki-bakudo .kf { animation:ki-draw .9s ease both, ki-lock 6s 1s ease-in-out infinite; }
+.hd.vis .ki-kaido .kf { animation:ki-draw .9s ease both, ki-breathe 3.2s .9s ease-in-out infinite; }
+.kd-seal .ki .kf { animation:ki-spin 24s linear infinite; }
+.reiatsu { position:fixed; inset:0; pointer-events:none; z-index:1; }
+.page.in .card { animation:ki-rise .5s ease both; } .page.in .card:nth-child(2) { animation-delay:.08s; } .page.in .card:nth-child(3) { animation-delay:.16s; }
+@keyframes ki-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+@keyframes ki-flare { 50% { transform:scale(1.14); } }
+@keyframes ki-lock { 70% { transform:rotate(0); } 85%,100% { transform:rotate(60deg); } }
+@keyframes ki-breathe { 50% { transform:scale(.9); } }
+@keyframes ki-spin { to { transform:rotate(360deg); } }
+@keyframes ki-rise { from { opacity:0; transform:translateY(10px); } }
+
+/* ---- Animações, leva 2 ---- */
+body:not([data-page="inicio"]) .page-head { animation:cena 6s ease-out both; }
+.index a::before { transition:transform .5s ease; } .index a:hover::before, .index a:active::before { transform:scale(1.08); }
+.index a .ib { animation:flutua 4s ease-in-out infinite; }
+.surge { animation:surge .6s ease both; }
+details[open] > :not(summary) { animation:surge .35s ease both; }
+.fio { position:fixed; top:0; left:0; height:3px; width:100%; z-index:200; transform-origin:0 50%; transform:scaleX(0); background:linear-gradient(90deg,var(--blood-d),var(--blood-l)); pointer-events:none; }
+.onda { position:fixed; width:20px; height:20px; margin:-10px; border:2px solid var(--blood-l); border-radius:50%; pointer-events:none; z-index:199; box-shadow:0 0 18px var(--blood); animation:onda .6s ease-out forwards; }
+.invoca { animation:invoca .7s ease-out; }
+@keyframes cena { from { background-position:100% center; } to { background-position:35% center; box-shadow:0 0 38px color-mix(in srgb,var(--blood) 45%,transparent); } }
+@keyframes flutua { 50% { translate:0 -5px; } }
+@keyframes surge { from { opacity:0; transform:translateY(16px); } }
+@keyframes onda { to { transform:scale(6); opacity:0; } }
+@keyframes invoca { 40% { transform:scale(1.35) rotate(12deg); filter:drop-shadow(0 0 10px var(--k)); } }
+
+/* =====================================================================
+   leva 3 — gavetas, ícones das técnicas e sorteio do tipo de Fullbringer
+   ===================================================================== */
+
+/* ---------- gavetas ---------- */
+.gav { margin: .7rem 0; border: 1px solid var(--line); border-radius: 14px; background: linear-gradient(160deg, var(--surf-c), var(--surf-b)); overflow: clip; transition: border-color .2s, box-shadow .2s; }
+.gav:hover { border-color: color-mix(in srgb, var(--blood) 45%, var(--line)); }
+.gav[open] { border-color: var(--blood-d); box-shadow: 0 10px 34px rgba(0,0,0,.35), 0 0 0 1px rgba(var(--acc), .08); }
+.gav > summary { display: flex; align-items: center; gap: 10px; padding: 10px 16px; cursor: pointer; list-style: none; user-select: none; font-family: var(--f-head); font-weight: 700; font-size: 1.12rem; line-height: 1.3; color: var(--blood-l); -webkit-tap-highlight-color: transparent; }
+.gav > summary::-webkit-details-marker { display: none; }
+.gav > summary::after { content: ""; flex: none; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translate(-2px, -2px); transition: transform .22s; opacity: .8; }
+.gav[open] > summary::after { transform: rotate(-135deg) translate(-2px, -2px); }
+.gav > summary:hover { background: rgba(var(--acc), .07); }
+.gav > summary:focus-visible { outline: 2px solid var(--blood-l); border-radius: 12px; }
+.gav .gav-t { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+.gav .gav-sub { font-family: var(--f-body); font-weight: 500; font-size: .84rem; color: var(--muted); white-space: nowrap; }
+.gav .gav-die { flex: none; color: var(--blood); filter: drop-shadow(0 0 6px rgba(var(--acc), .55)); }
+.gav[open] > summary { border-bottom: 1px solid var(--line-soft); }
+.gav-body { padding: 2px 16px 16px; }
+.gav-body > :first-child { margin-top: .9rem; }
+.gav-body > :last-child { margin-bottom: 0; }
+.gav-body > .tool { background: none; border: 0; box-shadow: none; padding: 0; margin: .9rem 0 0; }
+.gav-body > .tool > h4:first-child { display: none; }
+.gav-body > .tool::before, .gav-body > .tool::after { display: none; }
+.gav-bar { display: flex; gap: 8px; justify-content: flex-end; margin: 1.1rem 0 .1rem; }
+.gav-bar button { font: inherit; font-size: .82rem; font-weight: 600; color: var(--blood-l); background: transparent; border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 36px; cursor: pointer; transition: border-color .15s, background .15s; }
+.gav-bar button:hover { border-color: var(--blood); background: rgba(var(--acc), .1); }
+.gav-bar button:focus-visible { outline: 2px solid var(--blood-l); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .gav > summary { padding: 10px 14px; font-size: 1.04rem; }
+  .gav-body { padding: 2px 12px 14px; }
+  .gav .gav-sub { display: none; }
+  .gav-bar { justify-content: stretch; }
+  .gav-bar button { flex: 1; }
+}
+
+/* ---------- ícones das técnicas Fullbring e das características Hollow ---------- */
+.ico { position: relative; display: inline-block; flex: none; width: 56px; height: 56px; color: var(--ic, var(--blood)); filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ic, var(--blood)) 55%, transparent)); transition: transform .25s; }
+.ico svg { display: block; width: 100%; height: 100%; }
+.ico-g { position: absolute; right: -4px; bottom: -3px; min-width: 22px; padding: 1px 5px; border-radius: 999px; background: #06050a; border: 1px solid currentColor; font: 700 .68rem/1.35 var(--f-body); text-align: center; color: currentColor; filter: none; }
+.card.tec { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; align-content: start; align-items: center; }
+.card.tec > .ico { grid-column: 1; grid-row: 1 / span 2; }
+.card.tec > .tag, .card.tec > h4 { grid-column: 2; }
+.card.tec > p { grid-column: 1 / -1; }
+.card.tec > p:first-of-type { margin-top: 12px; }
+.card.tec:hover > .ico { transform: rotate(-6deg) scale(1.08); }
+@media (max-width: 520px) { .card.tec { grid-template-columns: 48px minmax(0, 1fr); column-gap: 12px; } .card.tec > .ico { width: 48px; height: 48px; } }
+
+/* ---------- sorteio do tipo de Fullbringer ---------- */
+.fb-roll { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin: .4rem 0 .2rem; }
+.fb-face { --c: var(--blood); flex: none; width: 76px; height: 76px; display: grid; place-items: center; border-radius: 18px; font: 700 2.2rem/1 var(--f-head); color: #fff; background: radial-gradient(circle at 50% 35%, color-mix(in srgb, var(--c) 30%, #0a0810), #05040a); border: 2px solid var(--c); box-shadow: 0 0 22px color-mix(in srgb, var(--c) 40%, transparent); transition: border-color .3s, box-shadow .3s; }
+.fb-face.spin { animation: fbTomba .19s linear infinite; }
+@keyframes fbTomba { 0% { transform: rotate(-8deg) scale(.96); } 50% { transform: rotate(8deg) scale(1.06); } 100% { transform: rotate(-8deg) scale(.96); } }
+.fb-res { --c: var(--blood-l); display: flex; align-items: center; gap: 14px; flex: 1 1 260px; min-width: 0; color: var(--muted); }
+.fb-res .fb-ico { flex: none; width: 64px; height: 64px; filter: drop-shadow(0 0 12px color-mix(in srgb, var(--c) 60%, transparent)); }
+.fb-res strong { display: block; font-family: var(--f-head); font-size: 1.25rem; color: var(--c); }
+.fb-res span { display: block; font-size: .92rem; color: var(--text); }
+.card.fb.hit { border-color: var(--c); box-shadow: 0 0 0 1px var(--c), 0 0 26px color-mix(in srgb, var(--c) 40%, transparent); }
+@media (prefers-reduced-motion: reduce) { .fb-face.spin { animation: none; } .gav > summary::after, .card.tec > .ico { transition: none; } }
+
+/* ícones das classificações de Zanpakutō */
+.ico.sm { width: 38px; height: 38px; filter: drop-shadow(0 0 6px color-mix(in srgb, var(--ic, var(--blood)) 50%, transparent)); }
+.zan-c { display: flex; align-items: center; gap: 12px; }
+.zan-c b { font-weight: 700; }
+
+/* card da Zanpakutō sorteada */
+.zan-card { --zc: var(--blood); display: flex; gap: 18px; align-items: flex-start; margin: 0 0 1rem; padding: 18px; border-radius: 16px; border: 1px solid color-mix(in srgb, var(--zc) 55%, var(--line)); background: linear-gradient(160deg, color-mix(in srgb, var(--zc) 14%, #0a0810), #05040a); box-shadow: 0 0 28px color-mix(in srgb, var(--zc) 22%, transparent); animation: surge .4s ease both; }
+.zan-card[hidden] { display: none; }
+.zan-ic { position: relative; flex: none; }
+.zan-ic .ico:first-child { width: 84px; height: 84px; }
+.zan-ic .ico.sm { position: absolute; right: -10px; bottom: -10px; width: 38px; height: 38px; background: #06050a; border-radius: 50%; }
+.zan-tx { min-width: 0; }
+.zan-tx small { color: var(--muted); font-size: .82rem; }
+.zan-tx h4 { margin: 0 0 .5rem; font-family: var(--f-head); font-size: 1.4rem; color: var(--zc); }
+.zan-tx p { margin: 0 0 .5rem; font-size: .96rem; }
+.zan-meta { color: var(--muted); }
+@media (max-width: 520px) { .zan-card { flex-direction: column; } }
+
+/* ícones dos elementos de Zanpakutō */
+.chip-el { gap: 8px; }
+.chip-el b { margin-right: 0; }
+.chip-el .ico.sm { width: 28px; height: 28px; filter: none; }
+.zan-el { display: flex; align-items: center; gap: 10px; margin: 0 0 .6rem; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--ic) 10%, transparent); border: 1px solid color-mix(in srgb, var(--ic) 35%, transparent); }
+.zan-el p { margin: 0; font-size: .94rem; }
+.zan-el .ico.sm { width: 36px; height: 36px; }
+
+/* =====================================================================
+   Quincys — leva 1 (Gintō): legenda de categorias, cartão com ícone e faixa de números
+   ===================================================================== */
+.ico-q { width: 60px; height: 60px; }
+.ico-q svg { overflow: visible; }
+
+/* legenda clicável das cinco categorias */
+.gi-leg { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.1rem 0 .6rem; }
+.gi-leg button { --c: var(--blood); display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 6px 14px 6px 8px; border-radius: 999px; font: inherit; font-size: .92rem; font-weight: 650; color: var(--text); cursor: pointer; border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); background: color-mix(in srgb, var(--c) 7%, #07090f); transition: border-color .18s, background .18s, box-shadow .18s, transform .18s; }
+.gi-leg button:first-child { padding-left: 16px; --c: #d2efff; }
+.gi-leg button .ico { width: 38px; height: 38px; filter: none; }
+.gi-leg button b { font-size: .74rem; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: rgba(255,255,255,.08); color: var(--muted); }
+.gi-leg button:hover { border-color: var(--c); transform: translateY(-2px); }
+.gi-leg button.on { border-color: var(--c); background: color-mix(in srgb, var(--c) 18%, #07090f); box-shadow: 0 0 0 1px var(--c), 0 0 22px color-mix(in srgb, var(--c) 32%, transparent); }
+.gi-leg button.on b { background: var(--c); color: #06080d; }
+.gi-leg button:focus-visible { outline: 2px solid var(--blood-l); outline-offset: 2px; }
+
+/* cartão de Gintō */
+.card.tec.gi { position: relative; overflow: hidden; grid-template-columns: 64px minmax(0, 1fr); padding-left: 22px; border-color: color-mix(in srgb, var(--c) 34%, var(--line)); background-image: radial-gradient(120% 80% at 0 0, color-mix(in srgb, var(--c) 15%, transparent), transparent 62%); }
+.card.tec.gi::before { content: ""; position: absolute; left: 0; top: 16px; bottom: 16px; width: 3px; border-radius: 0 3px 3px 0; background: var(--c); box-shadow: 0 0 14px var(--c); }
+.card.tec.gi > .ico { grid-row: 1 / span 3; width: 64px; height: 64px; }
+.card.tec.gi > .tag, .card.tec.gi > h4, .card.tec.gi > .gi-tr { grid-column: 2; }
+.card.tec.gi > .tag { margin-bottom: .1rem; letter-spacing: .05em; }
+.card.tec.gi > h4 { margin-bottom: .15rem; font-size: 1.22rem; }
+.card.tec.gi > .gi-tr { margin: 0; font-size: .9rem; }
+.card.tec.gi > .gi-tr i { color: var(--text); opacity: .85; }
+.card.tec.gi > .gi-desc { margin-top: 14px; color: var(--text); opacity: .92; }
+.gi-can { display: inline-block; margin-left: 4px; padding: 0 8px; border-radius: 999px; font-size: .68rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: #ffd166; border: 1px solid rgba(255,209,102,.5); vertical-align: 1px; }
+.gi-meta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.gi-meta li { margin: 0; padding: 3px 10px; border-radius: 999px; font-size: .76rem; line-height: 1.5; color: var(--muted); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); }
+.gi-meta li::before, .gi-meta li::marker { content: none; }
+.gi-meta .gi-pow { font-weight: 700; color: var(--c); border-color: color-mix(in srgb, var(--c) 55%, transparent); background: color-mix(in srgb, var(--c) 13%, transparent); }
+.gi-meta .gi-pow small { margin-left: 7px; font-size: .72rem; font-weight: 600; opacity: .75; }
+@media (max-width: 520px) {
+  .card.tec.gi { grid-template-columns: 54px minmax(0, 1fr); column-gap: 12px; padding-left: 18px; }
+  .card.tec.gi > .ico { width: 54px; height: 54px; }
+  .gi-leg { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .gi-leg button { min-width: 0; min-height: 46px; padding: 5px 8px 5px 6px; gap: 6px; font-size: .82rem; justify-content: flex-start; }
+  .gi-leg button .gi-leg-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .gi-leg button:first-child { grid-column: 1 / -1; justify-content: center; min-height: 42px; }
+  .gi-leg button:not(:first-child) b { display: none; }
+  .gi-leg button .ico { width: 32px; height: 32px; }
+}
+
+/* faixa de números na abertura da página Quincys */
+.q-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 1.1rem 0 1.2rem; }
+.q-stats > div { position: relative; text-align: center; }
+.q-stats > div::before { content: ""; position: absolute; }
+.q-stats b { display: block; font: 700 1.9rem/1.1 var(--f-head); color: var(--blood-l); text-shadow: 0 0 18px rgba(var(--acc), .5); }
+.q-stats span { display: block; margin-top: 3px; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+@media (max-width: 560px) { .q-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- acabamento geral: cada página tingida pela própria cor ---------- */
+body[data-page] {
+  --tint: rgb(var(--acc));
+  --paper: color-mix(in srgb, var(--tint) 6%, #05060a);
+  --paper-2: color-mix(in srgb, var(--tint) 9%, #080a10);
+  --paper-3: color-mix(in srgb, var(--tint) 14%, #0c0f17);
+  --surf-a: var(--paper-2); --surf-b: var(--paper); --surf-c: var(--paper-3);
+  --line: color-mix(in srgb, var(--tint) 32%, #151821);
+  --line-soft: color-mix(in srgb, var(--tint) 22%, #11131a);
+  --text: #e4e7ee; --muted: #aab0bf; --bone: #f6f7fb;
+  background-color: var(--paper);
+}
+body[data-page="quincys"] { --text:#dcecfb; --muted:#9dbbd8; }
+
+/* sumário em grade compacta */
+body[data-page] .page-toc { background: linear-gradient(160deg, var(--paper-3), var(--paper)); border-color: var(--line); }
+body[data-page] .page-toc-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); }
+body[data-page] .page-toc-list a { margin: 0; border: 1px solid var(--line); border-radius: 8px; background: rgba(var(--acc), .07); color: var(--text); text-align: left; font-size: .9rem; cursor: pointer; }
+body[data-page] .page-toc-list a::before { content: none; }
+body[data-page] .page-toc-list a:hover { border-color: var(--tint); background: rgba(var(--acc), .18); }
+
+/* capítulos, cartões, gavetas, tabelas e campos */
+.page:not(#p-inicio) .blk { background: linear-gradient(180deg, color-mix(in srgb, var(--paper-3) 90%, transparent), color-mix(in srgb, var(--paper) 94%, transparent)); border: 1px solid var(--line); border-radius: 14px; padding: 22px clamp(14px, 3.5vw, 30px); margin-bottom: 22px; }
+.blk > p, .gav-body > p { max-width: 70ch; line-height: 1.7; }
+.blk .bt { color: var(--bone); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+.blk .card, .blk .tool, .blk .stat, .blk .status { background: var(--paper-2); border-color: var(--line); }
+.blk .gav { background: var(--paper-2); border: 1px solid var(--line); border-radius: 10px; }
+.blk .gav[open] { border-color: var(--tint); }
+.blk .gav > summary:hover { background: rgba(var(--acc), .1); }
+.blk th { background: var(--paper-3); color: var(--bone); }
+.blk td { border-color: var(--line-soft); }
+.blk tbody tr:hover td { background: rgba(var(--acc), .08); }
+.blk input, .blk select { background: var(--paper); border-color: var(--line); color: var(--bone); border-radius: 8px; }
+.q-stats > div { background: var(--paper-3); border: 1px solid var(--line); border-radius: 10px; }
+.index a { transition: transform .18s, box-shadow .18s; }
+.index a:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
+:focus-visible { outline: 2px solid var(--blood-l); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .index a { transition: none; } .index a:hover { transform: none; } }
+
+/* menu lateral aberto: a página de trás não rola */
+@media (max-width: 1000px) { html.menu-open, html.menu-open body { overflow: hidden; } }
+/* o contain só vale no contêiner que rola; em filhos com overflow:hidden (.nav-sub) ele travava o gesto de rolagem */
+.sidebar, .sidebar-nav { overscroll-behavior: contain; }
+.sidebar-nav * { overscroll-behavior: auto; }
+.scrim { touch-action: none; }
+
+/* botões "Abrir todas" / "Fechar todas" */
+.blk .gav-bar { display: flex; gap: 10px; justify-content: flex-end; margin: 1.2rem 0 .6rem; }
+.blk .gav-bar button { -webkit-appearance: none; appearance: none; display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; padding: 9px 18px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, rgba(var(--acc), .14), rgba(var(--acc), .05)); color: var(--blood-l); font: 600 .86rem/1 var(--f-body); cursor: pointer; transition: border-color .15s, background .15s, color .15s; }
+.blk .gav-bar button::before { content: ""; width: 7px; height: 7px; border: solid currentColor; border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+.blk .gav-bar button[data-a="fechar"]::before { transform: translateY(2px) rotate(-135deg); }
+.blk .gav-bar button[data-a="abrir"] { background: var(--blood); border-color: var(--blood); color: #04070d; }
+.blk .gav-bar button:hover { border-color: var(--blood-l); filter: brightness(1.12); }
+.blk .gav-bar button:active { transform: scale(.97); }
+@media (max-width: 600px) { .blk .gav-bar button { flex: 1; padding-inline: 10px; } }
+
+/* =====================================================================
+   Polimento visual — 10/12/2026
+   Correções de bugs visuais e refinamento do desenho.
+   ===================================================================== */
+
+/* --- 1. Títulos com degradê não cortam mais as letras com perna (g, y, p, q) --- */
+body:not([data-page="inicio"]) .page-head h2,
+.hero-t h1 { line-height: 1.22; padding-bottom: .14em; margin-bottom: -.06em; }
+body:not([data-page="inicio"]) .page-head h2 { letter-spacing: -.012em; }
+.brand-title { padding-bottom: .1em; }
+
+/* --- 2. Barra lateral: nome da marca inteiro, busca legível --- */
+:root { --sidebar-w: 272px; }
+.brand-title { font-size: 1rem; font-weight: 700; white-space: nowrap; letter-spacing: 0; }
+.brand-sub { font-size: .66rem; letter-spacing: .14em; white-space: nowrap; }
+.search-wrap input { text-overflow: ellipsis; font-size: .9rem; }
+.search-wrap input::placeholder { font-style: normal; opacity: .7; }
+.sidebar-nav { scrollbar-gutter: stable; }
+.nav-chapter { border-radius: 10px; padding: 9px 10px; }
+.nav-chapter.active { background: linear-gradient(90deg, rgba(var(--acc), .16), transparent 92%); }
+.nav-sub-item { padding: 6px 10px; border-radius: 8px; }
+.nav-sub-item:hover { background: rgba(255,255,255,.04); }
+.sidebar-foot { line-height: 1.5; padding-block: 14px; }
+
+/* --- 3. "Nesta página": chips do mesmo tamanho, texto centralizado na vertical --- */
+body[data-page] .page-toc-list { grid-template-columns: repeat(auto-fill, minmax(138px, 1fr)); gap: 8px; }
+body[data-page] .page-toc-list a { display: flex; align-items: center; min-height: 48px; padding: 8px 12px; line-height: 1.25; transition: border-color .15s, background-color .15s, transform .15s; }
+body[data-page] .page-toc-list a:hover { transform: translateY(-1px); }
+@media (max-width: 560px) { body[data-page] .page-toc-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* --- 4. Selos de números: o losango não invade mais o algarismo --- */
+.q-stats > div { padding: 18px 14px 14px; overflow: hidden; }
+.q-stats > div::before { left: 14%; right: 14%; top: 0; width: auto; height: 3px; transform: none; border-radius: 0 0 4px 4px; background: linear-gradient(90deg, transparent, var(--blood), transparent); opacity: .85; }
+.q-stats b { letter-spacing: -.01em; }
+
+/* --- 5. Grades: 4 cartões viram 2 × 2 (sem cartão órfão); 5 e 6 ficam equilibrados --- */
+@media (min-width: 701px) {
+  .grid:has(> .card:nth-child(4):last-child),
+  .grid:has(> .card:nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid:has(> .card:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.card .tag { display: block; margin-bottom: 4px; }
+.blk .card { transition: border-color .18s, transform .18s, box-shadow .18s; }
+.blk .card:hover { border-color: color-mix(in srgb, var(--blood) 55%, var(--line)); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+
+/* --- 6. Tabelas, fórmulas, resultados e botões: nada de preto chapado --- */
+.scroll { background: linear-gradient(180deg, rgba(var(--acc), .05), rgba(4,3,8,.55)) !important; border-color: var(--line); }
+.scroll table { background: transparent; }
+.scroll tbody td { background: transparent; }
+.scroll tbody tr:nth-child(even) td { background: rgba(255,255,255,.028); }
+.scroll tbody tr:hover td { background: rgba(var(--acc), .1); }
+.scroll th { position: sticky; top: 0; background: color-mix(in srgb, var(--blood) 22%, #0d0b14) !important; }
+.scroll td, .scroll th { padding-block: 10px; }
+.formula { background: linear-gradient(90deg, rgba(var(--acc), .08), rgba(8,6,12,.8) 60%) !important; }
+.result { background: rgba(var(--acc), .06) !important; border-color: color-mix(in srgb, var(--blood) 30%, var(--line)) !important; }
+.kd-tabs button, .kido-jump button { background: rgba(var(--acc), .1) !important; border-color: color-mix(in srgb, var(--blood) 45%, var(--line)) !important; transition: background-color .15s, transform .15s; }
+.kd-tabs button:hover, .kido-jump button:hover { background: rgba(var(--acc), .22) !important; transform: translateY(-1px); }
+.kd-tabs button[aria-pressed=true] { background: var(--gold-grad) !important; }
+.hd-list { background: rgba(6,5,10,.55) !important; }
+.ib { background: rgba(var(--acc), .14) !important; }
+
+/* --- 7. Leitura: parágrafos de abertura com quebra mais bonita, texto sem linhas órfãs --- */
+.lead, p.lead.hero { text-wrap: pretty; max-width: 64ch; line-height: 1.6; }
+.lead.hero { font-size: clamp(1.15rem, 2.2vw, 1.5rem); }
+.blk .bt, .page-head h2, .hero-t h1 { text-wrap: balance; }
+.blk p, .blk li { text-wrap: pretty; }
+.blk li { line-height: 1.65; }
+.blk .bt .badge { vertical-align: middle; position: relative; top: -.1em; }
+
+/* --- 8. Cartões e blocos: mais respiro, sombra suave, bordas coerentes --- */
+.blk { box-shadow: 0 18px 50px rgba(0,0,0,.28), inset 0 1px 0 rgba(255,255,255,.04); }
+.gav > summary { min-height: 52px; }
+.gav > summary:focus-visible { outline-offset: -2px; }
+.note { border-radius: 0 10px 10px 0; }
+.badge { white-space: nowrap; }
+
+/* --- 9. Botão "voltar ao topo" não cobre o conteúdo no celular --- */
+@media (max-width: 700px) {
+  .totop, #toTop, .to-top { right: 12px; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); width: 44px; height: 44px; opacity: .92; }
+  .blk { border-radius: 16px; }
+}
+
+/* --- 10. Acessibilidade: rolagem e movimento --- */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .blk .card, .page-toc-list a, .kd-tabs button { transition: none; } }
+::selection { background: rgba(var(--acc), .35); color: #fff; }
+html { scrollbar-color: color-mix(in srgb, var(--blood) 40%, #1a1722) #07060a; scrollbar-width: thin; }
+@media (max-width: 600px) { .lead, p.lead.hero { font-size: 1.08rem; line-height: 1.55; hyphens: manual; } }
+
+/* Cada regra de técnica Hollow tem cinco linhas de parâmetros. */
+#hollowTecnicas { grid-template-columns: minmax(0,1fr); }
+#hollowTecnicas > .card { min-width: 0; }
+#hollowTecnicas .scroll { margin-top: .8rem; }
+
+/* ===== origem: design2.css ===== */
+/* =====================================================================
+   Shinigamis & Hollows — design2.css (leva de refinamento)
+   Carregado depois de design.css. Só ajusta o que já existe:
+   navegação "Nesta página" no celular, rótulos, leitura, desempenho
+   do Kidō e foco/toque. Para desfazer tudo, remova o <link> no index.html.
+   ===================================================================== */
+
+/* --- 1. "Nesta página": no celular vira uma faixa rolável de uma linha,
+        em vez de ocupar duas telas antes do conteúdo --- */
+@media (max-width: 700px) {
+  body[data-page] .page-toc { padding: 12px 0 12px 14px; margin-bottom: 20px; border-radius: 14px; }
+  body[data-page] .page-toc-label { margin-bottom: 8px; }
+  body[data-page] .page-toc-list {
+    display: flex; flex-wrap: nowrap; gap: 8px; overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity; padding: 2px 14px 6px 0; margin: 0;
+    -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  body[data-page] .page-toc-list::-webkit-scrollbar { display: none; }
+  body[data-page] .page-toc-list a {
+    flex: 0 0 auto; min-height: 44px; max-width: 70vw; padding: 8px 14px; white-space: nowrap;
+    scroll-snap-align: start; border-radius: 999px;
+  }
+}
+
+/* --- 2. Rótulos: frase normal em vez de caixa-alta espaçada --- */
+.page-toc-label { text-transform: none; letter-spacing: .02em; font-size: .9rem; font-weight: 600; }
+.blk .ref, p.ref { text-transform: none; letter-spacing: .01em; font-size: .88rem; font-weight: 600; line-height: 1.4; }
+
+/* --- 3. Leitura --- */
+.blk p, .blk li { max-width: 70ch; }
+.blk .bt { line-height: 1.2; }
+.blk > .bt + .badge, .blk .bt .badge { margin-left: .4em; }
+
+/* --- 4. Kidō: as 99+99+99 técnicas só são desenhadas perto da tela --- */
+#p-kido .grid > .card, #p-kido .hd { content-visibility: auto; contain-intrinsic-size: auto 220px; }
+
+/* --- 5. Toque e foco --- */
+a, button, summary, [role="button"] { -webkit-tap-highlight-color: rgba(var(--acc), .18); }
+button, summary, .page-toc-list a { touch-action: manipulation; }
+:focus-visible { outline: 2px solid var(--blood-l); outline-offset: 3px; }
+@media (pointer: coarse) { .gav > summary, .btns button, .filters button, .kd-tabs button { min-height: 44px; } }
+
+/* --- 6. Tabelas: cabeçalho legível e linha de foco no hover (desktop) --- */
+@media (hover: hover) { .scroll tbody tr:hover td { background: rgba(var(--acc), .06); } }
+.scroll th { font-weight: 600; letter-spacing: .01em; }
+
+/* ===== origem: design3.css ===== */
+/* design3.css — acabamento geral (12/12/2026). Carregado depois de design2.css; usa as cores de cada seção (--acc, --blood, --blood-l). Para desfazer, remova o <link>. */
+:root { --raio: 18px; --sombra: 0 1px 0 rgba(255,255,255,.04) inset, 0 18px 48px -18px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.35); }
+
+/* Leitura: linha mais larga, ritmo mais respirado */
+.blk > p, .blk li, .gav-body > p, .blk p, .gav-body li { max-width: 76ch; line-height: 1.78; text-wrap: pretty; hyphens: manual; }
+.blk > p + p { margin-top: 1.05em; }
+.blk strong, .blk b { color: var(--blood-l); font-weight: 650; }
+.blk ul, .blk ol { padding-left: 1.3em; }
+.blk li::marker { color: var(--blood); }
+.blk li + li { margin-top: .35em; }
+
+/* Blocos: mais profundidade e espaço entre eles */
+.blk { border-radius: var(--raio); box-shadow: var(--sombra); margin-block: 1.6rem; }
+.blk .bt { border-bottom: 0; padding-bottom: 14px; background: linear-gradient(90deg, rgba(var(--acc), .55), rgba(var(--acc), .08) 55%, transparent) bottom / 100% 1px no-repeat; }
+
+/* Gavetas: trilho de cor ao abrir e resposta ao toque */
+.gav { border-radius: 14px; transition: border-color .25s, box-shadow .25s, background-color .25s; }
+.gav[open] { box-shadow: -3px 0 0 0 var(--blood), 0 12px 36px rgba(0,0,0,.4); }
+.gav > summary { transition: background-color .2s, color .2s; }
+.gav[open] > summary { color: var(--blood-l); background: linear-gradient(90deg, rgba(var(--acc), .12), transparent 70%); }
+.gav > summary:active { background: rgba(var(--acc), .16); }
+.gav-body { animation: gav-abre .28s ease-out; }
+@keyframes gav-abre { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+/* Tabelas: cantos, leitura por linha e primeira coluna em destaque */
+.scroll { border: 1px solid var(--line); border-radius: 14px; background: rgba(0,0,0,.22); box-shadow: 0 8px 26px rgba(0,0,0,.3); }
+.scroll table { border-collapse: separate; border-spacing: 0; }
+.scroll td, .scroll th { padding: 11px 14px; border-bottom: 1px solid var(--line-soft); }
+.scroll tbody tr:nth-child(even) td { background: rgba(255,255,255,.022); }
+.scroll tbody tr { transition: background-color .15s; }
+.scroll tbody tr:hover td { background: rgba(var(--acc), .1); }
+.scroll tbody tr:last-child td { border-bottom: 0; }
+.scroll td:first-child { color: var(--blood-l); font-weight: 600; }
+
+/* Botões e campos: estados claros e consistentes */
+.go, .gav-bar button, .kd-tabs button { transition: transform .15s, filter .15s, box-shadow .2s, background-color .2s, border-color .2s; }
+.go:hover { filter: brightness(1.08); box-shadow: 0 10px 28px rgba(var(--acc), .42); }
+.go:active, .gav-bar button:active { transform: translateY(1px) scale(.985); }
+input:not([type=checkbox]):not([type=radio]), select, textarea { transition: border-color .2s, box-shadow .2s, background-color .2s; }
+input:not([type=checkbox]):not([type=radio]):focus, select:focus, textarea:focus { outline: none; border-color: var(--blood); box-shadow: 0 0 0 3px rgba(var(--acc), .22); }
+:where(a, button, summary, [tabindex]):focus-visible { outline: 2px solid var(--blood-l); outline-offset: 3px; border-radius: 8px; }
+
+/* Cartões e ferramentas */
+.card { box-shadow: var(--sombra); }
+.tool { border-radius: var(--raio); }
+@media (hover: hover) { .card:hover { transform: translateY(-2px); border-color: color-mix(in srgb, var(--blood) 50%, var(--line)); } }
+
+/* Menu lateral: item ativo e foco mais legíveis */
+.side a, nav a { transition: background-color .18s, color .18s; }
+
+/* Barra de rolagem no tema */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: #050407; }
+*::-webkit-scrollbar-thumb { background: var(--blood-d); border-radius: 8px; border: 2px solid #050407; }
+*::-webkit-scrollbar-thumb:hover { background: var(--blood); }
+
+/* Celular */
+@media (max-width: 600px) {
+  .blk { margin-block: 1.1rem; border-radius: 16px; }
+  .blk > p, .blk li, .blk p { line-height: 1.7; font-size: 1.02rem; }
+  .scroll td, .scroll th { padding: 10px 11px; font-size: .94rem; }
+  .gav > summary { min-height: 56px; }
+  .gav[open] { box-shadow: -2px 0 0 0 var(--blood), 0 8px 24px rgba(0,0,0,.4); }
+}
+@media (prefers-reduced-motion: reduce) { .gav-body { animation: none; } .card:hover { transform: none; } * { scroll-behavior: auto !important; } }
+@media print { .gav-body { animation: none; } .blk { box-shadow: none; } }
+
+/* ===== origem: mobile.css ===== */
+/* mobile.css — celular e desempenho (12/12/2026). Carregado por último. Para desfazer, remova o <link>. */
+
+/* Desempenho (todas as telas): o navegador só desenha o que está perto da tela */
+.blk { content-visibility: auto; contain-intrinsic-size: auto 720px; }
+.hd, .kd-card, #kdList > *, #hdList > *, #bkList > * { content-visibility: auto; contain-intrinsic-size: auto 150px; }
+img { max-width: 100%; height: auto; }
+
+/* Toque: sem zoom ao focar campos, sem atraso, destaque discreto */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+a, button, summary, input, select, textarea, label { touch-action: manipulation; -webkit-tap-highlight-color: rgba(var(--acc), .18); }
+
+@media (max-width: 760px), (pointer: coarse) {
+  /* Economia: animações contínuas rodam uma vez só e sem desfoque de fundo */
+  *, *::before, *::after { animation-iteration-count: 1 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  .bgfix::before, .blk::before { will-change: auto; }
+}
+
+@media (max-width: 760px) {
+  /* Campos legíveis e fáceis de tocar (16px evita o zoom automático do iOS) */
+  input:not([type=checkbox]):not([type=radio]), select, textarea { font-size: 16px !important; min-height: 46px; }
+  button, .go, .gav-bar button, [role=button] { min-height: 44px; }
+  input[type=checkbox], input[type=radio] { width: 22px; height: 22px; }
+
+  /* Barra do topo respeita a área segura do aparelho */
+  .topbar { padding-top: env(safe-area-inset-top, 0px); }
+  footer { padding-bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
+  /* Abertura de página mais curta: o conteúdo aparece mais cedo */
+  body:not([data-page="inicio"]) .page-head { min-height: 112px; margin-bottom: 14px; padding: 14px 16px; border-radius: 16px; }
+  body:not([data-page="inicio"]) .page-head h1 { font-size: clamp(1.7rem, 8vw, 2.2rem); line-height: 1.1; margin: 0; }
+  body:not([data-page="inicio"]) .page-head::after { margin-top: 8px; width: 84px; }
+  .crumb { font-size: .72rem; letter-spacing: .08em; margin-bottom: 8px; }
+
+  /* Blocos e cartões: menos margem lateral, mais área de texto */
+  .blk { padding-inline: 14px; margin-block: .9rem; }
+  .gav-body { padding-inline: 12px; }
+  .card, .tool { padding: 14px; }
+  .blk .bt { font-size: 1.35rem; line-height: 1.2; }
+
+  /* Tabelas e listas largas rolam de lado sem puxar a página */
+  .scroll { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; max-width: 100%; }
+  pre, code { overflow-wrap: anywhere; }
+  .blk { overflow-wrap: break-word; }
+
+  /* Botão de voltar ao topo e barra de leitura */
+  .totop { width: 44px; height: 44px; }
+}
+
+@media (max-width: 380px) {
+  .blk { padding-inline: 12px; }
+  body[data-page] .page-toc-list { grid-template-columns: 1fr; }
+}
+
+/* ===== origem: mobile2.css ===== */
+/* mobile2.css — visual do celular (12/12/2026). Carregado depois de mobile.css. Para desfazer, remova o <link>. */
+@media (max-width: 760px) {
+  /* Botões de ação: coluna de largura total, alinhada e com o mesmo tamanho */
+  .btns { display: grid; gap: 10px; }
+  .btns > .go, .btns > button, .btns > a { display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; min-height: 50px; padding: 12px 18px; border-radius: 14px; }
+  .blk > p > a.go:only-child { display: flex; justify-content: center; width: 100%; min-height: 50px; align-items: center; border-radius: 14px; }
+
+  /* Gavetas abertas: moldura leve, só um trilho de cor */
+  .gav[open] { box-shadow: -3px 0 0 0 var(--blood) !important; border-color: var(--line) !important; }
+  .gav-body { padding-inline: 12px; padding-bottom: 14px; }
+  .gav > summary { padding: 12px 14px; font-size: 1.04rem; line-height: 1.25; }
+
+  /* Avisos e citações: respiro e cantos suaves */
+  .blk blockquote, .blk .note, .blk .callout { border-radius: 12px; padding: 12px 14px; }
+
+  /* Marca d'água de kanji menor para não brigar com o conteúdo */
+  .blk::after { font-size: 3.4rem !important; right: 12px; bottom: 2px; }
+
+  /* Cabeçalho do bloco: ícone, título e selo com alinhamento limpo */
+  .blk .bt { gap: 10px; align-items: center; }
+  .blk > .bt + p, .blk > .bt + .gav-bar { margin-top: .9rem; }
+
+  /* Voltar ao topo: menor, translúcido e fora do caminho do texto */
+  #toTop, .totop { width: 40px; height: 40px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); opacity: .78; background: rgba(5,4,9,.82); box-shadow: none; }
+  #toTop:active, .totop:active { opacity: 1; transform: scale(.94); }
+
+  /* Cartões de lista: toque com resposta e espaço uniforme */
+  .card { border-radius: 14px; }
+  .card:active { transform: scale(.992); }
+  .index a, .tile { border-radius: 14px; }
+  .index a:active, .tile:active { transform: scale(.985); }
+
+  /* Chips "Nesta página": rolagem lateral com borda suave */
+  body[data-page] .page-toc-list { scroll-snap-type: x proximity; }
+  body[data-page] .page-toc-list a { scroll-snap-align: start; }
+
+  /* Rodapé com mais espaço para o botão flutuante */
+  footer { padding-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* ===== origem: design4.css ===== */
+/* design4.css — menos molduras, mais respiro (12/12/2026). Carregado por último. Para desfazer, remova o <link>. */
+
+/* Hierarquia de molduras: o bloco é o único "cartão"; o que fica dentro dele é mais plano */
+.blk { box-shadow: 0 14px 40px -20px rgba(0,0,0,.75); }
+.gav { background: rgba(255,255,255,.018); box-shadow: none; }
+.gav[open] { background: rgba(255,255,255,.025); }
+.gav-body .card, .gav-body .tool, .gav-body .stat, .gav-body .status { background: rgba(0,0,0,.2); border-color: var(--line-soft); border-top-width: 1px; box-shadow: none; }
+.gav-body .card:hover { transform: none; }
+.gav-body .scroll { box-shadow: none; background: rgba(0,0,0,.16); }
+.gav-body .scroll tbody tr:nth-child(even) td { background: rgba(255,255,255,.015); }
+.blk .card, .blk .tool { box-shadow: none; }
+.blk .gav + .gav { margin-top: .55rem; }
+
+/* Brilho das aberturas de página mais discreto */
+body:not([data-page="inicio"]) .page-head { box-shadow: 0 16px 40px -22px rgba(0,0,0,.8), 0 0 24px rgba(var(--acc), .08); }
+
+/* Citações e avisos: uma linha de cor, sem caixa extra */
+.blk blockquote, .blk .note, .blk .callout { box-shadow: none; }
+
+@media (max-width: 760px) {
+  /* Banner da home: mostra a lua e o portal */
+  .banner { background-position: 84% center; }
+  /* Cartões dentro de gavetas: sem a faixa colorida do topo, só o texto organizado */
+  .gav-body .card { padding: 12px 13px; border-radius: 12px; }
+  .gav-body .card + .card { margin-top: 10px; }
+  .gav > summary { background: none; }
+  .gav[open] > summary { background: linear-gradient(90deg, rgba(var(--acc), .1), transparent 70%); }
+  .blk { box-shadow: none; }
+}
+
+/* ===== origem: design5.css ===== */
+/* Ícones nas habilidades raciais (Shinigamis e Hollows). Para desfazer, remova o <link> de design5.css. */
+.card.tec.rac { grid-template-columns: 60px minmax(0, 1fr); column-gap: 16px; }
+.card.tec.rac > .ico { width: 60px; height: 60px; grid-row: 1 / span 2; }
+.card.tec.rac > .scroll { grid-column: 1 / -1; margin-top: 12px; }
+.card.tec.rac > p:first-of-type { margin-top: 14px; }
+.card.tec.rac:hover > .ico { transform: rotate(-4deg) scale(1.06); }
+#hAbTable .zan-c { gap: 10px; white-space: nowrap; }
+#hAbTable .ico.sm { width: 32px; height: 32px; }
+#hAbTable tbody td:first-child { padding-top: 6px; padding-bottom: 6px; }
+@media (max-width: 520px) {
+  .card.tec.rac { grid-template-columns: 50px minmax(0, 1fr); column-gap: 12px; }
+  .card.tec.rac > .ico { width: 50px; height: 50px; }
+  #hAbTable .ico.sm { width: 28px; height: 28px; }
+}
+@media (prefers-reduced-motion: reduce) { .card.tec.rac:hover > .ico { transform: none; } }
+
+/* ===== origem: compendio.css ===== */
+/* =====================================================================
+   compendio.css — ícones no menu lateral e nos títulos do compêndio
+   Carregado depois de ficha4.css (usa as animações dele). Para desfazer, remova o <link>.
+   ===================================================================== */
+.ico-c{position:relative;display:inline-grid;place-items:center;flex:none;vertical-align:middle}
+.ico-c .ico{width:100%;height:100%;filter:none;color:var(--ic)}
+.ico-c .ico svg{overflow:visible;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--ic) 55%,transparent)) drop-shadow(0 1px 1px rgba(0,0,0,.55))}
+.ico-c .ico::before{content:"";position:absolute;inset:-18%;pointer-events:none;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--ic) 38%,transparent),transparent 68%);opacity:.45}
+.ico-c .ico svg{position:relative;z-index:1}
+.ico-c .ico svg .gl{transform-box:view-box;transform-origin:24px 24px}
+
+/* menu lateral */
+.ico-nav{width:22px;height:22px;margin:0 8px 0 2px}
+.ico-sub{width:16px;height:16px;margin:-2px 7px 0 0}
+.nav-chapter{align-items:center}
+.nav-chapter:hover .ico-nav,.nav-chapter.active .ico-nav,.nav-sub-item:hover .ico-sub,.nav-sub-item.active .ico-sub{transform:scale(1.18) rotate(-6deg)}
+.ico-nav,.ico-sub{transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+
+/* títulos dos blocos e da página */
+.ico-bt{width:34px;height:34px;margin:-4px 12px 0 0}
+.ico-pg{width:46px;height:46px;margin-right:14px}
+.page-head{display:flex;align-items:center}
+@media(max-width:600px){.ico-bt{width:28px;height:28px;margin-right:9px}.ico-pg{width:38px;height:38px;margin-right:10px}}
+
+/* animação só no que está na tela (classe .vivo, posta por icones-compendio.js) */
+@media (prefers-reduced-motion:no-preference){
+    .ico-bt.vivo .ico,.ico-pg.vivo .ico{animation:ico-pop .6s cubic-bezier(.3,1.5,.5,1) both}
+  .ico-bt:hover,.ico-pg:hover{transform:scale(1.15) rotate(-6deg);transition:transform .22s cubic-bezier(.3,1.5,.5,1)}
+  .ico-c.vivo .k-hp .gl,.ico-c.vivo .k-recursos .gl,.ico-c.vivo .k-pressao .gl{animation:ico-beat 1.4s ease-in-out infinite}
+  .ico-c.vivo .k-esp .gl,.ico-c.vivo .k-status .gl,.ico-c.vivo .k-ressurreicao .gl,.ico-c.vivo .k-bankai .gl{animation:ico-flame 1.7s ease-in-out infinite}
+  .ico-c.vivo .k-reishi .gl,.ico-c.vivo .k-regen .gl,.ico-c.vivo .k-ausw .gl{animation:ico-spin 9s linear infinite}
+  .ico-c.vivo .k-xp .gl,.ico-c.vivo .k-hab .gl,.ico-c.vivo .k-nivel .gl,.ico-c.vivo .k-autorais .gl,.ico-c.vivo .k-anomalia .gl{animation:ico-twinkle 2.6s ease-in-out infinite}
+  .ico-c.vivo .k-letzt .gl,.ico-c.vivo .k-voll .gl{animation:ico-flap 2.2s ease-in-out infinite}
+  .ico-c.vivo .k-shunko .gl,.ico-c.vivo .k-inic .gl,.ico-c.vivo .k-cero .gl{animation:ico-zap 2.4s ease-in-out infinite}
+}
+@media print{.ico-c{display:none}}
