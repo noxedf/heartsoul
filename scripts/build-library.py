@@ -37,8 +37,15 @@ for title,hash_,start,end in [('Destinos de origem','#destinos','<div id="p-dest
  desc={'#destinos':'Consulte e sorteie destinos, filtre por raridade, atributos e efeitos.','#sistema':'Reinos de cultivo, requisitos de evolução, treinamento e calculadoras de Qi.','#materiais':'Catálogo de materiais, metais, madeiras, pedras, cristais e essências.'}[hash_]
  items.append(dict(system='murim',title=title,url='murim/index.html'+hash_,text=text,excerpt=desc))
 from urllib.parse import quote
-for i,item in enumerate(items):
- item.update(id='book-'+str(i),category='Capítulos')
+legacy=0
+for item in items:
+ slug=item['url'].split('/')[-1]
+ if slug in ('equipamentos55','encantamentos55','criaturas56','anatomia56','encontros56','recompensas56','classes57','formas57','afinidades58','elementos58','invocacoes58','vinculos58','marcas58','pactos58','mesa58'):
+  id_='book-'+slug
+ else:
+  id_='book-'+str(legacy)
+  legacy+=1
+ item.update(id=id_,category='Capítulos')
 items.extend(json.loads((ROOT/'scripts/catalogos.json').read_text()))
 # Raças, antecedentes e categorias de traços aparecem como resultados próprios.
 kinds={'racas':'Raças','antecedentes':'Antecedentes','tracos-catalogo':'Traços'}
