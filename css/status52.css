@@ -1,0 +1,9 @@
+.status52{margin-top:16px;line-height:1.55}
+.hs-ui .status52 article,.hs-ui .status52 output{padding:12px;border:1px solid var(--portal-line);border-radius:12px;background:color-mix(in srgb,var(--portal-primary) 6%,transparent)}
+.hs-ui .status52 article strong,.hs-ui .status52 summary{color:var(--portal-primary);font-size:1.05em}
+.hs-ui .status52 summary{cursor:pointer;font-weight:650;padding-block:8px}
+.hs-ui .status52 .grid52{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr))}
+.hs-ui .status52 label{display:block;font-weight:550}
+.hs-ui .status52 :is(input:not([type=checkbox]),select,textarea){display:block;width:100%;margin-top:4px}
+.hs-ui .status52 .stack14{gap:10px}
+.hs-ui .status52 #hint52{border-left:3px solid var(--portal-primary);padding-left:10px}

@@ -1,0 +1,135 @@
+/* Leva 59 — correções visuais e identidade dos capítulos.
+   Carregada por último. Para desfazer o visual, remova o <link>. */
+
+/* ===== Ficha: Recursos em colunas próprias (corpo · reservas · economia) ===== */
+html body .sheet-side .res-cols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+html body .res-col{min-width:0;display:flex;flex-direction:column}
+html body .res-col>.sheet-section-title{margin-top:0;padding-top:0;border-top:0}
+html body .res-body>.body-map+#marginView48+.sheet-section-title{margin-top:18px}
+html body .res-pools>.gauge-stack{margin-top:6px;display:flex;flex-direction:column;gap:10px}
+html body .res-pools p{margin:4px 0;overflow-wrap:anywhere}
+html body .res-eco>.coin-total{margin-bottom:8px}
+@media(min-width:1101px){
+  html body .sheet-side .res-cols{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,.85fr);gap:28px}
+  html body #content .sheet-side .res-eco .coin-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Traço solto no canto esquerdo dos painéis (barra de destaque com altura zero) */
+html body .sheet-side>.panel::before,html body .sheet-main>.panel::before{display:none}
+
+/* Inventário: mapa de integridade e linha de peso */
+html body .z551>small{display:block;margin-top:2px;opacity:.75}
+html body .inv-card .impact551{padding-inline:0}
+html body .inv-card .impact551 strong{margin-top:6px;padding:5px 8px}
+
+/* Ícones nos painéis de energia e transformações */
+.card57 .line56{align-items:center}
+.card57 .hs-ic{flex:0 0 auto}
+
+/* Janelas de ficha: conteúdo ocupa a altura e o rodapé fica embaixo */
+dialog.b56[open]{display:flex;flex-direction:column}
+dialog.b56>main{flex:1 0 auto}
+dialog.b56>header,dialog.b56>footer{flex:0 0 auto}
+
+/* ===== Compêndio ===== */
+html[data-system=heartsoul] body .content .chapter-header{position:relative;overflow:hidden;isolation:isolate;border-top:3px solid color-mix(in srgb,var(--c) 80%,transparent);background:linear-gradient(135deg,color-mix(in srgb,var(--c) 17%,var(--rd-card)),var(--rd-card) 68%)}
+html[data-system=heartsoul] body .content .chapter-header .chapter-number{color:color-mix(in srgb,var(--c) 55%,var(--rd-text))}
+html[data-system=heartsoul] body .content .ch-mark{position:absolute;right:-22px;bottom:-34px;z-index:-1;opacity:.1;pointer-events:none}
+html[data-system=heartsoul] body .content .ch-mark .hs-ic{--s:190px;border:0;background:none;box-shadow:none}
+html[data-system=heartsoul] body .content .ch-mark .hs-ic::before,html[data-system=heartsoul] body .content .ch-mark .hs-ic::after{display:none}
+html[data-system=heartsoul] body .content .ch-mark svg{width:100%;height:100%;stroke-width:1.1}
+
+html[data-system=heartsoul] body .content .prose h4.mini-heading.has-ic{display:flex;align-items:center;gap:12px;border-bottom-color:transparent;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 60%,transparent),transparent 72%) left bottom/100% 1px no-repeat}
+html[data-system=heartsoul] body .content .prose h4.mini-heading .hs-ic.ic-xs{--s:30px}
+html[data-system=heartsoul] body .content .prose h4.mini-heading>span:last-child{min-width:0}
+
+html[data-system=heartsoul] body .content .home-part-head .hs-ic{flex:0 0 auto}
+html[data-system=heartsoul] body .content .chapter-card{border-radius:14px;background:linear-gradient(150deg,color-mix(in srgb,var(--c) 11%,var(--rd-card)),var(--rd-card) 55%)}
+html[data-system=heartsoul] body .content .chapter-card::after{content:'';position:absolute;left:0;top:18px;bottom:18px;width:3px;border-radius:0 3px 3px 0;background:var(--c);opacity:.7}
+html[data-system=heartsoul] body .content .chapter-card:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+html[data-system=heartsoul] body .content .chapter-card .cc-num{padding-right:58px}
+
+/* Menu lateral: ícones legíveis */
+html[data-system=heartsoul] body .sidebar .nav-ic .hs-ic{--s:26px}
+html[data-system=heartsoul] body .sidebar .nav-ic .hs-ic svg{width:66%;height:66%}
+
+/* Menu no celular: a barra inferior não cobre mais o fim do menu */
+@media(max-width:1000px){html[data-system=heartsoul] body .sidebar{padding-bottom:calc(92px + env(safe-area-inset-bottom))}}
+@media print{.ch-mark{display:none}}
+
+/* Tema claro: os cartões de energia e transformações usam a cor de texto do tema */
+html .b56.card57{--ink:var(--portal-text,#f4eee3);color:var(--portal-text,#f4eee3)}
+html .b56.card57 :is(small,p){color:var(--portal-muted,#c9c2d4)}
+
+/* ===== Navegação do compêndio ===== */
+html[data-system=heartsoul] body .sidebar .nav-part-label{display:flex;align-items:center;gap:9px;opacity:1}
+html[data-system=heartsoul] body .sidebar .search-group-label{display:flex;align-items:center;gap:8px}
+
+html[data-system=heartsoul] body .content .part-jumps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:22px 0 8px}
+html[data-system=heartsoul] body .content .part-jumps button{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 8px 14px;border-radius:14px;cursor:pointer;font:600 13px/1.35 var(--hs-body,system-ui);color:var(--rd-text);text-align:center;border:1px solid var(--rd-line);background:linear-gradient(170deg,color-mix(in srgb,var(--c) 14%,var(--rd-card)),var(--rd-card) 70%)}
+html[data-system=heartsoul] body .content .part-jumps button:hover{border-color:color-mix(in srgb,var(--c) 75%,transparent)}
+html[data-system=heartsoul] body .content .part-jumps button:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+html[data-system=heartsoul] body .content .part-jumps .hs-ic{--s:42px}
+html[data-system=heartsoul] body .content .home-part{scroll-margin-top:90px}
+@media(max-width:700px){html[data-system=heartsoul] body .content .part-jumps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html[data-system=heartsoul] body .content .part-jumps button{flex-direction:row;text-align:left;padding:10px;gap:10px}
+  html[data-system=heartsoul] body .content .part-jumps .hs-ic{--s:32px}}
+
+html[data-system=heartsoul] body .content .page-toc-list a{display:flex;align-items:center;gap:10px}
+html[data-system=heartsoul] body .content .page-toc-list a>span:last-child{min-width:0}
+
+html[data-system=heartsoul] body .content .nav-footer-btn[class*="tn-"]{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;align-items:center;text-align:left}
+html[data-system=heartsoul] body .content .nav-footer-btn[class*="tn-"]>.hs-ic{grid-row:1/span 2}
+html[data-system=heartsoul] body .content .nav-footer-btn.next[class*="tn-"]{grid-template-columns:minmax(0,1fr) auto;text-align:right}
+html[data-system=heartsoul] body .content .nav-footer-btn.next[class*="tn-"]>.hs-ic{grid-column:2}
+html[data-system=heartsoul] body .content .nav-footer-btn.next[class*="tn-"]>div{grid-column:1}
+html[data-system=heartsoul] body .content .nav-footer-btn[class*="tn-"]:hover{border-color:color-mix(in srgb,var(--c) 70%,transparent)}
+@media(max-width:600px){html[data-system=heartsoul] body .content .chapter-nav-footer{flex-direction:column;gap:10px}}
+
+/* Tabelas na cor do capítulo (a variável vem do cabeçalho) */
+html[data-system=heartsoul] body .content .chapter-header~* .e49book th{color:color-mix(in srgb,var(--chapter,var(--rd-pri)) 55%,var(--rd-text));background:color-mix(in srgb,var(--chapter,var(--rd-pri)) 16%,var(--rd-card))}
+html[data-system=heartsoul] body .content .chapter-header~* .rule-list li::before{background:var(--chapter,var(--rd-pri))}
+
+/* ===== Tabelas do compêndio ===== */
+html[data-system=heartsoul] body .content .tbl59{position:relative;margin:4px 0 26px;--th:color-mix(in srgb,var(--chapter,var(--rd-pri)) 17%,var(--rd-card));--zebra:color-mix(in srgb,var(--rd-text) 5%,var(--rd-card))}
+html[data-system=heartsoul] body .content .tbl59 .e49book{margin:0;padding:0;border:1px solid color-mix(in srgb,var(--chapter,var(--rd-pri)) 30%,var(--rd-line));border-radius:14px;overscroll-behavior-x:contain}
+html[data-system=heartsoul] body .content .tbl59 table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums}
+html[data-system=heartsoul] body .content .tbl59 .e49book :is(th,td){border:0;border-bottom:1px solid var(--rd-line);text-align:left;background:var(--rd-card);line-height:1.45}
+html[data-system=heartsoul] body .content .tbl59 .e49book th{background:var(--th);color:color-mix(in srgb,var(--chapter,var(--rd-pri)) 45%,var(--rd-text));border-bottom:2px solid color-mix(in srgb,var(--chapter,var(--rd-pri)) 55%,transparent);vertical-align:bottom;font-size:.95em}
+html[data-system=heartsoul] body .content .tbl59 .e49book tbody tr:nth-child(even) td{background:var(--zebra)}
+html[data-system=heartsoul] body .content .tbl59 .e49book tbody tr:last-child td{border-bottom:0}
+html[data-system=heartsoul] body .content .tbl59 .e49book td:first-child{font-weight:650;color:var(--rd-text);border-left:3px solid color-mix(in srgb,var(--chapter,var(--rd-pri)) 60%,transparent)}
+html[data-system=heartsoul] body .content .tbl59 .e49book th:first-child{border-left:3px solid var(--chapter,var(--rd-pri))}
+html[data-system=heartsoul] body .content .tbl59 .e49book :is(th,td).num{text-align:center}
+@media(hover:hover){html[data-system=heartsoul] body .content .tbl59 .e49book tbody tr:hover td{background:color-mix(in srgb,var(--chapter,var(--rd-pri)) 13%,var(--rd-card))}}
+
+.th-ic{display:inline-block;width:16px;height:16px;margin-right:6px;vertical-align:-3px;color:var(--c)}
+html[data-custom-theme] .th-ic{color:color-mix(in srgb,var(--c) 65%,var(--portal-text))}
+.th-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.th-ic svg .f{fill:currentColor;fill-opacity:.2}.th-ic svg .d{fill:currentColor;stroke:none}
+.dot59{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;box-shadow:0 0 0 1px color-mix(in srgb,currentColor 35%,transparent)}
+.chip59{display:inline-block;padding:1px 10px;border-radius:999px;font-size:.92em;font-weight:650;border:1px solid}
+.chip59.yes{color:color-mix(in srgb,#3fae62 62%,var(--rd-text));border-color:#3fae6270;background:#3fae621c}
+.chip59.no{color:color-mix(in srgb,#e0606a 62%,var(--rd-text));border-color:#e0606a70;background:#e0606a1c}
+
+/* Tabela larga: primeira coluna fixa e aviso de que há mais colunas */
+html[data-system=heartsoul] body .content .tbl59.wide .e49book :is(th,td):first-child{position:sticky;left:0;z-index:2;box-shadow:6px 0 10px -8px #000a}
+html[data-system=heartsoul] body .content .tbl59::after{content:'';position:absolute;right:1px;top:1px;bottom:1px;width:34px;border-radius:0 13px 13px 0;pointer-events:none;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--chapter,var(--rd-pri)) 38%,transparent));opacity:0;transition:opacity .2s;z-index:3}
+html[data-system=heartsoul] body .content .tbl59.more-right::after{opacity:1}
+html[data-system=heartsoul] body .content .tbl59.wide::after{bottom:30px}
+html[data-system=heartsoul] body .content .tbl59-hint{display:none;margin:7px 2px 0;font-size:12.5px;line-height:1.4;color:var(--rd-mute);text-align:right}
+html[data-system=heartsoul] body .content .tbl59.wide .tbl59-hint{display:block}
+@media(max-width:600px){
+  html[data-system=heartsoul] body .content .tbl59.wide .e49book :is(th,td){white-space:nowrap}
+  html[data-system=heartsoul] body .content .tbl59.wide .e49book td:first-child{white-space:normal}
+  html[data-system=heartsoul] body .content .tbl59.wide.long-first .e49book td:first-child{min-width:96px;max-width:130px}
+  html[data-system=heartsoul] body .content .tbl59.wide .e49book :is(th,td){padding:9px 7px}
+  html[data-system=heartsoul] body .content .tbl59 .th-ic{display:block;margin:0 0 4px}
+  html[data-system=heartsoul] body .content .tbl59 .num .th-ic{margin-inline:auto}
+}
+@media print{.tbl59-hint{display:none!important}}
+/* Muitas colunas: aperta o espaço para caber na tela do celular */
+@media(max-width:600px){
+  html[data-system=heartsoul] body .content .tbl59:is(.cols-6,.cols-7,.cols-10) .e49book :is(th,td){padding:9px 4px;font-size:12.5px}
+  html[data-system=heartsoul] body .content .tbl59:is(.cols-6,.cols-7,.cols-10) .e49book :is(th,td):first-child{padding-left:7px}
+}

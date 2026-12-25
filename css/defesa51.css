@@ -1,0 +1,9 @@
+.hs-ui .d51 .grid51{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(138px,100%),1fr));gap:10px}
+.hs-ui .d51 label{display:block;font-weight:550;line-height:1.55}
+.hs-ui .d51 :is(input[type=number],select){display:block;width:100%;margin-top:4px}
+.hs-ui .d51 input[type=checkbox]{accent-color:var(--portal-primary)}
+.hs-ui .d51 output,.hs-ui .d51 .last51{border-left:3px solid var(--portal-primary);border-radius:5px 10px 10px 5px;padding:12px;background:color-mix(in srgb,var(--portal-primary) 8%,transparent);font-variant-numeric:tabular-nums}
+.hs-ui .d51 .last51{border-color:var(--portal-line)}
+.hs-ui .d51 button:disabled{cursor:default;opacity:.68}
+.hs-ui .d51 #form51{border-top:1px solid var(--portal-line);padding-top:12px}
+.hs-ui .d51 .stack14{gap:10px}

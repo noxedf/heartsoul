@@ -1,0 +1,9 @@
+dialog.codex58{--ac:#dbc1ff;width:min(860px,100%);background:#141520}
+.codex58 .band58,.codex58 .active58{padding:16px;border-radius:12px;border:1px solid #ac8aec66;background:linear-gradient(116deg,#302641,#171c2b)}
+.codex58 header .line56:nth-child(2){display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+.codex58 header .line56:nth-child(2) button{flex:none}
+.codex58 button.primary56{background:#d9bcff;border-color:#d9bcff;color:#20132e}
+.codex58 h3{margin:12px 0 6px}
+.codex58 input,.codex58 textarea{margin-bottom:8px}
+.codex58 footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}
+@media(max-width:500px){.codex58 header,.codex58 main,.codex58 footer{padding:12px}.codex58 h2{font-size:18px}.codex58 main .line56 button{flex:1 1 116px}}

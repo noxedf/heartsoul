@@ -1,0 +1,30 @@
+const assert=require('node:assert/strict');
+global.window=global;
+require('../js/equip55.js');
+const H=HS55;
+const spells=(...names)=>names.map(name=>({name,auto:true,cost:1}));
+const it={name:'Peitoral',weight:6,qty:1,armor:true,armorEquipped:true,armorParts:{tronco:30},gear55:{enchants:[{name:'Fortificação'}],hp:{tronco:20}}};
+assert.equal(H.parts([it])[0].max,30);
+it.gear55.enchants=spells('Fortificação','Fortificação','Proteção','Leveza','Leveza','Amortecimento','Resistência Elemental');
+it.gear55.enchants.at(-1).target='Fogo';
+assert.equal(H.mass([it]),4);
+for(let i=0;i<4;i++){
+ const all=H.parts([it]);H.sync([it],all);
+ assert.deepEqual([all[0].cur,all[0].max],[35,45]);
+}
+const all=H.parts([it]);
+assert.equal(H.penalties({inventoryItems:[it]},all,['tronco'],'tronco').bonus,1);
+const hit=H.hit(all,{zone:'tronco',damage:44,impact:true,element:'fogo'});
+assert.equal(hit.body,3);assert.equal(hit.next[0].cur,0);
+assert.equal(all[0].cur,35);
+assert.equal(H.penalties({inventoryItems:[it]},hit.next,['tronco'],'tronco').bonus,0);
+H.sync([it],hit.next);
+it.gear55.enchants=[];H.sync([it],H.parts([it]));
+it.gear55.enchants=spells('Fortificação');
+assert.equal(H.parts([it])[0].cur,0);
+const weapon={weaponDice50:'1d4',gear55:{enchants:spells('Afiamento','Afiamento','Caçador','Perfuração','Impacto','Precisão','Destruidor de Armaduras','Endurecimento'),max:20}};
+assert.equal(H.parts([weapon])[0].max,40);
+assert.deepEqual(H.offense(weapon,true),{aim:1,bonus:'2 + 1d4 + 1d6',pen:10,anti:25,rupture:false});
+assert.equal(H.offense(weapon).bonus,'2 + 1d4');
+assert.equal(H.profile({inventoryItems:[{backpack:true,qty:0,backpackEquipped:true,backpackBonus:30}]}).cap,10);
+console.log('OK · migração, duplicatas, quebra, peso e efeitos condicionais');

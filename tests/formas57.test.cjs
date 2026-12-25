@@ -1,0 +1,33 @@
+const assert=require('node:assert/strict');
+global.window=global;
+for(const file of ['energia49','margem','forms57'])require('../js/'+file+'.js');
+const H=Forms57;
+const sheet=()=>({forms57:H.empty(),attributes:{forca:10},appearanceImage:'base',abilities:[],resources:{hp:{tronco:{cur:50,max:80},cabeca:{cur:20,max:20}},vigorCur:25,estaminaCur:15}});
+function setup(s,o={}){const x={...H.fresh(),name:'Asas',mode:'Automática',...o};s.forms57.list.push(x);return x}
+let s=sheet(),h=s.resources.hp,x=setup(s,{hp:{tronco:50},skills:[{name:'Voo'}],image:'teste',energy:5,upEnergy:2,stamina:3,cool:2});
+H.start(s,x);assert.equal(h.tronco.cur,100);assert.equal(h.tronco.max,130);
+assert.equal(H.projection(s).appearanceImage,'teste');assert.equal(H.projection(s).abilities.length,1);
+HSMargem.change(h,'tronco',-40);H.tick(s,'table','1');H.tick(s,'table','1');H.stop(s,x,'Fim');
+assert.deepEqual(h.tronco,{cur:10,max:80});assert.equal(s.resources.vigorCur,18);assert.equal(s.resources.estaminaCur,12);
+assert.equal(H.projection(s).appearanceImage,'base');assert.equal(s.abilities.length,0);assert.throws(()=>H.start(s,x));
+H.tick(s,'table','2');H.tick(s,'table','3');H.start(s,x);HSMargem.change(h,'tronco',-20);H.stop(s,x,'Fim');
+assert.equal(h.tronco.cur,-10);assert.equal(h.tronco.margin,'dead');
+s=sheet();h=s.resources.hp;
+x=setup(s,{line:'Dracônica',hp:{tronco:50},temp:{tronco:12},attributes:{forca:5},origin:'Sangue'});
+H.start(s,x);HSMargem.change(h,'tronco',-50);assert.equal(h.tronco.cur,62);
+const y=setup(s,{line:'Dracônica',hp:{tronco:60},origin:'Sangue',attributes:{forca:7}});
+H.start(s,y);assert.equal(x.on,false);assert.equal(h.tronco.cur,72);
+const z=setup(s,{attributes:{forca:5},hp:{tronco:10},origin:'sangue'});
+H.start(s,z);assert.equal(H.projection(s).attrManualBonus.forca,7);assert.equal(h.tronco.max,140);
+const q=setup(s,{attributes:{forca:3},origin:'Outra'});H.start(s,q);assert.equal(H.projection(s).attrManualBonus.forca,10);
+H.stop(s,y,'Fim');assert.equal(h.tronco.cur,22);assert.equal(H.projection(s).attrManualBonus.forca,8);
+assert.throws(()=>H.start(s,setup(s,{block:'Sangue'})),/Incompatível/);
+assert.throws(()=>H.start(s,setup(s,{ccs:2})),/CC/);
+assert.throws(()=>H.start(s,setup(s,{energy:26})),/insuficiente/);
+s=sheet();x=setup(s,{duration:2,upEnergy:5,mode:'Semiautomática',parts:[{name:'Asa',max:12,transfer:'tronco'}]});
+H.start(s,x);s.resources.hp[H.extra(x,0)].cur=2;H.tick(s,'table','a');assert.equal(x.pending,1);assert.equal(s.resources.vigorCur,25);
+H.step(s,x);assert.equal(s.resources.vigorCur,20);H.step(s,x);assert.equal(x.on,false);assert.equal(s.resources.hp.tronco.cur,40);
+assert.equal(s.resources.hp[H.extra(x,0)],undefined);
+s=sheet();x=setup(s,{upStamina:16,mode:'Manual'});H.start(s,x);H.tick(s,'table','b');assert.equal(x.on,true);H.step(s,x);assert.equal(x.on,false);
+s=sheet();x=setup(s,{hp:{tronco:50}});H.start(s,x);HSMargem.change(s.resources.hp,'tronco',-55);H.stop(s,x,'fim');assert.equal(s.resources.hp.tronco.margin,'pending');
+console.log('Formas, custos, estágios, incompatibilidades, HP, Margem e modos de rodada validados.')

@@ -1,0 +1,10 @@
+.card57{margin:12px 0 20px;padding:16px;border:1px solid #cfaa6c52;border-radius:14px;background:linear-gradient(113deg,#b8904216,transparent)}
+.card57 small{font-size:11px;letter-spacing:.14em}
+.card57 p,.forms57 p{white-space:pre-line}
+.forms57 .on57{border-color:#d8b375;background:linear-gradient(125deg,#d5aa5915,#12212e)}
+.forms57 .portrait57{width:66px;height:66px;object-fit:cover;border-radius:14px}
+dialog.forms57 main{padding-bottom:26px}
+dialog.forms57 footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+dialog.forms57 article{overflow-wrap:anywhere}
+dialog.forms57 label:has(input[type=checkbox]){align-self:center}
+@media(max-width:480px){dialog.forms57 main,dialog.forms57 footer,dialog.forms57 header{padding:12px}.forms57 .line56 button{flex:1 1 auto}.card57{padding:12px}}

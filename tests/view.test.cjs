@@ -36,8 +36,8 @@ async function setup(sheet=fixture,options={}){
  }}}}};
  let ready;
  w.firebase={initializeApp(){},auth:()=>({onAuthStateChanged(cb){ready=()=>cb({uid})},signOut:async()=>{}}),firestore:()=>db};
- w.console.warn=()=>{};
- for(const name of ['ui-icons','firebase-config','firebase-init','complementos','deadly-cards','icons','data/races','data/traits','data/backgrounds','data','sheet-media','progressao','margem','energia49','tabelas50','dano50','view'])vm.runInContext(fs.readFileSync(path.join(root,'js',name+'.js'),'utf8'),dom.getInternalVMContext(),{filename:name+'.js'});
+ w.firebase.firestore.FieldValue={serverTimestamp:()=>({seconds:100})};w.console.warn=()=>{};
+ for(const name of ['ui-icons','firebase-config','firebase-init','complementos','deadly-cards','icons','data/races','data/traits','data/backgrounds','data','sheet-media','progressao','margem','energia49','tabelas50','dano50','testes53','evolucao54','equip55','view'])vm.runInContext(fs.readFileSync(path.join(root,'js',name+'.js'),'utf8'),dom.getInternalVMContext(),{filename:name+'.js'});
  await ready();await tick();
  return {w,dom,doc:w.document,writes,errors,stored};
 }

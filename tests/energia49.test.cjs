@@ -19,6 +19,7 @@ console.log('Energia, concentração, custos e estágios OK');
 global.HS49=h;
 require('../js/margem.js');
 global.HSMargem=window.HSMargem;
+require('../js/evolucao54.js');global.HS54=window.HS54;
 require('../shared/combate49.js');
 global.confirm=()=>true;
 global.alert=msg=>{throw Error(msg)};
