@@ -24,6 +24,12 @@ window.HSMargem = (() => {
    if(delta>0&&blocked(hp,u))throw Error(blocked(hp,u));
    if(!delta&&!critical)return;
    const unconscious=keys.some(i=>status(hp,i,u)==='out');
+   if(delta<0&&p.shields57){
+     for(const id of Object.keys(p.shields57)){
+       const used=Math.min(-delta,p.shields57[id]);delta+=used;p.shields57[id]-=used;
+       if(!delta)return
+     }
+   }
    const before=p.cur;
    let n=Math.min(p.max,before+delta);
    if(critical&&k==='cabeca')n=Math.min(0,n);

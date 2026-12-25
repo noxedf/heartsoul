@@ -31,19 +31,20 @@ function initXPUI(){
   window.previewReward=()=>{
     const i=type.selectedIndex, v=groups[i][kind.value], n=charLevel();
     if(v===undefined)return;
-    const range=Array.isArray(v);
-    amount.parentElement.hidden=!range;
-    target.parentElement.hidden=i!==0;
+    const manual=i===0&&kind.value==="Entidade",range=Array.isArray(v);
+    amount.parentElement.hidden=!range&&!manual;
+    if(manual){amount.min=1;amount.removeAttribute('max')}
+    target.parentElement.hidden=i!==0||manual;
     if(range){amount.min=v[0];amount.max=v[1];}
-    award=i===0?p.enemy(n,target.value,kind.value):i===2?Math.floor(p.need(n)*v/100):Number(amount.value);
-    const valid=Number.isSafeInteger(award)&&award>0&&(!range||(award>=v[0]&&award<=v[1]))&&(i!==0||(target.value&&target.checkValidity()))&&n<100;
+    award=manual?Number(amount.value):i===0?p.enemy(n,target.value,kind.value):i===2?Math.floor(p.need(n)*v/100):Number(amount.value);
+    const valid=Number.isSafeInteger(award)&&award>0&&(!range||(award>=v[0]&&award<=v[1]))&&(i!==0||manual||(target.value&&target.checkValidity()))&&n<100;
     by('xpAward47').disabled=!valid;
     const result=p.advance({...state,xp:state.xp+award});
     by('xpPreview47').textContent=n===100?'Nível máximo':(range?'Faixa de '+v[0]+' a '+v[1]+' XP · ':'')+(valid?'+'+award+' XP → nível '+result.level+' com '+result.xp+' XP':award===0&&!range?'Sem recompensa':'Confira os valores');
   };
   function pick(){
     const v=groups[type.selectedIndex][kind.value];
-    if(Array.isArray(v))amount.value=v[0];
+    if(Array.isArray(v))amount.value=v[0];else if(v===null)amount.value="";
     window.previewReward();
   }
   function source(){

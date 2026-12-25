@@ -1,5 +1,153 @@
 [
   {
+    "id": "2026-12-25-58",
+    "date": "2026-12-25",
+    "title": "HeartSoul · Leva 58 · Energia e vínculos",
+    "tags": [
+      "Mesa",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "Registre afinidades, componentes, vínculos, bênçãos, maldições e contratos.",
+      "Vincule criaturas à mesa com consumo de energia e CCS. O mestre confirma a entrada e controla a iniciativa.",
+      "Revele partes de um segredo e consulte os novos exemplos no compêndio."
+    ]
+  },
+  {
+    "id": "2026-12-24-57",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 57 · Classes e transformações",
+    "tags": [
+      "Ficha",
+      "Mesa",
+      "Regras"
+    ],
+    "changes": [
+      "Registre os marcos de classe e as exceções narrativas no editor.",
+      "Configure transformações com retrato, habilidades, bônus, HP regional, custos e recarga. Ative pela ficha ou pela mesa.",
+      "Consulte os exemplos de herança de classe, evolução de traços e retorno à forma original."
+    ]
+  },
+  {
+    "id": "2026-12-24-56",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 56 · Criaturas e encontros",
+    "tags": [
+      "Mesa",
+      "Bestiário",
+      "Compêndio"
+    ],
+    "changes": [
+      "Crie modelos com anatomia, habilidades e fases próprias ou converta NPCs antigos sem perder os originais.",
+      "Compare o grupo e os adversários da cena. Acompanhe o dano regional, distribua XP e transfira espólios.",
+      "Registre descobertas nas fichas e consulte quatro capítulos novos no livro de HeartSoul."
+    ]
+  },
+  {
+    "id": "2026-12-24-552",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 55.2 · Mesa e ficha",
+    "tags": [
+      "Mesa",
+      "Fichas"
+    ],
+    "changes": [
+      "A mesa acompanha a ficha vinculada e atualiza HP, proteção, recursos e inventário. Ao trocar de personagem, o token recebe os dados da nova ficha.",
+      "O painel mostra sanidade, exaustão, concentração e os requisitos de cada peça. O atalho de conserto seleciona a região danificada.",
+      "A edição em lote de HP preserva os personagens vinculados. Os máximos são definidos na ficha."
+    ]
+  },
+  {
+    "id": "2026-12-24-551",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 55.1 · Fichas e equipamentos",
+    "tags": [
+      "Fichas",
+      "Mesa",
+      "Combate"
+    ],
+    "changes": [
+      "Confira no mapa corporal a integridade das peças e veja os requisitos pendentes no inventário.",
+      "Ative os efeitos de catálogo sem somar novamente os bônus antigos.",
+      "Aplique o dano, o desgaste e os reparos diretamente na ficha vinculada ao token."
+    ]
+  },
+  {
+    "id": "2026-12-24-equipamentos",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 55 · Equipamentos e Ofícios",
+    "tags": [
+      "Fichas",
+      "Regras",
+      "Combate"
+    ],
+    "changes": [
+      "Registre HP Armor, escudos, DUR e encantamentos por peça. Consulte a carga e registre materiais e receitas.",
+      "Confira o desgaste na prévia da defesa e aplique o saldo à ficha.",
+      "Consulte os exemplos de fabricação, reparação, penetração e comércio. Mão secundária usa desvantagem."
+    ]
+  },
+  {
+    "id": "2026-12-24-habilidades",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 54 · Habilidades e técnicas",
+    "tags": [
+      "Regras",
+      "Fichas",
+      "Combate"
+    ],
+    "changes": [
+      "Planeje melhorias e ramificações com PH independentes. Registre treinos por projeto e mantenha frações de PP.",
+      "Consulte as regras de despertar, cópia, transmissão, fusão, adaptação, restrições e carregamento.",
+      "Aplique reduções por origem e por recurso no combate."
+    ]
+  },
+  {
+    "id": "2026-12-24-testes",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 53 · Testes e Sanidade",
+    "tags": [
+      "Combate",
+      "Fichas",
+      "Regras"
+    ],
+    "changes": [
+      "Resolva testes gerais, margens, críticos e vantagens cumulativas. Empates usam a Guerra de D100, salvo regras específicas.",
+      "Acompanhe os seis estágios de Sanidade, familiaridades, traumas e vínculos. Descansos não restauram Sanidade por si mesmos.",
+      "Registre perdas por fonte e a contagem de falhas por dia de jogo em Ruptura Mental."
+    ]
+  },
+  {
+    "id": "2026-12-24-status",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 52 · Efeitos de status e resistências",
+    "tags": [
+      "Combate",
+      "Regras"
+    ],
+    "changes": [
+      "Consulte as 15 condições revisadas, com quatro níveis, e crie efeitos personalizados de um a quatro níveis.",
+      "Calcule CDs, registre resistência, vulnerabilidade e imunidade e acompanhe agravamento e recuperação no combate.",
+      "Registre condições por região ou no organismo. A sessão acompanha duração, dano periódico e perda de Estamina por Fúria Incontrolável."
+    ]
+  },
+  {
+    "id": "2026-12-24-defesas",
+    "date": "2026-12-24",
+    "title": "HeartSoul · Leva 51 · Defesas e reações",
+    "tags": [
+      "Combate",
+      "Regras",
+      "Mesa"
+    ],
+    "changes": [
+      "Bloqueios corporais bem-sucedidos direcionam 20% do dano ao membro utilizado. Habilidades específicas podem anulá-lo. Armas e escudos anulam o dano ao bloquear com sucesso.",
+      "Resolva esquivas, bloqueios progressivos, aparos, postura e contra-ataques na sessão de combate.",
+      "A iniciativa usa Destreza. Consulte as regras de movimento contínuo, suporte e ataques de oportunidade em Mecânicas de Combate."
+    ]
+  },
+  {
     "id": "2026-12-23-dano",
     "date": "2026-12-23",
     "title": "HeartSoul · Leva 50 · Escalonamento de dano",

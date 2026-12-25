@@ -6,7 +6,7 @@ window.HSProgress = (() => {
   const stage = n => ['Despertar','Ascensão','Domínio','Maestria','Transcendência','Apogeu'][Math.floor(level(n)/20)];
   const cap = n => Math.min(100, Math.max(10, Math.floor(level(n)/10)*10+5));
   const inspiration = n => Math.floor(level(n)/5)+3*Math.floor(level(n)/20);
-  const spent = s => (s.abilities || []).reduce((sum,a)=>sum+int(a?.pointCost),0);
+  const spent = s => [...(s.abilities||[]),...(s.techniques||[])].reduce((sum,a)=>sum+int(a?.pointCost),0);
   function advance(s) {
     const start = level(s.level);
     s.level = start;
@@ -34,14 +34,15 @@ window.HSProgress = (() => {
     }
     return advance(s);
   }
-  const threats = {'Insignificante':0.25,'Fraco':0.5,'Comum':1,'Veterano':1.5,'Elite':2,'Mini-Chefe':3,'Chefe':5,'Chefe de Arco':8,'Lendário':12,'Calamidade':20};
+  const legacy={'Insignificante':0.25,'Fraco':0.5,'Mini-Chefe':3,'Lendário':12,'Calamidade':20};
+  const threats = {'Lacaio':0.5,'Comum':1,'Veterano':1.5,'Elite':2,'Minichefe':3,'Chefe':5,'Chefe de Arco':8,'Chefe Mundial':12,'Entidade':null};
   const arcs = {'Miniarco':25,'Secundário':50,'Pessoal':75,'Principal':100,'Grande arco':150,'Arco de saga':200,'Encerramento de saga':300};
   const missions = {F:[50,100],E:[100,200],D:[200,400],C:[400,800],B:[800,1500],A:[1500,2500],S:[2500,4000],SS:[4000,6000],SSS:[6000,10000],EX:[10000,15000]};
   const deeds = {'Interpretação': [25,75],'Solução criativa':[50,150],'Local importante':[50,200],'Conhecimento perdido':[100,300],'Diplomacia':[100,400],'Desenvolvimento pessoal':[150,500],'Segredo mundial':[300,800],'Feito heroico':[500,1000],'Feito histórico':[1000,3000]};
   function enemy(player,target,kind) {
     const d=level(target)-level(player);
     const pct=d<=-20?0:d<=-15?10:d<=-10?25:d<=-6?50:d<=-3?75:d<=2?100:d<=5?125:d<=9?150:d<=14?175:200;
-    return Math.floor((25+5*level(target))*threats[kind]*pct/100);
+    return Math.floor((25+5*level(target))*(threats[kind]??legacy[kind]??0)*pct/100);
   }
   return {level,need,marks,stage,cap,inspiration,spent,advance,read,threats,arcs,missions,deeds,enemy};
 })();

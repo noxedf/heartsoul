@@ -42,7 +42,7 @@ const bonus = (state.resources && state.resources.hpDieBonus) || 0;
 if (typeof isDeadlyCardsActive === 'function' && isDeadlyCardsActive()) {
 return bodyPartBaseHp(key) + attrMod(attrTotalValue('constituicao')) + bonus;
 }
-return bodyPartBaseHp(key) + attrTotalValue('constituicao') + bonus;
+return bodyPartBaseHp(key) + attrTotalValue('constituicao') + bonus + (state.forms57&&window.Forms57?Forms57.total(Forms57.active(state.forms57),'hp',key):0);
 }
 const HP_DICE_MILESTONES = HSProgress.marks;
 function currentHpDieSides() {
@@ -267,7 +267,7 @@ return traitTextsList().reduce((sum, t) => sum + textCarryConBonus(t), 0);
 // Mochila: item de inventário marcado como "Mochila" e "Equipada" soma o seu bônus (backpackBonus) direto à capacidade de carga.
 // O bônus é somado DEPOIS da multiplicação por traço (não dobra junto), e só vale enquanto a mochila estiver equipada.
 function backpackBonusTotal(items) {
-return (items || []).reduce((sum, it) => (it && it.backpack && it.backpackEquipped) ? sum + Math.max(0, parseFloat(it.backpackBonus) || 0) : sum, 0);
+return (items || []).reduce((sum, it) => (it && it.backpack && it.backpackEquipped && (it.qty??1)>0) ? sum + Math.max(0, parseFloat(it.backpackBonus) || 0) : sum, 0);
 }
 function carryCapacityNote() {
 const parts = [];
@@ -279,33 +279,16 @@ if (bp) parts.push('Mochila +' + bp);
 return parts.length ? ' · ' + parts.join(' · ') : '';
 }
 function carryCapacity() {
-return (15 + attrMod(attrTotalValue('constituicao') + carryConBonus())) * carryCapacityMultiplier() + backpackBonusTotal(state.inventoryItems);
+return HS55.capacity(attrTotalValue('forca'),attrTotalValue('constituicao')+carryConBonus(),state.resources,carryCapacityMultiplier(),backpackBonusTotal(state.inventoryItems));
 }
 function inventoryTotalWeight() {
 return (state.inventoryItems || []).reduce((sum, it) => {
-const w = parseFloat(it && it.weight) || 0;
+const w=HS55.unit(it);
 const q = parseInt(it && it.qty, 10);
 return sum + w * (isNaN(q) ? 1 : q);
 }, 0);
 }
-function weightStatus(total, capacity) {
-const cap = capacity > 0 ? capacity : 1;
-if (total > cap) {
-const excess = total - cap;
-return {
-key: 'sobrecarga', label: 'Sobrecarga',
-penalty: -5 - 2 * excess,
-note: `Deslocamento reduzido à metade; não pode correr ou esquivar. ${excess} ponto(s) de peso excedente(s)${excess > 5 ? ' — acima do limite de +5 recomendado pelo livro de regras (a critério do mestre).' : '.'}`
-};
-}
-if (total === cap) {
-return { key: 'maxima', label: 'Carga Máxima', penalty: -5, note: 'Deslocamento reduzido em 2 metros.' };
-}
-if (total >= cap * 0.5) {
-return { key: 'pesada', label: 'Carga Pesada', penalty: -2, note: '' };
-}
-return { key: 'normal', label: 'Normal', penalty: 0, note: '' };
-}
+function weightStatus(total,capacity){return HS55.load(total,capacity)}
 function skillFreePoints(s) {
 if (s.fromBackground && s.fromTrait) return 2;
 return (s.fromBackground || s.fromTrait) ? 1 : 0;

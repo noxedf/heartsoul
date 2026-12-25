@@ -1,3 +1,46 @@
+// A ficha é a fonte de HP e armadura. Antes de replicar, releia os dois
+// documentos para não desfazer dano recente ou uma troca de personagem.
+async function mirrorSheet552(table,uid,id){
+ const ref=db.collection('hsTables').doc(table).collection('tokens').doc(uid);
+ const sr=db.collection('hsSheets').doc(id);
+ await db.runTransaction(async tx=>{
+   const t=(await tx.get(ref)).data();
+   if(!t||t.sheetId!==id)return;
+   const sheet=(await tx.get(sr)).data();if(!sheet||sheet.ownerId!==uid)return;
+   const values=tokenValues552(sheet),patch={};
+   for(const k in values)if(JSON.stringify(t[k])!==JSON.stringify(values[k]))patch[k]=values[k];
+   if(Object.keys(patch).length)tx.update(ref,{...patch,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+ })
+}
+function tokenValues552(s){
+ const r=s.resources||{};
+ return {requests58:(s.codex58?.list||[]).filter(x=>x.request||x.pending).length,...(s.forms57?{image:Forms57.projection(s).appearanceImage||"",formsLabel57:Forms57.active(s.forms57).map(x=>x.name).join(" + ")}:{formsLabel57:''}),hp:hpFromSheetResources(r),armor:armorFromSheetResources(r),undead48:s.raceId==='raca-undead'};
+}
+function watchSheets552(){
+ const table=curTable.id,uid=curUser.uid;
+ if(sheetsUnsub552)sheetsUnsub552();
+ sheetsUnsub552=db.collection('hsSheets').where('ownerId','==',uid).onSnapshot(snap=>{
+  if(curTable?.id!==table||curUser?.uid!==uid)return;
+  const prev=mySheets,selected=document.getElementById('sheetSelect')?.value;
+  mySheets=snap.docs.map(d=>({...d.data(),id:d.id}));
+  const list=a=>JSON.stringify(a.map(s=>[s.id,s.characterName]));
+  if(list(prev)!==list(mySheets)){
+   renderMyTokenPanel();const el=document.getElementById('sheetSelect');
+   if(el&&mySheets.some(s=>s.id===selected))el.value=selected;
+   updateMyTokenUiState(!!liveTokens[uid]);
+  }
+  const id=liveTokens[uid]?.sheetId,s=mySheets.find(x=>x.id===id);
+  const last=prev.find(x=>x.id===id);
+  if(s&&(!last||JSON.stringify(tokenValues552(last))!==JSON.stringify(tokenValues552(s)))){
+    mirrorSheet552(table,uid,id).catch(e=>console.warn('Sincronização da ficha',e));
+  }
+  for(const [key,draw] of [['myResourcesBox',renderMyResourcesBox],['myInventoryBox',renderMyInventoryBox]]){
+    const box=document.getElementById(key);
+    if(box?.contains(document.activeElement))box.addEventListener('focusout',()=>setTimeout(()=>{if(!box.contains(document.activeElement))draw()},0),{once:true});
+    else draw()
+  }
+ },e=>console.warn('Atualização da ficha indisponível',e))
+}
 function sheetSectionHtml() {
 if (mySheets.length === 0) {
 return `<p class="tc-meta">Você ainda não tem nenhuma ficha criada. <a href="ficha-editor.html" target="_blank" rel="noopener">Criar ficha</a></p>`;
@@ -129,7 +172,7 @@ return `
 <button type="button" data-res-delta="${resKey}" data-delta="-1" title="Gastar 1 de ${escapeHtml(label)}">−</button>
 <input type="number" data-res-cur="${resKey}" value="${cur}" title="${escapeHtml(label)} atual">
 <span class="res-sep">/</span>
-<input type="number" data-res-max="${resKey}" value="${max}" title="${escapeHtml(label)} máxima">
+<input type="number" readonly data-res-max="${resKey}" value="${max}" title="${escapeHtml(label)} máxima">
 <button type="button" data-res-delta="${resKey}" data-delta="1" title="Recuperar 1 de ${escapeHtml(label)}">+</button>
 </div>`;
 }
@@ -140,13 +183,24 @@ const tok = liveTokens[curUser.uid];
 const sheet = (tok && tok.sheetId) ? mySheets.find(s => s.id === tok.sheetId) : null;
 if (!sheet) { box.innerHTML = ''; return; }
 const res = sheet.resources || {};
+const sanity=sanity552(sheet),current=Math.max(0,Math.min(sanity,res.sanityCur??sanity));
+const fatigue=HS49.fatigue(res.estaminaCur??0,res.estaminaMax||0),strain=HS49.strain(res.vigorCur??0,res.vigorMax||0);
 const energyLabel = sheet.dcActive ? (sheet.energyType || 'Porcentagem') : (sheet.energyType ? `Energia (${sheet.energyType})` : 'Energia');
 box.innerHTML = `
 <div class="my-resources-box">
 <h4>Seus recursos</h4>
 ${myResourceRowHtml('estamina', 'Estamina', res.estaminaCur, res.estaminaMax)}
 ${myResourceRowHtml('vigor', energyLabel, res.vigorCur, res.vigorMax)}
+${sheet.dcActive?'':myResourceRowHtml('sanity','Sanidade',current,sanity)+`<small>${HS53.stage(current,sanity).text}${res.ruptura53?.fail>=3?' · Loucura permanente':''}<br>${fatigue.name} · Físico −${fatigue.physical} · Mental −${fatigue.mental}<br>${strain[0]} · Concentração −${strain[1]}</small>`}
+<small style="display:block">Edite os máximos na ficha.</small>
 </div>`;
+if(!sheet.dcActive&&window.Panel57){
+ const pending=(sheet.forms57?.list||[]).reduce((sum,x)=>sum+(x.pending||0),0);
+ const b=document.createElement('button');b.type='button';b.className='btn secondary small';
+ b.textContent=pending?'Transformações · '+pending+' pendente(s)':'Transformações';
+ b.onclick=()=>Panel57.open(sheet.id,isTableOwner());box.append(b)
+ if(window.Panel58){const v=b.cloneNode(false);v.textContent='Energia e vínculos';v.onclick=()=>Panel58.open(sheet.id,isTableOwner());box.append(v)}
+}
 box.querySelectorAll('[data-res-delta]').forEach(b => {
 b.addEventListener('click', () => adjustMyResource(sheet.id, b.dataset.resDelta, parseInt(b.dataset.delta, 10)));
 });
@@ -161,34 +215,28 @@ inp.addEventListener('keydown', (e) => { if (e.key === 'Enter') inp.blur(); });
 inp.addEventListener('change', () => setMyResourceField(sheet.id, inp.dataset.resMax + 'Max', inp.value));
 });
 }
-function adjustMyResource(sheetId, resKey, delta) {
-const sheet = mySheets.find(s => s.id === sheetId); if (!sheet) return;
-const res = sheet.resources || {};
-const curField = resKey + 'Cur';
-const max = res[resKey + 'Max'] || 0;
-const next = Math.max(0, Math.min(max, (res[curField] || 0) + delta));
-setMyResourceField(sheetId, curField, next);
+function sanity552(sheet){
+ const score=score552(sheet,'vontade');
+ return Math.max(1,10+Math.floor(score/5)+(+sheet.resources?.sanityBonus53||0));
 }
-async function setMyResourceField(sheetId, field, rawValue) {
-const sheet = mySheets.find(s => s.id === sheetId); if (!sheet) return;
-const value = parseInt(rawValue, 10);
-if (isNaN(value) || value < 0) { renderMyResourcesBox(); return; }
-sheet.resources = sheet.resources || {};
-sheet.resources[field] = value;
-const payload = { ['resources.' + field]: value, updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
-if (field.endsWith('Max')) {
-const curKey = field.slice(0, -3) + 'Cur';
-if ((sheet.resources[curKey] || 0) > value) {
-sheet.resources[curKey] = value;
-payload['resources.' + curKey] = value;
-}
-}
-renderMyResourcesBox();
-try {
-await db.collection('hsSheets').doc(sheetId).update(payload);
-} catch (err) {
-console.error('Erro ao atualizar recursos da ficha:', err);
-}
+function adjustMyResource(sheetId,resKey,delta){return setMyResourceField(sheetId,resKey+'Cur',delta,true)}
+async function setMyResourceField(sheetId,field,raw,relative=false){
+ if(!['estaminaCur','vigorCur','sanityCur'].includes(field))return;
+ const n=Number(raw);
+ if(raw===''||!Number.isSafeInteger(n)){renderMyResourcesBox();return}
+ const ref=db.collection('hsSheets').doc(sheetId);
+ try{
+  await db.runTransaction(async tx=>{
+    const sheet=(await tx.get(ref)).data(),r=sheet.resources||{},san=field==='sanityCur';
+    const max=san?sanity552(sheet):Math.max(0,+r[field.replace('Cur','Max')]||0);
+    const cur=r[field]??(san?max:0);
+    const next=Math.max(0,Math.min(max,(relative?cur:0)+n));
+    const patch={['resources.'+field]:next,updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(san&&next>0&&r.ruptura53?.fail<3)patch['resources.ruptura53']={days:0,fail:0};
+    tx.update(ref,patch);
+  })
+ }catch(e){alert('Recurso não salvo. '+e.message)}
+ renderMyResourcesBox()
 }
 const ATTR_NAME_TO_KEY_QUICK = {
 'Força': 'forca', 'Foco': 'foco', 'Vontade': 'vontade',
@@ -239,7 +287,7 @@ if (sheet.raceFixedTrait) texts.push(sheet.raceFixedTrait);
 if (sheet.raceVariantTrait) texts.push(sheet.raceVariantTrait);
 (sheet.raceOptionalTraits || []).forEach(t => texts.push(t));
 (sheet.raceTraitsBought || []).forEach(t => texts.push(t));
-if (sheet.backgroundAtributos) texts.push(sheet.backgroundAtributos);
+const bg=sheet.backgroundAtributos||window.HEARTSOUL_BACKGROUNDS?.find(x=>x.id===sheet.backgroundId)?.atributos;if(bg)texts.push(bg);
 (sheet.extraTraits || []).forEach(t => texts.push(t && t.desc));
 return texts;
 }
@@ -280,13 +328,15 @@ return (b ? ` <small title="Constituição +${b} por traço, só para a capacida
 }
 // Mochila equipada soma o bônus dela à capacidade (depois do multiplicador de traço) — mesma regra do editor (backpackBonusTotal).
 function backpackBonusTotalQuick(items) {
-return (items || []).reduce((sum, it) => (it && it.backpack && it.backpackEquipped) ? sum + Math.max(0, parseFloat(it.backpackBonus) || 0) : sum, 0);
+return (items || []).reduce((sum, it) => (it && it.backpack && it.backpackEquipped && (it.qty??1)>0) ? sum + Math.max(0, parseFloat(it.backpackBonus) || 0) : sum, 0);
+}
+function score552(sheet,key){
+ if(window.Forms57)sheet=Forms57.projection(sheet);
+ const n=Number(sheet.attributes?.[key]??1);
+ return Math.min(150,(Number.isFinite(n)?n:1)+traitAttrBonusesQuick(sheet)[key]+(+sheet.attrManualBonus?.[key]||0));
 }
 function carryCapacityQuick(sheet) {
-const attrs = sheet.attributes || {};
-const traitBonus = traitAttrBonusesQuick(sheet).constituicao || 0;
-const manual = (sheet.attrManualBonus && sheet.attrManualBonus.constituicao) || 0;
-return (15 + attrModQuick(Math.min(150,(attrs.constituicao || 0) + traitBonus + manual) + carryConBonusQuick(sheet))) * carryMultiplierQuick(sheet) + backpackBonusTotalQuick(sheet.inventoryItems);
+return HS55.capacity(score552(sheet,'forca'),score552(sheet,'constituicao')+carryConBonusQuick(sheet),sheet.resources,carryMultiplierQuick(sheet),backpackBonusTotalQuick(sheet.inventoryItems));
 }
 function ensureInventoryItemShapeQuick(it) {
 if (typeof it === 'string') return { name: it, weight: 0, qty: 1, consumable: false, effectType: '', effectValue: '', effectDesc: '', armor: false, armorEquipped: false, armorParts: {}, backpack: false, backpackEquipped: false, backpackBonus: 0 };
@@ -294,7 +344,7 @@ return {
 name: (it && it.name) || '',
 weight: (it && it.weight !== undefined && it.weight !== null) ? it.weight : 0,
 qty: (it && it.qty !== undefined && it.qty !== null) ? it.qty : 1,
-weaponDice50:String(it?.weaponDice50||''),quality50:String(it?.quality50||''),
+weaponDice50:String(it?.weaponDice50||''),quality50:HS55.quality(it?.quality50),gear55:structuredClone(it?.gear55||{}),
 consumable: !!(it && it.consumable),
 effectType: (it && it.effectType) || '',
 effectValue: (it && it.effectValue) || '',
@@ -315,38 +365,18 @@ const ARMOR_PARTS_LIST_Q = [
 ['braco_esq', '<i class="uic uic-fist" aria-hidden="true"></i> Braço Esq.'], ['braco_dir', '<i class="uic uic-fist" aria-hidden="true"></i> Braço Dir.'],
 ['perna_esq', '<i class="uic uic-boot" aria-hidden="true"></i> Perna Esq.'], ['perna_dir', '<i class="uic uic-boot" aria-hidden="true"></i> Perna Dir.']
 ];
-function recalcArmorResourcesQuick(sheet) {
-if (!sheet.resources) sheet.resources = {};
-if (!sheet.resources.armor) sheet.resources.armor = defaultTokenArmor();
-const totals = { cabeca: 0, tronco: 0, braco_esq: 0, braco_dir: 0, perna_esq: 0, perna_dir: 0 };
-(sheet.inventoryItems || []).forEach(it => {
-if (!it || !it.armor || !it.armorEquipped) return;
-ARMOR_PARTS_LIST_Q.forEach(([k]) => { totals[k] += parseInt((it.armorParts || {})[k], 10) || 0; });
-});
-const armor = sheet.resources.armor;
-ARMOR_PARTS_LIST_Q.forEach(([k]) => {
-const cur = armor[k];
-if (!cur || cur.max !== totals[k]) armor[k] = { max: totals[k], cur: totals[k] };
-});
-return armor;
+function recalcArmorResourcesQuick(sheet){
+ const items=sheet.inventoryItems||[],r=sheet.resources??={};
+ return r.armor=HS55.sync(items,HS55.parts(items));
 }
 function inventoryTotalWeightQuick(items) {
 return items.reduce((sum, it) => {
-const w = parseFloat(it.weight) || 0;
+const w=HS55.unit(it);
 const q = parseInt(it.qty, 10);
 return sum + w * (isNaN(q) ? 1 : q);
 }, 0);
 }
-function weightStatusQuick(total, capacity) {
-const cap = capacity > 0 ? capacity : 1;
-if (total > cap) {
-const excess = total - cap;
-return { key: 'sobrecarga', label: 'Sobrecarga', penalty: -5 - 2 * excess };
-}
-if (total === cap) return { key: 'maxima', label: 'Carga Máxima', penalty: -5 };
-if (total >= cap * 0.5) return { key: 'pesada', label: 'Carga Pesada', penalty: -2 };
-return { key: 'normal', label: 'Normal', penalty: 0 };
-}
+function weightStatusQuick(total,capacity){return HS55.load(total,capacity)}
 function renderMyInventoryBox() {
 const box = document.getElementById('myInventoryBox');
 if (!box) return;
@@ -354,17 +384,20 @@ const tok = liveTokens[curUser.uid];
 const sheet = (tok && tok.sheetId) ? mySheets.find(s => s.id === tok.sheetId) : null;
 if (!sheet) { box.innerHTML = ''; return; }
 if (box.contains(document.activeElement)) return;
-const items = (sheet.inventoryItems || []).map(ensureInventoryItemShapeQuick);
+const items = (sheet.inventoryItems || (sheet.inventory?[sheet.inventory]:[])).map(ensureInventoryItemShapeQuick);
+items.base552=JSON.stringify([sheet.inventoryItems,sheet.resources?.armor]);
+HS55.sync(items,HS55.parts(items,sheet.resources?.armor));
 if (!items.length) items.push({ name: '', weight: 0, qty: 1, consumable: false, effectType: '', effectValue: '', effectDesc: '', armor: false, armorEquipped: false, armorParts: {}, backpack: false, backpackEquipped: false, backpackBonus: 0 });
 const capacity = carryCapacityQuick(sheet);
+const profile552={forca:score552(sheet,'forca'),constituicao:score552(sheet,'constituicao')};
 const total = inventoryTotalWeightQuick(items);
 const st = weightStatusQuick(total, capacity);
 const tagClass = st.key === 'normal' ? 'benign' : (st.key === 'pesada' ? 'info' : 'malign');
-const armorSource = (tok && tok.armor) ? tok.armor : (sheet.resources && sheet.resources.armor) || {};
+const armorSource=sheet.resources?.armor||tok?.armor||{};
 const armorPartsShown = ARMOR_PARTS_LIST_Q.filter(([k]) => armorSource[k] && armorSource[k].max > 0);
 box.innerHTML = `
 <div class="my-resources-box my-inventory-box">
-<h4>Seu inventário</h4>
+<h4>Seu inventário</h4>${HS55.diagram(items)}
 ${armorPartsShown.length ? `
 <div class="armor-status-box">
 <div class="tc-meta" style="margin-bottom:6px;"><i class="uic uic-shield" aria-hidden="true"></i> HP de Armadura</div>
@@ -378,13 +411,13 @@ return `<div class="armor-part-row${broken ? ' is-broken' : ''}">
 <span class="apr-value">${p.cur}<span class="apr-max"> / ${p.max}</span>${broken ? ' · quebrada' : ''}</span>
 </div>
 <div class="durability-gauge"><span class="durability-gauge-fill" style="width:${pct}%;"></span></div>
-${p.cur < p.max ? `<button type="button" class="btn secondary small apr-repair" data-mi-armor-repair="${k}" title="Restaura o HP de Armadura desta parte ao máximo"><i class="uic uic-wrench" aria-hidden="true"></i> Consertar</button>` : ''}
+${p.cur < p.max ? `<button type="button" class="btn secondary small apr-repair" data-mi-armor-repair="${k}" title="Escolha a peça e os pontos de reparo"><i class="uic uic-wrench" aria-hidden="true"></i> Consertar</button>` : ''}
 </div>`;
 }).join('')}
 </div>` : ''}
 ${items.map((it, i) => `
 <div class="inventory-item-block">
-${SheetMedia.card(it.image, it.name)}
+${SheetMedia.card(it.image, it.name)}${HS55.summary(it)}
 ${it.description ? `<p class="inv-card-desc">${escapeHtml(it.description)}</p>` : ''}
 <div class="inventory-item">
 <label class="inv-field inv-field-name"><span>Item</span><input type="text" class="inv-name" data-mi-name="${i}" placeholder="Nome do item" value="${escapeHtml(it.name)}"></label>
@@ -426,7 +459,7 @@ ${it.backpack ? `
 ${it.armor ? `
 <div class="item-detail inv-armor-fields">
 <label class="item-equip-toggle"><input type="checkbox" data-mi-armor-equipped="${i}" ${it.armorEquipped ? 'checked' : ''}> <span>Equipada agora</span></label>
-<div class="inv-armor-parts-grid">
+<div class="inv-armor-parts-grid" style="${it.gear55?.shield?'display:none':''}">
 ${ARMOR_PARTS_LIST_Q.map(([k, label]) => `
 <label class="inv-armor-part">
 <span class="iap-label">${label}</span>
@@ -434,15 +467,16 @@ ${ARMOR_PARTS_LIST_Q.map(([k, label]) => `
 </label>`).join('')}
 </div>
 </div>` : ''}
+${HS55.warning(it,profile552.forca,profile552.constituicao)}
 <div class="inv-card-foot">
 <span class="inv-card-kind">${it.armor ? '<i class="uic uic-shield" aria-hidden="true"></i> Armadura' : (it.backpack ? '<i class="uic uic-backpack" aria-hidden="true"></i> Mochila' : (it.consumable ? '<i class="uic uic-flask" aria-hidden="true"></i> Consumível' : '<i class="uic uic-box" aria-hidden="true"></i> Item comum'))}</span>
-<span>Subtotal <b>${Math.round((parseFloat(it.weight) || 0) * (parseInt(it.qty, 10) || 0) * 100) / 100}</b></span>
+<span>Subtotal <b>${HS55.mass([it])}</b></span>
 </div>
 </div>`).join('')}
 <button type="button" class="btn secondary small line-list-add" data-mi-add style="width:auto;">+ Adicionar item</button>
 <div class="weight-summary-row" style="margin-top:8px;">
-<span>Peso: <b style="color:var(--gold);">${total}</b> / ${capacity}${carryNoteQuick(sheet)}</span>
-<span class="tag ${tagClass}">${st.label}</span>
+<span>Peso (kg): <b style="color:var(--gold);">${total}</b> / ${capacity}${carryNoteQuick(sheet)}</span>
+<span class="tag ${tagClass}">${st.label}</span><small>${st.penalty?st.penalty+" no teste físico · ":""}${st.note}</small>
 </div>
 <div class="weight-gauge"><span class="weight-gauge-fill ${tagClass}" style="width:${capacity > 0 ? Math.max(0, Math.min(100, (total / capacity) * 100)) : 0}%;"></span></div>
 </div>`;
@@ -515,12 +549,14 @@ inp.addEventListener('click', (e) => e.stopPropagation());
 inp.addEventListener('change', () => {
 const it = items[parseInt(inp.dataset.miArmorPart)];
 if (!it.armorParts) it.armorParts = {};
-it.armorParts[inp.dataset.part] = parseInt(inp.value, 10) || 0;
+const region=inp.dataset.part,previous=HS55.n(it.armorParts[region]),extra=HS55.n(it.gear55?.extra551?.[region]);
+it.armorParts[region]=Math.floor(HS55.n(inp.value));
+if(it.gear55?.hp&&it.gear55.hp[region]===previous+extra)it.gear55.hp[region]=it.armorParts[region]+extra;
 commit();
 });
 });
 box.querySelectorAll('[data-mi-armor-repair]').forEach(btn => {
-btn.addEventListener('click', (e) => { e.stopPropagation(); repairMyArmorPart(sheet.id, btn.dataset.miArmorRepair); });
+btn.addEventListener('click', (e) => { e.stopPropagation(); openKit551(curUser.uid,btn.dataset.miArmorRepair); });
 });
 const addBtn = box.querySelector('[data-mi-add]');
 if (addBtn) addBtn.addEventListener('click', () => {
@@ -528,43 +564,6 @@ items.push({ name: '', weight: 0, qty: 1, consumable: false, effectType: '', eff
 commit();
 });
 }
-// Conserta (restaura ao máximo) o HP de Armadura de UMA parte do corpo —
-// botão " Consertar" do status de armadura, acima da lista de itens.
-// Atualiza tanto a ficha (resources.armor, pra persistir fora da mesa)
-// quanto o token ao vivo (se o jogador já estiver numa mesa), do mesmo
-// jeito que o dano/cura em combate faz o caminho inverso.
-async function repairMyArmorPart(sheetId, partKey) {
-const sheet = mySheets.find(s => s.id === sheetId); if (!sheet) return;
-if (!sheet.resources) sheet.resources = {};
-const armor = Object.assign({}, defaultTokenArmor(), sheet.resources.armor || {});
-const part = Object.assign({ max: 0, cur: 0 }, armor[partKey] || {});
-part.cur = part.max;
-armor[partKey] = part;
-sheet.resources.armor = armor;
-renderMyInventoryBox();
-try {
-await syncTokenArmorToSheet(sheetId, armor);
-const tok = liveTokens[curUser.uid];
-if (tok && tok.sheetId === sheetId) {
-await db.collection('hsTables').doc(curTable.id).collection('tokens').doc(curUser.uid)
-.update({ armor, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-}
-} catch (err) {
-console.error('Erro ao consertar armadura:', err);
-}
-}
-// Usar 1 unidade de um item consumível: se ele tiver um dado/valor de
-// efeito (ex.: "1d8+2"), rola usando o mesmo motor da mesa e posta o
-// resultado no histórico de rolagens (mesmo efeito visual/balão de
-// qualquer outra rolagem da mesa); sem dado (comum em Buff/Debuff, cujo
-// efeito é só descrito em texto), posta um aviso no chat geral em vez
-// disso. De qualquer forma, desconta 1 da quantidade do item na ficha.
-// Não aplica o efeito automaticamente em nenhum recurso — cura/dano/buff/
-// debuff/estamina/energia continuam a critério do Mestre/jogador, que pode
-// aplicar o resultado manualmente (cura/dano pelo painel de Dados, 
-// Aplicar em um alvo; estamina/energia digitando o valor rolado direto no
-// campo "atual" do recurso na ficha, já que esses recursos não têm partes
-// do corpo pra escolher).
 async function useConsumableItem(sheetId, items, idx) {
 const it = items[idx]; if (!it || !it.consumable || it.qty <= 0) return;
 const effectLabel = (CONSUMABLE_EFFECT_LABELS_Q[it.effectType] || 'Efeito').replace(/<[^>]*>/g, '').trim();
@@ -615,26 +614,26 @@ setMyInventoryItems(sheetId, items);
 async function setMyInventoryItems(sheetId, items) {
 const sheet = mySheets.find(s => s.id === sheetId); if (!sheet) return;
 const cleaned = items.map(ensureInventoryItemShapeQuick).filter(it => it.name.trim() || it.weight || it.qty !== 1);
-sheet.inventoryItems = cleaned;
+const expected=items.base552??JSON.stringify([sheet.inventoryItems,sheet.resources?.armor]);
+const draft={...sheet,resources:{...sheet.resources},inventoryItems:cleaned};
 // Reflete na hora qualquer mudança de equipamento (marcar/desmarcar
 // Armadura ou Equipada, editar o HP de Armadura de uma parte) no HP de
 // Armadura da ficha — mesmo recálculo do editor (ver recalcArmorResources).
-const armor = recalcArmorResourcesQuick(sheet);
+const armor=recalcArmorResourcesQuick(draft);
+try{
+ const ref=db.collection('hsSheets').doc(sheetId),tok=liveTokens[curUser.uid];
+ const token=tok?.sheetId===sheetId?db.collection('hsTables').doc(curTable.id).collection('tokens').doc(curUser.uid):null;
+ await db.runTransaction(async tx=>{
+   const latest=(await tx.get(ref)).data();
+   if(!latest||JSON.stringify([latest.inventoryItems,latest.resources?.armor])!==expected)throw Error('O equipamento mudou. Reabra o inventário antes de editar.');
+   if(token&&(await tx.get(token)).data()?.sheetId!==sheetId)throw Error('O token mudou de ficha.');
+   const updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+   tx.update(ref,{inventoryItems:cleaned,'resources.armor':armor,updatedAt});
+   if(token)tx.update(token,{armor,updatedAt});
+ });
+ items.base552=JSON.stringify([cleaned,armor]);
+}catch(err){alert('Inventário não salvo. '+err.message)}
 renderMyInventoryBox();
-try {
-await db.collection('hsSheets').doc(sheetId)
-.update({ inventoryItems: cleaned, 'resources.armor': armor, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-// Se o jogador já estiver na mesa, o token acompanha na hora — sem
-// isto, o novo HP de Armadura só apareceria da próxima vez que ele
-// entrasse na mesa de novo.
-const tok = liveTokens[curUser.uid];
-if (tok && tok.sheetId === sheetId) {
-await db.collection('hsTables').doc(curTable.id).collection('tokens').doc(curUser.uid)
-.update({ armor, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-}
-} catch (err) {
-console.error('Erro ao atualizar inventário da ficha:', err);
-}
 }
 async function enterBoardAsSheet(sheetId) {
 const sheet = mySheets.find(s => s.id === sheetId);
@@ -642,7 +641,12 @@ const errEl = document.getElementById('enterErr');
 if (!sheet) return;
 try {
 const ref = db.collection('hsTables').doc(curTable.id).collection('tokens').doc(curUser.uid);
-const existing = await ref.get();
+const source=db.collection('hsSheets').doc(sheetId);
+await db.runTransaction(async tx=>{
+const existing=await tx.get(ref);
+const live=await tx.get(source);
+if(!live.exists)throw Error('A ficha não está mais disponível.');
+const sheet={...live.data(),id:sheetId};
 const tokenData = {
 ownerId: curUser.uid,
 sheetId: sheet.id, undead48:sheet.raceId==="raca-undead",
@@ -653,19 +657,17 @@ x: existing.exists ? existing.data().x : snapAxisToGrid(0.5, baseMapW, boardCell
 y: existing.exists ? existing.data().y : snapAxisToGrid(0.5, baseMapH, boardCellPx),
 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
 };
-// Só define o HP e a visão inicial na primeira vez que este token é
-// criado — se já existir (ex.: "Atualizar aparência"), o HP e a visão
-// já ajustados na sessão são preservados. Fichas de jogador nascem com
-// visão ligada (revelam a névoa ao redor de si) — ver DEFAULT_VISION_RADIUS_CELLS.
+Object.assign(tokenData,tokenValues552(sheet));
+if(existing.exists&&existing.data().sheetId!==sheet.id)tokenData.conditions=[];
 if (!existing.exists) {
-tokenData.hp = hpFromSheetResources(sheet.resources);
-tokenData.armor = armorFromSheetResources(sheet.resources);
 tokenData.visionOn = true;
 tokenData.visionRadius = DEFAULT_VISION_RADIUS_CELLS;
 tokenData.visionMode = '360';
 tokenData.visionConeDeg = DEFAULT_VISION_CONE_DEG;
 }
-await ref.set(tokenData, { merge: true });
+if(existing.exists)tx.update(ref,tokenData);
+else tx.set(ref,tokenData);
+});
 // Registra esta mesa como "ativa" no perfil do jogador — é assim que
 // js/editor.js sabe, na próxima vez que a ficha for salva, para quais
 // mesas empurrar a aparência/nome atualizados automaticamente.
@@ -822,6 +824,8 @@ const prev = prevTokens[d.id];
 if (!prev || tokenSigIgnoringPosition(prev) !== tokenSigIgnoringPosition(data)) structural = true;
 });
 liveTokens = next;
+const uid552=curUser.uid,id552=next[uid552]?.sheetId;
+if(id552&&prevTokens[uid552]?.sheetId!==id552)mirrorSheet552(curTable.id,uid552,id552).catch(e=>console.warn('Sincronização inicial',e));
 // Durante o arrasto (próprio ou de qualquer outro jogador conectado),
 // o Firestore manda várias atualizações de x/y por segundo (ver
 // broadcastLiveTokenPosition) — recalcular a lista de fichas inteira,
@@ -1138,6 +1142,8 @@ return `
 <span class="${t.sheetId ? 'tr-name' : ''}" ${t.sheetId ? `data-view-sheet="${t.sheetId}"` : ''}>${escapeHtml(t.name || 'Token')}${t.prop ? ' <span class="tc-meta">(prop)</span>' : ''}${elsewhere ? ' <span class="tc-meta">(outra cena)</span>' : ''}${t.invisible ? ' <span class="tc-meta">(invisível p/ jogadores)</span>' : ''}</span>
 <span class="tr-badges">${initBadge}${miniHp}</span>
 </div>
+${t.sheetId&&(canManage||t.ownerId===curUser.uid)?`<div class="b56"><button data-forms57="${escapeHtml(t.sheetId)}">Transformações</button> <button data-bonds58="${escapeHtml(t.sheetId)}">Vínculos${t.requests58?" · "+Number(t.requests58):""}</button> ${escapeHtml(t.formsLabel57||'')}</div>`:''}
+${t.creature56?`<div class="b56"><small>${escapeHtml(t.state56||'')} · ${escapeHtml(t.public56||'')}</small>${canManage?`<button data-creature56="${escapeHtml(t.id)}">Ficha e combate</button>`:''}</div>`:''}
 ${condRow}
 <div class="tr-tools ${toolsOpen ? '' : 'hidden'}">
 ${elsewhere && canManage ? `<button class="tr-quick-btn" data-bring-scene="${t.id}" title="Trazer este NPC para a cena atual"><i class="uic uic-download" aria-hidden="true"></i> trazer</button>` : ''}
@@ -1147,8 +1153,8 @@ ${groupDefs.map(([key, icon, label]) => `<button type="button" class="tr-tab ${a
 </div>` : ''}
 ${activeGroup === 'vida' ? `
 <div class="tr-group">
-${canEdit && !elsewhere ? `<button data-hp-toggle="${t.id}" title="Ver/editar HP por parte">${expanded ? '<i class="uic uic-heart" aria-hidden="true"></i> fechar HP' : '<i class="uic uic-heart" aria-hidden="true"></i> Ver/editar HP'}</button>` : ''}
-${canEdit && !elsewhere ? `
+${canEdit && !elsewhere && !t.creature56 ? `<button data-hp-toggle="${t.id}" title="Ver/editar HP por parte">${expanded ? '<i class="uic uic-heart" aria-hidden="true"></i> fechar HP' : '<i class="uic uic-heart" aria-hidden="true"></i> Ver/editar HP'}</button>` : ''}
+${canEdit && !elsewhere && !t.creature56 && !t.sheetId ? `
 <span class="tr-hp-quick">
 <input type="number" min="0" class="hp-quick-input" data-hp-quick="${t.id}" placeholder="HP" title="Define esta vida (máxima e atual) em todas as 6 partes do corpo de uma vez, sem precisar editar parte por parte — ideal pra configurar um NPC rápido">
 <button data-hp-quick-apply="${t.id}" title="Aplicar este HP a todas as partes do corpo deste token"><i class="uic uic-heart" aria-hidden="true"></i> definir tudo</button>
@@ -1216,17 +1222,18 @@ ${BODY_PARTS_TABLE.map(([k, label]) => {
 const part = hp[k] || { max: 0, cur: 0 };
 return `<span class="hp-part">${label}:
 <input type="number" data-hp-cur="${t.id}" data-part="${k}" value="${part.cur}" title="HP atual — ${label}">
-/ <input type="number" data-hp-max="${t.id}" data-part="${k}" value="${part.max}" title="HP máximo — ${label}">
+/ <input type="number" ${t.sheetId?'readonly':''} data-hp-max="${t.id}" data-part="${k}" value="${part.max}" title="HP máximo — ${label}">
 </span>`;
 }).join('')}
 </div>
 <div data-wound-id="${t.id}">${HSMargem.panel(hp,t.undead48)}</div>
+${t.sheetId?`<button type="button" data-kit551="${escapeHtml(t.id)}">Equipamentos · dano e reparo</button>`:''}
 <div class="token-hp-edit token-armor-edit">
 ${BODY_PARTS_TABLE.map(([k, label]) => {
 const part = armor[k] || { max: 0, cur: 0 };
 return `<span class="hp-part"><i class="uic uic-shield" aria-hidden="true"></i> ${label}:
-<input type="number" min="0" data-armor-cur="${t.id}" data-part="${k}" value="${part.cur}" title="HP de Armadura atual — ${label}">
-/ <input type="number" min="0" data-armor-max="${t.id}" data-part="${k}" value="${part.max}" title="HP de Armadura máximo — ${label} (normalmente vem sozinho dos itens de armadura equipados; editar aqui é só pra ajuste manual de NPC)">
+<input type="number" min="0" ${t.sheetId?'readonly':''} data-armor-cur="${t.id}" data-part="${k}" value="${part.cur}" title="HP de Armadura atual — ${label}">
+/ <input type="number" min="0" ${t.sheetId?'readonly':''} data-armor-max="${t.id}" data-part="${k}" value="${part.max}" title="HP de Armadura máximo — ${label} (normalmente vem sozinho dos itens de armadura equipados; editar aqui é só pra ajuste manual de NPC)">
 </span>`;
 }).join('')}
 </div>` : ''}`;
@@ -1245,6 +1252,12 @@ const body = document.getElementById('tokenListBody');
 if (!body) return;
 tokenListEventsBound = true;
 body.addEventListener('click', (e) => {
+const pact=e.target.closest('[data-bonds58]');if(pact){Panel58.open(pact.dataset.bonds58,isTableOwner());return}
+const form=e.target.closest('[data-forms57]');if(form){Panel57.open(form.dataset.forms57,isTableOwner());return}
+const adv=e.target.closest('[data-creature56]');
+if(adv){Encounter56.panel(adv.dataset.creature56).catch(e=>alert(e.message));return}
+const kit=e.target.closest('[data-kit551]');
+if(kit){openKit551(kit.dataset.kit551);return}
 const wound=e.target.closest('[data-margin]');
 if(wound){handleWound48(wound);return}
 const groupHead = e.target.closest('[data-tl-group-toggle]');
@@ -1310,6 +1323,8 @@ const toBack = e.target.closest('[data-toback]');
 if (toBack) { sendTokenToBack(toBack.dataset.toback); return; }
 const remove = e.target.closest('[data-remove]');
 if (remove) {
+if(liveTokens[remove.dataset.remove]?.bond58){alert('Retire o vínculo pelo painel da ficha do invocador.');return}
+if(isTableOwner()&&liveTokens[remove.dataset.remove]?.creature56){Encounter56.remove(remove.dataset.remove).catch(e=>alert(e.message));return}
 if (isTableOwner()) db.collection('hsTables').doc(curTable.id).collection('tokens').doc(remove.dataset.remove).delete();
 return;
 }
@@ -1410,6 +1425,7 @@ await db.collection('hsTables').doc(curTable.id).collection('tokens').doc(tokenI
 // uma vez max=cur=valor em todas elas — pensado pra configurar rapidamente
 // o HP de um NPC avulso (que sempre nasce com o valor padrão genérico).
 async function setTokenHpAllParts(tokenId, rawValue) {
+if(liveTokens[tokenId]?.sheetId||liveTokens[tokenId]?.creature56)return;
 const tok = liveTokens[tokenId]; if (!tok) return;
 const value = parseInt(rawValue, 10);
 if (isNaN(value) || value < 0) return;
@@ -1450,11 +1466,12 @@ bindTokenListBulkBarEvents();
 const bar = document.getElementById('tokenListBulkHp');
 if (!bar) return;
 const count = (typeof multiSelectedIds !== 'undefined') ? multiSelectedIds.size : 0;
-const eligible = count > 1 && Object.values(liveTokens).some(t => multiSelectedIds.has(t.id) && !t.prop && canDragToken(t));
+const eligibleCount=Object.values(liveTokens).filter(t=>multiSelectedIds.has(t.id)&&!t.creature56&&!t.sheetId&&!t.prop&&canDragToken(t)).length;
+const eligible=count>1&&eligibleCount>0;
 bar.classList.toggle('hidden', !eligible);
 if (eligible) {
 const countEl = document.getElementById('tokenListBulkHpCount');
-if (countEl) countEl.textContent = `${count} tokens marcados —`;
+if (countEl) countEl.textContent = `${eligibleCount} sem ficha vinculada —`;
 }
 }
 async function applyHpToSelectedTokens(rawValue) {
@@ -1464,7 +1481,7 @@ const hp = {};
 BODY_PARTS_TABLE.forEach(([k]) => { hp[k] = { max: value, cur: value }; });
 const targets = Array.from(multiSelectedIds)
 .map(id => liveTokens[id])
-.filter(t => t && !t.prop && canDragToken(t));
+.filter(t => t && !t.creature56 && !t.sheetId && !t.prop && canDragToken(t));
 if (!targets.length) return;
 try {
 const batch = db.batch();
@@ -1473,55 +1490,50 @@ const ref = db.collection('hsTables').doc(curTable.id).collection('tokens').doc(
 batch.update(ref, { hp, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
 });
 await batch.commit();
-// Fichas de jogador vinculadas também recebem o HP novo, um doc por vez
-// (mesmo caminho usado pela edição individual — não dá pra ir em lote
-// porque cada ficha é uma coleção diferente).
-const sheetIds = targets.filter(t => t.sheetId).map(t => t.sheetId);
-for (const sheetId of sheetIds) await syncTokenHpToSheet(sheetId, hp);
 } catch (err) {
 console.error('Erro ao aplicar HP em lote:', err);
 }
 }
+async function editWound552(id,key,edit){
+ const ref=db.collection('hsTables').doc(curTable.id).collection('tokens').doc(id);
+ const linked=liveTokens[id]?.sheetId;
+ return db.runTransaction(async tx=>{
+  const token=(await tx.get(ref)).data();
+  if(!token||token.sheetId!==linked)throw Error('O personagem mudou. Confira a mesa.');
+  const hp=structuredClone(token.hp||defaultTokenHp()),updatedAt=firebase.firestore.FieldValue.serverTimestamp();
+  const msg=edit(hp,token);
+  if(linked){
+    const patch={updatedAt};
+    for(const k of Object.keys(hp))if(JSON.stringify(hp[k])!==JSON.stringify(token.hp?.[k]))patch['resources.hp.'+k]=hp[k];
+    tx.update(db.collection('hsSheets').doc(linked),patch);
+  }
+  tx.update(ref,{hp,updatedAt});return msg;
+ })
+}
 async function handleWound48(button){
  const id=button.closest('[data-wound-id]').dataset.woundId,act=HSMargem.ask(button);
  if(!act)return;
- const ref=db.collection('hsTables').doc(curTable.id).collection('tokens').doc(id);
+ const key=button.dataset.region;
+ try{alert(await editWound552(id,key,(hp,t)=>HSMargem.resolve(hp,key,act,t.undead48)))}
+ catch(err){alert(err.message)}
+}
+async function setTokenHpPart(tokenId,partKey,field,rawValue){
+ const value=Number(rawValue);
+ if(rawValue===''||!Number.isInteger(value)||(value<0&&(field==='max'||!HSMargem.vital(partKey))))return renderTokenListPanel();
  try{
- const r=await db.runTransaction(async tx=>{
-   const t=(await tx.get(ref)).data(),hp=t.hp;
-   const msg=HSMargem.resolve(hp,button.dataset.region,act,t.undead48);
-   tx.update(ref,{hp,updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
-   return {msg,hp,id:t.sheetId};
- });
- if(r.id)await syncTokenHpToSheet(r.id,r.hp);
- alert(r.msg);
- }catch(err){alert(err.message)}
-}
-async function setTokenHpPart(tokenId, partKey, field, rawValue) {
-const tok = liveTokens[tokenId]; if (!tok) return;
-const value = parseInt(rawValue, 10);
-if (isNaN(value) || (value<0 && (field==='max'||!HSMargem.vital(partKey)))) { renderTokenListPanel(); return; }
-const hp = Object.assign({}, defaultTokenHp(), structuredClone(tok.hp || {}));
-const part = hp[partKey];
-if(field==='cur'){
- try{HSMargem.change(hp,partKey,value-part.cur,tok.undead48)}catch(err){alert(err.message);renderTokenListPanel();return}
-}else part[field] = value;
-if (field === 'max' && part.cur > value) part.cur = value; // não deixa o atual passar do novo máximo
-hp[partKey] = part;
-try {
-await db.collection('hsTables').doc(curTable.id).collection('tokens').doc(tokenId)
-.update({ hp, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-if (tok.sheetId) await syncTokenHpToSheet(tok.sheetId, hp);
-} catch (err) {
-console.error('Erro ao editar HP do token:', err);
-renderTokenListPanel();
-}
+  await editWound552(tokenId,partKey,(hp,t)=>{
+   const part=hp[partKey]??={cur:0,max:0};
+   if(field==='cur')HSMargem.change(hp,partKey,value-part.cur,t.undead48);
+   else if(!t.sheetId){part.max=value;part.cur=Math.min(value,part.cur)}
+  })
+ }catch(err){alert(err.message);renderTokenListPanel()}
 }
 // Mesmos moldes de setTokenHpPart acima, para o HP de Armadura — usado pelo
 // mini-editor "" da lista de tokens (ajuste manual, ex.: armar um NPC à
 // mão) e também serve de "consertar": bastar subir o "atual" de volta ao
 // máximo já conserta a armadura daquela parte.
 async function setTokenArmorPart(tokenId, partKey, field, rawValue) {
+if(liveTokens[tokenId]?.sheetId)return openKit551(tokenId);
 const tok = liveTokens[tokenId]; if (!tok) return;
 const value = parseInt(rawValue, 10);
 if (isNaN(value) || value < 0) { renderTokenListPanel(); return; }
@@ -1820,10 +1832,19 @@ await db.collection('hsTables').doc(curTable.id).collection('tokens').doc(tokenI
 // documento — é isso que faz o selo  aparecer na lista "Fichas na mesa" e
 // o contorno de "turno atual" no mapa. Monstros avulsos (sem token) ganham
 // um id gerado.
+function iniciativa51(tok){
+ let sheet=tok?.sheetId&&mySheets.find(s=>s.id===tok.sheetId);if(sheet&&window.Forms57)sheet=Forms57.projection(sheet);
+ if(!sheet||sheet.dcActive)return {};
+ const dex51=Math.min(150,(+sheet.attributes?.destreza||1)+(+sheet.attrManualBonus?.destreza||0)+(traitAttrBonusesQuick(sheet).destreza||0));
+ return {dex51,mod:attrModQuick(dex51)}
+}
 function sortedInitiativeList() {
 return Object.values(liveInitiative).sort((a, b) => {
 const diff = (b.value || 0) - (a.value || 0);
 if (diff) return diff;
+const rank51=(b.tie51||0)-(a.tie51||0);
+if(rank51)return rank51;
+
 // Empate: ordem alfabética só pra lista não ficar dançando a cada
 // repintada (a ordem de Object.values não é estável entre snapshots).
 return String(a.name || '').localeCompare(String(b.name || ''));
@@ -1868,15 +1889,15 @@ async function addAllTokensToInitiative() {
 const batch = db.batch();
 let any = false;
 Object.values(liveTokens).forEach(t => {
-if (liveInitiative[t.id]) return;
+if (liveInitiative[t.id]||t.bond58) return;
 if (!isTokenInActiveScene(t)) return; // NPC de outra cena: não faz parte deste combate
 if (t.prop) return;                   // montaria/cenário não entra em combate
 any = true;
 batch.set(initiativeRef().doc(t.id), {
 name: t.name || 'Token',
 value: 0,
-mod: 0,
-// "by" = o dono do token, não quem clicou: assim o jogador consegue
+...iniciativa51(t),
+// "by"  = o dono do token, não quem clicou: assim o jogador consegue
 // rolar a própria iniciativa mesmo quando foi o Mestre que montou a
 // lista inteira de uma vez.
 by: t.ownerId || (curUser && curUser.uid) || null,
@@ -1896,8 +1917,10 @@ by: (curUser && curUser.uid) || null,
 tokenId: opts.tokenId || null,
 kind: opts.kind || 'npc'
 };
-if (opts.mod !== undefined) data.mod = Math.max(-20, Math.min(20, Math.round(Number(opts.mod) || 0)));
-if (opts.value !== undefined) data.value = Math.max(-99, Math.min(99, Math.round(Number(opts.value) || 0)));
+const dex=iniciativa51(liveTokens[opts.tokenId]).dex51;
+if(dex!=null)data.dex51=dex;
+if (opts.mod !== undefined) data.mod = Math.max(-99, Math.min(99, Math.round(Number(opts.mod) || 0)));
+if (opts.value !== undefined) {data.tie51=0;data.value = Math.max(-99, Math.min(99, Math.round(Number(opts.value) || 0)));}
 if (opts.detail !== undefined) data.detail = opts.detail;
 if (data.value === undefined && !liveInitiative[id]) data.value = 0;
 try {
@@ -1915,13 +1938,13 @@ const v = Math.max(-99, Math.min(99, Math.round(Number(value) || 0)));
 try {
 // detail:null limpa o rastro da rolagem anterior — o valor agora foi
 // digitado à mão, então mostrar "d20[7] +2" ao lado seria mentira.
-await initiativeRef().doc(id).set({ value: v, detail: null }, { merge: true });
+await initiativeRef().doc(id).set({ value: v, detail: null, tie51:0 }, { merge: true });
 } catch (err) { console.error('Erro ao ajustar iniciativa:', err); }
 }
 async function setInitiativeMod(id, mod) {
 const e = liveInitiative[id];
 if (!canEditInitiativeEntry(e)) return;
-const m = Math.max(-20, Math.min(20, Math.round(Number(mod) || 0)));
+const m = Math.max(-99, Math.min(99, Math.round(Number(mod) || 0)));
 try {
 await initiativeRef().doc(id).set({ mod: m }, { merge: true });
 } catch (err) { console.error('Erro ao ajustar modificador de iniciativa:', err); }
@@ -1932,11 +1955,14 @@ await initiativeRef().doc(id).set({ mod: m }, { merge: true });
 async function rollInitiativeForEntry(id) {
 const e = liveInitiative[id];
 if (!e || !canEditInitiativeEntry(e)) return;
-const res = rollInitiativeDice(e.mod || 0);
+const defaults=iniciativa51(liveTokens[e.tokenId]);
+const totalMod=e.mod??defaults.mod??0;
+const res = rollInitiativeDice(totalMod);
 if (!res || res.error) return;
 try {
 await initiativeRef().doc(id).set({
-value: res.total,
+value: res.total,mod:totalMod,tie51:0,
+...(defaults.dex51!=null?{dex51:defaults.dex51}:{}),
 detail: res.detail
 }, { merge: true });
 } catch (err) {
@@ -1975,7 +2001,9 @@ snap.forEach(d => batch.delete(d.ref));
 await batch.commit();
 } catch (err) { alert('Erro ao limpar iniciativa: ' + err.message); }
 }
+let advancing57=false;
 async function nextInitiativeTurn() {
+if(advancing57)return;
 if (!isTableOwner()) return;
 const list = sortedInitiativeList();
 if (!list.length) return;
@@ -1985,8 +2013,18 @@ const nextIdx = (idx + 1) % list.length;
 // primeiro clique começa a rodada 1 em vez de pular pra 2.)
 const round = (idx >= 0 && nextIdx <= idx) ? (initiativeRound || 1) + 1 : (initiativeRound || 1);
 try {
-await initiativeRef().doc('_active').set({ activeId: list[nextIdx].id, round });
-} catch (err) { console.error('Erro ao avançar turno:', err); }
+advancing57=true;
+const oldId=activeInitiativeId,oldRound=initiativeRound||1;
+const next=initiativeRef().doc('_active'),code=curTable.id+'-'+crypto.randomUUID();
+await db.runTransaction(async tx=>{
+ const prev=(await tx.get(next)).data();
+ if((prev?.activeId||null)!==(oldId||null)||(prev?.round||1)!==oldRound)throw Error('Iniciativa já avançou.');
+ tx.set(next,{activeId:list[nextIdx].id,round})
+});
+if(idx>=0&&nextIdx<=idx&&window.Panel57)await Panel57.round(code);
+if(idx>=0&&nextIdx<=idx&&window.Store58)await Store58.round(code);
+if(idx>=0&&nextIdx<=idx)await Encounter56.autoRound().catch(e=>alert('Confira as rodadas de criaturas. '+e.message));
+} catch (err) { console.error('Erro ao avançar turno:', err);alert(err.message) }finally{advancing57=false}
 }
 async function resetInitiativeRounds() {
 if (!isTableOwner()) return;
@@ -2004,9 +2042,10 @@ let id = mine ? mine.id : null;
 if (!id) {
 const tok = myInitiativeCandidates()[0] || null;
 const name = tok ? (tok.name || 'Token') : (curProfile ? curProfile.name : 'Jogador');
-id = await upsertInitiativeEntry({ tokenId: tok ? tok.id : null, name, mod: 0, kind: 'player' });
+const mod=iniciativa51(tok).mod??0;
+id = await upsertInitiativeEntry({ tokenId: tok ? tok.id : null, name, mod, kind: 'player' });
 if (!id) return;
-if (!liveInitiative[id]) liveInitiative[id] = { id, name, mod: 0, by: curUser.uid, kind: 'player' };
+if (!liveInitiative[id]) liveInitiative[id] = { id, name, mod, by: curUser.uid, kind: 'player' };
 }
 await rollInitiativeForEntry(id);
 expandSidePanel('initiativePanel');
@@ -2063,7 +2102,7 @@ ${myCandidates.map(t => `<option value="${t.id}"${myEntry && myEntry.tokenId ===
 </select>`
 : `<input type="text" id="initMineName" maxlength="40" placeholder="Seu personagem"
 value="${escapeHtml(myEntry ? (myEntry.name || '') : (curProfile ? curProfile.name : ''))}">`}
-<input type="number" id="initMineMod" class="init-mod-input" value="${initDraft.mineMod !== null ? escapeHtml(initDraft.mineMod) : (myEntry ? (myEntry.mod || 0) : 0)}"
+<input type="number" id="initMineMod" class="init-mod-input" value="${initDraft.mineMod !== null ? escapeHtml(initDraft.mineMod) : (myEntry?.mod ?? iniciativa51(myCandidates.find(t=>t.id===myEntry?.tokenId)||myCandidates[0]).mod ?? 0)}"
 title="Modificador somado ao d20 (Destreza, traços etc.)">
 <button class="btn small" id="initMineRollBtn" type="button" title="Rola d20 + modificador e entra na ordem"><i class="uic uic-dice" aria-hidden="true"></i> Rolar</button>
 </div>
@@ -2099,12 +2138,33 @@ ${isMaster ? `
 </div>` : ''}
 </div>
 ${mineHtml}
-<div id="initiativeBody" class="init-list">${rowsHtml}</div>
+<p class="tc-meta">1d20 + Mod. Destreza. Inclua bônus específicos no modificador. Em empate, resolva imediatamente a Guerra de D100.</p>
+${isMaster&&list.some((e,i)=>i&&list[i-1].value===e.value)?'<button class="btn secondary small" id="tie51">Ordenar empates</button>':''}
+<div id="initiativeBody"  class="init-list">${rowsHtml}</div>
 ${masterHtml}`;
 // --- Caixa "sua iniciativa" ---
+const tieButton=document.getElementById('tie51');
+if(tieButton)tieButton.onclick=async()=>{
+ const batch=db.batch();
+ for(const v of new Set(list.map(x=>x.value))){
+  const group=list.filter(x=>x.value===v);
+  if(group.length<2)continue;
+  const seq=prompt('Iniciativa '+v+' · informe a ordem após desempate, separada por vírgulas.\n'+group.map((x,i)=>(i+1)+' · '+x.name).join('\n'),group.map((_,i)=>i+1).join(','));
+  if(seq===null)return;
+  const idx=seq.split(',').map(x=>Number(x)-1);
+  if(idx.length!==group.length||new Set(idx).size!==group.length||idx.some(i=>!Number.isInteger(i)||!group[i]))return alert('Use cada número da lista uma vez.');
+  idx.forEach((i,p)=>batch.update(initiativeRef().doc(group[i].id),{tie51:idx.length-p}));
+ }
+ try{await batch.commit()}catch(err){alert(err.message)}
+};
 const mineTargetEl = document.getElementById('initMineTarget');
 const mineNameEl = document.getElementById('initMineName');
 const mineModEl = document.getElementById('initMineMod');
+if(mineTargetEl&&mineModEl)mineTargetEl.onchange=()=>{
+ const t=liveTokens[mineTargetEl.value];
+ mineModEl.value=liveInitiative[mineTargetEl.value]?.mod??iniciativa51(t).mod??0;
+ initDraft.mineMod=null;
+};
 function myEntryOpts() {
 const tokenId = mineTargetEl ? mineTargetEl.value : null;
 const tok = tokenId ? liveTokens[tokenId] : null;
@@ -2118,13 +2178,15 @@ kind: 'player'
 }
 const mineRollBtn = document.getElementById('initMineRollBtn');
 if (mineRollBtn) mineRollBtn.addEventListener('click', async () => {
-const id = await upsertInitiativeEntry(myEntryOpts());
+const opts=myEntryOpts();const id = await upsertInitiativeEntry(opts);
 if (!id) return;
 // A entrada pode ter acabado de ser criada e o snapshot ainda não ter
 // voltado — garante que rollInitiativeForEntry encontre algo pra rolar.
 if (!liveInitiative[id]) {
-liveInitiative[id] = { id, name: myEntryOpts().name, mod: Number(mineModEl ? mineModEl.value : 0) || 0, by: curUser.uid };
+liveInitiative[id] = { id, name: opts.name, mod: Number(mineModEl ? mineModEl.value : 0) || 0, by: curUser.uid };
 }
+liveInitiative[id].mod=Number(opts.mod)||0;
+initDraft.mineMod=null;
 await rollInitiativeForEntry(id);
 });
 const mineSetBtn = document.getElementById('initMineSetBtn');
@@ -2139,7 +2201,7 @@ valEl.value = '';
 initDraft.mineValue = '';
 });
 if (mineModEl && myEntry) {
-mineModEl.addEventListener('change', () => setInitiativeMod(myEntry.id, mineModEl.value));
+mineModEl.addEventListener('change', () => {if(!mineTargetEl||mineTargetEl.value===myEntry.tokenId)setInitiativeMod(myEntry.id, mineModEl.value)});
 }
 // Rascunhos: guarda o que está sendo digitado pra sobreviver à próxima
 // repintada do painel.
@@ -2365,6 +2427,7 @@ panel.innerHTML = `
 <span class="tip-name">${escapeHtml(tok.name || 'Alvo')}</span>
 <button type="button" class="tip-close" data-tip-close title="Fechar">×</button>
 </div>
+${tok.creature56?`<p>${escapeHtml(tok.state56||'')} ${escapeHtml(tok.public56||'')}</p>`:''}
 ${hasAnyHp ? `
 <div class="tip-parts">
 ${parts.map(p => p.pct === null ? '' : `

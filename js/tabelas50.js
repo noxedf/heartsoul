@@ -1,42 +1,5 @@
 window.Tabelas50 = {
-  "arms": [
-    [
-      "Improvisada",
-      "1d4 a 1d6"
-    ],
-    [
-      "Comum",
-      "1d6 a 1d12"
-    ],
-    [
-      "Refinada",
-      "1d10 a 1d16"
-    ],
-    [
-      "Superior",
-      "1d14 a 1d20"
-    ],
-    [
-      "Rara",
-      "1d18 a 1d24"
-    ],
-    [
-      "Épica",
-      "1d20 a 1d30"
-    ],
-    [
-      "Lendária",
-      "1d24 a 1d40"
-    ],
-    [
-      "Mítica",
-      "1d30 a 1d50"
-    ],
-    [
-      "Transcendente",
-      "1d40 a 1d60"
-    ]
-  ],
+  "arms": [["Descartável", "1d4 a 1d6"], ["Padrão", "1d6 a 1d12"], ["Refinada", "1d10 a 1d16"], ["Superior", "1d14 a 1d20"], ["Super", "1d18 a 1d24"], ["Mega", "1d20 a 1d30"], ["Ultra", "1d24 a 1d40"], ["Suprema", "1d30 a 1d50"], ["Absoluta", "1d40 a 1d60"], ["U — Ultimate", "Acima de 1d60"]],
   "skills": [
     [
       "Básica",

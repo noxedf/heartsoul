@@ -31,12 +31,14 @@ s.xp = numberV(s.xp);
 s.inspirationPoints = numberV(s.inspirationPoints);
 s.traitBonusFromInspiration = numberV(s.traitBonusFromInspiration);
 s.resources = { ...(s.resources || {}) };
+HS55.sync(s.inventoryItems,HS55.parts(s.inventoryItems,s.resources.armor));
 const hp = s.resources.hp || {};
 const partValue = part => {
 const max = Math.max(0, numberV(part?.max));
 return { ...part,max, cur: numberV(part?.cur, max) };
 };
 s.resources.hp = Object.fromEntries(BODY_PARTS_V.map(([k]) => [k, partValue(hp[k] || (k.startsWith('braco_') ? hp.bracos : k.startsWith('perna_') ? hp.pernas : null))]));
+for(const [k,v] of Object.entries(hp))if(k.startsWith("forma_"))s.resources.hp[k]=v;
 s.resources.armor = Object.fromEntries(BODY_PARTS_V.map(([k]) => [k, partValue(s.resources.armor?.[k])]));
 ['estaminaMax', 'estaminaCur', 'vigorMax', 'vigorCur'].forEach(k => { s.resources[k] = numberV(s.resources[k]); });
 if (s.resources.sanityCur != null) s.resources.sanityCur = numberV(s.resources.sanityCur);
@@ -142,7 +144,7 @@ return {
 name: String((it && it.name) || ''),
 weight: Math.max(0, numberV(it && it.weight)),
 qty: Math.max(0, Math.floor(numberV(it && it.qty, 1))),
-weaponDice50:String(it?.weaponDice50||''),quality50:String(it?.quality50||''),
+weaponDice50:String(it?.weaponDice50||''),quality50:HS55.quality(it?.quality50),gear55:it?.gear55||{},
 consumable: !!(it && it.consumable),
 effectType: (it && it.effectType) || '',
 effectValue: (it && it.effectValue) || '',
@@ -196,30 +198,17 @@ return parts.length ? ' · ' + parts.join(' · ') : '';
 }
 // Mochila equipada soma o bônus dela à capacidade (depois do multiplicador de traço) — mesma regra do editor (backpackBonusTotal).
 function backpackBonusTotalV(items) {
-return (items || []).reduce((sum, it) => (it && it.backpack && it.backpackEquipped) ? sum + Math.max(0, parseFloat(it.backpackBonus) || 0) : sum, 0);
+return (items || []).reduce((sum, it) => (it && it.backpack && it.backpackEquipped && (it.qty??1)>0) ? sum + Math.max(0, parseFloat(it.backpackBonus) || 0) : sum, 0);
 }
-function carryCapacityV(constTotal, s) { return (15 + attrModV(constTotal + carryConBonusV(s))) * carryMultiplierV(s) + (s ? backpackBonusTotalV(s.inventoryItems) : 0); }
+function carryCapacityV(constTotal,s){return HS55.capacity(s.force55??s.attributes?.forca,constTotal+carryConBonusV(s),s.resources,carryMultiplierV(s),backpackBonusTotalV(s.inventoryItems))}
 function inventoryTotalWeightV(items) {
 return items.reduce((sum, it) => {
-const w = parseFloat(it.weight) || 0;
+const w=HS55.unit(it);
 const q = parseInt(it.qty, 10);
 return sum + w * (isNaN(q) ? 1 : q);
 }, 0);
 }
-function weightStatusV(total, capacity) {
-const cap = capacity > 0 ? capacity : 1;
-if (total > cap) {
-const excess = total - cap;
-return {
-key: 'sobrecarga', label: 'Sobrecarga',
-penalty: -5 - 2 * excess,
-note: `Deslocamento reduzido à metade; não pode correr ou esquivar. ${excess} ponto(s) de peso excedente(s)${excess > 5 ? ' — acima do limite de +5 recomendado pelo livro de regras (a critério do mestre).' : '.'}`
-};
-}
-if (total === cap) return { key: 'maxima', label: 'Carga Máxima', penalty: -5, note: 'Deslocamento reduzido em 2 metros.' };
-if (total >= cap * 0.5) return { key: 'pesada', label: 'Carga Pesada', penalty: -2, note: '' };
-return { key: 'normal', label: 'Normal', penalty: 0, note: '' };
-}
+function weightStatusV(total,capacity){return HS55.load(total,capacity)}
 function renderInventoryView(rawItems, constTotal, sheet) {
 const items = (rawItems || []).map(ensureInventoryItemShapeV).filter(it => it.name.trim());
 const capacity = carryCapacityV(constTotal, sheet);
@@ -231,35 +220,35 @@ const listHtml = items.length
 ? `<div class="inv-card-list">${items.map(it => `
 <article class="inv-card${it.armor ? ' is-armor' : (it.backpack ? ' is-backpack' : (it.consumable ? ' is-consumable' : ''))}">
 <div class="inv-card-head">
-${it.image ? `<img src="${escapeHtml(SheetMedia.safeSource(it.image))}" data-sheet-image tabindex="0" role="button" aria-label="Ampliar imagem do item" alt="Imagem de ${escapeHtml(it.name)}" class="inv-card-thumb">` : `<span class="inv-card-icon">${it.armor ? '<i class="uic uic-shield" aria-hidden="true"></i>' : (it.backpack ? '<i class="uic uic-backpack" aria-hidden="true"></i>' : (it.consumable ? '<i class="uic uic-flask" aria-hidden="true"></i>' : '<i class="uic uic-box" aria-hidden="true"></i>'))}</span>`}
+${it.image ? `<img src="${escapeHtml(SheetMedia.safeSource(it.image))}" data-sheet-image tabindex="0" role="button" aria-label="Ampliar imagem do item" alt="Imagem de ${escapeHtml(it.name)}" class="inv-card-thumb">` : `<span class="inv-card-icon">${it.armor ? '<i class="uic uic-shield" aria-hidden="true"></i>' : (it.backpack ? '<i class="uic uic-backpack" aria-hidden="true"></i>' : (it.consumable ? '<i class="uic uic-flask" aria-hidden="true"></i>' : (it.weaponDice50 ? '<i class="uic uic-swords" aria-hidden="true"></i>' : '<i class="uic uic-box" aria-hidden="true"></i>')))}</span>`}
 <div class="inv-card-name">${escapeHtml(it.name)}${it.weaponDice50&&!it.consumable&&!it.armor&&!it.backpack?'<p class="e49desc">'+escapeHtml((it.quality50||'Arma')+' · '+it.weaponDice50)+'</p>':''}</div>
 <span class="inv-card-qty" title="Quantidade">×${it.qty}</span>
 </div>
-${it.consumable ? `
+${HS55.warning(it,sheet.force55??sheet.attributes?.forca??0,constTotal)}${HS55.summary(it)}${it.consumable ? `
 <div class="inv-card-tags"><span class="effect-tag ${escapeHtml(it.effectType || '')}">${CONSUMABLE_EFFECT_LABELS_V[it.effectType] || '<i class="uic uic-flask" aria-hidden="true"></i> Consumível'}</span></div>
 ${(it.effectValue || it.effectDesc) ? `<span class="item-effect-detail">${it.effectValue ? escapeHtml(it.effectValue) : ''}${it.effectValue && it.effectDesc ? ' · ' : ''}${it.effectDesc ? escapeHtml(it.effectDesc) : ''}</span>` : ''}
 ` : ''}${it.armor ? `
 <div class="inv-card-tags"><span class="effect-tag armor"><i class="uic uic-shield" aria-hidden="true"></i> Armadura${it.armorEquipped ? ' (equipada)' : ' (guardada)'}</span></div>
-${armorPartsSummaryV(it.armorParts) ? `<span class="item-effect-detail">${escapeHtml(armorPartsSummaryV(it.armorParts))}</span>` : ''}
+${!it.gear55?.shield&&!it.gear55?.hp&&armorPartsSummaryV(it.armorParts) ? `<span class="item-effect-detail">${escapeHtml(armorPartsSummaryV(it.armorParts))}</span>` : ''}
 ` : ''}${it.backpack ? `
 <div class="inv-card-tags"><span class="effect-tag backpack"><i class="uic uic-backpack" aria-hidden="true"></i> Mochila${it.backpackEquipped ? ' (equipada)' : ' (guardada)'}</span></div>
 ${it.backpackBonus ? `<span class="item-effect-detail">+${escapeHtml(String(it.backpackBonus))} de capacidade de carga</span>` : ''}
 ` : ''}
 ${it.description ? `<p class="inv-card-desc">${escapeHtml(it.description)}</p>` : ''}
 <div class="inv-card-foot">
-<span>Peso un. <b>${it.weight}</b></span>
-<span>Subtotal <b>${Math.round(it.weight * it.qty * 100) / 100}</b></span>
+<span>Peso un. <b>${HS55.unit(it)}</b></span>
+<span>Subtotal <b>${HS55.mass([it])}</b></span>
 </div>
 </article>`).join('')}</div>`
 : '<p class="hint" style="margin:0;">Nada registrado ainda.</p>';
 return `
-${listHtml}
+${HS55.diagram(items)}${listHtml}
 <div class="weight-summary" style="margin-top:10px;">
 <div class="weight-summary-row">
-<span>Peso total: <b style="color:var(--gold);">${total}</b> / ${capacity} (Capacidade de Carga${capNote})</span>
+<span>Peso total (kg): <b style="color:var(--gold);">${total}</b> / ${capacity} (Capacidade de Carga${capNote})</span>
 <span class="tag ${tagClass}">${st.label}</span>
 </div>
-${st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
+${st.blocked?`<p class="hint">${st.note}</p>`:st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
 </div>`;
 }
 let masterFixedTraitDraft = null;
@@ -424,13 +413,19 @@ btn.disabled = true;
 msg.style.color = 'var(--benign)';
 msg.textContent = 'Salvando…';
 try {
+const next={...s,raceFixedTrait:fixedTraitVal,extraTraits:cleanedTraits,raceOptionalTraits:cleanedRaceOpt,raceTraitsBought:cleanedRaceBought};
+const bonuses=traitAttrBonusesV(next);
+const score=k=>Math.min(150,(+next.attributes?.[k]||0)+bonuses[k]+(+next.attrManualBonus?.[k]||0));
+const pack55={forca:score('forca'),constituicao:score('constituicao'),add:carryConBonusV(next),mult:carryMultiplierV(next)};
+const controlMods49=Object.fromEntries(['forca','constituicao','vontade','destreza','foco'].map(k=>[k,attrModV(score(k))]));
 await db.collection('hsSheets').doc(sheetId).update({
+pack55,controlMods49,scores57:Object.fromEntries(Object.keys(ATTR_LABELS_V).map(k=>[k,score(k)])),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
 raceFixedTrait: fixedTraitVal,
 extraTraits: cleanedTraits,
 raceOptionalTraits: cleanedRaceOpt,
 raceTraitsBought: cleanedRaceBought
 });
-s.raceFixedTrait = fixedTraitVal;
+s.pack55=pack55;s.controlMods49=controlMods49;s.raceFixedTrait = fixedTraitVal;
 s.extraTraits = cleanedTraits;
 s.raceOptionalTraits = cleanedRaceOpt;
 s.raceTraitsBought = cleanedRaceBought;
@@ -451,10 +446,12 @@ btn.disabled = false;
 }
 function renderSheet(s, ownerProfile, canManage, sheetId, isMaster, activeTab) {
 s = normalizeSheetV(s);
+const base57=s;if(window.Forms57)s=Forms57.projection(s);
 if (!isMaster) activeTab = 'jogador';
 const el = document.getElementById('content');
 const traitBonuses = traitAttrBonusesV(s);
 const manualBonus = s.attrManualBonus || {};
+s.force55=Math.min(150,(s.attributes.forca||0)+(traitBonuses.forca||0)+(manualBonus.forca||0));
 const constTotalV = Math.min(150,(s.attributes.constituicao || 0) + (traitBonuses.constituicao || 0) + (manualBonus.constituicao || 0));
 const attrHtml = Object.entries(ATTR_LABELS_V).map(([k, label]) => {
 const base = s.attributes[k];
@@ -490,11 +487,11 @@ return `<div class="sheet-item ${malign ? 'malign' : 'benign'}"><div class="si-h
 : '<p class="hint" style="margin:0;">Nenhum traço adicional.</p>';
 const traitLimit = 6 + (s.traitBonusFromInspiration || 0);
 const abilitiesHtml = (s.abilities || []).length
-? s.abilities.map(a => `<div class="sheet-item">${SheetMedia.card(a.image, a.name)}<div class="si-head"><span class="si-name">${escapeHtml(a.name)}</span>${a.actionType ? `<span class="atype">${escapeHtml(a.actionType)}</span>` : ''}${abilityCostLabelV(a) ? `<span class="si-meta">${escapeHtml(abilityCostLabelV(a))}</span>` : ''}</div>${HS49.describe(a.flow49)}${Dano50.describe(a.damage50)}${a.desc ? `<div class="si-desc">${formatAbilityDesc(a.desc)}</div>` : ''}</div>`).join('')
+? s.abilities.map(a => `<div class="sheet-item">${SheetMedia.card(a.image, a.name)}<div class="si-head"><span class="si-name">${escapeHtml(a.name)}</span>${a.actionType ? `<span class="atype">${escapeHtml(a.actionType)}</span>` : ''}${abilityCostLabelV(a) ? `<span class="si-meta">${escapeHtml(abilityCostLabelV(a))}</span>` : ''}</div>${window.HS58&&a.flow49?'<small>'+escapeHtml(HS58.label(s))+'</small>':''}${a.components58?'<p>'+escapeHtml(a.components58)+'</p>':''}${HS54.describe(a)}${HS49.describe(a.flow49)}${Dano50.describe(a.damage50)}${a.desc ? `<div class="si-desc">${formatAbilityDesc(a.desc)}</div>` : ''}</div>`).join('')
 : '<p class="hint" style="margin:0;">Nenhuma habilidade registrada.</p>';
 const techniqueCostLabelV = (t) => t.cost || (t.costAmount && t.costType ? `${t.costAmount} ${t.costType}` : '');
 const techniquesHtml = (s.techniques || []).length
-? s.techniques.map(t => `<div class="sheet-item">${SheetMedia.card(t.image, t.name)}<div class="si-head"><span class="si-name">${escapeHtml(t.name)}</span>${t.actionType ? `<span class="atype">${escapeHtml(t.actionType)}</span>` : ''}${techniqueCostLabelV(t) ? `<span class="si-meta">${escapeHtml(techniqueCostLabelV(t))}</span>` : ''}</div>${HS49.describe(t.flow49)}${Dano50.describe(t.damage50)}${t.desc ? `<div class="si-desc">${formatAbilityDesc(t.desc)}</div>` : ''}</div>`).join('')
+? s.techniques.map(t => `<div class="sheet-item">${SheetMedia.card(t.image, t.name)}<div class="si-head"><span class="si-name">${escapeHtml(t.name)}</span>${t.actionType ? `<span class="atype">${escapeHtml(t.actionType)}</span>` : ''}${techniqueCostLabelV(t) ? `<span class="si-meta">${escapeHtml(techniqueCostLabelV(t))}</span>` : ''}</div>${window.HS58&&t.flow49?'<small>'+escapeHtml(HS58.label(s))+'</small>':''}${t.components58?'<p>'+escapeHtml(t.components58)+'</p>':''}${HS54.describe(t)}${HS49.describe(t.flow49)}${Dano50.describe(t.damage50)}${t.desc ? `<div class="si-desc">${formatAbilityDesc(t.desc)}</div>` : ''}</div>`).join('')
 : '<p class="hint" style="margin:0;">Nenhuma técnica registrada.</p>';
 const res = s.resources || {};
 const hp = res.hp || {};
@@ -516,8 +513,8 @@ const broken = part.cur <= 0;
 return `<div class="sum-attr bp bp-${k}${broken ? ' is-broken' : ''}" title="${label}${broken ? ' — armadura quebrada' : ''}"><div class="sa-name">${BODY_SHORT_V[k]}</div><div class="sa-val"><b>${part.cur}</b><small>/${part.max}</small>${broken ? '<span class="bp-warn"><i class="uic uic-warn" aria-hidden="true"></i></span>' : ''}</div>${resourceBarHtml(part.cur, part.max, 'steel')}</div>`;
 }).join('');
 const econ = res.economy || { bronze: 0, prata: 0, ouro: 0, platina: 0 };
-const sanityMaxV = 10 + attrModV(Math.min(150,(s.attributes.vontade || 0) + (traitBonuses.vontade || 0) + (manualBonus.vontade || 0)));
-const sanityCurV = (res.sanityCur === null || res.sanityCur === undefined) ? sanityMaxV : res.sanityCur;
+const sanityMaxV = Math.max(1,(+res.sanityBonus53||0)+10 + attrModV(Math.min(150,(s.attributes.vontade || 0) + (traitBonuses.vontade || 0) + (manualBonus.vontade || 0))));
+const sanityCurV=Math.max(0,Math.min(sanityMaxV,res.sanityCur??sanityMaxV));
 const energyLabelV = s.dcActive ? (s.energyType || 'Porcentagem') : 'Energia';
 const portraitHtml = `
 <div class="sheet-portrait">
@@ -534,20 +531,33 @@ ${portraitHtml}
 </div>
 <div class="panel">
 <h2>Recursos</h2>
+<div class="res-cols">
+<div class="res-col res-body">
 <div class="sheet-section-title">HP por partes do corpo</div>
 <div class="body-map">${hpHtml}</div><div id="marginView48">${HSMargem.panel(hp,s.raceId==="raca-undead")}</div>
 ${armorPartsWithGear.length ? `
 <div class="sheet-section-title"><i class="uic uic-shield" aria-hidden="true"></i> HP de Armadura</div>
 <div class="body-map is-armor">${armorHtml}</div>` : ''}
+</div>
+<div class="res-col res-pools">
+<div class="sheet-section-title">Reservas</div>
 <div class="gauge-stack">
 ${gaugeHtml('Sanidade', sanityCurV, sanityMaxV, 'san')}
+<p><span id="mentalStage53">${HS53.stage(sanityCurV,sanityMaxV).text}</span>${res.ruptura53?.fail>=3?' · Loucura permanente':''}</p>
+${res.mentalNotes53?'<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+escapeHtml(res.mentalNotes53)+'</p>':''}
 ${gaugeHtml('Estamina', res.estaminaCur || 0, res.estaminaMax || 0, 'sta')}
 ${gaugeHtml(escapeHtml(energyLabelV), res.vigorCur || 0, res.vigorMax || 0, 'ene')}
 </div>
 ${s.dcActive?'':HS49.summary(res.energyXP)+'<p class="e49desc" id="condition49"></p>'}
+</div>
+<div class="res-col res-eco">
 <div class="sheet-section-title">Economia</div>
 <div class="coin-row">${COIN_TYPES_V.map(([k, label]) => `<div class="sum-attr coin coin-${k}"><div class="sa-name">${label}</div><div class="sa-val">${(econ[k] || 0)}</div></div>`).join('')}</div>
 <p class="coin-total">Total equivalente: <b>${economyTotalInBronzeV(econ)}</b> bronzes</p>
+${(res.catalog55||[]).length?'<details><summary>Materiais e receitas</summary>'+res.catalog55.map(x=>'<article class="e49card" style="overflow-wrap:anywhere;white-space:pre-wrap">'+[x.name,x.origin,x.props,x.recipe,x.history].filter(Boolean).map(HS55.esc).join('<br>')+'</article>').join('')+'</details>':''}
+${(res.projects54||[]).map(x=>'<p class="e49desc">'+escapeHtml(x.name||'Projeto')+' · '+Number(x.pp)+' / '+Number(x.goal)+' PP · CD '+Number(x.dc)+'<br>'+escapeHtml(x.notes||'')+'</p>').join('')}
+</div>
+</div>
 </div>
 `;
 // Complementos de campanha (js/complementos.js) — só existe algo aqui se
@@ -590,7 +600,7 @@ ${(() => {
 const bgFallback = s.backgroundId ? DATA_V.backgrounds.find(b => b.id === s.backgroundId) : null;
 const desc = s.backgroundDesc || (bgFallback && bgFallback.desc) || '';
 const atributos = s.backgroundAtributos || (bgFallback && bgFallback.atributos) || '';
-return `${desc ? `<p class="sheet-list">${escapeHtml(desc)}</p>` : ''}${atributos ? `<p class="sheet-list"><b style="color:var(--gold)">Atributos:</b> ${escapeHtml(atributos)}</p>` : ''}`;
+return !desc && !atributos ? '<p class="sheet-list">Sem descrição registrada para este antecedente.</p>' : `${desc ? `<p class="sheet-list">${escapeHtml(desc)}</p>` : ''}${atributos ? `<p class="sheet-list"><b style="color:var(--gold)">Atributos:</b> ${escapeHtml(atributos)}</p>` : ''}`;
 })()}
 </div>` : ''}
 ${(s.history || (s.inventoryItems && s.inventoryItems.length) || (s.notes && s.notes.length)) ? `<div class="panel" id="sec-detalhes">
@@ -714,7 +724,7 @@ msg.textContent = 'Erro ao salvar: ' + err.message;
 btn.disabled = false;
 }
 });
-wireMasterTraitEditor(s, sheetId, (updatedS) => {
+wireMasterTraitEditor(base57, sheetId, (updatedS) => {
 // Redesenha a ficha inteira (os totais de atributo na aba Jogador
 // dependem do texto dos traços) mas mantém a aba Mestre aberta, já
 // que foi de lá que a ação de salvar partiu.
@@ -749,6 +759,11 @@ msg.textContent = 'Não foi possível excluir a ficha: ' + err.message;
 btn.disabled = false;
 }
 });
+}
+if(window.Book56&& !s.dcActive){
+ const tab=el.querySelector('#tabJogador');
+ if(tab&&window.Panel57)tab.prepend(Panel57.card(base57,sheetId,isMaster));if(tab&&window.Panel58)tab.prepend(Panel58.card(base57,sheetId,isMaster));
+ if(tab)tab.append(Book56.discoveries(s,sheetId,typeof auth!=='undefined'&&auth.currentUser?.uid===s.ownerId))
 }
 if(window.HSCover&&typeof auth!=='undefined')HSCover(el.querySelector('.sheet-hero'),auth.currentUser?.uid,'hs:'+sheetId);
 wireSheetQuickNav();
@@ -823,7 +838,37 @@ try { ownerProfile = await getUserProfile(s.ownerId); }
 catch (err) { console.warn('Perfil do jogador indisponível; exibindo a ficha.', err); }
 }
 if(isOwner)try{localStorage.setItem('hs14:'+user.uid+':last',JSON.stringify('hs:'+id))}catch{}
+let last552=JSON.stringify(s),dirty552=false;
 renderSheet(s, ownerProfile, true, id, isMaster);
+const ref552=db.collection('hsSheets').doc(id);
+if(typeof ref552.onSnapshot==='function'){
+ let timer;
+ content.addEventListener('input',e=>{if(e.target.closest('#tabMestre,.b56'))dirty552=true});
+ content.addEventListener('click',e=>{if(e.target.closest('#tabMestre button'))dirty552=true});
+ const stop=ref552.onSnapshot(snapshot=>{
+   if(!snapshot.exists||snapshot.metadata?.hasPendingWrites)return;
+   const next=snapshot.data(),sig=JSON.stringify(next);
+   if(!next||sig===last552)return;
+   last552=sig;clearTimeout(timer);
+   const redraw=()=>{
+     if(!content.isConnected)return;
+     if(content.querySelector('[data-saving552]')){timer=setTimeout(redraw,250);return}
+     if(dirty552||document.querySelector('#tabMestre:not([style*="display:none"])')?.offsetHeight){
+       if(!document.getElementById('refresh552')){
+         const b=document.createElement('button');b.id='refresh552';b.className='btn secondary small';b.textContent='Ficha atualizada · recarregar após salvar edições';
+         b.onclick=()=>location.reload();content.prepend(b)
+       }
+       return
+     }
+     const open=[...content.querySelectorAll('details')].map(x=>x.open),y=window.scrollY;
+     renderSheet(next,ownerProfile,true,id,isMaster);
+     content.querySelectorAll('details').forEach((x,i)=>{if(open[i])x.open=true});
+     window.scrollTo(0,y)
+   };
+   timer=setTimeout(redraw,180)
+ },e=>console.warn('Atualização da ficha indisponível',e));
+ window.addEventListener('pagehide',e=>{if(!e.persisted){stop?.();clearTimeout(timer)}})
+}
 } catch (err) {
 if (err && err.code === 'permission-denied') {
 content.innerHTML = '<div class="error-msg">Você não tem permissão para ver esta ficha.</div>';

@@ -39,7 +39,7 @@ let npcLibSearch = '';
 let npcLibSort = 'name';
 async function fetchNpcTemplates(uid) {
 const snap = await db.collection('hsNpcTemplates').where('ownerId', '==', uid).get();
-const list = snap.docs.map(d => Object.assign({ id: d.id }, d.data()));
+const list = snap.docs.map(d => Object.assign({ id: d.id }, d.data())).filter(t=>!t.kind56);
 list.sort((a, b) => (a.name || '').localeCompare(b.name || '', 'pt-BR'));
 return list;
 }
@@ -60,7 +60,7 @@ npcLibTemplates = await fetchNpcTemplates(opts.uid);
 box.innerHTML = `<div class="error-msg">Erro ao carregar biblioteca: ${escapeHtml(err.message)}</div>`;
 return;
 }
-if (npcLibFormOpen === null) npcLibFormOpen = npcLibTemplates.length === 0;
+if (npcLibFormOpen === null) npcLibFormOpen = false;
 renderNpcLibraryUI(box, opts);
 }
 function npcLibTotalHp(t) {
@@ -83,7 +83,7 @@ const visionRadius = (editing && editing.visionRadius) || NPC_LIB_DEFAULT_VISION
 const formOpen = editing ? true : npcLibFormOpen;
 box.innerHTML = `
 <button type="button" class="npc-lib-form-toggle" id="npcLibFormToggleBtn">
-<span>${editing ? '<i class="uic uic-edit" aria-hidden="true"></i> Editando: ' + escapeHtml(editing.name || '') : '<i class="uic uic-sparkles" aria-hidden="true"></i> Novo NPC/Monstro'}</span>
+<span>${editing ? '<i class="uic uic-edit" aria-hidden="true"></i> Editando: ' + escapeHtml(editing.name || '') : '<i class="uic uic-sparkles" aria-hidden="true"></i> NPC simples · seis regiões'}</span>
 <span class="npc-lib-form-toggle-chevron">${formOpen ? '<i class="uic uic-chev-down" aria-hidden="true"></i>' : '<i class="uic uic-chev-right" aria-hidden="true"></i>'}</span>
 </button>
 <div class="npc-lib-form${formOpen ? '' : ' npc-lib-form-collapsed'}" id="npcLibFormBox">
@@ -136,6 +136,7 @@ ${npcLibTemplates.length > 1 ? `
 </div>` : ''}
 <div id="npcLibCardsWrap">${npcLibCardsHtml(opts)}</div>
 `;
+Book56.mount(box,opts);
 const toggleBtn = box.querySelector('#npcLibFormToggleBtn');
 toggleBtn.addEventListener('click', () => {
 if (editing) return;

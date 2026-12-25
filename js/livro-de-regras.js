@@ -2,11 +2,11 @@ const IC = window.HSIcons;
 (async function(){
 let CH = [];
 try {
-const resp = await fetch('regras.json?v=50');
+const resp = await fetch('regras.json?v=63');
 if(!resp.ok) throw new Error('regras.json: HTTP ' + resp.status);
 CH = await resp.json();
 } catch(err) {
-console.error('Não foi possível carregar regras.json', err);
+console.error('Não foi possível carregar regras.json?v=63', err);
 document.getElementById('content').innerHTML =
 '<div class="chat-empty">Não foi possível carregar o livro de regras. Verifique sua conexão e recarregue a página.</div>';
 return;
@@ -14,12 +14,15 @@ return;
 const RACE_ICON = '<i class="uic uic-mask" aria-hidden="true"></i>';
 const PARTS = [
 { label: 'Fundamentos das Regras', ids: ['mecanicas-gerais','atributos-pericias','sorte-inspiracao','furtividade'] },
-{ label: 'Combate e Poder', ids: ['mecanicas-combate','estamina','mao-peso','tecnicas','tracos-conceito','tracos-catalogo','habilidades-criacao'] },
-{ label: 'Progressão do Personagem', ids: ['energias-classes','niveis','experiencia','treinamento','pericias-criacao'] },
+{ label: 'Combate e Poder', ids: ['mecanicas-combate','estamina','mao-peso','equipamentos55','encantamentos55','tecnicas','tracos-conceito','tracos-catalogo','habilidades-criacao'] },
+{ label: 'Energia e vínculos', ids: ['afinidades58','elementos58','invocacoes58','vinculos58','marcas58','pactos58','mesa58'] },
+{ label: 'Criaturas e encontros', ids: ['criaturas56','anatomia56','encontros56','recompensas56'] },
+{ label: 'Progressão do Personagem', ids: ['energias-classes','classes57','formas57','niveis','experiencia','treinamento','pericias-criacao'] },
 { label: 'Vida na Campanha', ids: ['economia','descanso','sanidade','oficios'] },
 { label: 'Criação de Personagem', ids: ['antecedentes','racas'] },
 { label: 'O Mundo', ids: ['lore-mundo'] },
 ];
+const PART_ICON = {'Fundamentos das Regras':['dice','gold'],'Combate e Poder':['swords','blood'],'Energia e vínculos':['triad','arcane'],'Criaturas e encontros':['claw','orc'],'Progressão do Personagem':['stairs','amber'],'Vida na Campanha':['tent','life'],'Criação de Personagem':['mask','nature'],'O Mundo':['globe','water']};
 const PART_OF = {};
 PARTS.forEach(p => p.ids.forEach(id => { PART_OF[id] = p.label; }));
 const sidebarNav = document.getElementById('sidebarNav');
@@ -57,7 +60,7 @@ const part = PART_OF[c.id];
 if(part && part !== lastPart){
 const label = document.createElement('div');
 label.className = 'nav-part-label';
-label.textContent = part;
+label.innerHTML = (PART_ICON[part] ? IC.badge(PART_ICON[part][0], PART_ICON[part][1], 'xs') : '') + '<span>' + escapeHtml(part) + '</span>';
 sidebarNav.appendChild(label);
 lastPart = part;
 }
@@ -213,7 +216,7 @@ let uniq = id, i2 = 2;
 while(usedIds.has(uniq)){ uniq = id + '-' + (i2++); }
 usedIds.add(uniq);
 if(headingsOut) headingsOut.push({ id: uniq, text });
-{ const hg = IC.guess(text, null, ictx); html += `<h4 class="mini-heading has-ic tn-${hg.t}" id="${uniq}">${IC.badge(hg.g, hg.t, 'xs')}<span>${escapeHtml(text)}</span></h4>`; }
+{ const hg = IC.section(text, content.dataset.chapter); html += `<h4 class="mini-heading has-ic tn-${hg.t}" id="${uniq}">${IC.badge(hg.g, hg.t, 'xs')}<span>${escapeHtml(text)}</span></h4>`; }
 } else if(m){
 const [, name, , cost, rest] = m;
 { const eg = IC.guess(name, rest, ictx); html += `<div class="entry cost tn-${eg.t}${nature ? ' ' + nature : ''}"><div class="entry-head">${IC.badge(eg.g, eg.t, 'sm')}<span class="entry-name">${escapeHtml(name.trim())}</span><span class="entry-cost">${escapeHtml(cost.trim())}</span></div><div class="entry-body">${mdBold(rest.trim())}</div></div>`; }
@@ -313,13 +316,14 @@ const idx = CH.findIndex(c => c.id === chapterId);
 return { chapter: CH[idx], idx };
 }
 function renderHome(){
+delete content.dataset.chapter; delete content.dataset.tone;
 document.title = 'Heartsoul — Sistema de RPG';
 topbarTitle.textContent = 'Heartsoul';
 setActiveNav(null, null);
 function cardFor(c){
 const i = CH.indexOf(c);
 const desc = c.subtitle || summary([...(c.intro||[]), ...(c.paragraphs||[])], 110);
-return `<div class="chapter-card" data-nav="${c.id}">
+return `<div class="chapter-card tn-${IC.chapterTone(c.id)}" data-nav="${c.id}">
 ${IC.chapter(c.id,'lg')}
 <div class="cc-num">${String(i+1).padStart(2,'0')} ${c.subsections ? '· '+c.subsections.length+' entradas' : ''} · ${readMinutes(c)} min</div>
 <h3>${escapeHtml(c.title)}</h3>
@@ -332,8 +336,8 @@ PARTS.forEach(part => {
 const chapters = part.ids.map(id => CH.find(c => c.id === id)).filter(Boolean);
 if(!chapters.length) return;
 chapters.forEach(c => seen.add(c.id));
-partsHtml += `<div class="home-part">
-<div class="home-part-head"><span class="home-part-line"></span><h2>${escapeHtml(part.label)}</h2><span class="home-part-line"></span></div>
+partsHtml += `<div class="home-part" id="part-${PARTS.indexOf(part)}">
+<div class="home-part-head"><span class="home-part-line"></span>${PART_ICON[part.label] ? IC.badge(PART_ICON[part.label][0], PART_ICON[part.label][1], 'md') : ''}<h2>${escapeHtml(part.label)}</h2><span class="home-part-line"></span></div>
 <div class="chapter-grid">${chapters.map(cardFor).join('')}</div>
 </div>`;
 });
@@ -344,6 +348,8 @@ partsHtml += `<div class="home-part">
 <div class="chapter-grid">${leftover.map(cardFor).join('')}</div>
 </div>`;
 }
+const jumps = '<nav class="part-jumps" aria-label="Seções do livro">' + PARTS.map((p,i) => `<button type="button" class="tn-${PART_ICON[p.label][1]}" data-part="${i}">${IC.badge(PART_ICON[p.label][0], PART_ICON[p.label][1], 'md')}<span>${escapeHtml(p.label)}</span></button>`).join('') + '</nav>';
+partsHtml = jumps + partsHtml;
 content.innerHTML = `
 <div class="hero">
 ${sealSVG()}
@@ -364,6 +370,7 @@ ${partsHtml}
 content.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav)));
 window.scrollTo(0,0);
 updateScrollUI();
+content.querySelectorAll('[data-part]').forEach(b => b.addEventListener('click', () => document.getElementById('part-' + b.dataset.part)?.scrollIntoView({behavior:'smooth', block:'start'})));
 }
 function renderChapter(chapterId, subId){
 const { chapter, idx } = chapterMeta(chapterId);
@@ -373,8 +380,11 @@ topbarTitle.textContent = chapter.title;
 setActiveNav(chapterId, subId);
 const subList = chapter.subsections || chapter.subsections_search;
 const subTitle = subId && subList ? (subList.find(s=>s.id===subId)||{}).title||'' : '';
+content.dataset.chapter = chapter.id;
+content.dataset.tone = IC.chapterTone(chapter.id);
+{ const probe = document.createElement('span'); probe.className = 'tn-' + content.dataset.tone; content.appendChild(probe); content.style.setProperty('--chapter', getComputedStyle(probe).getPropertyValue('--c').trim()); probe.remove(); }
 let html = `<div class="crumb"><a data-nav-home>Heartsoul</a> / ${escapeHtml(chapter.title)}${subTitle ? ' / ' + escapeHtml(subTitle) : ''}</div>`;
-html += `<div class="chapter-header">
+html += `<div class="chapter-header tn-${IC.chapterTone(chapter.id)}"><span class="ch-mark" aria-hidden="true">${IC.chapter(chapter.id,'mark')}</span>
 <div class="chapter-number">Capítulo ${String(idx+1).padStart(2,'0')} · ~${readMinutes(chapter)} min de leitura</div>
 <div class="chapter-title-row">${IC.chapter(chapter.id,'xl')}<h1>${escapeHtml(chapter.title)}</h1></div>
 ${chapter.subtitle ? `<div class="subtitle">${escapeHtml(chapter.subtitle)}</div>` : ''}
@@ -411,7 +421,7 @@ bodyHtml += renderEntryParagraphs(chapter.paragraphs || [], pageHeadings);
 }
 if(pageHeadings.length >= 3){
 html += `<details class="page-toc"${pageHeadings.length <= 10 ? ' open' : ''}><summary class="page-toc-label">Nesta página <span class="page-toc-count">${pageHeadings.length} tópicos</span></summary><div class="page-toc-list">${
-pageHeadings.map(h => `<a data-jump-anchor="${h.id}">${escapeHtml(h.text)}</a>`).join('')
+pageHeadings.map(h => { const g = IC.section(h.text, chapter.id); return `<a data-jump-anchor="${h.id}">${IC.badge(g.g, g.t, 'xs')}<span>${escapeHtml(h.text)}</span></a>`; }).join('')
 }</div></details>`;
 }
 html += bodyHtml;
@@ -419,10 +429,11 @@ html += `</div>`;
 const prev = CH[idx-1];
 const next = CH[idx+1];
 html += `<div class="chapter-nav-footer">
-${prev ? `<div class="nav-footer-btn prev" data-nav="${prev.id}"><div class="fk"><i class="uic uic-arrow-left" aria-hidden="true"></i> Anterior</div><div class="ft">${escapeHtml(prev.title)}</div></div>` : `<div></div>`}
-${next ? `<div class="nav-footer-btn next" data-nav="${next.id}"><div class="fk">Próximo <i class="uic uic-arrow-right" aria-hidden="true"></i></div><div class="ft">${escapeHtml(next.title)}</div></div>` : `<div></div>`}
+${prev ? `<div class="nav-footer-btn prev tn-${IC.chapterTone(prev.id)}" data-nav="${prev.id}">${IC.chapter(prev.id,'md')}<div class="fk"><i class="uic uic-arrow-left" aria-hidden="true"></i> Anterior</div><div class="ft">${escapeHtml(prev.title)}</div></div>` : `<div></div>`}
+${next ? `<div class="nav-footer-btn next tn-${IC.chapterTone(next.id)}" data-nav="${next.id}">${IC.chapter(next.id,'md')}<div class="fk">Próximo <i class="uic uic-arrow-right" aria-hidden="true"></i></div><div class="ft">${escapeHtml(next.title)}</div></div>` : `<div></div>`}
 </div>`;
 content.innerHTML = html;
+window.HSTables?.enhance(content);
 content.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav)));
 content.querySelector('[data-nav-home]')?.addEventListener('click', () => navigate(null));
 content.querySelectorAll('[data-jump]').forEach(el => el.addEventListener('click', () => {
@@ -551,7 +562,7 @@ shown.forEach(h => {
 if(h.chapterId !== lastChapter){
 const groupLabel = document.createElement('div');
 groupLabel.className = 'search-group-label';
-groupLabel.textContent = h.chapterTitle;
+groupLabel.innerHTML = IC.chapter(h.chapterId,'xs') + '<span>' + escapeHtml(h.chapterTitle) + '</span>';
 wrap.appendChild(groupLabel);
 lastChapter = h.chapterId;
 }

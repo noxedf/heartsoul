@@ -5,6 +5,10 @@ window.HSVitals=(function(){
   function clamp(old,delta,max){var hi=Math.max(max,old);return Math.max(0,Math.min(hi,old+delta))}
   function paint(box,cur,max){
     box.cur.textContent=cur;
+    if(box.el.classList.contains('gauge-san')){
+      const stage=document.getElementById('mentalStage53');
+      if(stage)stage.textContent=HS53.stage(cur,max).text;
+    }
     var p=max>0?Math.max(0,Math.min(100,cur/max*100)):0,f=box.el.querySelector('.rb-fill'),rb=box.el.querySelector('.resource-bar');
     if(f)f.style.width=p+'%';
     if(rb){rb.classList.remove('crit','low','empty');if(!(max>0))rb.classList.add('empty');else if(p<=25)rb.classList.add('crit');else if(p<=50)rb.classList.add('low')}
@@ -20,7 +24,7 @@ window.HSVitals=(function(){
       b.setAttribute('aria-label',(step<0?'Diminuir ':'Aumentar ')+label);
       b.onclick=function(){
         var old=num(cur.textContent,0),next=clamp(old,step,max);if(next===old)return;
-        pending+=next-old;msg.textContent='';paint(box,next,max);clearTimeout(timer);timer=setTimeout(flush,600);
+        el.dataset.saving552='1';pending+=next-old;if(!pending&&!busy)delete el.dataset.saving552;msg.textContent='';paint(box,next,max);clearTimeout(timer);timer=setTimeout(flush,600);
       };
       row.appendChild(b);
     });
@@ -29,14 +33,15 @@ window.HSVitals=(function(){
       if(busy||!pending)return;busy=true;var d=pending;pending=0;
       try{var saved=await save(d);paint(box,clamp(saved,pending,max),max)}
       catch(e){paint(box,num(cur.textContent,0)-d-pending,max);pending=0;msg.textContent='Não salvou. Verifique a conexão.'}
-      busy=false;if(pending)flush();
+      busy=false;if(pending)flush();else delete el.dataset.saving552;
     }
     addEventListener('pagehide',flush);
   }
   function heartsoul(root,id){
     var ref=db.collection('hsSheets').doc(id);
     function tx(path,read,write,d,max){return db.runTransaction(async function(t){
-      var data=(await t.get(ref)).data(),res=data.resources||{},next=clamp(read(res,max),d,max),u={};
+      var data=(await t.get(ref)).data(),res=data.resources||{},limit=path==='sanityCur'&&data.controlMods49?.vontade!=null?Math.max(1,10+data.controlMods49.vontade+(+res.sanityBonus53||0)):res[path.replace('Cur','Max')]??max,next=Math.max(0,Math.min(limit,read(res,limit)+d)),u={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+      if(path==='sanityCur'&&next>0&&res.ruptura53?.fail<3)u['resources.ruptura53']={days:0,fail:0};
       u['resources.'+path]=write(res,next,max);t.update(ref,u);return next})}
     const panel=root.querySelector('#marginView48');
     let queue=Promise.resolve();

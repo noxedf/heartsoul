@@ -72,7 +72,25 @@ sigil:'<path d="M12 3 21 12 12 21 3 12z"/><path d="M9 9l6 6M15 9l-6 6"/>',
 diamond:'<path d="M12 3 20 12 12 21 4 12z"/>',
 chain:'<path d="M10 14a4 4 0 0 1 0-5.600l2.500-2.500a4 4 0 0 1 5.600 5.600L17 12.500M14 10a4 4 0 0 1 0 5.600l-2.500 2.500a4 4 0 0 1-5.600-5.600L7 11.500"/>',
 weight:'<path d="M8 8.500a4 4 0 0 1 8 0"/><path d="M7 9.500h10l2 9H5z"/>',
-ghost:'<path d="M5 20V10a7 7 0 0 1 14 0v10l-2.300-2-2.400 2-2.300-2-2.300 2-2.400-2z"/><circle cx="9.500" cy="10.500" r=".8"/><circle cx="14.500" cy="10.500" r=".8"/>'
+ghost:'<path d="M5 20V10a7 7 0 0 1 14 0v10l-2.300-2-2.400 2-2.300-2-2.300 2-2.400-2z"/><circle cx="9.500" cy="10.500" r=".8"/><circle cx="14.500" cy="10.500" r=".8"/>',
+/* ---- Leva 59: identidade das mecânicas novas ---- */
+armor:'<path d="M9 3.500 4.500 5.500 3.500 10l3 .800.500 6.200 5 3.500 5-3.500.500-6.200 3-.800-1-4.500L15 3.500c-.500 1.500-1.500 2.300-3 2.300s-2.500-.800-3-2.300z"/><path d="M12 5.800V20M7 11.500c2 1.500 3.500 1.500 5 0 1.500 1.500 3 1.500 5 0"/>',
+rune:'<path d="M12 2.500 19 7v10l-7 4.500L5 17V7z"/><path d="M9.500 16V8l5 4-5 2M14.500 8v2"/>',
+claw:'<path d="M5 3.500c3 4.500 3.500 10 2.500 17M12 3c2.500 5 2.800 11 1 18M19 4.500c1 4 .500 9-2 13.500"/>',
+anatomy:'<circle cx="12" cy="4.500" r="2"/><path d="M12 7v9M7 9.500c3-1 7-1 10 0M8 12.500c2.500-.800 5.500-.800 8 0M12 16l-3 5M12 16l3 5M7 9.500 4.500 15M17 9.500 19.500 15"/>',
+scales:'<path d="M12 4v16M7 20h10M5 7h14"/><path d="M2 13.500 5 7l3 6.500a3 3 0 0 1-6 0zM16 13.500 19 7l3 6.500a3 3 0 0 1-6 0z"/>',
+chest:'<path d="M4 11V9a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2z"/><path d="M4 11h16v9H4z"/><path d="M10.500 11v3.500h3V11"/>',
+path:'<circle cx="6" cy="19" r="2"/><circle cx="18" cy="5" r="2"/><circle cx="18" cy="17" r="2"/><path d="M6 17v-3a4 4 0 0 1 4-4h2a4 4 0 0 0 4-3M12 10c0 4 1.500 7 4 7"/>',
+morph:'<path d="M20 11a8 8 0 0 0-14-4.500M4 13a8 8 0 0 0 14 4.500"/><path d="M6 2.500v4h4M18 21.500v-4h-4"/><path d="M12 8.500 15.500 12 12 15.500 8.500 12z"/>',
+triad:'<circle cx="12" cy="6.500" r="3.500"/><circle cx="6.500" cy="16.500" r="3.500"/><circle cx="17.500" cy="16.500" r="3.500"/><path d="M10 9.500 8.500 13.500M14 9.500l1.500 4M10 16.500h4"/>',
+portal:'<circle cx="12" cy="12" r="9.500" stroke-dasharray="4 2.500"/><path d="M12 5.500 17.600 15.200H6.400z"/><circle cx="12" cy="12" r="1.500"/>',
+familiar:'<path d="M12 21s-8.500-5-8.500-11A4.500 4.500 0 0 1 12 7.500 4.500 4.500 0 0 1 20.500 10c0 6-8.500 11-8.500 11z"/><path d="M12 12.500c-1.500 0-2.800 1.300-2.800 2.400 0 1.200 1.500 1.100 2.800.900 1.300.200 2.800.300 2.800-.900 0-1.100-1.300-2.400-2.800-2.400z"/><circle cx="9" cy="11.500" r=".900"/><circle cx="12" cy="10" r=".900"/><circle cx="15" cy="11.500" r=".900"/>',
+duality:'<ellipse cx="12" cy="4" rx="5" ry="1.800"/><path d="M12 8 19 15l-7 7-7-7z"/><path d="M12 8v14"/>',
+pact:'<path d="M6 3h12v11M6 3v18h7M9 7.500h6M9 11h4"/><circle cx="16.500" cy="17" r="3.500"/><path d="M15 20v2.500l1.500-1 1.500 1V20"/>',
+nexus:'<circle cx="12" cy="12" r="3"/><circle cx="4.500" cy="5" r="2"/><circle cx="19.500" cy="5" r="2"/><circle cx="4.500" cy="19" r="2"/><circle cx="19.500" cy="19" r="2"/><path d="m6 6.500 3.800 3.500M18 6.500 14.200 10M6 17.500 9.800 14M18 17.500 14.200 14"/>',
+aura:'<circle cx="12" cy="10" r="2.500"/><path d="M8 21c0-4 1.500-6 4-6s4 2 4 6"/><path d="M5 17C3 14 3 8.500 6 5.500M19 17c2-3 2-8.500-1-11.500M9 3.500c2-1 4-1 6 0"/>',
+mana:'<path d="M12 2.500C8.500 8 6 11 6 15a6 6 0 0 0 12 0c0-4-2.500-7-6-12.500z"/><path d="M12 11c.300 2.400 1.300 3.400 3.500 3.700-2.200.400-3.200 1.400-3.500 3.800-.300-2.400-1.300-3.400-3.500-3.800 2.200-.300 3.200-1.300 3.500-3.700z"/>',
+faith:'<circle cx="12" cy="12" r="6"/><path d="M12 8.500v7M9.500 11h5M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.500 1.500M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/>'
 };
 
 /* ---------- Capítulos do livro ---------- */
@@ -84,7 +102,12 @@ var CHAPTER = {
 'niveis':['stairs','gold'],'experiencia':['medal','light'],'treinamento':['target','fire'],
 'pericias-criacao':['gear','metal'],'economia':['coin','gold'],'descanso':['tent','life'],
 'sanidade':['spiral','shadow'],'oficios':['hammer','earth'],'antecedentes':['feather','social'],
-'racas':['mask','nature'],'lore-mundo':['globe','water']
+'racas':['mask','nature'],'lore-mundo':['globe','water'],
+'equipamentos55':['armor','steel'],'encantamentos55':['rune','arcane'],
+'criaturas56':['claw','orc'],'anatomia56':['anatomy','death'],'encontros56':['scales','amber'],'recompensas56':['chest','gold'],
+'classes57':['path','sky'],'formas57':['morph','rose'],
+'afinidades58':['triad','arcane'],'elementos58':['elements','teal'],'invocacoes58':['portal','storm'],'vinculos58':['familiar','nature'],
+'marcas58':['duality','curse'],'pactos58':['pact','fire'],'mesa58':['nexus','mind']
 };
 
 /* ---------- Raças ---------- */
@@ -103,6 +126,24 @@ var RACE = {
    [regex, glifo, tom, usaNoCorpo]  — a ordem importa (mais específico primeiro).
    Primeiro testa o NOME; se nada casar, testa só as regras marcadas com 1 no texto. */
 var RULES = [
+[/^aura\b|poder\W+aura/,'aura','fire'],
+[/^mana\b|energia\W+mana/,'mana','mind'],
+[/^fe\b|crenca\W+fe\b/,'faith','light'],
+[/tracos? mentais/,'brain','mind'],
+[/tracos? fisicos/,'fist','amber'],
+[/transforma|forma ativa|estagio/,'morph','rose'],
+[/invoca|convoca/,'portal','storm'],
+[/familiar|companheiro|vinculo/,'familiar','nature'],
+[/contrato|pacto|juramento/,'pact','fire'],
+[/maldic|bencao|bencoes/,'duality','curse'],
+[/encantament|\brunas?\b/,'rune','arcane'],
+[/armadura|hp armor/,'armor','steel'],
+[/criatura|bestiario/,'claw','orc'],
+[/recompensa|espolio|saque/,'chest','gold'],
+[/acao principal/,'swords','blood'],
+[/acao de movimento|deslocamento/,'boot','life'],
+[/acao de suporte|suporte\b/,'familiar','teal'],
+[/iniciativa|turno|rodada|duracao/,'hourglass','amber'],
 [/veneno|toxic|peconh|corrosiv|acido/,'flask','poison',1],
 [/necrot|morto|morte|cadaver|undead|osso|caveira|cripta|funebre|zumbi/,'skull','death',1],
 [/vampir|hemato|sede de sangue|gula|presa|sanguin|rubra/,'fang','blood',1],
@@ -150,7 +191,7 @@ var RULES = [
 ];
 
 /* Glifos "neutros" usados quando nada casa — escolhidos por hash do nome, para variar. */
-var NEUTRAL = [['scroll','gold'],['diamond','amber'],['compass','mind'],['gem','arcane'],['star','light'],['feather','social'],['crown','gold'],['lock','metal']];
+var NEUTRAL = [['scroll','gold'],['diamond','amber'],['compass','mind'],['gem','arcane'],['star','light'],['feather','social'],['crown','gold'],['sigil','steel']];
 
 function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
 function hash(s){ var h=0; s=String(s); for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return Math.abs(h); }
@@ -190,7 +231,14 @@ function guess(name, desc, ctx){
   return {g:pick[0], t:pick[1]};
 }
 
+function matches(name){ var n=norm(name); return RULES.some(function(r){ return r[0].test(n); }); }
+
 var api = {
+  /* Ícone de subtítulo: palavra-chave; se nada casar, herda o ícone do capítulo. */
+  section: function(text, chapterId){
+    var c = CHAPTER[chapterId];
+    return (!c || matches(text)) ? guess(text) : {g:c[0], t:c[1]};
+  },
   glyphs: G,
   svg: svg,
   badge: badge,

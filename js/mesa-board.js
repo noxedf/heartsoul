@@ -6,6 +6,7 @@ return !!(curProfile && curProfile.role === 'master' &&
 curTable && curTable.createdBy === curUser?.uid);
 }
 let mySheets = [];
+let sheetsUnsub552=null;
 let tokenUnsub = null;
 let tableUnsub = null;
 let rollsUnsub = null;
@@ -260,7 +261,7 @@ listEl.innerHTML = tables.map(t => `
 <div class="table-card">
 <div>
 <h3>${escapeHtml(t.name)}</h3>
-<div class="tc-meta">Criada em ${fmtDate(t.createdAt)}</div>
+${fmtDate(t.createdAt) ? `<div class="tc-meta">Criada em ${fmtDate(t.createdAt)}</div>` : ''}
 ${t.folderName ? `<div class="folder-badge">${escapeHtml(t.folderName)}</div>` : ''}
 </div>
 <div style="display:flex; gap:8px;">
@@ -575,6 +576,7 @@ renderMasterMapPanel();
 listenTable();
 listenScenes();
 listenTokens();
+watchSheets552();
 listenRolls();
 listenPings();
 listenPresence();
@@ -589,6 +591,7 @@ showChatFab();
 requestAnimationFrame(() => requestAnimationFrame(fitBoardToScreen));
 }
 function closeTable() {
+if(sheetsUnsub552){sheetsUnsub552();sheetsUnsub552=null}
 if (tokenUnsub) { tokenUnsub(); tokenUnsub = null; }
 if (tableUnsub) { tableUnsub(); tableUnsub = null; }
 if (sceneUnsub) { sceneUnsub(); sceneUnsub = null; }
@@ -721,7 +724,7 @@ surface.style.backgroundImage = 'none';
 baseMapW = 900; baseMapH = 612;
 boardCellPx = DEFAULT_CELL_PX;
 if (!surface.querySelector('.map-placeholder')) {
-surface.innerHTML = `<div class="map-placeholder" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--ink-mute); font-size:14px; text-align:center; padding:20px;">
+surface.innerHTML = `<div class="map-placeholder" style="position:absolute; inset:0; right:auto; width:min(100%, calc(100vw - 48px)); box-sizing:border-box; display:flex; align-items:center; justify-content:center; color:var(--ink-mute); font-size:14px; text-align:center; padding:20px;">
 ${isTableOwner() ? 'Gere um mapa ao lado, ou apenas mova os tokens sobre este fundo neutro.' : 'O mestre ainda não preparou um mapa para esta cena.'}
 </div>`;
 attachBoardDragHandlers();

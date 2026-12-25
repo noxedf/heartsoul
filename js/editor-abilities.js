@@ -30,7 +30,7 @@ ${costLabel ? `<span class="tcost">${escapeHtml(costLabel)}</span>` : ''}
 <button type="button" class="skill-remove" data-edit-ability="${i}" title="Editar" style="margin-left:auto;"><i class="uic uic-edit" aria-hidden="true"></i></button>
 <button type="button" class="skill-remove" data-remove-ability="${i}" title="Remover"><i class="uic uic-close" aria-hidden="true"></i></button>
 </div>
-${HS49.describe(a.flow49)}${Dano50.describe(a.damage50)}${a.desc ? `<div class="ability-desc">${formatAbilityDesc(a.desc)}</div>` : ''}
+${window.HS58&&a.flow49?'<small>'+escapeHtml(HS58.label(state))+'</small>':''}${a.components58?'<p>'+escapeHtml(a.components58)+'</p>':''}${HS54.describe(a)}${HS49.describe(a.flow49)}${Dano50.describe(a.damage50)}${a.desc ? `<div class="ability-desc">${formatAbilityDesc(a.desc)}</div>` : ''}
 </div>`;
 }).join('');
 }
@@ -52,12 +52,12 @@ const a = state.abilities[index];
 if (!a) return;
 editingAbilityIndex = index;
 Editor49.forms.Ability.load(a.flow49);Dano50.forms.Ability.load(a.damage50);
-document.getElementById('abilityCost47').value=a.pointCost||0;
+HS54.forms.Ability.load(a);
 SheetMedia.setDraft("ability", a.image || "");
 document.getElementById('newAbilityName').value = a.name || '';
 document.getElementById('newAbilityCost').value = a.cost || '';
 document.getElementById('newAbilityActionType').value = a.actionType || '';
-document.getElementById('newAbilityDesc').value = a.desc || '';
+document.getElementById('newAbilityDesc').value = a.desc || '';document.getElementById('newAbilityDesc58').value=a.components58||'';
 const addBtn = document.getElementById('addAbilityBtn');
 const cancelBtn = document.getElementById('cancelAbilityEditBtn');
 if (addBtn) addBtn.textContent = 'Salvar edição';
@@ -66,7 +66,7 @@ document.getElementById('newAbilityName').scrollIntoView({ behavior: 'smooth', b
 }
 function cancelAbilityEdit() {
 Editor49.forms.Ability.load();Dano50.forms.Ability.load();
-document.getElementById('abilityCost47').value=0;
+HS54.forms.Ability.load();
 SheetMedia.setDraft("ability", "");
 editingAbilityIndex = null;
 const nameEl = document.getElementById('newAbilityName');
@@ -76,13 +76,14 @@ const descEl = document.getElementById('newAbilityDesc');
 if (nameEl) nameEl.value = '';
 if (costEl) costEl.value = '';
 if (actionTypeEl) actionTypeEl.value = '';
-if (descEl) descEl.value = '';
+if (descEl){descEl.value = '';document.getElementById(descEl.id+'58').value=''}
 const addBtn = document.getElementById('addAbilityBtn');
 const cancelBtn = document.getElementById('cancelAbilityEditBtn');
 if (addBtn) addBtn.textContent = '+ Adicionar habilidade';
 if (cancelBtn) cancelBtn.style.display = 'none';
 }
 function initAbilitiesUI() {
+for(const t of ['Ability','Technique'])HS54.forms[t]=HS54.setup(t);
 SheetMedia.initDraft("ability", "Ability");
 const btn = document.getElementById('addAbilityBtn');
 if (!btn) return;
@@ -94,17 +95,17 @@ const descEl = document.getElementById('newAbilityDesc');
 const name = nameEl.value.trim();
 if (!name) return;
 if (SheetMedia.busy("ability")) return;
-const pointCost=Number(document.getElementById('abilityCost47').value);
+const dev54=HS54.forms.Ability.read();if(!dev54)return;const pointCost=HS54.total(dev54);
 const prior=Number(state.abilities[editingAbilityIndex]?.pointCost)||0;
 if(HSProgress.spent(state)-prior+pointCost>Math.floor(charLevel()/2))return alert('Pontos de habilidade insuficientes.');
 const flow49=Editor49.forms.Ability.read();if(flow49===undefined)return;
 const damage50=Dano50.forms.Ability.read();if(damage50===undefined)return;
-const ability = {damage50,flow49,pointCost,
+const ability = {dev54,damage50,flow49,pointCost,
 image: SheetMedia.getDraft("ability"),
 name,
 cost: costEl.value.trim(),
 actionType: actionTypeEl.value,
-desc: descEl.value.trim()
+components58:document.getElementById(descEl.id+'58').value.trim(),desc: descEl.value.trim()
 };
 if (editingAbilityIndex !== null && state.abilities[editingAbilityIndex]) {
 state.abilities[editingAbilityIndex] = ability;
@@ -131,7 +132,7 @@ hp.perna_dir = { max: hp.pernas.max, cur: hp.pernas.cur };
 delete hp.bracos;
 delete hp.pernas;
 }
-function sanityMax() { return 10 + attrMod(attrTotalValue('vontade')); }
+function sanityMax() { return Math.max(1,10 + attrMod(attrTotalValue('vontade'))+(+state.resources.sanityBonus53||0)); }
 const ENERGY_ATTR_MAP = { 'Aura': 'constituicao', 'Mana': 'intelecto', 'Fé': 'vontade' };
 function energyAttrKey() { return ENERGY_ATTR_MAP[state.energyType] || null; }
 function energyAttrLabel() {
@@ -240,16 +241,29 @@ function renderSanityBox() {
 const box = document.getElementById('sanityBox');
 if (!box) return;
 const max = sanityMax();
+if(state.resources.sanityCur!=null)state.resources.sanityCur=Math.max(0,Math.min(max,+state.resources.sanityCur||0));
 const cur = (state.resources.sanityCur === null || state.resources.sanityCur === undefined) ? max : state.resources.sanityCur;
 box.innerHTML = `
 <div class="resource-row">
 <span class="resource-label">Sanidade — 10 + mod. Vontade</span>
 <div class="resource-inputs">
-<input type="number" id="sanityCurInput" value="${cur}"> <span>/ ${max} (máx.)</span>
+<input type="number" min="0" max="${max}" id="sanityCurInput" value="${cur}"> <span>/ ${max} (máx.)</span>
 </div>
-</div>`;
+</div>
+<p id="stage53"></p>
+<label>Ajuste da reserva máxima <input type="number" id="bonus53"></label>
+<label>Traumas, gatilhos, familiaridades e vínculos<textarea id="notes53" rows="3" style="width:100%" maxlength="6000"></textarea></label>`;
+const update53=()=>{const r=state.resources;
+if(r.sanityCur>0&&r.ruptura53?.fail<3)r.ruptura53={days:0,fail:0};
+document.getElementById('stage53').textContent=HS53.stage(r.sanityCur??max,max).text+(r.ruptura53?.fail>=3?' · Loucura permanente':'')};
+update53();
+const bonus=document.getElementById('bonus53'),notes=document.getElementById('notes53');
+bonus.value=state.resources.sanityBonus53||0;notes.value=state.resources.mentalNotes53||'';
+notes.oninput=()=>state.resources.mentalNotes53=notes.value;
+bonus.onchange=()=>{state.resources.sanityBonus53=parseInt(bonus.value)||0;renderSanityBox()};
+document.getElementById('sanityCurInput').onchange=e=>e.target.value=state.resources.sanityCur;
 document.getElementById('sanityCurInput').addEventListener('input', (e) => {
-state.resources.sanityCur = parseInt(e.target.value) || 0;
+state.resources.sanityCur = Math.max(0,Math.min(max,parseInt(e.target.value)||0));update53();
 });
 }
 function renderResourceDiceRow({ boxId, curField, dieField, rollsField, sides, diceCount, maxRerolls, attrKey, label, formulaLabel, missingAttrHint, levelBonusField, levelRollsField, energyBonusEnabled, noAttrOk, flatDisplay }) {
@@ -312,15 +326,23 @@ box.innerHTML = `
 <input type="number" id="${boxId}MaxInput" value="${res[curField.max] || 0}">
 </div>
 </div>`;
-document.getElementById(`${boxId}CurInput`).addEventListener('input', e => { res[curField.cur] = parseInt(e.target.value) || 0; });
-document.getElementById(`${boxId}MaxInput`).addEventListener('input', e => { res[curField.max] = parseInt(e.target.value) || 0; });
+const cur=document.getElementById(`${boxId}CurInput`),limit=document.getElementById(`${boxId}MaxInput`);
+const sync=()=>{
+ const max=Math.max(0,parseInt(limit.value,10)||0);
+ res[curField.max]=max;cur.max=max;
+ res[curField.cur]=Math.max(0,Math.min(max,parseInt(cur.value,10)||0));
+};
+cur.min=limit.min=0;
+cur.oninput=limit.oninput=sync;
+cur.onchange=limit.onchange=()=>{sync();cur.value=res[curField.cur];limit.value=res[curField.max]};
+cur.onchange();
 }
 return;
 }
 const max = applyEnergyBonus(die + (attrKey ? attrTotalValue(attrKey) : 0) + levelBonus);
 if (!flatDisplay) {
 res[curField.max] = max;
-if (res[curField.cur] === undefined || res[curField.cur] === null) res[curField.cur] = max;else res[curField.cur]=Math.min(max,res[curField.cur]);
+if (res[curField.cur] === undefined || res[curField.cur] === null) res[curField.cur] = max;else res[curField.cur]=Math.max(0,Math.min(max,res[curField.cur]));
 }
 const rolls = res[rollsField] || 0;
 const canReroll = !editingSheetId && rolls < maxRerolls;
@@ -473,6 +495,7 @@ return t.cost || '';
 }
 let editingTechniqueIndex = null;
 function renderTechniques() {
+updateAbilityPool();HS54.projects();
 const list = document.getElementById('techniquesList');
 if (!list) return;
 if (!state.techniques.length) {
@@ -490,7 +513,7 @@ ${costLabel ? `<span class="tcost">${escapeHtml(costLabel)}</span>` : ''}
 <button type="button" class="skill-remove" data-edit-technique="${i}" title="Editar" style="margin-left:auto;"><i class="uic uic-edit" aria-hidden="true"></i></button>
 <button type="button" class="skill-remove" data-remove-technique="${i}" title="Remover"><i class="uic uic-close" aria-hidden="true"></i></button>
 </div>
-${HS49.describe(t.flow49)}${Dano50.describe(t.damage50)}${t.desc ? `<div class="ability-desc">${formatAbilityDesc(t.desc)}</div>` : ''}
+${window.HS58&&t.flow49?'<small>'+escapeHtml(HS58.label(state))+'</small>':''}${t.components58?'<p>'+escapeHtml(t.components58)+'</p>':''}${HS54.describe(t)}${HS49.describe(t.flow49)}${Dano50.describe(t.damage50)}${t.desc ? `<div class="ability-desc">${formatAbilityDesc(t.desc)}</div>` : ''}
 </div>`;
 }).join('');
 }
@@ -511,12 +534,12 @@ function startTechniqueEdit(index) {
 const t = state.techniques[index];
 if (!t) return;
 editingTechniqueIndex = index;
-Editor49.forms.Technique.load(t.flow49);Dano50.forms.Technique.load(t.damage50);
+HS54.forms.Technique.load(t);Editor49.forms.Technique.load(t.flow49);Dano50.forms.Technique.load(t.damage50);
 SheetMedia.setDraft("technique", t.image || "");
 document.getElementById('newTechniqueName').value = t.name || '';
 document.getElementById('newTechniqueCost').value = t.cost || '';
 document.getElementById('newTechniqueActionType').value = t.actionType || '';
-document.getElementById('newTechniqueDesc').value = t.desc || '';
+document.getElementById('newTechniqueDesc').value = t.desc || '';document.getElementById('newTechniqueDesc58').value=t.components58||'';
 const addBtn = document.getElementById('addTechniqueBtn');
 const cancelBtn = document.getElementById('cancelTechniqueEditBtn');
 if (addBtn) addBtn.textContent = 'Salvar edição';
@@ -524,7 +547,7 @@ if (cancelBtn) cancelBtn.style.display = '';
 document.getElementById('newTechniqueName').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function cancelTechniqueEdit() {
-Editor49.forms.Technique.load();Dano50.forms.Technique.load();
+HS54.forms.Technique.load();Editor49.forms.Technique.load();Dano50.forms.Technique.load();
 SheetMedia.setDraft("technique", "");
 editingTechniqueIndex = null;
 const nameEl = document.getElementById('newTechniqueName');
@@ -534,7 +557,7 @@ const descEl = document.getElementById('newTechniqueDesc');
 if (nameEl) nameEl.value = '';
 if (costEl) costEl.value = '';
 if (actionTypeEl) actionTypeEl.value = '';
-if (descEl) descEl.value = '';
+if (descEl){descEl.value = '';document.getElementById(descEl.id+'58').value=''}
 const addBtn = document.getElementById('addTechniqueBtn');
 const cancelBtn = document.getElementById('cancelTechniqueEditBtn');
 if (addBtn) addBtn.textContent = '+ Adicionar técnica';
@@ -554,12 +577,15 @@ if (!name) return;
 if (SheetMedia.busy("technique")) return;
 const flow49=Editor49.forms.Technique.read();if(flow49===undefined)return;
 const damage50=Dano50.forms.Technique.read();if(damage50===undefined)return;
-const technique = {damage50,flow49,
+const dev54=HS54.forms.Technique.read();if(!dev54)return;
+const pointCost=HS54.total(dev54),prior=Number(state.techniques[editingTechniqueIndex]?.pointCost)||0;
+if(HSProgress.spent(state)-prior+pointCost>Math.floor(charLevel()/2))return alert('Pontos de habilidade insuficientes.');
+const technique = {dev54,pointCost,damage50,flow49,
 image: SheetMedia.getDraft("technique"),
 name,
 cost: costEl.value.trim(),
 actionType: actionTypeEl.value,
-desc: descEl.value.trim()
+components58:document.getElementById(descEl.id+'58').value.trim(),desc: descEl.value.trim()
 };
 if (editingTechniqueIndex !== null && state.techniques[editingTechniqueIndex]) {
 state.techniques[editingTechniqueIndex] = technique;

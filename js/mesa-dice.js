@@ -20,7 +20,7 @@ if (!resources || !resources.armor) return defaultTokenArmor();
 const armor = {};
 BODY_PARTS_TABLE.forEach(([k]) => {
 const part = resources.armor[k];
-armor[k] = { max: (part && part.max) || 0, cur: (part && part.cur) || 0 };
+armor[k]={max:part?.max||0,cur:part?.cur??part?.max??0};
 });
 return armor;
 }
@@ -28,9 +28,10 @@ function hpFromSheetResources(resources) {
 if (!resources || !resources.hp) return defaultTokenHp();
 const hp = {};
 BODY_PARTS_TABLE.forEach(([k]) => {
-const part = resources.hp[k];
-hp[k] = { ...part,max: (part && part.max) || 0, cur: (part && part.cur) || 0 };
+const part = resources.hp[k]||resources.hp[k.startsWith('braco_')?'bracos':k.startsWith('perna_')?'pernas':''];
+hp[k]={...part,max:part?.max||0,cur:part?.cur??part?.max??0};
 });
+for(const [k,v] of Object.entries(resources.hp))if(k.startsWith('forma_'))hp[k]=v;
 return hp;
 }
 function hpFractionColor(pct) {
@@ -60,7 +61,7 @@ const targetRow = document.getElementById('diceTargetRow');
 const emptyHint = document.getElementById('diceTargetEmpty');
 if (!select) return;
 const prevValue = select.value;
-const tokens = Object.values(liveTokens).filter(t => isTokenInActiveScene(t) && !t.prop);
+const tokens = Object.values(liveTokens).filter(t => isTokenInActiveScene(t) && !t.prop && !t.creature56);
 if (!tokens.length) {
 if (targetRow) targetRow.classList.add('hidden');
 if (emptyHint) emptyHint.classList.remove('hidden');
@@ -95,41 +96,144 @@ return;
 }
 partRow.classList.remove('hidden');
 }
-async function applyRollToBodyPart(tokenId, partKeys, action, amount) {
-const critical=action==='damage'&&partKeys.includes('cabeca')&&!!document.getElementById('pierce48')?.checked;
-if(document.getElementById('pierce48'))document.getElementById('pierce48').checked=false;
+function kitStamp551(sheet){return JSON.stringify([sheet.inventoryItems,sheet.resources?.armor,sheet.resources?.hp])}
+async function openKit551(tokenId,repairZone){
+ const id=liveTokens[tokenId]?.sheetId;
+ if(!id)return;
+ try{
+  const ref=db.collection('hsSheets').doc(id),sheet=(await ref.get()).data();
+  if(!sheet)throw Error('Ficha indisponível.');
+  const expected=kitStamp551(sheet),items=sheet.inventoryItems||[],rows=HS55.parts(items,sheet.resources?.armor);
+  const dialog=document.createElement('dialog'),E=HS55.esc;
+  dialog.className='desk551';dialog.setAttribute('aria-label','Equipamentos na mesa');
+  const option=(x,i)=>`<option value="${i}">${E(items[x.i].name)} · ${HS55.regions[x.key]|| (x.kind==='shield'?'Escudo':'Arma')} · ${x.cur}/${x.max}</option>`;
+  dialog.innerHTML=`<form><button type="button" data-close>Fechar</button>
+    <h3>${E(sheet.characterName)} · Equipamentos</h3>
+    ${HS55.diagram(items,rows)}
+    <label>Operação<select name="mode"><option value="damage">Dano após defesa</option>${rows.length?'<option value="wear">Desgaste direto</option><option value="repair">Reparo</option>':''}</select></label>
+    <div data-hit><label>Região atingida<select name="zone">${Object.entries(HS55.regions).filter(([k])=>sheet.resources?.hp?.[k]).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('')}</select></label>
+    <label>Intercepção<select name="shield"><option value="-1">Sem escudo</option>${rows.filter(x=>x.active&&x.kind==='shield'&&x.cur).map(x=>option(x,x.i)).join('')}</select></label>
+    <details><summary>Propriedades do ataque</summary>
+    <label>Penetração (%)<input type="number" name="pen" min="0" max="100" value="0"></label>
+    <label>Extra antiarmadura (%)<input type="number" name="anti" min="0" value="0"></label>
+    <label>Alvo<select name="scope"><option value="armor">Armadura</option><option value="shield">Escudo</option><option value="both">Ambos</option></select></label>
+    <label>Elemento<input name="element" maxlength="60"></label><label><input type="checkbox" name="impact"> Impacto</label></details></div>
+    <div data-piece hidden><label>Peça<select name="piece">${rows.map(option).join('')}</select></label>
+    <label><input type="checkbox" name="rust"> Corrosão</label></div>
+    <label>Pontos<input name="points" type="number" min="1" step="1" required value="1"></label>
+    <output aria-live="polite"></output><button type="submit">Aplicar à ficha e ao token</button></form>`;
+  document.body.append(dialog);dialog.onclose=()=>dialog.remove();
+  const form=dialog.querySelector('form'),v=form.elements;
+  dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+  const preview=()=>{
+    const hit=v.mode.value==='damage',zone=v.zone.value,points=HS55.n(v.points.value);
+    dialog.querySelector('[data-hit]').hidden=!hit;dialog.querySelector('[data-piece]').hidden=hit;
+    const opts={expected,expectedId:id,shield:+v.shield.value,pen:+v.pen.value,anti:+v.anti.value,scope:v.scope.value,impact:v.impact.checked,element:v.element.value,rust:v.rust.checked};
+    const out=form.querySelector('output');
+    if(hit){
+      const r=HS55.hit(rows,{...opts,zone,damage:points});
+      if(!rows.some(x=>x.active&&x.key===zone))r.body=Math.max(0,r.body-HS55.n(sheet.resources?.armor?.[zone]?.cur));
+      out.textContent=[...r.changes.map(x=>items[x.i].name+' −'+x.used),HS55.regions[zone]+' −'+r.body+' HP'].join(' · ');
+    }else{
+      opts.piece=+v.piece.value;const x=rows[opts.piece];
+      out.textContent=x.cur+' → '+Math.max(0,Math.min(x.max,x.cur+(v.mode.value==='repair'?points:-Math.max(0,points-(opts.rust&&x.corrosion?3:0)))))+' / '+x.max;
+    }
+    return opts
+  };
+  if(repairZone){
+    const j=rows.findIndex(x=>x.active&&x.key===repairZone&&x.cur<x.max);
+    if(j<0)return dialog.remove(),alert('Nenhuma peça danificada nessa região. Confira o inventário.');
+    v.mode.value='repair';v.piece.value=String(j);v.points.value=String(rows[j].max-rows[j].cur);
+  }
+  form.oninput=preview;preview();
+  form.onsubmit=async e=>{
+   e.preventDefault();const opts=preview(),mode=v.mode.value;
+   if(mode==='damage'&&!v.zone.value)return alert('Região indisponível.');
+   const b=form.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;
+   const r=await applyRollToBodyPart(tokenId,mode==='damage'?[v.zone.value]:[],mode,+v.points.value,opts);
+   if(r){dialog.close();alert('Ficha e token atualizados. '+r.wear.join(' · '))}
+   else b.disabled=false
+  };
+  dialog.showModal();
+ }catch(e){alert(e.code==='permission-denied'?'Este painel exige acesso à ficha do personagem.':e.message)}
+}
+async function applyRollToBodyPart(tokenId, partKeys, action, amount,options={}) {
+const critical=!options.expected&&action==='damage'&&partKeys.includes('cabeca')&&!!document.getElementById('pierce48')?.checked;
+if(!options.expected&&document.getElementById('pierce48'))document.getElementById('pierce48').checked=false;
 amount=Math.max(0,amount);
 const ref = db.collection('hsTables').doc(curTable.id).collection('tokens').doc(tokenId);
 try {
+const linked=typeof liveTokens!=='undefined'&&liveTokens[tokenId]?.sheetId;
+let sheetRef=linked?db.collection('hsSheets').doc(linked):null;
+if(sheetRef&&!options.expected){
+ try{if(!(await sheetRef.get()).exists)sheetRef=null}
+ catch(e){if(e.code==='permission-denied')sheetRef=null;else throw e}
+}
+if(options.expectedId&&options.expectedId!==linked)throw Error('O token mudou de ficha. Reabra o painel.');
+if(options.expected&&!sheetRef)throw Error('Ficha indisponível. Reabra o painel.');
 const applied = await db.runTransaction(async (tx) => {
 const snap = await tx.get(ref);
 if (!snap.exists) return null;
 const data = snap.data();
-const hp = Object.assign({}, defaultTokenHp(), data.hp || {});
-const armor = Object.assign({}, defaultTokenArmor(), data.armor || {});
+if(data.creature56)throw Error("Use Ficha e combate para esta anatomia.");
+if((linked||null)!==(data.sheetId||null))throw Error('O token mudou de ficha. Reabra o painel.');
+const sheet=sheetRef?(await tx.get(sheetRef)).data():null;
+if(sheetRef&&!sheet)throw Error('Ficha indisponível.');
+if(options.expected&&options.expected!==kitStamp551(sheet))throw Error('A ficha mudou. Confira os valores novamente.');
+const hp=sheet?.resources?.hp?hpFromSheetResources(sheet.resources):Object.assign({},defaultTokenHp(),data.hp||{});
+let armor = armorFromSheetResources({armor:sheet?.resources?.armor||data.armor});
+const items=sheet?.inventoryItems||[];
+let rows=items.length?HS55.parts(items,armor):[];
+const wear=[];
+if(options.piece!=null){
+ const x=rows[options.piece];if(!x)throw Error('Selecione uma peça.');
+ const old=x.cur;
+ x.cur=Math.max(0,Math.min(x.max,x.cur+(action==='repair'?amount:-Math.max(0,amount-(x.corrosion&&options.rust?3:0)))));
+ wear.push(items[x.i].name+' · '+old+' → '+x.cur);
+}
+
 const results = partKeys.map(partKey => {
 const part = hp[partKey] || { max: 0, cur: 0 };
 const before = part.cur;
 const armorPart = armor[partKey] || { max: 0, cur: 0 };
 const armorBefore = armorPart.cur;
 let remaining = amount;
-if (action !== 'heal' && armorPart.cur > 0) {
+if(action!=='heal'&&rows.some(x=>x.active&&(x.key===partKey||x.kind==='shield'&&x.i===options.shield))){
+ const hit=HS55.hit(rows,{...options,damage:amount,zone:partKey});
+ rows=hit.next;remaining=hit.body;
+ for(const x of hit.changes)wear.push(items[x.i].name+' −'+x.used+' · '+x.cur+'/'+x.max);
+ const next=HS55.sync(items,rows);
+ if(rows.some(x=>x.active&&x.key===partKey))armor[partKey]=next[partKey];
+ else if(armorPart.cur>0){const held=Math.min(armorPart.cur,remaining);remaining-=held;armorPart.cur-=held}
+}else if (action !== 'heal' && armorPart.cur > 0) {
 const absorbed = Math.min(armorPart.cur, amount);
 armor[partKey] = { max: armorPart.max, cur: armorPart.cur - absorbed };
 remaining = amount - absorbed;
 }
-const isCrit=critical&&partKey==='cabeca'&&remaining>0;
+const isCrit=!options.expected&&critical&&partKey==='cabeca'&&remaining>0;
 HSMargem.change(hp,partKey,action==='heal'?amount:-remaining,data.undead48,isCrit);
 const after=part.cur;
 return { partKey, before, after, max: part.max, armorBefore, armorAfter: armor[partKey].cur, armorMax: armorPart.max };
 });
-tx.update(ref, { hp, armor, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
-return { targetName: data.name || 'Token', results, hp, armor, sheetId: data.sheetId || null };
-});
-if (applied && applied.sheetId) {
-await syncTokenHpToSheet(applied.sheetId, applied.hp);
-await syncTokenArmorToSheet(applied.sheetId, applied.armor);
+if(sheet){
+ if(rows.length){
+   const next=HS55.sync(items,rows);
+   for(const x of rows)if(x.active&&x.kind==='armor')armor[x.key]=next[x.key];
+ }
+ tx.update(sheetRef,{'resources.hp':hp,'resources.armor':armor,...(rows.length?{inventoryItems:items}:{}),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
 }
+if(!sheet&&linked){
+ // Um jogador sem leitura da ficha pode aplicar a rolagem somente aos recursos regionais.
+ const changes={updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ for(const k of partKeys){
+   changes['resources.hp.'+k]=hp[k];
+   if(action!=='heal')changes['resources.armor.'+k]=armor[k];
+ }
+ tx.update(db.collection('hsSheets').doc(linked),changes);
+}
+tx.update(ref, { hp, armor, updatedAt: firebase.firestore.FieldValue.serverTimestamp() });
+return { targetName: data.name || 'Token', results, hp, armor, wear, saved:!!sheet, sheetId: data.sheetId || null };
+});
 return applied;
 } catch (err) {
 alert(err.message);console.error('Erro ao aplicar dano/cura no HP do alvo:', err);
@@ -171,6 +275,11 @@ const [, nStr, xStr, keepMode, keepNStr, modStr] = m;
 const sides = parseInt(xStr, 10);
 if (!sides || sides < 2 || sides > 1000) return { error: 'Escolha um dado entre d2 e d1000.' };
 let n = nStr ? parseInt(nStr, 10) : 2;
+if(n>30&&sides===20&&(!keepNStr||Number(keepNStr)===1)){
+ if(!Number.isSafeInteger(n))return {error:'Quantidade inválida.'};
+ const r=HS53.roll((n-1)*(keepMode==='kl'?-1:1));
+ return {ok:true,label:cmd,detail:r.text,total:r.die+Number(modStr||0),isNat20:r.die===20,isNat1:r.die===1};
+}
 n = Math.max(2, Math.min(30, n));
 const mod = modStr ? parseInt(modStr, 10) : 0;
 const rolls = Array.from({ length: n }, () => tableRollDie(sides));
@@ -185,8 +294,8 @@ let label = `${n}#d${sides}${mode}${keepN}`;
 if (mod) label += (mod > 0 ? `+${mod}` : `${mod}`);
 const shown = rolls.map((v, i) => keptIdx.has(i) ? `<b style="color:var(--gold-dim)">${v}</b>` : v).join(', ');
 const detail = `[${shown}]${mode === 'kl' ? ' · desvantagem' : (keepN === 1 && n === 2 ? ' · vantagem' : ' · melhor de ' + n)}`;
-const isNat20 = sides === 20 && mode === 'kh' && keepN === 1 && kept[0] === 20;
-const isNat1 = sides === 20 && mode === 'kl' && keepN === 1 && kept[0] === 1;
+const isNat20 = sides === 20 && keepN === 1 && kept[0] === 20;
+const isNat1 = sides === 20 && keepN === 1 && kept[0] === 1;
 return { ok: true, label, detail, total, isNat20, isNat1 };
 }
 function parseTableSum(cmd, raw) {
@@ -236,6 +345,7 @@ const el = document.getElementById('diceQuickRow');
 el.innerHTML = TABLE_QUICK_DICE.map(f => `<button type="button" data-quick="d${f}">d${f}</button>`).join('') +
 `<button type="button" data-quick="2#d20">Vant.</button>` +
 `<button type="button" data-quick="2#d20kl">Desv.</button>` +
+`<button type="button" id="saldoMesa53">Acumular</button>` +
 `<button type="button" id="diceInitBtn" class="dice-quick-init" title="Rola a sua iniciativa (d20 + seu modificador) e entra na ordem de turnos"><i class="uic uic-swords" aria-hidden="true"></i> Iniciativa</button>`;
 el.querySelectorAll('[data-quick]').forEach(btn => {
 btn.addEventListener('click', () => {
@@ -243,6 +353,14 @@ document.getElementById('diceCmdInput').value = btn.dataset.quick;
 document.getElementById('diceCmdInput').focus();
 });
 });
+document.getElementById('saldoMesa53').onclick=()=>{
+ const pair=prompt('Vantagens e desvantagens, separadas por espaço','2 1');
+ if(pair===null)return;
+ if(!/^\d+\s+\d+$/.test(pair.trim()))return alert('Use dois números inteiros. Exemplo 3 1.');
+ const [a,b]=pair.trim().split(/\s+/).map(Number),net=a-b;
+ const input=document.getElementById('diceCmdInput');
+ input.value=net?(Math.abs(net)+1)+'#d20'+(net<0?'kl':'kh'):'d20';input.focus();
+};
 const initBtn = document.getElementById('diceInitBtn');
 if (initBtn) initBtn.addEventListener('click', () => rollMyInitiativeQuick());
 }

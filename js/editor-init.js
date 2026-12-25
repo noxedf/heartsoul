@@ -38,6 +38,7 @@ await loadExistingSheet(idParam, user, profile);
 }
 if(idParam&&!protectedBase){document.getElementById('saveBtn').disabled=true;return}
 await startProtection(user,idParam);
+if(window.Panel57)Panel57.setup();if(window.Panel58)Panel58.setup();
 document.getElementById('saveBtn').addEventListener('click', () => saveSheet(user));
 window.dispatchEvent(new Event('editor:ready'));
 });

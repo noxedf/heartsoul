@@ -1,7 +1,20 @@
 // Unified static shell. Authentication and Firestore requests are never cached.
-const CACHE_NAME = 'heartsoul-universos-v52::' + self.registration.scope;
+const CACHE_NAME = 'heartsoul-universos-v66::' + self.registration.scope;
 const APP_SHELL = [
-  './css/compendio-heartsoul.css?v=52','./js/livro-de-regras.js?v=52','./shared/library.js?v=52','./js/tabelas50.js','./js/dano50.js','./shared/combate50.js','./js/data/races.js?v=50',
+'./js/tables59.js?v=66',
+'./js/mesa-board.js?v=66',
+'./css/visual59.css?v=66','./js/icons.js?v=66','./js/view.js?v=66','./js/equip55.js?v=66','./js/panel57.js?v=66','./js/panel58.js?v=66','./js/bestiary56.js?v=66','./js/livro-de-regras.js?v=66',
+'./js/bestiary56.js?v=63','./js/encounter56.js?v=63','./js/forms57.js?v=63','./js/panel57.js?v=63','./js/mesa-tokens.js?v=63','./js/view.js?v=63','./js/editor-abilities.js?v=63','./js/editor-init.js?v=63','./js/editor-save.js?v=63','./shared/combate49.js?v=63','./shared/combat.js?v=63','./shared/library.js?v=63','./js/livro-de-regras.js?v=63','./patch-notes.json?v=63','./regras.json?v=63','./shared/library-heartsoul.json?v=63','./css/panel58.css?v=63','./js/pact58.js?v=63','./js/storage58.js?v=63','./js/panel58.js?v=63',
+'./js/margem.js?v=61','./js/editor-core.js?v=61','./js/editor-save.js?v=61','./js/editor-init.js?v=61','./js/view.js?v=61','./js/mesa-dice.js?v=61','./js/mesa-tokens.js?v=61','./js/encounter56.js?v=61','./shared/combate49.js?v=61','./shared/combat.js?v=61','./shared/library.js?v=62','./js/livro-de-regras.js?v=62','./patch-notes.json?v=61','./regras.json?v=62','./shared/library-heartsoul.json?v=62','./css/forms57.css?v=61','./js/forms57.js?v=61','./js/panel57.js?v=61',
+'./js/progressao.js?v=60','./js/editor-progressao.js?v=60',
+'./js/npc-library.js?v=60','./js/creatures56.js?v=60','./js/bestiary56.js?v=60','./js/encounter56.js?v=60','./css/bestiary56.css?v=60',
+'./js/mesa-board.js?v=59',
+'./js/editor-core.js?v=58','./js/editor-misc.js?v=58','./js/editor-save.js?v=59','./js/view.js?v=60','./js/mesa-tokens.js?v=60','./js/mesa-dice.js?v=60','./js/tabelas50.js?v=57','./shared/combat.js?v=58','./shared/combate49.js?v=58','./shared/combate50.js?v=58','./shared/defesa51.js?v=58','./js/livro-de-regras.js?v=60','./shared/library.js?v=60','./patch-notes.json?v=60','./regras.json?v=60','./shared/library-heartsoul.json?v=60','./css/equip55.css?v=58','./js/equip55.js?v=58','./js/editor55.js?v=58','./shared/equip55.js?v=58','./js/editor-energia49.js?v=56',
+'./js/evolucao54.js?v=56','./js/editor-abilities.js?v=59','./js/view.js?v=56','./js/progressao.js?v=56','./shared/combate49.js?v=56','./js/livro-de-regras.js?v=56','./shared/library.js?v=56','./regras.json?v=56','./shared/library-heartsoul.json?v=56','./patch-notes.json?v=56','./shared/condicoes52.js?v=55','./js/vitals.js?v=59',
+'./js/testes53.js?v=55','./shared/mente53.js?v=58','./js/livro-de-regras.js?v=55','./shared/library.js?v=55','./regras.json?v=55','./shared/library-heartsoul.json?v=55','./patch-notes.json?v=55','./shared/combate49.js?v=55','./shared/defesa51.js?v=55','./shared/status52.js?v=55','./shared/combat.js?v=55','./js/editor-abilities.js?v=55','./js/view.js?v=55','./js/mesa-tokens.js?v=55','./js/mesa-dice.js?v=55',
+ './css/status52.css','./shared/condicoes52.js','./shared/status52.js','./shared/combat.js?v=54','./shared/combate49.js?v=54','./shared/combate50.js?v=54','./js/livro-de-regras.js?v=54','./shared/library.js?v=54','./regras.json?v=54','./shared/library-heartsoul.json?v=54','./patch-notes.json?v=54',
+  './css/defesa51.css','./shared/defesa51.js?v=54','./shared/combat.js?v=53','./js/editor-save.js?v=53','./js/mesa-tokens.js?v=53','./js/livro-de-regras.js?v=53','./shared/library.js?v=53','./regras.json?v=53','./shared/library-heartsoul.json?v=53','./patch-notes.json?v=53',
+  './css/compendio-heartsoul.css?v=52','./js/livro-de-regras.js?v=52','./shared/library.js?v=52','./js/tabelas50.js','./js/dano50.js','./shared/combate50.js?v=53','./js/data/races.js?v=50',
   './js/data/traits.js?v=50','./js/editor-init.js?v=50','./js/editor-save.js?v=51','./js/editor-abilities.js?v=50','./js/view.js?v=50','./shared/combat.js?v=50','./js/livro-de-regras.js?v=50','./shared/library.js?v=51','./regras.json?v=50','./shared/library-heartsoul.json?v=51','./patch-notes.json?v=50',
   './js/energia49.js','./css/energia49.css','./js/editor-energia49.js','./shared/combate49.js',
   './js/margem.js','./css/margem.css',

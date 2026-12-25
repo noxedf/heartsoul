@@ -62,16 +62,16 @@ if (!activeTables.length) return;
 await Promise.all(activeTables.map(async (tableId) => {
 try {
 const tokenRef = db.collection('hsTables').doc(tableId).collection('tokens').doc(user.uid);
-const tokenSnap = await tokenRef.get();
-if (tokenSnap.exists && tokenSnap.data().sheetId === sheetId) {
-const update = {
-name: name || 'Personagem',
-image: image || '',
-updatedAt: firebase.firestore.FieldValue.serverTimestamp()
-};
-if (hp) update.hp = hp;
-await tokenRef.update(update);
-}
+await db.runTransaction(async tx=>{
+ const token=await tx.get(tokenRef);
+ if(!token.exists||token.data().sheetId!==sheetId)return;
+ const s=(await tx.get(db.collection('hsSheets').doc(sheetId))).data();
+ if(!s||s.ownerId!==user.uid)return;
+ const update={name:s.characterName||'Personagem',image:(window.Forms57?Forms57.projection(s):s).appearanceImage||'',undead48:s.raceId==='raca-undead',updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+ if(s.resources?.hp)update.hp=s.resources.hp;
+ if(s.resources?.armor)update.armor=s.resources.armor;
+ tx.update(tokenRef,update);
+});
 } catch (err) {
 console.warn('Não foi possível atualizar o token na mesa ' + tableId + ':', err);
 }
@@ -86,7 +86,7 @@ flashMsg('bottomMsg', 'Aguarde o preparo das imagens antes de salvar.', true);
 return;
 }
 collectFormIntoState();
-const errors = validateAll();
+recalcArmorResources();const errors = validateAll();
 for(const item of state.inventoryItems||[]){
  if(item.weaponDice50&&!item.armor&&!item.backpack&&!item.consumable){
   try{Dano50.parse(item.weaponDice50)}catch(e){errors.push((item.name||'Arma')+' · '+e.message)}
@@ -130,14 +130,17 @@ backgroundAtributos: background ? background.atributos : null,
 backgroundSkills: state.backgroundSkills || [],
 extraTraits: state.extraTraits,
 attrManualBonus: state.attrManualBonus || {},
+...(state.codex58?{codex58:state.codex58}:{}),...(state.forms57?{forms57:state.forms57}:{}),...(state.path57?{path57:state.path57}:{}),
 abilities: state.abilities || [],
 techniques: state.techniques || [],
 resources: state.resources || emptyResources(),
-controlMods49:{forca:attrMod(attrTotalValue('forca')),foco:attrMod(attrTotalValue("foco")),vontade:attrMod(attrTotalValue("vontade"))},
+controlMods49:{destreza:attrMod(attrTotalValue('destreza')),constituicao:attrMod(attrTotalValue('constituicao')),forca:attrMod(attrTotalValue('forca')),foco:attrMod(attrTotalValue("foco")),vontade:attrMod(attrTotalValue("vontade"))},
 inspirationPoints: state.inspirationPoints || 0,
 traitBonusFromInspiration: state.traitBonusFromInspiration || 0,
 history: state.history,
 appearanceImage: state.appearanceImage || '',
+scores57:Object.fromEntries(ATTR_KEYS.map(([k])=>[k,attrTotalValue(k)])),
+pack55:{forca:attrTotalValue('forca'),constituicao:attrTotalValue('constituicao'),mult:carryCapacityMultiplier(),add:carryConBonus()},
 inventoryItems: state.inventoryItems || [],
 notes: state.notes || [],
 folderId: state.folderId || null,
@@ -167,7 +170,13 @@ await db.runTransaction(async tx=>{
  const current=await tx.get(ref);
  if(!current.exists||sheetVersion(current.data())!==protectedBase)throw Error('A ficha mudou em outro dispositivo ou na mesa. Reabra o editor para comparar ou recuperar o rascunho como outra ficha.');
  before=current.data();sheetOwnerUid=before.ownerId;
- tx.update(ref,payload);
+ if(before.forms57?.list.some(x=>x.on)){
+ for(const [key,h] of Object.entries(before.resources.hp)){
+  if(key.startsWith('forma_'))payload.resources.hp[key]=h;
+  else if(h.shields57&&payload.resources.hp[key])payload.resources.hp[key].shields57=h.shields57
+ }
+}
+tx.update(ref,payload);
 });
 if(sheetOwnerUid===user.uid)await HSVault.keep(user.uid,editingSheetId,before).catch(()=>{});
 } else {
@@ -217,6 +226,7 @@ state.currentClass = s.currentClass || '';
 state.xp = s.xp || 0;
 // Fichas antigas ou importadas podem não ter todos os atributos (evita "NaN" no HP).
 state.attributes = Object.assign({ forca: 1, foco: 1, vontade: 1, intelecto: 1, destreza: 1, constituicao: 1 }, s.attributes || {});
+for(const k of Object.keys(state.attributes))state.attributes[k]=Number.isFinite(+state.attributes[k])?+state.attributes[k]:1;
 state.skills = s.skills || [];
 state.raceId = s.raceId;
 const race = DATA.races.find(r => r.id === s.raceId);
@@ -237,12 +247,14 @@ state.raceVariantChosen = null;
 state.backgroundId = s.backgroundId || '';
 state.backgroundSkills = s.backgroundSkills || [];
 state.backgroundSkills.forEach(name => addBackgroundSkillToList(name));
-state.extraTraits = s.extraTraits || [];
+state.extraTraits = (Array.isArray(s.extraTraits)?s.extraTraits:[]).filter(Boolean).map(raw=>{const t=typeof raw==='string'?{name:raw}:raw;return {...t,name:t.name||'',desc:t.desc||'',cat:t.cat||'mestre_benign',cost:Number(t.cost)||0}});
 state.extraTraits.forEach(t => {
 const skillName = parseTraitSkillFromText(t.desc);
 if (skillName) addTraitSkillToList(skillName);
 });
 state.attrManualBonus = Object.assign({ forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, constituicao: 0 }, s.attrManualBonus || {});
+for(const k of Object.keys(state.attrManualBonus))state.attrManualBonus[k]=+state.attrManualBonus[k]||0;
+state.codex58=s.codex58||null;state.forms57=s.forms57||null;state.path57=s.path57||null;
 state.abilities = s.abilities || [];
 state.abilities.forEach(migrateAbilityCost);
 state.techniques = s.techniques || [];

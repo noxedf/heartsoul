@@ -83,7 +83,7 @@ return {
 name: (it && it.name) || '',
 weight: (it && it.weight !== undefined && it.weight !== null) ? it.weight : 0,
 qty: (it && it.qty !== undefined && it.qty !== null) ? it.qty : 1,
-weaponDice50:String(it?.weaponDice50||''),quality50:String(it?.quality50||''),
+weaponDice50:String(it?.weaponDice50||''),quality50:HS55.quality(it?.quality50),gear55:it?.gear55||{},
 consumable: !!(it && it.consumable),
 effectType: (it && it.effectType) || '',
 effectValue: (it && it.effectValue) || '',
@@ -123,24 +123,13 @@ reader.readAsDataURL(file);
 });
 }
 const inventoryAccCollapsed = {};
-function recalcArmorResources() {
-if (!state.resources) return;
-if (!state.resources.armor) state.resources.armor = emptyResources().armor;
-const totals = { cabeca: 0, tronco: 0, braco_esq: 0, braco_dir: 0, perna_esq: 0, perna_dir: 0 };
-(state.inventoryItems || []).forEach(it => {
-if (!it || !it.armor || !it.armorEquipped) return;
-ARMOR_PARTS_LIST.forEach(([k]) => { totals[k] += parseInt((it.armorParts || {})[k], 10) || 0; });
-});
-ARMOR_PARTS_LIST.forEach(([k]) => {
-const cur = state.resources.armor[k];
-if (!cur || cur.max !== totals[k]) state.resources.armor[k] = { max: totals[k], cur: totals[k] };
-});
-}
+function recalcArmorResources(){if(state.resources)Editor55.recalc()}
 function initInventoryUI() {
 const box = document.getElementById('fInventory');
 if (!box) return;
 if (!state.inventoryItems || !state.inventoryItems.length) state.inventoryItems = [{ name: '', weight: 0, qty: 1, consumable: false, effectType: '', effectValue: '', effectDesc: '', armor: false, armorEquipped: false, armorParts: {}, backpack: false, backpackEquipped: false, backpackBonus: 0 }];
 state.inventoryItems = state.inventoryItems.map(ensureInventoryItemShape);
+if(state.resources?.armor)HS55.sync(state.inventoryItems,HS55.parts(state.inventoryItems,state.resources.armor));
 recalcArmorResources();
 renderInventoryUI();
 renderArmorParts();
@@ -153,19 +142,19 @@ box.innerHTML = items.map((it, i) => `
 <div class="inventory-item-block">
 <div class="inventory-item">
 <label class="inv-field inv-field-name"><span>Item</span><input type="text" class="inv-name" data-inv-name="${i}" placeholder="Nome do item" value="${escapeHtml(it.name)}"></label>
-<label class="inv-field inv-field-weight"><span>Peso</span><input type="number" class="inv-weight" data-inv-weight="${i}" placeholder="Peso" min="0" step="0.5" value="${it.weight}"></label>
+<label class="inv-field inv-field-weight"><span>Peso (kg)</span><input type="number" class="inv-weight" data-inv-weight="${i}" placeholder="Peso" min="0" step="0.5" value="${it.weight}"></label>
 <label class="inv-field inv-field-qty"><span>Qtd.</span><input type="number" class="inv-qty" data-inv-qty="${i}" placeholder="Qtd" min="0" step="1" value="${it.qty}"></label>
 <button type="button" class="skill-remove" data-inv-remove="${i}" ${items.length <= 1 ? 'style="visibility:hidden;"' : ''}><i class="uic uic-close" aria-hidden="true"></i></button>
 </div>
 <div class="inv-item-acc${inventoryAccCollapsed[i] ? ' collapsed' : ''}" data-inv-acc="${i}">
 <button type="button" class="inv-item-acc-head" data-inv-acc-toggle="${i}">
 <span class="iah-icon"><i class="uic uic-cabinet" aria-hidden="true"></i></span>
-<span class="iah-title">Tipo, dano, imagem e descrição</span>
+<span class="iah-title">Tipo, proteção, qualidade e encantamentos</span>
 <span class="iah-chevron"><i class="uic uic-chev-down" aria-hidden="true"></i></span>
 </button>
 <div class="inv-item-acc-body">
 ${!state.dcActive&&!it.armor&&!it.backpack&&!it.consumable?`<details class="e49form" ${it.weaponDice50?'open':''}>
-<summary>Dados da arma</summary><label>Qualidade e referência<select data-quality50="${i}"><option value="">Personalizada</option>${Tabelas50.arms.map(([q,r])=>`<option value="${q}" ${it.quality50===q?'selected':''}>${q} · ${r}</option>`).join('')}</select></label>
+<summary>Dados da arma</summary>
 <label>Dano base<input data-weapon50="${i}" value="${escapeHtml(it.weaponDice50||'')}" placeholder="Ex. 1d20 ou 2d12" maxlength="100"></label><small>Preencha o dano para usar esta arma em combate. Deixe em branco nos demais itens.</small></details>`:''}
 <div class="item-type-row">
 <label class="item-type-chip"><input type="checkbox" data-inv-consumable="${i}" ${it.consumable ? 'checked' : ''} ${(it.armor || it.backpack) ? 'disabled title="Um item Armadura ou Mochila não pode ser Consumível"' : ''}> <i class="uic uic-flask" aria-hidden="true"></i> Consumível</label>
@@ -193,7 +182,7 @@ ${it.backpack ? `
 ${it.armor ? `
 <div class="item-detail inv-armor-fields">
 <label class="item-equip-toggle"><input type="checkbox" data-inv-armor-equipped="${i}" ${it.armorEquipped ? 'checked' : ''}> <span>Equipada agora</span></label>
-<p class="hint" style="margin:2px 0 8px;">HP de Armadura por parte coberta (0 = não cobre). Some primeiro, antes do HP normal, quando a parte toma dano; some a zero e a armadura "quebra" até ser consertada.</p>
+<p class="hint" style="margin:2px 0 8px;">HP Armor máximo por região. Zero indica que a peça não cobre a região. Registre desgaste e reparos no painel de proteção.</p>
 <div class="inv-armor-parts-grid">
 ${ARMOR_PARTS_LIST.map(([k, label]) => `
 <label class="inv-armor-part">
@@ -202,6 +191,7 @@ ${ARMOR_PARTS_LIST.map(([k, label]) => `
 </label>`).join('')}
 </div>
 </div>` : ''}
+${!state.dcActive?`<details class="e49form gear55" data-gear55="${i}"></details>`:''}
 <div class="inv-extra-row">
 <div class="inv-image-field">
 <span>Imagem do item</span>
@@ -220,11 +210,12 @@ ${it.image ? `<button type="button" class="btn secondary small" data-inv-image-r
 </div>
 </div>
 </div>
-<div class="inv-card-foot">
+<div data-impact551="${i}"></div><div class="inv-card-foot">
 <span class="inv-card-kind">${it.armor ? '<i class="uic uic-shield" aria-hidden="true"></i> Armadura' : (it.backpack ? '<i class="uic uic-backpack" aria-hidden="true"></i> Mochila' : (it.consumable ? '<i class="uic uic-flask" aria-hidden="true"></i> Consumível' : '<i class="uic uic-box" aria-hidden="true"></i> Item comum'))}</span>
 <span>Subtotal <b data-inv-subtotal="${i}">${Math.round((parseFloat(it.weight) || 0) * (parseInt(it.qty, 10) || 0) * 100) / 100}</b></span>
 </div>
 </div>`).join('') + `<button type="button" class="btn secondary small line-list-add" data-inv-add style="width:auto;">+ Adicionar item</button>`;
+Editor55.bind(box,items);
 box.querySelectorAll('[data-quality50]').forEach(el=>el.onchange=()=>items[+el.dataset.quality50].quality50=el.value);
 box.querySelectorAll('[data-weapon50]').forEach(el=>el.oninput=()=>{
  const val=el.value.trim();items[+el.dataset.weapon50].weaponDice50=val;
@@ -235,7 +226,7 @@ const el = box.querySelector(`[data-inv-subtotal="${i}"]`);
 if (el) el.textContent = Math.round((parseFloat(items[i].weight) || 0) * (parseInt(items[i].qty, 10) || 0) * 100) / 100;
 };
 box.querySelectorAll('[data-inv-name]').forEach(inp => {
-inp.addEventListener('input', () => { items[parseInt(inp.dataset.invName)].name = inp.value; });
+inp.addEventListener('input', () => { items[parseInt(inp.dataset.invName)].name = inp.value;renderArmorParts(); });
 });
 box.querySelectorAll('[data-inv-weight]').forEach(inp => {
 inp.addEventListener('input', () => {
@@ -247,7 +238,7 @@ renderInventoryWeightSummary();
 box.querySelectorAll('[data-inv-qty]').forEach(inp => {
 inp.addEventListener('input', () => {
 items[parseInt(inp.dataset.invQty)].qty = parseInt(inp.value, 10) || 0;
-refreshSubtotal(parseInt(inp.dataset.invQty));
+refreshSubtotal(parseInt(inp.dataset.invQty));recalcArmorResources();renderArmorParts();
 renderInventoryWeightSummary();
 });
 });
@@ -285,7 +276,9 @@ box.querySelectorAll('[data-inv-armor-part]').forEach(inp => {
 inp.addEventListener('input', () => {
 const it = items[parseInt(inp.dataset.invArmorPart)];
 if (!it.armorParts) it.armorParts = {};
-it.armorParts[inp.dataset.part] = parseInt(inp.value, 10) || 0;
+const key55=inp.dataset.part,prev55=it.armorParts[key55];
+it.armorParts[key55]=Math.floor(HS55.n(inp.value));
+const extra=HS55.n(it.gear55?.extra551?.[key55]);if(it.gear55?.hp&&it.gear55.hp[key55]===HS55.n(prev55)+extra)it.gear55.hp[key55]=it.armorParts[key55]+extra;
 recalcArmorResources();
 renderArmorParts();
 });
@@ -373,49 +366,32 @@ function renderArmorParts() {
 const box = document.getElementById('fArmorParts');
 if (!box) return;
 if (!state.resources || !state.resources.armor) { box.innerHTML = ''; return; }
-const armor = state.resources.armor;
-const anyEquipped = ARMOR_PARTS_LIST.some(([k]) => armor[k] && armor[k].max > 0);
-if (!anyEquipped) {
-box.innerHTML = `<p class="hint" style="margin:0;">Nenhuma armadura equipada no momento.</p>`;
-return;
-}
-box.innerHTML = ARMOR_PARTS_LIST.map(([k, label]) => {
-const p = armor[k] || { max: 0, cur: 0 };
-if (!p.max) return '';
-const broken = p.cur <= 0;
-const pct = p.max ? Math.max(0, Math.min(100, (p.cur / p.max) * 100)) : 0;
-return `<div class="armor-part-row${broken ? ' is-broken' : ''}">
-<div class="apr-top">
-<span class="apr-name">${label}</span>
-<span class="apr-value">${p.cur}<span class="apr-max"> / ${p.max}</span>${broken ? ' · quebrada' : ''}</span>
-</div>
-<div class="durability-gauge"><span class="durability-gauge-fill" style="width:${pct}%;"></span></div>
-${p.cur < p.max ? `<button type="button" class="btn secondary small apr-repair" data-armor-repair="${k}" title="Restaura o HP de Armadura desta parte ao máximo"><i class="uic uic-wrench" aria-hidden="true"></i> Consertar</button>` : ''}
-</div>`;
-}).join('');
-box.querySelectorAll('[data-armor-repair]').forEach(btn => {
-btn.addEventListener('click', () => {
-const k = btn.dataset.armorRepair;
-state.resources.armor[k].cur = state.resources.armor[k].max;
-renderArmorParts();
-});
-});
+Editor55.repair(box);renderInventoryWeightSummary();
 }
 function renderInventoryWeightSummary() {
 const el = document.getElementById('inventoryWeightSummary');
 if (!el) return;
+const items=state.inventoryItems||[],rows=HS55.parts(items);
+if(!state.dcActive){
+ const str=attrTotalValue('forca'),con=attrTotalValue('constituicao');
+ items.forEach((it,i)=>{
+  const e=document.querySelector('[data-impact551="'+i+'"]'),s=document.querySelector('[data-inv-subtotal="'+i+'"]');
+  if(e)e.innerHTML=HS55.warning(it,str,con,rows.filter(x=>x.i===i));
+  if(s)s.textContent=HS55.mass([it]);
+ });
+}
 const capacity = carryCapacity();
 const total = inventoryTotalWeight();
 const st = weightStatus(total, capacity);
 const tagClass = st.key === 'normal' ? 'benign' : (st.key === 'pesada' ? 'info' : 'malign');
 const pct = capacity > 0 ? Math.max(0, Math.min(100, (total / capacity) * 100)) : 0;
 el.innerHTML = `
-<div class="weight-summary-row">
-<span>Peso total: <b style="color:var(--gold);">${total}</b> / ${capacity} (Capacidade de Carga${carryCapacityNote()})</span>
+${state.dcActive?'':HS55.diagram(items,rows)}<div class="weight-summary-row">
+<span>Peso total (kg): <b style="color:var(--gold);">${total}</b> / ${capacity} (Capacidade de Carga${carryCapacityNote()})</span>
 <span class="tag ${tagClass}">${st.label}</span>
 </div>
 <div class="weight-gauge"><span class="weight-gauge-fill ${tagClass}" style="width:${pct}%;"></span></div>
-${st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
+${st.blocked?`<p class="hint">${st.note}</p>`:st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
 `;
 }
 function initNotesUI() {

@@ -155,7 +155,7 @@ guardPage(null, async (user, profile) => {
   }
 
   try {
-    const resp = await fetch('patch-notes.json?v=50');
+    const resp = await fetch('patch-notes.json?v=66');
     if (!resp.ok) throw new Error('patch-notes.json: HTTP ' + resp.status);
     const notes = await resp.json();
 
