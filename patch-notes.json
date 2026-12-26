@@ -1,44 +1,73 @@
 [
   {
-    "id": "2026-12-25-68",
-    "date": "2026-12-25",
-    "title": "Leva 61 · Novos traços",
+    "id": "2026-12-26-v70",
+    "date": "2026-12-26",
+    "title": "HeartSoul v70 · Ficha, compêndio e histórico",
     "tags": [
+      "Correção",
       "Ficha",
-      "Traços"
+      "Compêndio"
     ],
     "changes": [
-      "80 novos traços benignos e 63 malignos, sem alterações nos raciais.",
-      "Use o filtro de temas da leva 61 para comparar as opções.",
-      "Concentração Fragmentada acrescenta 1 à CCS."
+      "Os cartões do compêndio agora ficam alinhados e os textos longos se ajustam ao espaço disponível.",
+      "Na ficha, os botões dos cartões ficam na mesma linha. O selo que parecia indicar uma falha foi removido.",
+      "Em Minhas fichas, o botão Histórico e lixeira fica disponível assim que o painel está pronto.",
+      "A revisão de textos corrigiu a grafia de Golpe Preciso, Reflexos Vampíricos e Suturação Simples nas descrições e listas correspondentes.",
+      "As notas anteriores agora detalham as regras de combate, a evolução dos personagens, as curas raciais e as próteses. Na Leva 61, confira como encontrar os 143 novos traços e calcular o custo em Inspiração."
+    ]
+  },
+  {
+    "id": "2026-12-25-68",
+    "date": "2026-12-25",
+    "title": "HeartSoul · Leva 61 · Expansão de traços",
+    "tags": [
+      "Traços",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "O catálogo passou de 228 para 371 traços. Os 143 novos se dividem em 80 benignos e 63 malignos, além das opções raciais que continuam separadas.",
+      "Na ficha, abra Traços → Filtros → Novos traços. No compêndio, abra o Catálogo de Traços para buscar por nome ou efeito e comparar opções em dez temas, de precisão manual a próteses e fabricação.",
+      "Concentração Fragmentada custa 3 pontos e aumenta a CCS em 1. A ficha, o combate, as formas e os vínculos consideram esse bônus. A CC e a reserva de energia permanecem iguais.",
+      "Memória Muscular dá +2 para repetir um trabalho manual com o mesmo molde e as mesmas ferramentas. Aplique o bônus só quando a condição ocorrer. Ele não aumenta o acerto de ataques.",
+      "Ambidestro e Arranque Relâmpago respeitam as ações do turno. Sobrevivente Nato só pode ser usado quando uma região vital cai exatamente a 0 HP. Uma prótese funcional suspende os efeitos de Membro Danificado enquanto substituir o membro.",
+      "Sangue Mágico concede 2 pontos adicionais de Mana a quem usa Mana ou 2 de Intelecto a quem usa Aura ou Fé. Em fichas antigas, confira a energia no editor e salve para atualizar os totais.",
+      "Na criação, os seis pontos iniciais também pagam o custo do traço maligno obrigatório. Cada 3 pontos de Inspiração compram 1 ponto de traço. Se o saldo estiver zerado, um traço de custo 2 exige 6 de Inspiração. O livro traz exemplos de compra e evolução."
     ]
   },
   {
     "id": "2026-12-25-67",
     "date": "2026-12-25",
-    "title": "HeartSoul · Ferimentos e próteses",
+    "title": "HeartSoul · Leva 60.3 · Sobrevivência, ferimentos e próteses",
     "tags": [
       "Combate",
-      "Ficha"
+      "Ficha",
+      "Mesa"
     ],
     "changes": [
-      "Próteses com HP próprio no lugar do membro natural.",
-      "Novo capítulo sobre sobrevivência, regeneração e sequelas."
+      "Cada golpe fatal permite uma única tentativa de sobrevivência. Respeite os efeitos obrigatórios e escolha entre os opcionais. Outras fontes conservam seus usos para golpes posteriores. Só uma exceção explícita pode impedir a morte definitiva.",
+      "O capítulo Ferimentos e próteses descreve cinco graus de regeneração. O mestre define tempo, custo e tecidos recuperáveis. Regeneração por si só não ressuscita.",
+      "Zerar um membro não cria automaticamente uma sequela. Uma limitação duradoura pode virar um traço maligno adquirido. Tratamento, adaptação ou regeneração adequada podem compensá-la ou removê-la.",
+      "No editor, abra Próteses e reparos junto ao HP para escolher entre oito tipos e ajustar a resistência. A prótese substitui a reserva do membro. Ganhos de HP por nível e transformação não reparam a peça.",
+      "Ao defender com escudo, aplique o dano restante ao escudo, à armadura da região e à prótese, nessa ordem. A 0 HP, a prótese perde a função. O excedente só atinge o corpo quando o ataque ou a integração da peça permitir.",
+      "Próteses orgânicas aceitam cura comum. Para as demais, registre o HP após reparo ou nova manifestação. O mestre controla as exceções de sobrevivência e os danos especiais transferidos ao corpo."
     ]
   },
   {
     "id": "2026-12-25-60-3",
     "date": "2026-12-25",
-    "title": "HeartSoul · Curas raciais e atributos",
+    "title": "HeartSoul · Leva 60.3 · Curas raciais e atributos",
     "tags": [
       "Combate",
       "Raças",
       "Traços"
     ],
     "changes": [
-      "Curas de Vampiro, Dampiro, Nephilim Angelical e Platae usam o modificador.",
-      "O painel de combate registra a rolagem, o custo e a recuperação por região.",
-      "Revisão de Velocidade, Destreza e Carisma nos traços e variantes."
+      "Ao se alimentar, o Vampiro recupera 2d6 + modificador de Constituição e o Dampiro recupera 1d6 + o mesmo modificador. Distribua o resultado entre as regiões feridas antes de avançar a rodada.",
+      "O Toque Curativo do Nephilim Angelical recupera 1d8 + modificador de Vontade. A Seiva Vital de Platae recupera 1d6 + modificador de Constituição. Cada uso custa 3 de Estamina e trata uma região.",
+      "As quatro curas usam a ação de suporte. O combate registra a rolagem e o custo, respeita a estabilização e limita a cura ao HP máximo da região. Para curar um aliado, aplique o resultado na ficha dele.",
+      "Fusão Elemental Parcial, Sombra Interior e Hematofagia Maldita usam Velocidade nos efeitos de mobilidade. Diplomata Nato usa Carisma. Destreza continua ligada à precisão manual.",
+      "A Esquiva da Fada inclui o bônus de +2 de Essência Feérica. A ficha e a mesa respeitam sua capacidade de carga reduzida à metade. Escamas Resistentes concede +2 de Constituição uma única vez."
     ]
   },
   {
@@ -53,7 +82,10 @@
     "changes": [
       "Velocidade assume iniciativa e esquiva. Carisma entra nas interações sociais.",
       "Oito atributos, 24 pontos iniciais e revisão de traços e antecedentes.",
-      "Abra Jornada para gerenciar comércio, ofícios, viagens, provisões, treino e reputações."
+      "Abra Jornada para gerenciar comércio, ofícios, viagens, provisões, treino e reputações.",
+      "Cada atributo começa em 1. A cada nível, distribua mais 2 pontos dentro do limite do nível. O modificador natural é o valor dividido por 5, arredondado para baixo, com mínimo zero.",
+      "Treinos respeitam o teto das perícias e não aumentam atributos. A proficiência no ofício e as condições da oficina influenciam a fabricação.",
+      "Registre a reputação por região, grupo e identidade. O reconhecimento local pode alterar a dificuldade de um encontro social."
     ]
   },
   {
@@ -68,7 +100,9 @@
     "changes": [
       "Registre afinidades, componentes, vínculos, bênçãos, maldições e contratos.",
       "Vincule criaturas à mesa com consumo de energia e CCS. O mestre confirma a entrada e controla a iniciativa.",
-      "Revele partes de um segredo e consulte os novos exemplos no compêndio."
+      "Revele partes de um segredo e consulte os novos exemplos no compêndio.",
+      "Cada personagem usa uma única energia. A Aura pode mimetizar propriedades ligadas à personalidade. A Mana responde ao estudo e à afinidade. A Fé manifesta a crença do usuário.",
+      "A proficiência energética orienta o controle da emissão de Aura e a complexidade das magias ou dos milagres."
     ]
   },
   {
@@ -83,7 +117,9 @@
     "changes": [
       "Registre os marcos de classe e as exceções narrativas no editor.",
       "Configure transformações com retrato, habilidades, bônus, HP regional, custos e recarga. Ative pela ficha ou pela mesa.",
-      "Consulte os exemplos de herança de classe, evolução de traços e retorno à forma original."
+      "Consulte os exemplos de herança de classe, evolução de traços e retorno à forma original.",
+      "O mestre define a próxima classe a partir da trajetória do personagem. As transformações usam bônus diretos nos atributos.",
+      "Traços raciais evoluem com Inspiração. Um traço maligno pode se intensificar com uma desvantagem maior ou ser superado ao longo da campanha."
     ]
   },
   {
@@ -142,7 +178,8 @@
     "changes": [
       "Registre HP Armor, escudos, DUR e encantamentos por peça. Consulte a carga e registre materiais e receitas.",
       "Confira o desgaste na prévia da defesa e aplique o saldo à ficha.",
-      "Consulte os exemplos de fabricação, reparação, penetração e comércio. Mão secundária usa desvantagem."
+      "Consulte os exemplos de fabricação, reparação, penetração e comércio. Mão secundária usa desvantagem.",
+      "Qualidade indica fabricação e desempenho. Raridade indica disponibilidade. Cada peça possui HP Armor próprio. Ao quebrar, o dano restante segue para a próxima proteção ou para a região atingida."
     ]
   },
   {
@@ -157,7 +194,8 @@
     "changes": [
       "Planeje melhorias e ramificações com PH independentes. Registre treinos por projeto e mantenha frações de PP.",
       "Consulte as regras de despertar, cópia, transmissão, fusão, adaptação, restrições e carregamento.",
-      "Aplique reduções por origem e por recurso no combate."
+      "Aplique reduções por origem e por recurso no combate.",
+      "Use PH para melhorar efeitos já existentes. O mestre decide quando a evolução justifica acrescentar um efeito novo."
     ]
   },
   {
@@ -172,7 +210,8 @@
     "changes": [
       "Resolva testes gerais, margens, críticos e vantagens cumulativas. Empates usam a Guerra de D100, salvo regras específicas.",
       "Acompanhe os seis estágios de Sanidade, familiaridades, traumas e vínculos. Descansos não restauram Sanidade por si mesmos.",
-      "Registre perdas por fonte e a contagem de falhas por dia de jogo em Ruptura Mental."
+      "Registre perdas por fonte e a contagem de falhas por dia de jogo em Ruptura Mental.",
+      "Vantagens e desvantagens se anulam em pares. Com uma vantagem restante, role 2d20 e use o maior. Com uma desvantagem, use o menor."
     ]
   },
   {
@@ -186,7 +225,8 @@
     "changes": [
       "Consulte as 15 condições revisadas, com quatro níveis, e crie efeitos personalizados de um a quatro níveis.",
       "Calcule CDs, registre resistência, vulnerabilidade e imunidade e acompanhe agravamento e recuperação no combate.",
-      "Registre condições por região ou no organismo. A sessão acompanha duração, dano periódico e perda de Estamina por Fúria Incontrolável."
+      "Registre condições por região ou no organismo. A sessão acompanha duração, dano periódico e perda de Estamina por Fúria Incontrolável.",
+      "Na recuperação gradual, atingir a CD reduz o nível do efeito. Superar a CD por 10 ou mais pode encerrar a condição conforme a regra dela."
     ]
   },
   {
@@ -201,7 +241,9 @@
     "changes": [
       "Bloqueios corporais bem-sucedidos direcionam 20% do dano ao membro utilizado. Habilidades específicas podem anulá-lo. Armas e escudos anulam o dano ao bloquear com sucesso.",
       "Resolva esquivas, bloqueios progressivos, aparos, postura e contra-ataques na sessão de combate.",
-      "A iniciativa usa Destreza. Consulte as regras de movimento contínuo, suporte e ataques de oportunidade em Mecânicas de Combate."
+      "A iniciativa usa Destreza. Consulte as regras de movimento contínuo, suporte e ataques de oportunidade em Mecânicas de Combate.",
+      "Falhar no bloqueio por 1 ponto reduz o dano em 50%. Por 2 pontos, a redução é de 40%. A cada ponto adicional de diferença, a redução cai 10 pontos percentuais até chegar a zero.",
+      "É possível cortar ou agarrar um projétil. Para contra-atacar, a arma ou habilidade precisa alcançar o agressor."
     ]
   },
   {
@@ -216,13 +258,14 @@
     "changes": [
       "Consulte as tabelas de armas, golpes desarmados, habilidades, técnicas e dano contínuo em Mecânicas de Combate.",
       "Configure o dano na ficha e resolva críticos integrais e ataques múltiplos no combate.",
-      "Acompanhe danos localizados e sistêmicos no início do turno. Severa causa 1d8 por três rodadas e Grave causa 1d12 por quatro."
+      "Acompanhe danos localizados e sistêmicos no início do turno. Severa causa 1d8 por três rodadas e Grave causa 1d12 por quatro.",
+      "A tabela de dano orienta a criação de armas. Subir de nível ou aumentar a proficiência não acrescenta dados de dano à arma. Bônus da mesma origem usam apenas o maior. Origens diferentes se somam."
     ]
   },
   {
     "id": "2026-12-23-energia",
     "date": "2026-12-23",
-    "title": "HeartSoul · Estamina e domínio energético",
+    "title": "HeartSoul · Leva 49 · Estamina e domínio energético",
     "tags": [
       "Combate",
       "Fichas",
@@ -231,7 +274,8 @@
     "changes": [
       "Use Impulso Físico, acompanhe a exaustão e recupere o fôlego. Último Fôlego é um traço físico benigno.",
       "Registre XP energético independente e acompanhe CC, CCS e os custos de cada manifestação.",
-      "Defina sobrecarga de compensação ou amplificação e os recursos sacrificados ao criar habilidades e técnicas."
+      "Defina sobrecarga de compensação ou amplificação e os recursos sacrificados ao criar habilidades e técnicas.",
+      "A recuperação de energia exige uma ação ou efeito específico. A sobrecarga só está disponível nas habilidades que a preveem."
     ]
   },
   {
