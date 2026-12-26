@@ -29,7 +29,7 @@ state.level = HSProgress.level(document.getElementById('fLevel').value);
 applyXpLevelUp();
 });
 document.getElementById('fEnergy').addEventListener('change', () => {
-state.energyType = document.getElementById('fEnergy').value;
+state.energyType = document.getElementById('fEnergy').value;renderAttrs();
 renderResources();
 });
 if (idParam) {
@@ -38,7 +38,7 @@ await loadExistingSheet(idParam, user, profile);
 }
 if(idParam&&!protectedBase){document.getElementById('saveBtn').disabled=true;return}
 await startProtection(user,idParam);
-if(window.Panel57)Panel57.setup();if(window.Panel58)Panel58.setup();
+if(window.Panel57)Panel57.setup();if(window.Panel59)Panel59.setup();if(window.Panel58)Panel58.setup();
 document.getElementById('saveBtn').addEventListener('click', () => saveSheet(user));
 window.dispatchEvent(new Event('editor:ready'));
 });

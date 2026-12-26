@@ -17,7 +17,7 @@ window.Panel58=(()=>{
   Mana:[['natural','Afinidades naturais e mentais','area'],['learned','Afinidades adquiridas','area'],['study','Estudos e aplicações','area']],
   Fé:[['belief','Crença e interpretação pessoal','area'],['domains','Domínios','area'],['crisis','Convicção',['Plena','Questionamento','Hesitação','Crise','Ruptura','Reconstrução']],['faith','Milagres afetados e recuperação','area']]
  };
- const profile=s=>{const p=HS49.profile(s.resources?.energyXP);return '<div class="band58"><small>'+E(s.energyType||'Energia inicial')+' · '+E(H.label(s))+'</small><h3>'+E(p.name)+'</h3><p>'+E(H.capability(s))+'</p><p>'+p.xp+' XP energético · CC '+p.cc+' · CCS ocupada '+(H.slots(s)+(s.forms57?Forms57.slots(s.forms57):0))+'/'+p.ccs+' · Reserva '+(s.resources?.vigorCur||0)+' / '+(s.resources?.vigorMax||0)+'</p></div>'};
+ const profile=s=>{const p=HS49.profile(s.resources?.energyXP,s),st=(k,v)=>'<div><span>'+k+'</span><strong>'+E(v)+'</strong></div>';return '<div class="band58"><small>'+E(s.energyType||'Energia inicial')+' · '+E(H.label(s))+'</small><h3>'+E(p.name)+'</h3><p>'+E(H.capability(s))+'</p><div class="stats61">'+st('XP energético',p.xp)+st('CC',p.cc)+st('CCS ocupada',(H.slots(s)+(s.forms57?Forms57.slots(s.forms57):0))+'/'+p.ccs)+st('Reserva',(s.resources?.vigorCur||0)+' / '+(s.resources?.vigorMax||0))+'</div></div>'};
  function edit(x0,save){
   const x=structuredClone(x0),d=modal(x.kind);
   const f=(k,l,t)=>F(k,l,x[k],t),a=(k,l)=>f(k,l,'area');
@@ -104,15 +104,15 @@ window.Panel58=(()=>{
     const fields=energyFields[s.energyType]||[];
     body+=profile(s)+fields.map(([k,l,t])=>F(k,l,b.profile[k],t)).join('')+
      (fields.length?line(btn('profile','Salvar afinidades',true)):'')+
-     '<p>O grau orienta o domínio. O mestre decide exceções e requisitos. O despertar de Aura depende do autoconhecimento.</p>';
+     '<p class="hint61">O grau orienta o domínio. O mestre decide exceções e requisitos. O despertar de Aura depende do autoconhecimento.</p>';
    }else if(tab===5){
-    body+=b.history.map(h=>'<p><b>R'+h.turn+' · '+E(h.name)+'</b> — '+E(h.msg)+'</p>').join('')||'<p>Nenhum evento.</p>';
+    body+=b.history.map(h=>'<p><b>R'+h.turn+' · '+E(h.name)+'</b> — '+E(h.msg)+'</p>').join('')||'<p class="empty61">Nenhum evento ainda.</p>';
    }else if(tab===6){
     body+=line(btn('secret','Novo segredo',true))+'<p>O jogador verá somente as descobertas publicadas e os modificadores que você aplicar. A origem verdadeira fica reservada.</p>'+
       priv.map(({private58:v},i)=>'<article><h3>'+E(v.name)+'</h3><p>'+E(v.truth)+'</p><p>'+E(v.hidden)+'</p>'+line(btn('secret:'+i,'Editar')+btn('reveal:'+i,'Revelar trecho')+btn('apply:'+i,'Aplicar efeito visível')+btn('erase:'+i,'Excluir'))+'</article>').join('')
    }else{
     body+=line(H.kinds.map((k,i)=>tabOf({kind:k})===tab?btn('new:'+i,'+ '+k,true):'').join(''))+
-      (visible.map(x=>row(s,x,!local,master)).join('')||'<p>Nenhum registro nesta seção.</p>');
+      (visible.map(x=>row(s,x,!local,master)).join('')||'<p class="empty61">Nada aqui ainda. Os registros que você criar aparecem neste espaço.</p>');
    }
    const nav=heads.map((_,i)=>i===6&&!master?'':btn('tab:'+i,tools[i]+(b.list.some(x=>tabOf(x)===i&&(x.request||x.pending))?' •':''),i===tab)).join('');
    d.page(body,local?'<small>Salve a ficha para concluir.</small>':line(btn('refresh','Atualizar')+(!S.table()?btn('round','Rodada fora da mesa'):'')),line(nav));
@@ -160,7 +160,7 @@ window.Panel58=(()=>{
      const g=t.codex58;
      if(!creating&&H.isOn(x)&&next.duration!==x.duration)next.left=next.duration;
      if(creating)g.list.push(next);else g.list[i]=next;
-     if(H.isOn(next)&&H.slots(t)+(t.forms57?Forms57.slots(t.forms57):0)>HS49.profile(t.resources.energyXP).ccs)throw Error('CCS insuficiente.');
+     if(H.isOn(next)&&H.slots(t)+(t.forms57?Forms57.slots(t.forms57):0)>HS49.profile(t.resources.energyXP,t).ccs)throw Error('CCS insuficiente.');
      H.log(g,next,creating?'Registro criado':id==='deal'?'Renegociação · '+next.clauses:'Registro atualizado')
     }))
    }
@@ -172,7 +172,7 @@ window.Panel58=(()=>{
    if(request&&!confirm('Enviar o pedido ao painel do mestre? A entrada e a retirada de tokens são confirmadas na mesa.'))return;
    const conflict=id==='start'&&H.conflicts(b,x).length>0;
    if(conflict&&!request&&(!master||!confirm('Há incompatibilidades. Autorizar o conflito como mestre?')))throw Error('A ativação requer decisão do mestre.');
-   if(id==='start'&&!request&&!confirm('Ativar '+x.name+'? Custo final de '+HS49.cost(H.num(x.cost),HS49.profile(s.resources.energyXP))+' de energia e '+x.ccs+' CCS.'))return;
+   if(id==='start'&&!request&&!confirm('Ativar '+x.name+'? Custo final de '+HS49.cost(H.num(x.cost),HS49.profile(s.resources.energyXP,s))+' de energia e '+x.ccs+' CCS.'))return;
    if(id==='end'&&!confirm('Encerrar '+x.name+'?'))return;
    if(id==='status'){
     const sub=modal('Estado da manifestação');

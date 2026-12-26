@@ -40,7 +40,7 @@ from urllib.parse import quote
 legacy=0
 for item in items:
  slug=item['url'].split('/')[-1]
- if slug in ('equipamentos55','encantamentos55','criaturas56','anatomia56','encontros56','recompensas56','classes57','formas57','afinidades58','elementos58','invocacoes58','vinculos58','marcas58','pactos58','mesa58'):
+ if slug in ('equipamentos55','encantamentos55','criaturas56','anatomia56','encontros56','recompensas56','classes57','formas57','afinidades58','elementos58','invocacoes58','vinculos58','marcas58','pactos58','mesa58','comercio59','viagem59','sobrevivencia59','reputacao59','sobrevivencia67'):
   id_='book-'+slug
  else:
   id_='book-'+str(legacy)

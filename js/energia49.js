@@ -4,7 +4,7 @@ window.HS49=(()=>{
  [1500,'IV · Especialista',5,4,15],[3000,'V · Mestre',6,5,20],[5000,'VI · Grão-Mestre',8,6,25],[8000,'VII · Transcendente',10,8,30]];
  const nat=v=>Math.max(0,Math.trunc(Number(v)||0));
  const die=n=>10+2*Math.min(5,Math.floor(nat(n)/20));
- const profile=x=>{const xp=nat(x),i=levels.findLastIndex(l=>l[0]<=xp),[,name,cc,ccs,off]=levels[i];return {xp,name,cc,ccs,off,next:levels[i+1]?.[0]}};
+ const profile=(x,sheet)=>{const xp=nat(x),i=levels.findLastIndex(l=>l[0]<=xp),[,name,cc,ccs,off]=levels[i];const bonus=Array.isArray(sheet?.extraTraits)&&sheet.extraTraits.some(t=>t?.name==='Concentração Fragmentada'&&t.cat==='mental_benign')?1:0;return {xp,name,cc,ccs:ccs+bonus,off,next:levels[i+1]?.[0]}};
  function cost(n,p){return n>0?Math.max(1,Math.ceil(n*(100-p.off)/100)):0}
  function fatigue(a,m){
  const pct=m>0?a*100/m:100;
@@ -18,8 +18,8 @@ window.HS49=(()=>{
  const method={Aura:'Circulação de Aura',Mana:'Meditação Arcana','Fé':'Oração'};
  const acts={none:'Sem sobrecarga',comp:'Compensação',amp:'Amplificação',both:'Compensação ou amplificação'};
  const escape=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
- function summary(x){
- const p=profile(x);
+ function summary(x,sheet){
+ const p=profile(x,sheet);
  return `<div class="e49card"><strong>${p.name}</strong><div class="e49nums"><span>CC <b>${p.cc}</b></span><span>CCS <b>${p.ccs}</b></span><span>Desconto <b>${p.off}%</b></span></div><progress max="${p.next||8000}" value="${Math.min(8000,p.xp)}"></progress><small>${p.xp} XP energético · ${p.next?'faltam '+(p.next-p.xp)+' para o próximo grau':'grau máximo'}</small></div>`;
  }
  function describe(c){

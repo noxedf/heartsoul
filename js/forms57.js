@@ -2,7 +2,7 @@
 // Atributos, imagem e técnicas de forma são projeções, nunca cópias na ficha base.
 window.Forms57=(()=>{
  const regions={cabeca:'Cabeça',tronco:'Tronco',braco_esq:'Braço esquerdo',braco_dir:'Braço direito',perna_esq:'Perna esquerda',perna_dir:'Perna direita'};
- const stats={forca:'Força',foco:'Foco',vontade:'Vontade',intelecto:'Intelecto',destreza:'Destreza',constituicao:'Constituição'};
+ const stats={forca:'Força',foco:'Foco',vontade:'Vontade',intelecto:'Intelecto',destreza:'Destreza',velocidade:'Velocidade',carisma:'Carisma',constituicao:'Constituição'};
  const n=v=>Math.trunc(Number(v)||0),pos=v=>Math.max(0,n(v)),norm=v=>String(v||'').trim().toLowerCase();
  const empty=()=>({list:[],history:[],turn:1,seq:0,cc:0});
  const active=f=>f.list.filter(x=>x.on).sort((a,b)=>a.order-b.order);
@@ -38,7 +38,7 @@ window.Forms57=(()=>{
  function changeMax(s,old){
    const hp=s.resources.hp,a=active(s.forms57);
    for(const k in regions){
-    const diff=total(a,'hp',k)-total(old,'hp',k);if(!diff)continue;
+    if(hp[k]?.prosthesis67)continue;const diff=total(a,'hp',k)-total(old,'hp',k);if(!diff)continue;
     const h=hp[k];if(!h||!h.max||h.max+diff<1)throw Error('Máximo inválido em '+regions[k]);
     h.max+=diff;
     if(h.cur>0||diff<0){
@@ -85,7 +85,7 @@ window.Forms57=(()=>{
    const replaced=active(f).filter(y=>norm(x.line)&&norm(y.line)===norm(x.line));
    const other=active(f).filter(y=>!replaced.includes(y)),bad=other.find(y=>conflicts(x,y));
    if(bad&&!override)throw Error('Incompatível com '+bad.name+'. Encerre a forma ou peça intervenção ao mestre.');
-   const cap=HS49.profile(s.resources.energyXP);
+   const cap=HS49.profile(s.resources.energyXP,s);
    if(!override&&(other.reduce((a,y)=>a+pos(y.ccs),0)+pos(x.ccs)+(window.HS58?HS58.slots(s):0)>cap.ccs||pos(f.cc)+pos(x.cc)>cap.cc))throw Error('CC ou CCS insuficiente.');
    if(!override&&Object.entries(hp).some(([k,p])=>(k==='cabeca'||k==='tronco'&&s.raceId!=='raca-undead')&&p.max&&p.cur<=0))throw Error('Resolva a região vital antes de ativar uma forma.');
    if(!override&&x.parts.some(p=>p.vital&&p.cur===0))throw Error('Uma região vital da forma precisa de recuperação. Consulte o mestre.');

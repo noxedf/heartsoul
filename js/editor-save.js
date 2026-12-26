@@ -115,7 +115,7 @@ height: state.height || '',
 age: (state.age === null || state.age === undefined) ? null : state.age,
 currentClass: state.currentClass || '',
 xp: state.xp || 0,
-attributes: state.attributes,
+raceRev66:true,attributes: state.attributes,
 skills: state.skills,
 raceId: state.raceId || '',
 raceName: race ? race.name : '',
@@ -130,11 +130,11 @@ backgroundAtributos: background ? background.atributos : null,
 backgroundSkills: state.backgroundSkills || [],
 extraTraits: state.extraTraits,
 attrManualBonus: state.attrManualBonus || {},
-...(state.codex58?{codex58:state.codex58}:{}),...(state.forms57?{forms57:state.forms57}:{}),...(state.path57?{path57:state.path57}:{}),
+journey59:state.journey59||{},...(state.codex58?{codex58:state.codex58}:{}),...(state.forms57?{forms57:state.forms57}:{}),...(state.path57?{path57:state.path57}:{}),
 abilities: state.abilities || [],
 techniques: state.techniques || [],
 resources: state.resources || emptyResources(),
-controlMods49:{destreza:attrMod(attrTotalValue('destreza')),constituicao:attrMod(attrTotalValue('constituicao')),forca:attrMod(attrTotalValue('forca')),foco:attrMod(attrTotalValue("foco")),vontade:attrMod(attrTotalValue("vontade"))},
+controlMods49:{carisma:attrMod(attrTotalValue('carisma')),velocidade:attrMod(attrTotalValue('velocidade')),intelecto:attrMod(attrTotalValue('intelecto')),destreza:attrMod(attrTotalValue('destreza')),constituicao:attrMod(attrTotalValue('constituicao')),forca:attrMod(attrTotalValue('forca')),foco:attrMod(attrTotalValue("foco")),vontade:attrMod(attrTotalValue("vontade"))},
 inspirationPoints: state.inspirationPoints || 0,
 traitBonusFromInspiration: state.traitBonusFromInspiration || 0,
 history: state.history,
@@ -225,7 +225,7 @@ state.age = (s.age === undefined) ? null : s.age;
 state.currentClass = s.currentClass || '';
 state.xp = s.xp || 0;
 // Fichas antigas ou importadas podem não ter todos os atributos (evita "NaN" no HP).
-state.attributes = Object.assign({ forca: 1, foco: 1, vontade: 1, intelecto: 1, destreza: 1, constituicao: 1 }, s.attributes || {});
+state.attributes = Object.assign({ forca: 1, foco: 1, vontade: 1, intelecto: 1, destreza: 1, velocidade: 1, carisma: 1, constituicao: 1 }, s.attributes || {});
 for(const k of Object.keys(state.attributes))state.attributes[k]=Number.isFinite(+state.attributes[k])?+state.attributes[k]:1;
 state.skills = s.skills || [];
 state.raceId = s.raceId;
@@ -252,9 +252,9 @@ state.extraTraits.forEach(t => {
 const skillName = parseTraitSkillFromText(t.desc);
 if (skillName) addTraitSkillToList(skillName);
 });
-state.attrManualBonus = Object.assign({ forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, constituicao: 0 }, s.attrManualBonus || {});
+state.attrManualBonus = Object.assign({ forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, velocidade: 0, carisma: 0, constituicao: 0 }, s.attrManualBonus || {});
 for(const k of Object.keys(state.attrManualBonus))state.attrManualBonus[k]=+state.attrManualBonus[k]||0;
-state.codex58=s.codex58||null;state.forms57=s.forms57||null;state.path57=s.path57||null;
+state.journey59=s.journey59||{};state.codex58=s.codex58||null;state.forms57=s.forms57||null;state.path57=s.path57||null;
 state.abilities = s.abilities || [];
 state.abilities.forEach(migrateAbilityCost);
 state.techniques = s.techniques || [];

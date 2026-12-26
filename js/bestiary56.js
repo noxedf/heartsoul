@@ -27,7 +27,7 @@ window.Book56=(()=>{
  }
  const stamp=()=>firebase.firestore.FieldValue.serverTimestamp();
  const templates=()=>db.collection('hsNpcTemplates');
- const decode=t=>JSON.parse(t.payload56);
+ const decode=t=>{const c=JSON.parse(t.payload56);for(const k of ["weights","stats"])if(c[k]?.length===6)c[k].push(...(k==="weights"?[3,3]:[1,1]));return c};
  const encode=(c,uid,kind='model',rev=1)=>{const payload56=JSON.stringify(c);
    if(new Blob([payload56]).size>850000)throw Error('Modelo muito grande. Reduza a imagem ou o histórico.');
    return {name:c.name||'Criatura',ownerId:uid,kind56:kind,rev56:rev,payload56,updatedAt:stamp()}

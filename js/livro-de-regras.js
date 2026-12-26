@@ -2,11 +2,11 @@ const IC = window.HSIcons;
 (async function(){
 let CH = [];
 try {
-const resp = await fetch('regras.json?v=63');
+const resp = await fetch('regras.json?v=76');
 if(!resp.ok) throw new Error('regras.json: HTTP ' + resp.status);
 CH = await resp.json();
 } catch(err) {
-console.error('Não foi possível carregar regras.json?v=63', err);
+console.error('Não foi possível carregar regras.json?v=76', err);
 document.getElementById('content').innerHTML =
 '<div class="chat-empty">Não foi possível carregar o livro de regras. Verifique sua conexão e recarregue a página.</div>';
 return;
@@ -14,11 +14,11 @@ return;
 const RACE_ICON = '<i class="uic uic-mask" aria-hidden="true"></i>';
 const PARTS = [
 { label: 'Fundamentos das Regras', ids: ['mecanicas-gerais','atributos-pericias','sorte-inspiracao','furtividade'] },
-{ label: 'Combate e Poder', ids: ['mecanicas-combate','estamina','mao-peso','equipamentos55','encantamentos55','tecnicas','tracos-conceito','tracos-catalogo','habilidades-criacao'] },
+{ label: 'Combate e Poder', ids: ['mecanicas-combate','estamina','mao-peso','equipamentos55','sobrevivencia67','encantamentos55','tecnicas','tracos-conceito','tracos-catalogo','habilidades-criacao'] },
 { label: 'Energia e vínculos', ids: ['afinidades58','elementos58','invocacoes58','vinculos58','marcas58','pactos58','mesa58'] },
 { label: 'Criaturas e encontros', ids: ['criaturas56','anatomia56','encontros56','recompensas56'] },
 { label: 'Progressão do Personagem', ids: ['energias-classes','classes57','formas57','niveis','experiencia','treinamento','pericias-criacao'] },
-{ label: 'Vida na Campanha', ids: ['economia','descanso','sanidade','oficios'] },
+{ label: 'Vida na Campanha', ids: ['economia','descanso','sanidade','oficios','comercio59','viagem59','sobrevivencia59','reputacao59'] },
 { label: 'Criação de Personagem', ids: ['antecedentes','racas'] },
 { label: 'O Mundo', ids: ['lore-mundo'] },
 ];
@@ -395,6 +395,16 @@ if(chapter.intro && chapter.intro.length){
 html += renderEntryParagraphs(chapter.intro, pageHeadings);
 }
 let bodyHtml = '';
+if(chapter.topics61){
+ const themes=[...new Set(Object.values(chapter.topics61))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+ bodyHtml+=`<aside class="callout" style="display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)">
+ <label for="find61">Buscar por nome ou efeito</label>
+ <input type="search" id="find61" placeholder="Ex. Memória Muscular" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.6em;border-radius:8px;width:100%;box-sizing:border-box">
+ <label for="book61">Filtrar os novos traços por tema</label>
+ <select id="book61" style="font:inherit;max-width:100%;padding:.55em;border-radius:8px"><option value="">Catálogo completo</option><option value="*">Todos os novos</option>
+ ${themes.map(k=>'<option>'+escapeHtml(k)+'</option>').join('')}</select>
+ <small id="hits61" role="status"></small></aside>`;
+}
 if(chapter.id === 'lore-mundo'){
 bodyHtml += renderLoreChapter(chapter);
 } else if(chapter.id === 'antecedentes' && chapter.subsections){
@@ -433,6 +443,34 @@ ${prev ? `<div class="nav-footer-btn prev tn-${IC.chapterTone(prev.id)}" data-na
 ${next ? `<div class="nav-footer-btn next tn-${IC.chapterTone(next.id)}" data-nav="${next.id}">${IC.chapter(next.id,'md')}<div class="fk">Próximo <i class="uic uic-arrow-right" aria-hidden="true"></i></div><div class="ft">${escapeHtml(next.title)}</div></div>` : `<div></div>`}
 </div>`;
 content.innerHTML = html;
+if(chapter.topics61){
+ const search=content.querySelector('#find61'), select=content.querySelector('#book61');
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const entries=[...content.querySelectorAll('.entry.cost')].map(el=>{
+ const topic=chapter.topics61[el.querySelector('.entry-name').textContent];
+ return {el,topic,text:norm(el.textContent+' '+(topic||''))};
+ });
+ const update=()=>{
+  const q=norm(search.value),theme=select.value;
+  let hits=0;
+  for(const {el,topic,text} of entries){
+    const ok=(!theme||(theme==='*'?!!topic:theme===topic))&&text.includes(q);
+    el.style.display=ok?'':'none';if(ok)hits++;
+  }
+  content.querySelectorAll('.subsection-title').forEach(title=>{
+   let el=title.nextElementSibling,shown=false;
+   while(el&&!el.classList.contains('subsection-title')){
+    if(el.matches('.entry.cost')&&el.style.display!=='none'){shown=true;break}
+    el=el.nextElementSibling;
+   }
+   title.style.display=shown?'':'none';
+   const chip=content.querySelector('[data-jump="'+title.id.slice(4)+'"]');
+   if(chip)chip.style.display=shown?'':'none';
+  });
+  content.querySelector('#hits61').textContent=hits?hits+' de '+entries.length+' traços':'Nenhum traço encontrado. Altere o tema ou a busca.';
+ };
+ search.oninput=select.onchange=update;update();
+}
 window.HSTables?.enhance(content);
 content.querySelectorAll('[data-nav]').forEach(el => el.addEventListener('click', () => navigate(el.dataset.nav)));
 content.querySelector('[data-nav-home]')?.addEventListener('click', () => navigate(null));

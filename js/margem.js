@@ -21,6 +21,7 @@ window.HSMargem = (() => {
  function change(hp,k,delta,u=false,critical=false){
    const p=hp[k], vitalPart=vital(k)&&(!u||k==='cabeca');
    if(!p||!Number.isFinite(delta))throw Error('Valor de HP inválido.');
+   if(delta>0&&p.prosthesis67&&p.prosthesis67!=='Orgânica')throw Error('Essa prótese exige reparo ou restauração própria. Ajuste o HP em Próteses no editor.');
    if(delta>0&&blocked(hp,u))throw Error(blocked(hp,u));
    if(!delta&&!critical)return;
    const unconscious=keys.some(i=>status(hp,i,u)==='out');

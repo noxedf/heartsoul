@@ -114,7 +114,7 @@ window.HS54=(()=>{
      <label>Horas<select data-k="hours">${[1,2,3,4,6,8].map(n=>'<option>'+n+'</option>').join('')}</select></label>
      ${field('mod','Bônus total',0,'step="1"')}${field('adv','Saldo de vantagens',0,'step="1"')}
      ${field('story','PP narrativos',0,'min="0" step="any"')}</div>
-     <small>Um teste por dia de jogo por projeto. Inclua o mentor no bônus e registre o dia nas notas.</small>
+     <small>Um teste por dia de jogo por projeto. Inclua os PP do mentor em PP narrativos e registre o dia nas notas.</small>
      <button type="button" data-roll>Rolar treino</button> <button type="button" data-add>Somar só PP narrativos</button>
      </details><p data-result></p><button type="button" data-remove>Excluir projeto</button>`;
      const k=n=>get(el,n);

@@ -107,7 +107,7 @@ var CHAPTER = {
 'criaturas56':['claw','orc'],'anatomia56':['anatomy','death'],'encontros56':['scales','amber'],'recompensas56':['chest','gold'],
 'classes57':['path','sky'],'formas57':['morph','rose'],
 'afinidades58':['triad','arcane'],'elementos58':['elements','teal'],'invocacoes58':['portal','storm'],'vinculos58':['familiar','nature'],
-'marcas58':['duality','curse'],'pactos58':['pact','fire'],'mesa58':['nexus','mind']
+'marcas58':['duality','curse'],'pactos58':['pact','fire'],'mesa58':['nexus','mind'],'comercio59':['coin','gold'],'viagem59':['compass','mind'],'sobrevivencia59':['tent','life'],'reputacao59':['speech','social']
 };
 
 /* ---------- Raças ---------- */

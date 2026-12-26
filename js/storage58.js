@@ -64,7 +64,7 @@ window.Store58=(()=>{
       const key=prior?.group||(x.initiative==='Coletiva'?'grupo58_'+tr.id:tr.id);
       if(x.initiative==='Coletiva')x.group=key;
       if(!prior){
-       const mod=Math.floor(HS56.effectStats(c)[4]/5);
+       const mod=Math.floor(HS56.effectStats(c)[6]/5);
        tx.set(initiativeRef().doc(key),{name:x.group?x.squad||'Grupo de invocações':tok.name,tokenId:x.group?null:tr.id,by:curUser.uid,mod,value:HS56.die(20)+mod,kind:'npc'})
       }
      }

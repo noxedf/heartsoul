@@ -7,7 +7,7 @@ const traitBonus = bonuses[k] || 0;
 const manual = (state.attrManualBonus && state.attrManualBonus[k]) || 0;
 const total = Math.min(150,v + traitBonus + manual);
 const bonusLine = (traitBonus || manual)
-? `<div class="attr-bonus">+${traitBonus} bônus${manual ? ` ${manual >= 0 ? '+' + manual : manual} ajuste` : ''} = <b style="color:var(--gold);">${total}</b></div>`
+? `<div class="attr-bonus">${traitBonus>=0?'+':''}${traitBonus} bônus${manual ? ` ${manual >= 0 ? '+' + manual : manual} ajuste` : ''} = <b style="color:var(--gold);">${total}</b></div>`
 : '';
 return `
 <div class="attr-box attr-${k}">
@@ -79,7 +79,7 @@ if (idx === -1) return;
 const s = state.skills[idx];
 s[sourceFlag] = false;
 const otherFlag = sourceFlag === 'fromBackground' ? 'fromTrait' : 'fromBackground';
-if (!s[otherFlag]) {
+if (!s[otherFlag]&&!s.trained59) {
 state.skills.splice(idx, 1);
 } else {
 s.points = Math.max(skillFreePoints(s), s.points - 1);
@@ -117,7 +117,7 @@ list.innerHTML = `<p class="hint" style="margin:0 0 10px;">Nenhuma perícia adic
 } else {
 list.innerHTML = state.skills.map((s, i) => `
 <div class="skill-row">
-<span>${escapeHtml(s.name)} ${s.fromBackground ? '<span class="tag benign" style="margin-left:6px;">Antecedente</span>' : ''}${s.fromTrait ? '<span class="tag benign" style="margin-left:6px;">Traço</span>' : ''}</span>
+<span>${escapeHtml(s.name)} ${s.trained59?' · treino +'+s.trained59:''} ${s.fromBackground ? '<span class="tag benign" style="margin-left:6px;">Antecedente</span>' : ''}${s.fromTrait ? '<span class="tag benign" style="margin-left:6px;">Traço</span>' : ''}</span>
 <div class="skill-pts">
 <button type="button" data-i="${i}" data-dir="-1">−</button>
 <span class="val">${s.points}</span>
@@ -483,7 +483,7 @@ function traitGrantedAttrs(desc) {
 return Object.keys(parseAttrBonusesFromText(desc || ''));
 }
 function traitHasTestBonus(desc) {
-return /em\s+testes/i.test(desc || '');
+return /em\s+testes|\+\d+\s+(?:em|para|ao|no|na|nos|nas)\b/i.test(desc || '');
 }
 function traitElementsFound(desc) {
 if (!desc) return [];
@@ -504,10 +504,12 @@ return {
 cost: costEl && costEl.value ? parseInt(costEl.value) : null,
 attr: attrEl ? attrEl.value : '',
 testOnly: testEl ? testEl.value === 'yes' : false,
+topic: document.getElementById('topic61')?.value||'',
 element: elemEl ? elemEl.value : '',
 };
 }
 function traitMatchesFilters(it, filters) {
+if(filters.topic && (!it.topic61 || (filters.topic!=='*'&&it.topic61!==filters.topic)))return false;
 if (filters.cost !== null && it.cost !== filters.cost) return false;
 if (filters.attr && !traitGrantedAttrs(it.desc).includes(filters.attr)) return false;
 if (filters.testOnly && !traitHasTestBonus(it.desc)) return false;
@@ -535,7 +537,7 @@ TRAIT_ELEMENTS.forEach(([key, label]) => {
 elemEl.insertAdjacentHTML('beforeend', `<option value="${key}">${label}</option>`);
 });
 }
-['traitFilterCost', 'traitFilterAttr', 'traitFilterTest', 'traitFilterElement'].forEach(id => {
+['traitFilterCost', 'traitFilterAttr', 'traitFilterTest', 'traitFilterElement','topic61'].forEach(id => {
 const el = document.getElementById(id);
 if (el) el.addEventListener('change', () => renderTraitCategories(document.getElementById('traitSearch').value));
 });
@@ -547,7 +549,7 @@ if (costEl) costEl.value = '';
 if (attrEl) attrEl.value = '';
 const testEl = document.getElementById('traitFilterTest');
 if (testEl) testEl.value = '';
-if (elemEl) elemEl.value = '';
+if (elemEl) elemEl.value = ''; const topic=document.getElementById('topic61');if(topic)topic.value='';
 renderTraitCategories('');
 });
 }
@@ -573,7 +575,7 @@ const btn = document.getElementById('traitFilterToggleBtn');
 const badge = document.getElementById('traitFilterBadge');
 if (!btn || !badge) return;
 const f = filters || getTraitFilters();
-const count = (f.cost !== null ? 1 : 0) + (f.attr ? 1 : 0) + (f.testOnly ? 1 : 0) + (f.element ? 1 : 0);
+const count = (f.cost !== null ? 1 : 0) + (f.attr ? 1 : 0) + (f.testOnly ? 1 : 0) + (f.element ? 1 : 0) + (f.topic ? 1 : 0);
 badge.textContent = String(count);
 badge.hidden = count === 0;
 btn.classList.toggle('has-active', count > 0);
@@ -588,7 +590,7 @@ const wrap = document.getElementById('traitCategories');
 // elemento) ao mesmo tempo.
 const f = normalizeSearchText(filter);
 const filters = getTraitFilters();
-const hasActiveFilter = !!(f || filters.cost !== null || filters.attr || filters.testOnly || filters.element);
+const hasActiveFilter = !!(f || filters.cost !== null || filters.attr || filters.testOnly || filters.topic || filters.element);
 // Sem filtro/busca ativos, "fechar manualmente durante o filtro" deixa de
 // fazer sentido — limpa pra não sobrar estado preso de uma sessão de
 // filtro anterior.
@@ -599,7 +601,7 @@ wrap.innerHTML = TRAIT_CATS.map(([catKey, kind]) => {
 const cat = DATA.traits[catKey];
 const items = cat.items.filter(it => {
 if (f) {
-const hay = it.__searchHay || (it.__searchHay = normalizeSearchText(it.name + ' ' + it.desc));
+const hay = it.__searchHay || (it.__searchHay = normalizeSearchText(it.name + ' ' + it.desc+' '+(it.topic61||'')));
 if (!hay.includes(f)) return false;
 }
 return traitMatchesFilters(it, filters);
@@ -630,6 +632,7 @@ return `
 <span class="tname">${HSIcons.entry(it.name, it.desc, 'xs')} ${escapeHtml(it.name)}</span>
 <span class="tcost">Custo ${it.cost}</span>
 </div>
+${it.topic61?'<small class="hint">'+escapeHtml(it.topic61)+'</small>':''}
 <div class="tdesc">${escapeHtml(it.desc)}</div>
 ${grantedSkill ? `<div class="hint" style="margin:6px 0 0;"><i class="uic uic-target" aria-hidden="true"></i> Concede a perícia <b>${escapeHtml(grantedSkill)}</b> com 1 ponto grátis.</div>` : ''}
 </div>`;

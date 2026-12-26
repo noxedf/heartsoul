@@ -1,6 +1,6 @@
 /* Dá nome aos campos sem rótulo ligado, para leitores de tela. */
 (function(){
-  var part={cabeca:'Cabeça',tronco:'Tronco',braco_esq:'Braço esquerdo',braco_dir:'Braço direito',perna_esq:'Perna esquerda',perna_dir:'Perna direita',bronze:'Bronze',prata:'Prata',ouro:'Ouro',platina:'Platina',forca:'Força',foco:'Foco',vontade:'Vontade',intelecto:'Intelecto',destreza:'Destreza',constituicao:'Constituição'};
+  var part={cabeca:'Cabeça',tronco:'Tronco',braco_esq:'Braço esquerdo',braco_dir:'Braço direito',perna_esq:'Perna esquerda',perna_dir:'Perna direita',bronze:'Bronze',prata:'Prata',ouro:'Ouro',platina:'Platina',forca:'Força',foco:'Foco',vontade:'Vontade',intelecto:'Intelecto',velocidade:'Velocidade',carisma:'Carisma',destreza:'Destreza',constituicao:'Constituição'};
   function nome(el){
     var d=el.dataset;
     if(d.hpMilestone)return 'Dado de vida do nível '+d.hpMilestone;

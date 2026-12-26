@@ -391,7 +391,7 @@ ${state.dcActive?'':HS55.diagram(items,rows)}<div class="weight-summary-row">
 <span class="tag ${tagClass}">${st.label}</span>
 </div>
 <div class="weight-gauge"><span class="weight-gauge-fill ${tagClass}" style="width:${pct}%;"></span></div>
-${st.blocked?`<p class="hint">${st.note}</p>`:st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
+${st.blocked?`<p class="hint">${st.note}</p>`:st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza, Velocidade e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
 `;
 }
 function initNotesUI() {

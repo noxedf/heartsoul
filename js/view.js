@@ -1,5 +1,5 @@
 const DATA_V = window.HEARTSOUL_DATA;
-const ATTR_LABELS_V = { forca: 'Força', foco: 'Foco', vontade: 'Vontade', intelecto: 'Intelecto', destreza: 'Destreza', constituicao: 'Constituição' };
+const ATTR_LABELS_V = { forca: 'Força', foco: 'Foco', vontade: 'Vontade', intelecto: 'Intelecto', destreza: 'Destreza', velocidade:'Velocidade', carisma:'Carisma', constituicao: 'Constituição' };
 const BODY_PARTS_V = [
 ['cabeca', 'Cabeça'], ['tronco', 'Tronco'],
 ['braco_esq', 'Braço Esquerdo'], ['braco_dir', 'Braço Direito'],
@@ -8,9 +8,9 @@ const BODY_PARTS_V = [
 const BODY_SHORT_V = { cabeca: 'Cabeça', tronco: 'Tronco', braco_esq: 'Braço esq.', braco_dir: 'Braço dir.', perna_esq: 'Perna esq.', perna_dir: 'Perna dir.' };
 const ATTR_NAME_TO_KEY_V = {
 'Força': 'forca', 'Foco': 'foco', 'Vontade': 'vontade',
-'Intelecto': 'intelecto', 'Destreza': 'destreza', 'Constituição': 'constituicao'
+'Intelecto': 'intelecto', 'Destreza': 'destreza', 'Velocidade':'velocidade', 'Carisma':'carisma', 'Constituição': 'constituicao'
 };
-function attrModV(v) { return Math.floor(v / 5); }
+function attrModV(v) { return Math.max(0,Math.floor(v / 5)); }
 function numberV(value, fallback = 0) {
 const n = Number(value);
 return value === null || value === '' || !Number.isFinite(n) ? fallback : n;
@@ -60,10 +60,10 @@ function abilityCostLabelV(a) {
 if (a.costAmount && a.costType) return `${a.costAmount} ${a.costType}`;
 return a.costLegacyText || a.cost || '';
 }
-// "+N em todos os atributos, exceto X (e Y)": soma N em cada um dos 6 atributos, menos nos citados como exceção.
-// Aceita "exceto", "com exceção de/do/da/dos", "menos" e "salvo"; sem exceção, vale para os 6.
-const ATTR_ALL_KEYSV = ['forca', 'foco', 'vontade', 'intelecto', 'destreza', 'constituicao'];
-const ATTR_ANY_NAMEV = 'For[cç]a|Foco|Vontade|Intelecto|Destreza|Constitui[cç][aã]o';
+// "+N em todos os atributos, exceto X (e Y)": soma N em cada um dos 8 atributos, menos nos citados como exceção.
+// Aceita "exceto", "com exceção de/do/da/dos", "menos" e "salvo"; sem exceção, vale para os 8.
+const ATTR_ALL_KEYSV = ['forca', 'foco', 'vontade', 'intelecto', 'destreza', 'velocidade', 'carisma', 'constituicao'];
+const ATTR_ANY_NAMEV = 'For[cç]a|Foco|Vontade|Intelecto|Destreza|Velocidade|Carisma|Constitui[cç][aã]o';
 const ATTR_ALL_RE_SRCV = '\\+(\\d+)\\s*(?:em\\s+|a\\s+|para\\s+)?todos\\s+(?:os\\s+)?atributos(?![\\p{L}])'
 + '(?:\\s*[,(]?\\s*(?:exceto|com\\s+exce[cç][aã]o\\s+d[eoa]s?|menos|salvo)\\s+((?:' + ATTR_ANY_NAMEV + ')'
 + '(?:(?:\\s*,\\s*(?:e\\s+|ou\\s+)?|\\s+e\\s+|\\s+ou\\s+)(?:' + ATTR_ANY_NAMEV + '))*))?';
@@ -83,18 +83,19 @@ if (k) excluded.add(k);
 });
 }
 ATTR_ALL_KEYSV.forEach(k => {
-if (!excluded.has(k)) bonuses[k] = (bonuses[k] || 0) + parseInt(m[1]);
+if (!excluded.has(k)) bonuses[k] = (bonuses[k] || 0) + parseInt(m[1].replace('−','-'));
 });
 }
 }
 function parseAttrBonusesFromTextV(text) {
 const bonuses = {};
-if (!text) return bonuses;
-const re = /\+(\d+)\s*(Força|Foco|Vontade|Intelecto|Destreza|Constituição)\b/g;
+if (!text || /^(?:Sangue Misturado|Pacto Sombrio|Fusão Parcial):/.test(text)) return bonuses;
+text=String(text).replace(/(?:Se passar mais de 24h[^.]+|Em situações [^.]+)/gi,'');
+const re = /([+−-]\d+)\s*(Força|Foco|Vontade|Intelecto|Destreza|Velocidade|Carisma|Constituição)\b(?!\s+(?:em |para |ao |quando |se |durante |por \d))/g;
 let m;
 while ((m = re.exec(text))) {
 const key = ATTR_NAME_TO_KEY_V[m[2]];
-bonuses[key] = (bonuses[key] || 0) + parseInt(m[1]);
+bonuses[key] = (bonuses[key] || 0) + parseInt(m[1].replace('−','-'));
 }
 addAllAttrBonusesV(text, bonuses);
 return bonuses;
@@ -116,7 +117,8 @@ return texts;
 }
 function traitAttrBonusesV(s) {
 const texts = traitTextsV(s);
-const total = { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, constituicao: 0 };
+const total = { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, velocidade: 0, carisma: 0, constituicao: 0 };
+if(['Aura','Fé'].includes(s.energyType)&&texts.some(t=>String(t).startsWith('Sua linhagem guarda um dom arcano.')))total.intelecto+=2;
 texts.map(parseAttrBonusesFromTextV).forEach(b => {
 Object.keys(b).forEach(k => { total[k] += b[k]; });
 });
@@ -172,7 +174,7 @@ function textDoublesCarryV(text) {
 if (!text) return false;
 return String(text).split(/[.!?]+\s+/).some(s => /(?:capacidade\s+de\s+carg(?:a|ar)|peso\s+que\s+(?:voc[êe]\s+)?(?:pode|consegue)\s+carregar)/i.test(s) && /\bdobr\w*|\bdupl\w*/i.test(s));
 }
-function carryMultiplierV(s) { return s && traitTextsV(s).some(textDoublesCarryV) ? 2 : 1; }
+function carryMultiplierV(s) { return (s&&traitTextsV(s).some(textDoublesCarryV)?2:1)*(s?.raceId==='raca-fada'?.5:1); }
 // Traço que dá "+N de Constituição" só para a capacidade de carga (ex.: "Capacidade de carga como se tivesse +2 adicionais de
 // Constituição."): entra na conta de 15 + mod. de Constituição, mas NÃO altera o atributo (HP etc.). Aceita também o texto antigo
 // "…de Força", já salvo em fichas antigas.
@@ -191,6 +193,7 @@ function carryNoteV(s) {
 const parts = [];
 const b = carryConBonusV(s);
 if (b) parts.push('Constituição +' + b + ' por traço');
+if(s?.raceId==='raca-fada')parts.push('metade pela fisiologia feérica');
 if (carryMultiplierV(s) > 1) parts.push('dobrada por traço');
 const bp = s ? backpackBonusTotalV(s.inventoryItems) : 0;
 if (bp) parts.push('Mochila +' + bp);
@@ -248,7 +251,7 @@ ${HS55.diagram(items)}${listHtml}
 <span>Peso total (kg): <b style="color:var(--gold);">${total}</b> / ${capacity} (Capacidade de Carga${capNote})</span>
 <span class="tag ${tagClass}">${st.label}</span>
 </div>
-${st.blocked?`<p class="hint">${st.note}</p>`:st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
+${st.blocked?`<p class="hint">${st.note}</p>`:st.penalty ? `<p class="hint" style="margin:6px 0 0;">${st.penalty} em todos os testes físicos (Força, Destreza, Velocidade e Constituição)${st.note ? ' · ' + st.note : ''}</p>` : ''}
 </div>`;
 }
 let masterFixedTraitDraft = null;
@@ -417,7 +420,7 @@ const next={...s,raceFixedTrait:fixedTraitVal,extraTraits:cleanedTraits,raceOpti
 const bonuses=traitAttrBonusesV(next);
 const score=k=>Math.min(150,(+next.attributes?.[k]||0)+bonuses[k]+(+next.attrManualBonus?.[k]||0));
 const pack55={forca:score('forca'),constituicao:score('constituicao'),add:carryConBonusV(next),mult:carryMultiplierV(next)};
-const controlMods49=Object.fromEntries(['forca','constituicao','vontade','destreza','foco'].map(k=>[k,attrModV(score(k))]));
+const controlMods49=Object.fromEntries(['forca','constituicao','vontade','destreza','velocidade','carisma','intelecto','foco'].map(k=>[k,attrModV(score(k))]));
 await db.collection('hsSheets').doc(sheetId).update({
 pack55,controlMods49,scores57:Object.fromEntries(Object.keys(ATTR_LABELS_V).map(k=>[k,score(k)])),updatedAt:firebase.firestore.FieldValue.serverTimestamp(),
 raceFixedTrait: fixedTraitVal,
@@ -460,7 +463,7 @@ const mb = manualBonus[k] || 0;
 const total = Math.min(150,base + tb + mb);
 const mod = attrModV(total);
 const modTxt = (mod >= 0 ? '+' : '') + mod;
-const bonusFull = `base ${base}${tb ? ` +${tb} bônus` : ''}${mb ? ` ${mb >= 0 ? '+' + mb : mb} ajuste` : ''}`;
+const bonusFull = `base ${base}${tb ? ` ${tb>=0?'+':''}${tb} bônus` : ''}${mb ? ` ${mb >= 0 ? '+' + mb : mb} ajuste` : ''}`;
 const bonusNote = (tb || mb) ? `<div class="ap-note" title="${bonusFull}">${bonusFull}</div>` : '';
 return `<div class="sum-attr attr-plate attr-${k}"><div class="sa-name">${label}</div><div class="sa-val">${total}</div><div class="ap-mod" title="Modificador">${modTxt}</div>${bonusNote}</div>`;
 }).join('');
@@ -503,7 +506,7 @@ hp.perna_esq = hp.perna_dir = { max: hp.pernas.max, cur: hp.pernas.cur };
 }
 const hpHtml = BODY_PARTS_V.map(([k, label]) => {
 const part = hp[k] || { max: 0, cur: 0 };
-return `<div class="sum-attr bp bp-${k}" title="${label}"><div class="sa-name">${BODY_SHORT_V[k]}</div><div class="sa-val"><b>${part.cur}</b><small>/${part.max}</small></div>${resourceBarHtml(part.cur, part.max)}</div>`;
+return `<div class="sum-attr bp bp-${k}" title="${label}"><div class="sa-name">${BODY_SHORT_V[k]}${part.prosthesis67?" · Prótese":""}</div><div class="sa-val"><b>${part.cur}</b><small>/${part.max}</small></div>${resourceBarHtml(part.cur, part.max)}</div>`;
 }).join('');
 const armorRes = res.armor || {};
 const armorPartsWithGear = BODY_PARTS_V.filter(([k]) => armorRes[k] && armorRes[k].max > 0);
@@ -548,7 +551,7 @@ ${res.mentalNotes53?'<p style="white-space:pre-wrap;overflow-wrap:anywhere">'+es
 ${gaugeHtml('Estamina', res.estaminaCur || 0, res.estaminaMax || 0, 'sta')}
 ${gaugeHtml(escapeHtml(energyLabelV), res.vigorCur || 0, res.vigorMax || 0, 'ene')}
 </div>
-${s.dcActive?'':HS49.summary(res.energyXP)+'<p class="e49desc" id="condition49"></p>'}
+${s.dcActive?'':HS49.summary(res.energyXP,s)+'<p class="e49desc" id="condition49"></p>'}
 </div>
 <div class="res-col res-eco">
 <div class="sheet-section-title">Economia</div>
@@ -762,7 +765,7 @@ btn.disabled = false;
 }
 if(window.Book56&& !s.dcActive){
  const tab=el.querySelector('#tabJogador');
- if(tab&&window.Panel57)tab.prepend(Panel57.card(base57,sheetId,isMaster));if(tab&&window.Panel58)tab.prepend(Panel58.card(base57,sheetId,isMaster));
+ if(tab){const m=document.createElement('div');m.className='menus61';if(window.Panel58)m.append(Panel58.card(base57,sheetId,isMaster));if(window.Panel57)m.append(Panel57.card(base57,sheetId,isMaster));if(window.Panel59&&!base57.dcActive)m.append(Panel59.card(sheetId,base57));tab.prepend(m)}
  if(tab)tab.append(Book56.discoveries(s,sheetId,typeof auth!=='undefined'&&auth.currentUser?.uid===s.ownerId))
 }
 if(window.HSCover&&typeof auth!=='undefined')HSCover(el.querySelector('.sheet-hero'),auth.currentUser?.uid,'hs:'+sheetId);

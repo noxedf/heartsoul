@@ -1,9 +1,9 @@
 const DATA = window.HEARTSOUL_DATA;
 const ATTR_KEYS = [
 ['forca', 'Força'], ['foco', 'Foco'], ['vontade', 'Vontade'],
-['intelecto', 'Intelecto'], ['destreza', 'Destreza'], ['constituicao', 'Constituição']
+['intelecto', 'Intelecto'], ['destreza', 'Destreza'], ['velocidade','Velocidade'], ['carisma','Carisma'], ['constituicao', 'Constituição']
 ];
-const ATTR_POOL_BASE = 16;
+const ATTR_POOL_BASE = 24;
 const SKILL_POOL_BASE = 6;
 const TRAIT_POOL_BASE = 6;
 const ATTR_PER_LEVEL = 2;
@@ -80,8 +80,8 @@ economy: { bronze: 0, prata: 0, ouro: 0, platina: 0 }
 let state = {
 progressionVersion:2, inspirationPaid:0, characterName: '', energyType: '', level: 1, hand: 'Destro',
 height: '', age: null, currentClass: '', xp: 0,
-attributes: { forca: 1, foco: 1, vontade: 1, intelecto: 1, destreza: 1, constituicao: 1 },
-attrManualBonus: { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, constituicao: 0 },
+attributes: { forca: 1, foco: 1, vontade: 1, intelecto: 1, destreza: 1, velocidade: 1, carisma: 1, constituicao: 1 },
+attrManualBonus: { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, velocidade: 0, carisma: 0, constituicao: 0 },
 skills: [],
 raceId: '', raceOptionalChosen: [], raceTraitsBought: [], raceVariantChosen: null,
 loadedRaceId: null, raceFixedTraitOverride: null,
@@ -99,12 +99,12 @@ complementos: {}
 };
 const ATTR_NAME_TO_KEY = {
 'Força': 'forca', 'Foco': 'foco', 'Vontade': 'vontade',
-'Intelecto': 'intelecto', 'Destreza': 'destreza', 'Constituição': 'constituicao'
+'Intelecto': 'intelecto', 'Destreza': 'destreza', 'Velocidade':'velocidade', 'Carisma':'carisma', 'Constituição': 'constituicao'
 };
-// "+N em todos os atributos, exceto X (e Y)": soma N em cada um dos 6 atributos, menos nos citados como exceção.
-// Aceita "exceto", "com exceção de/do/da/dos", "menos" e "salvo"; sem exceção, vale para os 6.
-const ATTR_ALL_KEYS = ['forca', 'foco', 'vontade', 'intelecto', 'destreza', 'constituicao'];
-const ATTR_ANY_NAME = 'For[cç]a|Foco|Vontade|Intelecto|Destreza|Constitui[cç][aã]o';
+// "+N em todos os atributos, exceto X (e Y)": soma N em cada um dos 8 atributos, menos nos citados como exceção.
+// Aceita "exceto", "com exceção de/do/da/dos", "menos" e "salvo"; sem exceção, vale para os 8.
+const ATTR_ALL_KEYS = ['forca', 'foco', 'vontade', 'intelecto', 'destreza', 'velocidade', 'carisma', 'constituicao'];
+const ATTR_ANY_NAME = 'For[cç]a|Foco|Vontade|Intelecto|Destreza|Velocidade|Carisma|Constitui[cç][aã]o';
 const ATTR_ALL_RE_SRC = '\\+(\\d+)\\s*(?:em\\s+|a\\s+|para\\s+)?todos\\s+(?:os\\s+)?atributos(?![\\p{L}])'
 + '(?:\\s*[,(]?\\s*(?:exceto|com\\s+exce[cç][aã]o\\s+d[eoa]s?|menos|salvo)\\s+((?:' + ATTR_ANY_NAME + ')'
 + '(?:(?:\\s*,\\s*(?:e\\s+|ou\\s+)?|\\s+e\\s+|\\s+ou\\s+)(?:' + ATTR_ANY_NAME + '))*))?';
@@ -124,18 +124,19 @@ if (k) excluded.add(k);
 });
 }
 ATTR_ALL_KEYS.forEach(k => {
-if (!excluded.has(k)) bonuses[k] = (bonuses[k] || 0) + parseInt(m[1]);
+if (!excluded.has(k)) bonuses[k] = (bonuses[k] || 0) + parseInt(m[1].replace('−','-'));
 });
 }
 }
 function parseAttrBonusesFromText(text) {
 const bonuses = {};
-if (!text) return bonuses;
-const re = /\+(\d+)\s*(Força|Foco|Vontade|Intelecto|Destreza|Constituição)\b/g;
+if (!text || /^(?:Sangue Misturado|Pacto Sombrio|Fusão Parcial):/.test(text)) return bonuses;
+text=String(text).replace(/(?:Se passar mais de 24h[^.]+|Em situações [^.]+)/gi,'');
+const re = /([+−-]\d+)\s*(Força|Foco|Vontade|Intelecto|Destreza|Velocidade|Carisma|Constituição)\b(?!\s+(?:em |para |ao |quando |se |durante |por \d))/g;
 let m;
 while ((m = re.exec(text))) {
 const key = ATTR_NAME_TO_KEY[m[2]];
-bonuses[key] = (bonuses[key] || 0) + parseInt(m[1]);
+bonuses[key] = (bonuses[key] || 0) + parseInt(m[1].replace('−','-'));
 }
 addAllAttrBonuses(text, bonuses);
 return bonuses;
@@ -176,7 +177,8 @@ return texts;
 }
 function traitAttrBonuses() {
 const texts = traitTextsList();
-const total = { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, constituicao: 0 };
+const total = { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, velocidade: 0, carisma: 0, constituicao: 0 };
+if(['Aura','Fé'].includes(state.energyType)&&texts.some(t=>String(t).startsWith('Sua linhagem guarda um dom arcano.')))total.intelecto+=2;
 texts.map(parseAttrBonusesFromText).forEach(b => {
 Object.keys(b).forEach(k => { total[k] += b[k]; });
 });
@@ -185,7 +187,7 @@ return total;
 function attrTotalValue(k) {
 const bonuses = traitAttrBonuses();
 const manual = (state.attrManualBonus && state.attrManualBonus[k]) || 0;
-return Math.min(150,state.attributes[k] + (bonuses[k] || 0) + manual);
+return Math.min(150,(state.attributes[k]??1) + (bonuses[k] || 0) + manual);
 }
 function parseEnergyBonusFromText(text, energyType) {
 let flat = 0, percent = 0;
@@ -237,7 +239,7 @@ return TRAIT_POOL_BASE + (state.traitBonusFromInspiration || 0);
 function attrPoolSpent() {
 return ATTR_KEYS.reduce((sum, [k]) => sum + (state.attributes[k] - 1), 0);
 }
-function attrMod(v) { return Math.floor(v / 5); }
+function attrMod(v) { return Math.max(0,Math.floor(v / 5)); }
 // Traço que dobra a capacidade de carga (ex.: "Capacidade de carga é dobrada."): a frase precisa citar a capacidade de carga
 // e "dobra/dobrada/dobro/duplica". Aplica uma vez, sobre o valor final (15 + mod. de Constituição), então os limites de
 // Carga Pesada / Máxima / Sobrecarga acompanham.
@@ -246,7 +248,7 @@ if (!text) return false;
 return String(text).split(/[.!?]+\s+/).some(s => /(?:capacidade\s+de\s+carg(?:a|ar)|peso\s+que\s+(?:voc[êe]\s+)?(?:pode|consegue)\s+carregar)/i.test(s) && /\bdobr\w*|\bdupl\w*/i.test(s));
 }
 function carryCapacityMultiplier() {
-return traitTextsList().some(textDoublesCarry) ? 2 : 1;
+return (traitTextsList().some(textDoublesCarry)?2:1)*(state.raceId==='raca-fada'?.5:1);
 }
 // Traço que dá "+N de Constituição" só para a capacidade de carga (ex.: "Capacidade de carga como se tivesse +2 adicionais de
 // Constituição."): entra na conta de 15 + mod. de Constituição, mas NÃO altera o atributo (HP etc.). Aceita também o texto antigo
@@ -273,6 +275,7 @@ function carryCapacityNote() {
 const parts = [];
 const b = carryConBonus();
 if (b) parts.push('Constituição +' + b + ' por traço');
+if(state.raceId==='raca-fada')parts.push('metade pela fisiologia feérica');
 if (carryCapacityMultiplier() > 1) parts.push('dobrada por traço');
 const bp = backpackBonusTotal(state.inventoryItems);
 if (bp) parts.push('Mochila +' + bp);
@@ -290,8 +293,7 @@ return sum + w * (isNaN(q) ? 1 : q);
 }
 function weightStatus(total,capacity){return HS55.load(total,capacity)}
 function skillFreePoints(s) {
-if (s.fromBackground && s.fromTrait) return 2;
-return (s.fromBackground || s.fromTrait) ? 1 : 0;
+return Number(!!s.fromBackground)+Number(!!s.fromTrait)+(s.trained59||0);
 }
 function skillPoolSpent() {
 return state.skills.reduce((sum, s) => sum + Math.max(0, s.points - skillFreePoints(s)), 0);

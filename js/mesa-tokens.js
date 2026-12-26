@@ -199,7 +199,7 @@ if(!sheet.dcActive&&window.Panel57){
  const b=document.createElement('button');b.type='button';b.className='btn secondary small';
  b.textContent=pending?'Transformações · '+pending+' pendente(s)':'Transformações';
  b.onclick=()=>Panel57.open(sheet.id,isTableOwner());box.append(b)
- if(window.Panel58){const v=b.cloneNode(false);v.textContent='Energia e vínculos';v.onclick=()=>Panel58.open(sheet.id,isTableOwner());box.append(v)}
+ if(window.Panel59&&!sheet.dcActive)box.append(Panel59.card(sheet.id));if(window.Panel58){const v=b.cloneNode(false);v.textContent='Energia e vínculos';v.onclick=()=>Panel58.open(sheet.id,isTableOwner());box.append(v)}
 }
 box.querySelectorAll('[data-res-delta]').forEach(b => {
 b.addEventListener('click', () => adjustMyResource(sheet.id, b.dataset.resDelta, parseInt(b.dataset.delta, 10)));
@@ -240,12 +240,12 @@ async function setMyResourceField(sheetId,field,raw,relative=false){
 }
 const ATTR_NAME_TO_KEY_QUICK = {
 'Força': 'forca', 'Foco': 'foco', 'Vontade': 'vontade',
-'Intelecto': 'intelecto', 'Destreza': 'destreza', 'Constituição': 'constituicao'
+'Intelecto': 'intelecto', 'Destreza': 'destreza', 'Velocidade':'velocidade', 'Carisma':'carisma', 'Constituição': 'constituicao'
 };
-// "+N em todos os atributos, exceto X (e Y)": soma N em cada um dos 6 atributos, menos nos citados como exceção.
-// Aceita "exceto", "com exceção de/do/da/dos", "menos" e "salvo"; sem exceção, vale para os 6.
-const ATTR_ALL_KEYSQuick = ['forca', 'foco', 'vontade', 'intelecto', 'destreza', 'constituicao'];
-const ATTR_ANY_NAMEQuick = 'For[cç]a|Foco|Vontade|Intelecto|Destreza|Constitui[cç][aã]o';
+// "+N em todos os atributos, exceto X (e Y)": soma N em cada um dos 8 atributos, menos nos citados como exceção.
+// Aceita "exceto", "com exceção de/do/da/dos", "menos" e "salvo"; sem exceção, vale para os 8.
+const ATTR_ALL_KEYSQuick = ['forca', 'foco', 'vontade', 'intelecto', 'destreza', 'velocidade', 'carisma', 'constituicao'];
+const ATTR_ANY_NAMEQuick = 'For[cç]a|Foco|Vontade|Intelecto|Destreza|Velocidade|Carisma|Constitui[cç][aã]o';
 const ATTR_ALL_RE_SRCQuick = '\\+(\\d+)\\s*(?:em\\s+|a\\s+|para\\s+)?todos\\s+(?:os\\s+)?atributos(?![\\p{L}])'
 + '(?:\\s*[,(]?\\s*(?:exceto|com\\s+exce[cç][aã]o\\s+d[eoa]s?|menos|salvo)\\s+((?:' + ATTR_ANY_NAMEQuick + ')'
 + '(?:(?:\\s*,\\s*(?:e\\s+|ou\\s+)?|\\s+e\\s+|\\s+ou\\s+)(?:' + ATTR_ANY_NAMEQuick + '))*))?';
@@ -265,23 +265,25 @@ if (k) excluded.add(k);
 });
 }
 ATTR_ALL_KEYSQuick.forEach(k => {
-if (!excluded.has(k)) bonuses[k] = (bonuses[k] || 0) + parseInt(m[1]);
+if (!excluded.has(k)) bonuses[k] = (bonuses[k] || 0) + parseInt(m[1].replace('−','-'));
 });
 }
 }
 function parseAttrBonusesFromTextQuick(text) {
 const bonuses = {};
-if (!text) return bonuses;
-const re = /\+(\d+)\s*(Força|Foco|Vontade|Intelecto|Destreza|Constituição)\b/g;
+if (!text || /^(?:Sangue Misturado|Pacto Sombrio|Fusão Parcial):/.test(text)) return bonuses;
+text=String(text).replace(/(?:Se passar mais de 24h[^.]+|Em situações [^.]+)/gi,'');
+const re = /([+−-]\d+)\s*(Força|Foco|Vontade|Intelecto|Destreza|Velocidade|Carisma|Constituição)\b(?!\s+(?:em |para |ao |quando |se |durante |por \d))/g;
 let m;
 while ((m = re.exec(text))) {
 const key = ATTR_NAME_TO_KEY_QUICK[m[2]];
-bonuses[key] = (bonuses[key] || 0) + parseInt(m[1]);
+bonuses[key] = (bonuses[key] || 0) + parseInt(m[1].replace('−','-'));
 }
 addAllAttrBonusesQuick(text, bonuses);
 return bonuses;
 }
 function traitTextsQuick(sheet) {
+sheet=window.Catalog59?.migrate(sheet)||sheet;
 const texts = [];
 if (sheet.raceFixedTrait) texts.push(sheet.raceFixedTrait);
 if (sheet.raceVariantTrait) texts.push(sheet.raceVariantTrait);
@@ -293,19 +295,20 @@ return texts;
 }
 function traitAttrBonusesQuick(sheet) {
 const texts = traitTextsQuick(sheet);
-const total = { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, constituicao: 0 };
+const total = { forca: 0, foco: 0, vontade: 0, intelecto: 0, destreza: 0, velocidade: 0, carisma: 0, constituicao: 0 };
+if(['Aura','Fé'].includes(sheet.energyType)&&texts.some(t=>String(t).startsWith('Sua linhagem guarda um dom arcano.')))total.intelecto+=2;
 texts.map(parseAttrBonusesFromTextQuick).forEach(b => {
 Object.keys(b).forEach(k => { total[k] += b[k]; });
 });
 return total;
 }
-function attrModQuick(v) { return Math.floor(v / 5); }
+function attrModQuick(v) { return Math.max(0,Math.floor(v / 5)); }
 // Traço que dobra a capacidade de carga — mesma regra do editor (textDoublesCarry em editor-core.js).
 function textDoublesCarryQuick(text) {
 if (!text) return false;
 return String(text).split(/[.!?]+\s+/).some(s => /(?:capacidade\s+de\s+carg(?:a|ar)|peso\s+que\s+(?:voc[êe]\s+)?(?:pode|consegue)\s+carregar)/i.test(s) && /\bdobr\w*|\bdupl\w*/i.test(s));
 }
-function carryMultiplierQuick(sheet) { return traitTextsQuick(sheet).some(textDoublesCarryQuick) ? 2 : 1; }
+function carryMultiplierQuick(sheet) { return (traitTextsQuick(sheet).some(textDoublesCarryQuick)?2:1)*(sheet.raceId==='raca-fada'?.5:1); }
 // Traço que dá "+N de Constituição" só para a capacidade de carga (ex.: "Capacidade de carga como se tivesse +2 adicionais de
 // Constituição."): entra na conta de 15 + mod. de Constituição, mas NÃO altera o atributo (HP etc.). Aceita também o texto antigo
 // "…de Força", já salvo em fichas antigas.
@@ -1142,7 +1145,7 @@ return `
 <span class="${t.sheetId ? 'tr-name' : ''}" ${t.sheetId ? `data-view-sheet="${t.sheetId}"` : ''}>${escapeHtml(t.name || 'Token')}${t.prop ? ' <span class="tc-meta">(prop)</span>' : ''}${elsewhere ? ' <span class="tc-meta">(outra cena)</span>' : ''}${t.invisible ? ' <span class="tc-meta">(invisível p/ jogadores)</span>' : ''}</span>
 <span class="tr-badges">${initBadge}${miniHp}</span>
 </div>
-${t.sheetId&&(canManage||t.ownerId===curUser.uid)?`<div class="b56"><button data-forms57="${escapeHtml(t.sheetId)}">Transformações</button> <button data-bonds58="${escapeHtml(t.sheetId)}">Vínculos${t.requests58?" · "+Number(t.requests58):""}</button> ${escapeHtml(t.formsLabel57||'')}</div>`:''}
+${t.sheetId&&(canManage||t.ownerId===curUser.uid)?`<div class="b56"><button data-forms57="${escapeHtml(t.sheetId)}">Transformações</button> <button data-journey59="${escapeHtml(t.sheetId)}">Jornada</button> <button data-bonds58="${escapeHtml(t.sheetId)}">Vínculos${t.requests58?" · "+Number(t.requests58):""}</button> ${escapeHtml(t.formsLabel57||'')}</div>`:''}
 ${t.creature56?`<div class="b56"><small>${escapeHtml(t.state56||'')} · ${escapeHtml(t.public56||'')}</small>${canManage?`<button data-creature56="${escapeHtml(t.id)}">Ficha e combate</button>`:''}</div>`:''}
 ${condRow}
 <div class="tr-tools ${toolsOpen ? '' : 'hidden'}">
@@ -1220,7 +1223,7 @@ ${expanded && canEdit && !elsewhere ? `
 <div class="token-hp-edit">
 ${BODY_PARTS_TABLE.map(([k, label]) => {
 const part = hp[k] || { max: 0, cur: 0 };
-return `<span class="hp-part">${label}:
+return `<span class="hp-part">${label}${part.prosthesis67?" · Prótese "+escapeHtml(part.prosthesis67):""}:
 <input type="number" data-hp-cur="${t.id}" data-part="${k}" value="${part.cur}" title="HP atual — ${label}">
 / <input type="number" ${t.sheetId?'readonly':''} data-hp-max="${t.id}" data-part="${k}" value="${part.max}" title="HP máximo — ${label}">
 </span>`;
@@ -1252,6 +1255,7 @@ const body = document.getElementById('tokenListBody');
 if (!body) return;
 tokenListEventsBound = true;
 body.addEventListener('click', (e) => {
+const trip=e.target.closest("[data-journey59]");if(trip){Panel59.open(trip.dataset.journey59);return}
 const pact=e.target.closest('[data-bonds58]');if(pact){Panel58.open(pact.dataset.bonds58,isTableOwner());return}
 const form=e.target.closest('[data-forms57]');if(form){Panel57.open(form.dataset.forms57,isTableOwner());return}
 const adv=e.target.closest('[data-creature56]');
@@ -1835,8 +1839,8 @@ await db.collection('hsTables').doc(curTable.id).collection('tokens').doc(tokenI
 function iniciativa51(tok){
  let sheet=tok?.sheetId&&mySheets.find(s=>s.id===tok.sheetId);if(sheet&&window.Forms57)sheet=Forms57.projection(sheet);
  if(!sheet||sheet.dcActive)return {};
- const dex51=Math.min(150,(+sheet.attributes?.destreza||1)+(+sheet.attrManualBonus?.destreza||0)+(traitAttrBonusesQuick(sheet).destreza||0));
- return {dex51,mod:attrModQuick(dex51)}
+ const dex51=Math.min(150,(+sheet.attributes?.velocidade||1)+(+sheet.attrManualBonus?.velocidade||0)+(traitAttrBonusesQuick(sheet).velocidade||0));
+ return {dex51,mod:attrModQuick(dex51)+(window.Catalog59?.initiative(sheet)||0)}
 }
 function sortedInitiativeList() {
 return Object.values(liveInitiative).sort((a, b) => {
@@ -2103,7 +2107,7 @@ ${myCandidates.map(t => `<option value="${t.id}"${myEntry && myEntry.tokenId ===
 : `<input type="text" id="initMineName" maxlength="40" placeholder="Seu personagem"
 value="${escapeHtml(myEntry ? (myEntry.name || '') : (curProfile ? curProfile.name : ''))}">`}
 <input type="number" id="initMineMod" class="init-mod-input" value="${initDraft.mineMod !== null ? escapeHtml(initDraft.mineMod) : (myEntry?.mod ?? iniciativa51(myCandidates.find(t=>t.id===myEntry?.tokenId)||myCandidates[0]).mod ?? 0)}"
-title="Modificador somado ao d20 (Destreza, traços etc.)">
+title="Modificador somado ao d20 (Velocidade, traços etc.)">
 <button class="btn small" id="initMineRollBtn" type="button" title="Rola d20 + modificador e entra na ordem"><i class="uic uic-dice" aria-hidden="true"></i> Rolar</button>
 </div>
 <div class="init-mine-row">
@@ -2138,7 +2142,7 @@ ${isMaster ? `
 </div>` : ''}
 </div>
 ${mineHtml}
-<p class="tc-meta">1d20 + Mod. Destreza. Inclua bônus específicos no modificador. Em empate, resolva imediatamente a Guerra de D100.</p>
+<p class="tc-meta">1d20 + Mod. Velocidade. Inclua bônus específicos no modificador. Em empate, resolva imediatamente a Guerra de D100.</p>
 ${isMaster&&list.some((e,i)=>i&&list[i-1].value===e.value)?'<button class="btn secondary small" id="tie51">Ordenar empates</button>':''}
 <div id="initiativeBody"  class="init-list">${rowsHtml}</div>
 ${masterHtml}`;

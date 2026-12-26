@@ -20,7 +20,7 @@ const Editor49=(()=>{
  el.querySelector('[data-special]').hidden=mode==='none';
  el.querySelector('[data-amp]').hidden=!['amp','both'].includes(mode);
  fields.rate2.parentElement.hidden=!fields.second.value;
- const p=H.profile(state.resources.energyXP);
+ const p=H.profile(state.resources.energyXP,state);
  const t={dev54:HS54.forms[type]?.read(true)};
  const cost=(key,field)=>HS54.cost(t,key,H.nat(fields[field].value),p);
  el.querySelector('[data-preview]').textContent='Após reduções · '+cost('vigor','energy')+' de energia e '+cost('estamina','stamina')+' de estamina na ativação'+(fields.kind.value==='held'?' · '+cost('vigor','upkeep')+' de energia e '+cost('estamina','breath')+' de estamina por turno':'');
@@ -55,7 +55,7 @@ const Editor49=(()=>{
  $('e49editor').hidden=isDeadlyCardsActive();
  $('e49xp').value=H.nat(r.energyXP);
  $('e49loss').value=H.nat(r.vigorLoss);
- $('e49profile').innerHTML=H.summary(r.energyXP);
+ $('e49profile').innerHTML=H.summary(r.energyXP,state);
  for(const v of Object.values(forms))v.refresh();
  }
  function init(){

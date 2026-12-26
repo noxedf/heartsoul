@@ -244,7 +244,7 @@ window.Encounter56=(()=>{
     if(v.action==='Iniciativa'||v.action==='Mover'){
       const batch=db.batch();
       for(const x of target){
-        const t=liveTokens[x.id],mod=Math.floor(H.effectStats(x.c)[4]/5);
+        const t=liveTokens[x.id],mod=Math.floor(H.effectStats(x.c)[6]/5);
         if(v.action==='Iniciativa')batch.set(initiativeRef().doc(x.id),{name:t.name,tokenId:x.id,value:H.die(20)+mod,mod,kind:'npc',by:curUser.uid});
         else batch.update(tokens().doc(x.id),{x:H.clamp(t.x+v.dx*boardCellPx/baseMapW,0,1),y:H.clamp(t.y+v.dy*boardCellPx/baseMapH,0,1),updatedAt:stamp()})
       }

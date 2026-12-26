@@ -27,7 +27,7 @@ window.HS58=(()=>{
    return b.list.filter(y=>y.id!==x.id&&isOn(y)&&(match(x,y)||match(y,x)||x.exclusive&&x.exclusive.trim().toLowerCase()===y.exclusive?.trim().toLowerCase()))
  }
  function pay(s,x,key){
-   const cost=HS49.cost(num(x[key]),HS49.profile(s.resources.energyXP));
+   const cost=HS49.cost(num(x[key]),HS49.profile(s.resources.energyXP,s));
    if(cost>num(s.resources.vigorCur))return false;
    if(cost)s.resources.vigorCur-=cost;
    return true
@@ -37,7 +37,7 @@ window.HS58=(()=>{
    if(isOn(x))throw Error('Registro já ativo.');
    if(!force&&conflicts(b,x).length)throw Error('Conflito de condições. Consulte o mestre.');
    const occupied=slots(s)+(s.forms57?Forms57.slots(s.forms57):0);
-   if(occupied+num(x.ccs)>HS49.profile(s.resources.energyXP).ccs)throw Error('CCS insuficiente.');
+   if(occupied+num(x.ccs)>HS49.profile(s.resources.energyXP,s).ccs)throw Error('CCS insuficiente.');
    if(!pay(s,x,'cost'))throw Error('Energia insuficiente.');
    x.left=['Suprimido','Selado','Adormecido'].includes(x.state)&&x.left!=null?x.left:num(x.duration);
    x.state='Ativo';x.pending=0;delete x.request;log(b,x,'Ativação · '+num(x.ccs)+' CCS')
@@ -50,7 +50,7 @@ window.HS58=(()=>{
    if(x.pending)x.pending--;
    if(x.left&&!--x.left)return stop(s,x,'Encerrado','Fim da duração');
    if(!pay(s,x,'upkeep'))return stop(s,x,'Encerrado','Sem energia para manutenção');
-   log(s.codex58,x,'Manutenção · '+HS49.cost(num(x.upkeep),HS49.profile(s.resources.energyXP))+' de energia')
+   log(s.codex58,x,'Manutenção · '+HS49.cost(num(x.upkeep),HS49.profile(s.resources.energyXP,s))+' de energia')
  }
  function tick(s,code){
    const b=s.codex58;if(!b||b.stamp===code||!b.list.some(isOn))return false;

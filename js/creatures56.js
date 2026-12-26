@@ -2,8 +2,9 @@
 window.HS56=(()=>{
  const cats=['Lacaio','Comum','Veterano','Elite','Minichefe','Chefe','Chefe de Arco','Chefe Mundial','Entidade'];
  const ranks='F E D C B A S SS SSS EX'.split(' ');
- const attrs=['Força','Foco','Vontade','Intelecto','Destreza','Constituição'],keys=['forca','foco','vontade','intelecto','destreza','constituicao'];
+ const attrs=['Força','Foco','Vontade','Intelecto','Destreza','Constituição','Velocidade','Carisma'],keys=['forca','foco','vontade','intelecto','destreza','constituicao','velocidade','carisma'];
  const jobs={Equilibrado:'333333',Brutamontes:'624135',Guardião:'425236',Assassino:'352264',Predador:'642153',Atirador:'362354',Conjurador:'154632',Suporte:'256342',Estrategista:'245633',Híbrido:'543254',Personalizado:'333333'};
+ for(const k in jobs)jobs[k]+=jobs[k][4]+(k==='Suporte'?'5':'3');
  const sizes=['Minúsculo','Diminuto','Pequeno','Médio','Grande','Enorme','Gigantesco','Colossal','Titânico'];
  const dice=[2,4,6,8,10,12,16,20,30];
  const anatomy={
@@ -26,14 +27,14 @@ window.HS56=(()=>{
  const er=[[0,0,0,0,0,0],dv[1],dv[2],[0,1,1,2,2,2],[1,1,2,3,3,4],[1,2,3,4,5,6],[2,3,5,6,8,10],[3,5,7,10,12,15]];
  function budget(c){
   const l=Math.floor(clamp(c.level,1,100)),i=cats.indexOf(c.cat),m=Math.floor(l/20),ticks=Math.floor(l/5);
-  return {pool:16+2*(l-1)+([-5,0,5,10,15,20,30,40,0][i]||0)+m*([0,0,2,4,6,10,15,20,0][i]||0)+num(c.extra),
-  cap:Math.max(10,Math.min(100,5+10*Math.floor(l/10))),hp:Math.max(0,ticks+(dv[i]?.[m]||0)+num(c.extraHP)),ticks,
+  return {pool:24+2*(l-1)+([-5,0,5,10,15,20,30,40,0][i]||0)+m*([0,0,2,4,6,10,15,20,0][i]||0)+num(c.extra),
+  cap:Math.max(10,Math.min(100,10+5*Math.floor(l/5))),hp:Math.max(0,ticks+(dv[i]?.[m]||0)+num(c.extraHP)),ticks,
   reserves:(er[i]?.[m]||0)+nat(c.extraDice),
   ph:Math.floor(l/2)+Math.floor((m+1)*([0,0,3,5,10,15,25,40,0][i]||0)/6)+nat(c.extraPH),
   pp:6+ticks+Math.floor((m+1)*([0,0,5,10,15,25,40,60,0][i]||0)/6)+nat(c.extraPP)}
  }
  function distribute(c,vary=false){
-  const b=budget(c),w=c.weights.map(x=>clamp(x,0,6)),a=w.map(x=>x?1:0);
+  const b=budget(c),w=attrs.map((_,i)=>clamp(c.weights[i]??3,0,6)),a=w.map(x=>x?1:0);
   for(let j=0;j<Math.min(600,nat(b.pool));j++){
    let i=-1,best=0;
    w.forEach((x,k)=>{const score=x/Math.max(1,a[k])*(vary?.8+.4*Math.random():1);if(a[k]<b.cap&&score>best){best=score;i=k}});
@@ -66,7 +67,7 @@ window.HS56=(()=>{
   return c
  }
  function fresh(){
-  const c={name:'Nova criatura',alias:'Criatura',species:'',shape:'Humanoide',size:'Médio',cat:'Comum',job:'Equilibrado',level:1,die:8,avg:true,weights:[3,3,3,3,3,3],stats:[],resources:[reserve('Estamina','Constituição'),reserve('Mana','Intelecto')],skills:[],traits:[],phases:[],loot:[],conditions:[],perks:[],history:[],mode:'Semiautomático',shield:0,energyXP:0,mobility:3,control:0,recovery:0,scale:0,showState:true,round:1};
+  const c={name:'Nova criatura',alias:'Criatura',species:'',shape:'Humanoide',size:'Médio',cat:'Comum',job:'Equilibrado',level:1,die:8,avg:true,weights:[3,3,3,3,3,3,3,3],stats:[],resources:[reserve('Estamina','Constituição'),reserve('Mana','Intelecto')],skills:[],traits:[],phases:[],loot:[],conditions:[],perks:[],history:[],mode:'Semiautomático',shield:0,energyXP:0,mobility:3,control:0,recovery:0,scale:0,showState:true,round:1};
   body(c);return generate(c)
  }
  const vitalityParts=c=>{const v=c.parts.filter(p=>p.vital);return v.length?v:c.parts};
@@ -84,7 +85,7 @@ window.HS56=(()=>{
  const tags=x=>String(x||'').split(',').map(v=>v.trim().toLowerCase()).filter(Boolean);
  const part=(c,name)=>c.parts.find(p=>p.name===name);
  const disabled=(c,x)=>!!x.part&&(!part(c,x.part)||part(c,x.part).cur<=0);
- const effectStats=c=>c.stats.map((v,i)=>Math.max(0,num(v)+add(c.phases.filter(p=>p.active&&p.attr===attrs[i]),p=>p.mod)));
+ const effectStats=c=>attrs.map((_,i)=>Math.max(0,num(c.stats[i]??1)+add(c.phases.filter(p=>p.active&&p.attr===attrs[i]),p=>p.mod)));
  const ready=(c,x)=>!x.active&&!x.ignored&&(x.when==='Livre'||x.when==='Região'&&part(c,x.target)?.cur<=x.limit||x.when==='Recurso'&&c.resources.find(r=>r.name===x.target)?.cur<=x.limit||x.when==='Rodada'&&c.round>=x.limit||x.when==='Condição'&&c.conditions.some(v=>v.name===x.target));
  function log(c,text){c.history=[String(text),...c.history].slice(0,80)}
  function phase(c,x){
@@ -174,7 +175,7 @@ window.HS56=(()=>{
    const avg=(arr,fn)=>add(arr,fn)/Math.max(1,arr.length);
    const hp=avg(v,p=>Math.max(0,p[field])),shell=avg(c.parts,p=>num(full?p.armor:p.armorNow)+num(full?p.natural:p.naturalNow))+num(full?c.shield:c.shieldNow)+num(full?c.barrier:c.barrierNow);
    const reserve=add(c.resources,r=>full||!disabled(c,r)?r[field]:0),available=c.skills.filter(s=>full||(!s.wait&&!disabled(c,s)));
-   const score=[avg(a,x=>x)/10,hp/40,shell/30,nat(c.damage)/10,(a[4]+a[5])/20+nat(c.defense)/5,reserve/80,available.length/4,Math.max(0,add(c.traits,t=>t.kind==='Vulnerabilidade'?-1:t.kind==='Imunidade'?2:1))/3,nat(c.mobility)/3,nat(c.recovery)/5,nat(c.control)/3];
+   const score=[avg(a,x=>x)/10,hp/40,shell/30,nat(c.damage)/10,((a[6]??1)+a[5])/20+nat(c.defense)/5,reserve/80,available.length/4,Math.max(0,add(c.traits,t=>t.kind==='Vulnerabilidade'?-1:t.kind==='Imunidade'?2:1))/3,nat(c.mobility)/3,nat(c.recovery)/5,nat(c.control)/3];
    const out=score.map((x,i)=>Math.round(weights[i]*x));
    const ratio=avg(v,p=>clamp(p.cur/Math.max(1,p.max),0,1));
    const condition=full?1:['Morto','Incapacitado','Estabilizado'].includes(status(c))?0:.5+.5*ratio;

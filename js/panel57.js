@@ -60,7 +60,7 @@ window.Panel57=(()=>{
  function manage(f,save,s=null,master=false){
   const d=startDialog('Transformações'),playing=!!s;
   function draw(){
-   const cap=HS49.profile(s?.resources?.energyXP),r=s?.resources||{},a=H.active(f);
+   const cap=HS49.profile(s?.resources?.energyXP,s),r=s?.resources||{},a=H.active(f);
    const intro=playing?'<p>'+E(s.characterName)+' · Energia '+(r.vigorCur??0)+' · Estamina '+(r.estaminaCur??0)+' · CC '+f.cc+'/'+cap.cc+' · CCS '+(H.slots(f)+(window.HS58&&s?HS58.slots(s):0))+'/'+cap.ccs+'</p>':'<p>Configure e salve a ficha. Ative as formas na visualização da ficha ou na mesa.</p>';
    const rows=f.list.map((x,i)=>{
     const bad=a.filter(y=>x!==y&&H.conflicts(x,y));
@@ -82,7 +82,7 @@ window.Panel57=(()=>{
       (playing&&x.mode==='Manual'&&(x.on||x.wait)?btn('step:'+i,'Processar uma rodada'):'')+
       (master?btn('override:'+i,'Intervenção do mestre')+(x.on||x.wait?btn('timer:'+i,'Ajustar contador'):''):''))+'</article>'
    }).join('');
-   d.show(intro+(playing?'<p>Automática acompanha a iniciativa. Semiautomática aguarda confirmação. Manual só avança pelo botão da forma. Fora da mesa, use Avançar rodada uma vez.</p>':'')+(rows||'<p>Nenhuma transformação cadastrada.</p>')+
+   d.show(intro+(playing?section('Como as rodadas avançam','<p>Automática acompanha a iniciativa. Semiautomática aguarda confirmação. Manual só avança pelo botão da forma. Fora da mesa, use Avançar rodada uma vez.</p>'):'')+(rows||'<p class="empty61">Nenhuma transformação ainda. Crie a primeira forma para ativá-la por aqui.</p>')+
     section('Histórico · '+f.history.length,f.history.map(h=>'<p>R'+h.turn+' · '+E(h.name)+' — '+E(h.msg)+'</p>').join('')||'<p>Nenhuma alteração.</p>'),
     line(btn('new','Criar forma',true)+(playing?btn('round','Avançar rodada fora da mesa')+btn('reload','Atualizar'):'')))
   }

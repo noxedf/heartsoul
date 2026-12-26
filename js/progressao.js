@@ -4,7 +4,7 @@ window.HSProgress = (() => {
   const need = n => 200 + 75 * level(n);
   const marks = [20,40,60,80,100];
   const stage = n => ['Despertar','Ascensão','Domínio','Maestria','Transcendência','Apogeu'][Math.floor(level(n)/20)];
-  const cap = n => Math.min(100, Math.max(10, Math.floor(level(n)/10)*10+5));
+  const cap = n => Math.min(100, Math.max(10, Math.floor(level(n)/5)*5+10));
   const inspiration = n => Math.floor(level(n)/5)+3*Math.floor(level(n)/20);
   const spent = s => [...(s.abilities||[]),...(s.techniques||[])].reduce((sum,a)=>sum+int(a?.pointCost),0);
   function advance(s) {
@@ -22,7 +22,7 @@ window.HSProgress = (() => {
   }
   // Conversão em memória. Apenas o salvamento explícito grava a nova versão.
   function read(raw) {
-    const s = {...raw};
+    const s = window.Catalog59?.migrate(raw) || {...raw};
     if (s.progressionVersion !== 2) {
       const old = level(s.level);
       s.level = old === 1 || old > 20 ? old : old*5;

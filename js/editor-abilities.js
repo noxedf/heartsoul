@@ -154,7 +154,7 @@ const sides = currentHpDieSides();
 const pending = pendingLevelRolls(res.hpDieRolls);
 box.innerHTML = `
 <div class="resource-row">
-<span class="resource-label">Dado de vida — 1d${sides} a cada 5 níveis (bônus atual: +${res.hpDieBonus || 0} em cada parte)</span>
+<span class="resource-label">Dado de vida — 1d${sides} a cada 5 níveis (bônus atual: +${res.hpDieBonus || 0} em cada parte natural)</span>
 <div class="resource-inputs">
 ${pending > 0
 ? `<button type="button" class="btn secondary small" id="hpDiceRollBtn" style="width:auto;"><i class="uic uic-dice" aria-hidden="true"></i> Rolar 1d${sides} (${pending} pendente${pending > 1 ? 's' : ''})</button>`
@@ -168,7 +168,7 @@ res.hpDieBonus = (res.hpDieBonus || 0) + roll;
 res.hpDieRolls = (res.hpDieRolls || 0) + 1;
 BODY_PARTS.forEach(([k]) => {
 if (res.hp[k] && res.hp[k].cur !== undefined && res.hp[k].cur !== null) {
-if(res.hp[k].cur>0)res.hp[k].cur += roll;
+if(!res.hp[k].prosthesis67 && res.hp[k].cur>0)res.hp[k].cur += roll;
 }
 });
 renderHpParts();
@@ -205,7 +205,7 @@ if (!state.resources.hp) state.resources.hp = emptyResources().hp;
 renderHpDiceRow();
 renderHpMilestones();
 box.innerHTML = BODY_PARTS.map(([k, label]) => {
-const max = hpMaxForPart(k);
+const max = state.resources.hp[k]?.prosthesis67 ? state.resources.hp[k].max : hpMaxForPart(k);
 const existing = state.resources.hp[k];
 const cur = existing?.max>0 && existing.cur!=null ? (existing.cur===existing.max && existing.cur>0 ? max : Math.min(max,existing.cur)) : max;
 state.resources.hp[k] = { ...existing,max, cur };
@@ -218,6 +218,32 @@ return `
 </div>
 </div>`;
 }).join('');
+const holder=document.getElementById('limbs67');
+if(holder){
+ const types=['Natural','Convencional','Mecânica','Tecnológica','Mágica','Alquímica','Orgânica','Energética','Híbrida'];
+ const parts=state.resources.hp;
+ holder.innerHTML=BODY_PARTS.filter(([k])=>/^(braco|perna)_/.test(k)).map(([k,label])=>{
+  const h=parts[k],t=h.prosthesis67;
+  return `<fieldset style="min-width:0;margin:8px 0;padding:10px;border:1px solid currentColor;border-radius:10px"><legend>${label}</legend>
+  <label>Tipo <select data-type67="${k}">${types.map(n=>`<option ${n===(t||'Natural')?'selected':''}>${n}</option>`).join('')}</select></label>
+  ${t?`<label> HP máximo <input type="number" min="1" step="1" style="width:6em" value="${h.max}" data-max67="${k}"></label>
+  <p>${h.cur>0?h.cur+' / '+h.max+' HP':'Sem função'} · ${t==='Orgânica'?'Aceita cura':'Exige restauração própria'}</p>
+  ${t!=='Orgânica'?'<label>HP após reparo ou nova manifestação <input type="number" min="0" max="'+h.max+'" value="'+h.cur+'" data-fix67="'+k+'" style="width:6em"></label>':''}`:''}</fieldset>`
+ }).join('');
+ holder.onchange=e=>{
+  const el=e.target,d=el.dataset,k=d.type67||d.max67||d.fix67,h=parts[k];if(!h)return;
+  const n=Number(el.value);
+  if(d.type67){
+   if(!types.includes(el.value))return;
+   if(el.value==='Natural'){delete h.prosthesis67;h.max=hpMaxForPart(k);h.cur=Math.min(h.cur,h.max)}
+   else h.prosthesis67=el.value;
+  }else if(el.value!==''&&Number.isSafeInteger(n)){
+   if(d.max67&&n>0){h.max=n;h.cur=Math.min(n,h.cur)}
+   if(d.fix67&&n>=0&&n<=h.max)h.cur=n;
+  }
+  renderHpParts()
+ }
+}
 const panel=document.getElementById('marginEditor48'),hp=state.resources.hp,u=state.raceId==='raca-undead';
 panel.innerHTML=HSMargem.panel(hp,u);
 panel.onclick=e=>{
@@ -233,7 +259,7 @@ let v = parseInt(inp.value) || 0;
 if (v > max) v = max;
 if(!inp.value.trim()){inp.value=hp[k].cur;return}
 try{HSMargem.change(hp,k,v-hp[k].cur,u)}catch(err){alert(err.message)}
-inp.value=hp[k].cur;panel.innerHTML=HSMargem.panel(hp,u);
+if(hp[k].prosthesis67)return renderHpParts();inp.value=hp[k].cur;panel.innerHTML=HSMargem.panel(hp,u);
 });
 });
 }
