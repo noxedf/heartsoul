@@ -53,7 +53,7 @@ for(const width of [390,1440]){
  return {multi,arc,end,overflow:document.documentElement.scrollWidth-innerWidth};
  });
  console.log(width,stats);
- assert.deepEqual(stats.multi,[3,75]);assert.deepEqual(stats.arc,[21,0,7]);assert.deepEqual(stats.end,[214,26,20,35,20,7]);assert.equal(stats.overflow,0);
+ assert.deepEqual(stats.multi,[3,75]);assert.deepEqual(stats.arc,[21,0,7]);assert.deepEqual(stats.end,[222,26,20,35,20,7]);assert.equal(stats.overflow,0);
  assert.deepEqual(errors,[]);await page.close();
 }
 }finally{await browser.close()}

@@ -13,7 +13,7 @@ const F=w.SHFicha,D=w.document;
 for(const raca of ['Shinigami','Hollow','Arrancar','Quincy','Fullbringer']){
  const raw={nome:'Aya',raca,nivel:5,prof:{kido:700},attrs:{esp:{b:20,x:0}},res:{hp:{m:40,a:35},rei:{a:120,m:null}},cat:Object.fromEntries(Object.keys(w.SHCat.CATS).map(k=>[k,[{i:1,n:'original'}]]))};
  const f=F.normalize(raw);w.HSSpirit.view({F,f,id:'two',user:{uid:'owner'},owner:true,back:'minhas-fichas.html',record:{ownerName:'Player'}});
- a.equal(D.querySelectorAll('.attr-plate').length,9);a.equal(D.querySelectorAll('.gauge').length,3);
+ a.equal(D.querySelectorAll('.v-attr').length,9);a.equal(D.querySelectorAll('.v-gauge').length,3);
  a.ok(D.querySelector('#sec-kido').textContent.includes('original'));
  a.equal(f.attrs.for.x,0);
  a.ok(!D.querySelector('#content').textContent.includes('undefined'));

@@ -71,7 +71,7 @@ async function run(){
   check(doc.querySelector('#sheetActionMsg').textContent.includes('Não foi possível excluir')&&!doc.querySelector('#deleteBtn').disabled,'Falha de exclusão mostra erro e reabilita botão');
   check(errors.length===0,'Nenhum erro de execução nos fluxos da ficha');
   const minimal=await load({ownerId:'player',masterId:'master',characterName:'Antiga'});
-  check(!minimal.doc.querySelector('.error-msg')&&minimal.doc.querySelectorAll('.attr-plate').length===6,'Ficha sem atributos abre com seis atributos');
+  check(!minimal.doc.querySelector('.error-msg')&&minimal.doc.querySelectorAll('.attr-plate').length===8,'Ficha sem atributos abre com oito atributos');
   check(!/NaN|undefined/.test(minimal.doc.querySelector('#content').textContent),'Ficha mínima não exibe NaN ou undefined');
   const legacy=await load({...fixture,attributes:{forca:'4'},extraTraits:[{name:'Antigo',desc:'Texto'},null],notes:'Anotação antiga',inventoryItems:undefined,inventory:'Espada antiga'});
   check(!legacy.doc.querySelector('.error-msg'),'Traço sem categoria e entrada nula não quebram a ficha');

@@ -57,7 +57,7 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
  }
  await p.goto(base+'shinigamis-hollows/index.html#ficha/two',{waitUntil:'commit'});await p.waitForSelector('#sec-kido');
  check(p.url().includes('ficha-view.html?tipo=sh&id=two'),'legacy route');
- check(await p.locator('#content .v-attr').count()===9 && await p.locator('#content input,#content textarea').count()===0,'view mode');
+ check(await p.locator('#content .v-attr').count()===9 && await p.locator('#content input:not([type=search]),#content textarea').count()===0,'view mode');
  for(const width of [1280,320]){
  await p.setViewportSize({width,height:860});await p.waitForTimeout(180);
  if(process.env.SHOTS)await p.screenshot({path:'../view'+width+'.png'});
@@ -93,7 +93,7 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
  await go('master.html');await p.locator('#session14 summary').first().click();await p.click('#all14');await p.fill('#xp14','10');await p.fill('#gift14','Cristal');await p.click('#award14 button');await p.getByText(/Recompensas entregues a/).waitFor();
  check(await p.evaluate(()=>testRecords.hsSheets.one.xp===20&&testRecords.hsSheets.one.inventoryItems[0].name==='Cristal'),'award');
  await go('ficha-editor.html');await p.fill('#fCharName','Guardiã');await p.waitForFunction(()=>document.querySelector('#saveStatus14')?.textContent.includes('local salvo'));await p.reload();await p.waitForFunction(()=>document.querySelector('#fCharName')?.value==='Guardiã');check(await p.inputValue('#fCharName')==='Guardiã','recover');
- await go('ficha-view.html?id=one');await p.click('#deleteBtn');await p.click('#vaultBtn');await p.locator('#vault14 .restore').first().waitFor();check((await p.innerText('#vault14')).includes('Lixeira'),'trash');await p.locator('#vault14 .split14').filter({hasText:'Lixeira'}).locator('.restore').first().click();await p.waitForURL('**/ficha-view.html?id=new');check(await p.evaluate(()=>!!testRecords.hsSheets.new&&!testRecords.hsSheets.one),'restore');
+ await go('ficha-view.html?id=one');await p.click('#deleteBtn');await p.waitForURL('**/minhas-fichas.html');await p.click('#vaultBtn');await p.locator('#vault14 .restore').first().waitFor();check((await p.innerText('#vault14')).includes('Lixeira'),'trash');await p.locator('#vault14 .split14').filter({hasText:'Lixeira'}).locator('.restore').first().click();await p.waitForURL('**/ficha-view.html?id=new');check(await p.evaluate(()=>!!testRecords.hsSheets.new&&!testRecords.hsSheets.one),'restore');
  await go('master-espiritual.html');
  await p.waitForSelector('#sysBtnSH[aria-disabled=true]');
  check(!await p.locator('#mLista .fcard').count(),'separate master roles');
@@ -109,7 +109,7 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
  check(await p.locator('#fxRacaHead h3').innerText().then(t=>t.includes(race)),'racial header '+race);
  check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'fits '+race);
  }
- await p.selectOption('[data-b="d.hol.variacao"]','Arrancar');
+ await p.evaluate(()=>{const s=document.querySelector('[data-b="d.hol.estagio"]');s.selectedIndex=s.options.length-1;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))});await p.selectOption('[data-b="d.hol.variacao"]','Arrancar');
  await p.waitForSelector('[data-bloco=ress]');
  await p.waitForFunction(()=>document.querySelector('#editorSaveHint').textContent.includes('local salvo'));
  await p.reload();await p.waitForSelector('[data-bloco=ress]');

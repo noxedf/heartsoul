@@ -20,6 +20,7 @@ global.HS49=h;
 require('../js/margem.js');
 global.HSMargem=window.HSMargem;
 require('../js/evolucao54.js');global.HS54=window.HS54;
+require('../js/equip55.js');global.HS55=window.HS55;
 require('../shared/combate49.js');
 global.confirm=()=>true;
 global.alert=msg=>{throw Error(msg)};

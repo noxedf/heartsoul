@@ -22,7 +22,7 @@ assert.equal(r('esquiva',15).contra,'teste');
 assert.equal(r('esquiva',14).contra,'');
 console.log('Defesas, faixas de bloqueio, anulação, raspão, alcance e revide OK');
 const vm=require('node:vm'),src=require('node:fs').readFileSync(__dirname+'/../js/mesa-tokens.js','utf8');
-const ctx={mySheets:[{id:'hero',attributes:{destreza:28},extraTraits:[{desc:'+2 Destreza'}]}],liveInitiative:{
+const ctx={window:{},mySheets:[{id:'hero',attributes:{destreza:5,velocidade:28},extraTraits:[{desc:'+2 Velocidade'}]}],liveInitiative:{
  a:{value:19,dex51:22,name:'A'},b:{value:19,dex51:30,name:'B'},c:{value:21,name:'C'}
 }};
 vm.createContext(ctx);
@@ -31,4 +31,4 @@ assert.equal(ctx.iniciativa51({sheetId:'hero'}).mod,6);
 assert.equal(ctx.sortedInitiativeList().map(x=>x.name).join(''),'CAB');
 ctx.liveInitiative.b.tie51=2;
 assert.equal(ctx.sortedInitiativeList().map(x=>x.name).join(''),'CBA');
-console.log('Iniciativa, modificador de Destreza, traço e desempates OK');
+console.log('Iniciativa, modificador de Velocidade, traço e desempates OK');

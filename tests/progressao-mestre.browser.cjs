@@ -54,7 +54,7 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
  check((await p.innerText('.sh-xp')).includes('10 / 350'),'level 2 and remaining XP');
  await go('livro-de-regras.html#/experiencia');
  await p.getByText(/391.050 XP/).first().waitFor();
- await go('livro-de-regras.html#/niveis');await p.getByText(/214 pontos/).first().waitFor();
+ await go('livro-de-regras.html#/niveis');await p.getByText(/222 pontos de atributo/).first().waitFor();
  check(errors.length===0,'no page errors '+errors);console.log(checks,'checks passed');
  }finally{await b.close();server.close()}
 })().catch(err=>{console.error(err);server.close();process.exitCode=1});

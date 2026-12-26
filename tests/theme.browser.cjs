@@ -40,7 +40,7 @@ async function open(browser,file,width){
  try{
  for(const width of [390,1280]){
  const {page,errors}=await open(browser,'index.html',width);
- await page.locator('#tab-tema').click();
+ await page.locator('#hsTheme').click();
  await page.locator('[data-preset="ocean"]').click();
  check(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg'))==='#07121b','ocean preview');
  await page.locator('[data-tab="custom"]').click();
@@ -51,17 +51,19 @@ async function open(browser,file,width){
  check(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--gold'))==='#ff8800','reload persists');
  await page.goto('http://heartsoul.test/livro-de-regras.html');
  check(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--gold'))==='#ff8800','cross page persists');
- check(await page.locator('.hs-theme-launch, .hs-theme-dialog').count()===0,'no theme button or editor on other pages');
+ check(await page.locator("#hsTheme").count()===1&&await page.locator(".hs-theme-dialog").isHidden(),"shared theme editor starts closed");
  await page.goto('http://heartsoul.test/index.html');
- await page.locator('#tab-tema').click();
+ await page.locator('#hsTheme').click();
  await page.locator('[data-preset="light"]').click();
- await page.locator('#tab-universos').click();
- check(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg'))==='#07121b','leaving the Tema tab cancels the preview');
- await page.locator('#tab-tema').click();
+ await page.locator('[data-close]').click();
+ await page.waitForFunction(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg')==='#07121b',null,{timeout:2500});
+ check(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--bg'))==='#07121b','closing the theme dialog cancels the preview');
+ await page.locator('#hsTheme').click();
  await page.locator('[data-reset]').click();
  await page.locator('[data-save]').click();
  check(await page.evaluate(()=>localStorage.getItem('heartsoul-theme-v1'))===null,'reset clears');
- await page.locator('#tab-tema').click();
+ await page.locator('[data-close]').click();
+ await page.locator('#hsTheme').click();
  await page.locator('[data-tab="custom"]').click();
  await page.locator('.hs-color-wheel').click({position:{x:100,y:60}});
  await page.locator('#hs-color-hex').fill('#aabbcc');
@@ -76,7 +78,7 @@ async function open(browser,file,width){
  }
  for(const width of [390,1280]){
   const {page,errors}=await open(browser,'index.html',width);
-  await page.locator('#tab-tema').click();
+  await page.locator('#hsTheme').click();
   check(await page.locator('[data-preset]').count()>=9,'at least nine ready-made themes');
   check(await page.locator('[data-preset="violet"]').getAttribute('aria-pressed')==='true','original theme marked as active');
   await page.locator('[data-preset="sakura"]').click();
@@ -105,7 +107,7 @@ async function open(browser,file,width){
   await page.locator('[data-save]').click();
   await page.reload();
   check(JSON.parse(await page.evaluate(()=>localStorage.getItem('heartsoul-theme-v1'))).primary==='#64c8ff','pasted theme saved');
-  await page.locator('#tab-tema').click();
+  await page.locator('#hsTheme').click();
   check(await page.locator('[data-preset="ocean"]').getAttribute('aria-pressed')==='true','saved theme matches its preset on reopen');
   await page.locator('[data-preset="violet"]').click();
   check(await page.evaluate(()=>!document.documentElement.dataset.customTheme),'choosing the original preset shows the untouched original');

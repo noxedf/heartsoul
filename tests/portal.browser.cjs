@@ -19,7 +19,7 @@ for(const width of [320,390,768,1280]){
   if(file==='shinigamis-hollows/index.html')check(await page.locator('#p-perfil,#p-ficha,#p-mestre,#p-forum,#fichasApp,#fLogin').count()===0,'Reader only');
  }
  await page.goto(base+'index.html');
- check(await page.locator('.hs-theme-launch').count()===0,'No floating theme button on the home page');await page.locator('#tab-tema').click();check(await page.locator('#panel-tema').isVisible()&&await page.locator('#panel-universos').isHidden(),'Tema tab replaces the universe grid');await page.locator('[data-preset="ocean"]').click();await page.locator('[data-save]').click();
+ check(await page.locator('.hs-theme-launch').count()===0,'No floating theme button on the home page');await page.locator('#hsTheme').click();check(await page.locator('.hs-theme-dialog').isVisible(),'Theme dialog opened');await page.locator('[data-preset="ocean"]').click();await page.locator('[data-save]').click();
  for(const file of ['shinigamis-hollows/index.html','murim/index.html','livro-de-regras.html']){
   await page.goto(base+file);
   check(await page.evaluate(()=>getComputedStyle(document.documentElement).getPropertyValue('--portal-background'))==='#07121b','Theme shared with '+file);
@@ -54,8 +54,8 @@ for(const width of [320,390,768,1280]){
  await page.goto(base+'biblioteca.html?system=heartsoul&q=xyzwithoutresults');await page.locator('#libraryEmpty').waitFor({state:'visible'});check(await page.locator('#libraryResults li').count()===0,'Search empty state');
  await page.goto(base+'biblioteca.html?item=hado-31');await page.locator('#detail14[open]').waitFor();check((await page.locator('#detail14').innerText()).includes('Shakkahō'),'legacy technique link');
  await page.goto(base+'shinigamis-hollows/index.html#kido');check(await page.locator('#hdList').locator('article').count()>0,'Kido catalog preserved');
- await page.goto(base+'index.html');await page.locator('#tab-tema').click();await page.locator('[data-preset="light"]').click();await page.locator('[data-save]').click();await page.goto(base+'shinigamis-hollows/index.html#kido');check(await page.locator('.hs-theme-launch').count()===0,'No theme button inside Shinigamis');check(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor)==='rgb(245, 242, 250)','Light theme reaches Shinigami body');
- await page.locator("#hsMore").click();check(await page.locator("#hsLinks").isVisible(),"Menu opens");await page.locator("#hsLinks a").filter({hasText:"Personalizar tema"}).click();await page.waitForURL("**/index.html#tema");check(true,"Direct link to theme");
+ await page.goto(base+'index.html');await page.locator('#hsTheme').click();await page.locator('[data-preset="light"]').click();await page.locator('[data-save]').click();await page.goto(base+'shinigamis-hollows/index.html#kido');check(await page.locator('.hs-theme-launch').count()===0,'No theme button inside Shinigamis');check(await page.evaluate(()=>getComputedStyle(document.body).backgroundColor)==='rgb(245, 242, 250)','Light theme reaches Shinigami body');
+ await page.locator("#hsMore").click();check(await page.locator("#hsLinks").isVisible(),"Menu opens");await page.locator("#hsLinks a").filter({hasText:"Personalizar tema"}).click();await page.locator(".hs-theme-dialog[open]").waitFor();check(await page.locator("[data-preset=light]").isVisible(),"Theme opens in current page");
  check(errors.length===0,'No JS exceptions: '+errors.join('; '));check(missing.length===0,'No missing assets: '+missing.join('; '));
  if(process.env.SCREENSHOTS){fs.mkdirSync(process.env.SCREENSHOTS,{recursive:true});for(const file of ['index.html','shinigamis-hollows/index.html','murim/index.html']){await page.goto(base+file);await page.screenshot({path:path.join(process.env.SCREENSHOTS,width+'-'+file.replaceAll('/','-')+'.png')});}}
  await context.close();console.log('Passed UI width',width);

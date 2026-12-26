@@ -27,7 +27,7 @@ for(let n=1;n<=20;n++){
  assert.deepEqual(p.read(after),after);
  assert.equal(before.resources.hpDieMilestones[20],20);
 }
-assert.deepEqual([1,9,10,19,20,30,40,50,60,70,80,90,99,100].map(p.cap),[10,10,15,15,25,35,45,55,65,75,85,95,95,100]);
+assert.deepEqual([1,9,10,19,20,30,40,50,60,70,80,90,99,100].map(p.cap),[10,15,20,25,30,40,50,60,70,80,90,100,100,100]);
 for(const [diff,pct] of [[-20,0],[-15,10],[-10,25],[-6,50],[-3,75],[2,100],[3,125],[6,150],[10,175],[15,200]]){
  assert.equal(p.enemy(50-diff,50,'Comum'),Math.floor(275*pct/100));
 }

@@ -12,9 +12,9 @@ class Element {
 }
 const elements={};
 for(const match of fs.readFileSync(root+'ficha-editor.html','utf8').matchAll(/\bid="([^"]+)"/g))elements[match[1]]=new Element();
-const document={getElementById:id=>elements[id]||null,addEventListener(){},querySelector(){return new Element()}};
+const document={getElementById:id=>elements[id]||(id.endsWith('58')?(elements[id]=new Element()):null),addEventListener(){},querySelector(){return new Element()}};
 let saved;
-const ctx={document,URLSearchParams,clearTimeout,HSVault:{del:async()=>{},draftKey:()=>''},console,URL,TextEncoder,setTimeout:()=>{},window:{},location:{href:''},
+const ctx={structuredClone,HS54:{forms:{},setup:()=>({load(){},read:()=>({})}),total:()=>0,describe:()=>"",projects(){}},document,URLSearchParams,clearTimeout,HSVault:{del:async()=>{},draftKey:()=>''},console,URL,TextEncoder,setTimeout:()=>{},window:{},location:{href:''},
  firebase:{firestore:{FieldValue:{serverTimestamp:()=>({timestamp:'stub'})}}},
  db:{collection:()=>({add:async payload=>{saved=JSON.parse(JSON.stringify(payload));return{id:'local-test'}},doc:()=>({get:async()=>({exists:false})})})},
  syncFolderMembership:async()=>{},collectComplementosIntoState:()=>{},cachedFolders:[],
@@ -22,6 +22,11 @@ const ctx={document,URLSearchParams,clearTimeout,HSVault:{del:async()=>{},draftK
  editingSheetId:null,emptyResources:()=>({hp:{}}),escapeHtml:s=>String(s||'').replaceAll('<','&lt;').replaceAll('>','&gt;'),formatAbilityDesc:s=>s,
 };
 vm.createContext(ctx);
+for(const el of Object.values(elements)){el.id="mock";} elements.mock58=new Element();
+const forms={Ability:{load(){},read:()=>null},Technique:{load(){},read:()=>null}};
+Object.assign(ctx,{updateAbilityPool(){},Editor49:{forms},Dano50:{forms,describe:()=>""},charLevel:()=>12,attrTotalValue:()=>1,attrMod:()=>0,ATTR_KEYS:[],carryCapacityMultiplier:()=>1,carryConBonus:()=>0,HSProgress:{level:Number,spent:()=>0,advance(){},read:x=>x}});
+vm.runInContext(fs.readFileSync(root+"js/equip55.js","utf8"),ctx);ctx.HS55=ctx.window.HS55;
+for(const [id,file] of [["HS53","testes53"],["HSMargem","margem"],["HS49","energia49"],["Dano50","dano50"],["HSProgress","progressao"]]){vm.runInContext(fs.readFileSync(root+"js/"+file+".js","utf8"),ctx);ctx[id]=ctx.window[id]}ctx.Dano50.forms=forms;
 for(const filename of ['sheet-media.js','editor-abilities.js','editor-misc.js','editor-protection.js','editor-save.js']) {
  vm.runInContext(fs.readFileSync(root+'js/'+filename,'utf8'),ctx,{filename});
  if(filename==='sheet-media.js')ctx.SheetMedia=ctx.window.SheetMedia;
@@ -83,7 +88,7 @@ const art='data:image/webp;base64,AAAA';
  check(elements.content.innerHTML.includes('data-sheet-image'),'View includes image enlargement controls');
  const quickSource=fs.readFileSync(root+'js/mesa-tokens.js','utf8');
  const quickFunction=quickSource.slice(quickSource.indexOf('function ensureInventoryItemShapeQuick'),quickSource.indexOf('const CONSUMABLE_EFFECT_LABELS_Q'));
- const normalize=vm.runInNewContext(quickFunction+';ensureInventoryItemShapeQuick');
+ const normalize=vm.runInNewContext(quickFunction+';ensureInventoryItemShapeQuick',{structuredClone,HS55:ctx.HS55});
  const quickItem=normalize({name:'Cristal',qty:2,image:art,description:'Uma arte antiga.'});quickItem.qty--;
  const normalizedAgain=normalize(quickItem);
  check(normalizedAgain.image===art&&normalizedAgain.description==='Uma arte antiga.'&&normalizedAgain.qty===1,'Tabletop inventory updates preserve artwork and description');
