@@ -25,7 +25,7 @@ async function players(user,profile){
  $('resume14').href='minhas-fichas.html';$('resume14').textContent='Minhas fichas';root.textContent='Buscando personagens…';tables(uid);
  }else{
  if(item&&/^[a-zA-Z]+-\d+$/.test(item)){$('filter14').value='sh';root.insertAdjacentHTML('beforebegin','<p class="notice14">Escolha a ficha espiritual para conferir e registrar a técnica.</p>')}
- $('vaultBtn').onclick=()=>HSVault.panel(uid,profile,$('vault14'));
+ $('vaultBtn').onclick=()=>HSVault.panel(uid,profile,$('vault14'));$('vaultBtn').disabled=false;
  }
  await Promise.all(['hs','sh'].map(async kind=>{
  const sh=kind==='sh';

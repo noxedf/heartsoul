@@ -1,5 +1,62 @@
 [
   {
+    "id": "2026-12-25-68",
+    "date": "2026-12-25",
+    "title": "Leva 61 · Novos traços",
+    "tags": [
+      "Ficha",
+      "Traços"
+    ],
+    "changes": [
+      "80 novos traços benignos e 63 malignos, sem alterações nos raciais.",
+      "Use o filtro de temas da leva 61 para comparar as opções.",
+      "Concentração Fragmentada acrescenta 1 à CCS."
+    ]
+  },
+  {
+    "id": "2026-12-25-67",
+    "date": "2026-12-25",
+    "title": "HeartSoul · Ferimentos e próteses",
+    "tags": [
+      "Combate",
+      "Ficha"
+    ],
+    "changes": [
+      "Próteses com HP próprio no lugar do membro natural.",
+      "Novo capítulo sobre sobrevivência, regeneração e sequelas."
+    ]
+  },
+  {
+    "id": "2026-12-25-60-3",
+    "date": "2026-12-25",
+    "title": "HeartSoul · Curas raciais e atributos",
+    "tags": [
+      "Combate",
+      "Raças",
+      "Traços"
+    ],
+    "changes": [
+      "Curas de Vampiro, Dampiro, Nephilim Angelical e Platae usam o modificador.",
+      "O painel de combate registra a rolagem, o custo e a recuperação por região.",
+      "Revisão de Velocidade, Destreza e Carisma nos traços e variantes."
+    ]
+  },
+  {
+    "id": "2026-12-25-59",
+    "date": "2026-12-25",
+    "title": "HeartSoul · Leva 59 · Jornada e atributos",
+    "tags": [
+      "Ficha",
+      "Mesa",
+      "Compêndio"
+    ],
+    "changes": [
+      "Velocidade assume iniciativa e esquiva. Carisma entra nas interações sociais.",
+      "Oito atributos, 24 pontos iniciais e revisão de traços e antecedentes.",
+      "Abra Jornada para gerenciar comércio, ofícios, viagens, provisões, treino e reputações."
+    ]
+  },
+  {
     "id": "2026-12-25-58",
     "date": "2026-12-25",
     "title": "HeartSoul · Leva 58 · Energia e vínculos",

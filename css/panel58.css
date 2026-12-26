@@ -1,8 +1,8 @@
-dialog.codex58{--ac:#dbc1ff;width:min(860px,100%);background:#141520}
-.codex58 .band58,.codex58 .active58{padding:16px;border-radius:12px;border:1px solid #ac8aec66;background:linear-gradient(116deg,#302641,#171c2b)}
+dialog.codex58{width:min(860px,100%)}
+.codex58 .band58,.codex58 .active58{padding:16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ac) 40%,transparent);background:linear-gradient(116deg,var(--soft),var(--s))}
 .codex58 header .line56:nth-child(2){display:flex;flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
 .codex58 header .line56:nth-child(2) button{flex:none}
-.codex58 button.primary56{background:#d9bcff;border-color:#d9bcff;color:#20132e}
+.codex58 button.primary56{background:var(--ac);border-color:var(--ac);color:var(--on)}
 .codex58 h3{margin:12px 0 6px}
 .codex58 input,.codex58 textarea{margin-bottom:8px}
 .codex58 footer{padding-bottom:max(14px,env(safe-area-inset-bottom))}

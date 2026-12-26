@@ -63,7 +63,7 @@
  a.onclick=e=>{recent(x);if(x.key&&!e.ctrlKey&&!e.metaKey){e.preventDefault();detail(x)}};
  const title=element('h3',x.title);title.style.marginTop='10px';li.append(head,title);
  if(x.info)li.append(element('small',x.info));
- li.append(element('p',x.excerpt.replace(/\*\*|__|`|(^| )## /g,'$1').replace(/\s+\S*$/,m=>x.key&&x.text.length>x.excerpt.length?'…':m)),a);list.append(li);
+ li.append(element('p',(x.excerpt.startsWith(x.title+' ')?x.excerpt.slice(x.title.length+1):x.excerpt).replace(/\*\*|__|`|(^| )## /g,'$1').replace(/\s+\S*$/,m=>x.key&&x.text.length>x.excerpt.length?'…':m)),a);list.append(li);
  }
  status.textContent=results.length+' resultado'+(results.length===1?'':'s');more.hidden=results.length<=limit;$('libraryEmpty').hidden=!!results.length;
  $('libraryEmpty').textContent=view.value==='stars'&&!stars.length?'Você ainda não marcou favoritos neste livro.':view.value==='history'&&!historyList.length?'Você ainda não abriu resultados neste livro.':'Nenhum resultado neste livro. Tente outra palavra ou ajuste os filtros.';
@@ -72,7 +72,7 @@
  q.value=params.get('q')||'';q.oninput=change;cat.onchange=rar.onchange=view.onchange=change;
  $('libraryForm').onsubmit=e=>{e.preventDefault();change()};
  more.onclick=()=>{limit+=24;render()};
- fetch('shared/library-'+system+'.json'+(system==='heartsoul'?'?v=51':'')).then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(rows=>{
+ fetch('shared/library-'+system+'.json'+(system==='heartsoul'?'?v=75':'')).then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(rows=>{
  if(!rows.length||rows.some(row=>row.system!==system))throw Error('book');
  const ids=new Set(rows.map(x=>x.id));
  stars=saved('stars',ids);historyList=saved('history',ids);

@@ -16,6 +16,7 @@ window.Combate50=function(f,m,skills,parts,applyParts,rules,log,store){
   <div class="row14"><label>Dados da arma<input size="9" id="weapon50" maxlength="100" value="${esc(s.weapon)}"></label>
   <label>Mod. do atributo<input id="mod50" type="number" style="width:80px" required value="${esc(s.mod)}"></label></div>
   <small>O modificador começa em Força. Ajuste para o atributo do ataque.</small>
+  <output id="magic551"></output><label id="huntBox551" hidden><input id="hunt551" type="checkbox"> Alvo da categoria de Caçador</label>
   <label>Dano por acerto, incluindo arma se aplicável<input id="base50" required maxlength="100" value="${esc(s.base)}"></label>
   <label>Bônus adicionais<input id="bonus50" maxlength="100" value="${esc(s.bonus)}" placeholder="Ex. 1d12 + 1d6 + 2"></label>
   <small>Inclua apenas o maior bônus de cada origem para o mesmo benefício. Some os de origens distintas.</small>
@@ -23,12 +24,13 @@ window.Combate50=function(f,m,skills,parts,applyParts,rules,log,store){
   <label id="hitLabel50">Acertos confirmados<input type="number" min="1" max="999" required id="hits50" value="${esc(s.hits)}"></label>
   <label id="critLabel50">Críticos entre os acertos<input id="crits50" placeholder="Ex. 1, 3" maxlength="4000"></label>
   <label id="singleLabel50"><input type="checkbox" id="single50"> Crítico integral ×2</label>
+  <label>Origem do ataque<select id="origem51"><option value="">Ataque normal</option><option>Contra-ataque</option><option>Ataque de oportunidade</option><option value="erro">Oportunidade por erro crítico · ×2</option><option>Suporte · habilidade preparada</option></select></label>
   <label><input id="random50" type="checkbox"> Sortear região por acerto (1d6)</label>
   <small>Resolva ataque e defesa antes de informar os acertos. A rolagem registra o dano bruto sem descontar HP ou gastar ações e energia novamente.</small>
   <button class="strong14">Rolar dano</button></form>
   ${s.result?'<p role="status">'+esc(s.result)+'</p>':''}</div>
-  ${hp.length?`<div class="box14 stack14" id="ongoing50"><h2>Dano contínuo recebido</h2>
-  <p>Avançar a rodada aplica cada efeito no início do seu turno. A primeira aplicação ocorre no próximo avanço.</p>
+  ${hp.length?`<div class="box14 stack14" id="ongoing50"><h2>Dano contínuo avulso</h2>
+  <p>Use Efeitos de status para condições com níveis. Avançar a rodada aplica cada efeito no início do seu turno. A primeira aplicação ocorre no próximo avanço.</p>
   ${s.dots.map((x,i)=>`<div class="split14"><span>${esc(x.name)} · ${esc(hp.find(b=>b.k===x.region)?.name)} · ${T.dot[x.rank][0]} · ${esc(x.dice)} · ${x.left===null?'até tratamento':x.left+' restante(s)'}</span><button data-stop50="${i}">Encerrar</button></div>`).join('')}
   <form class="stack14" id="dot50">
   <label>Efeito e origem<input id="name50" maxlength="80" required placeholder="Ex. Sangramento da lâmina"></label>
@@ -45,12 +47,19 @@ window.Combate50=function(f,m,skills,parts,applyParts,rules,log,store){
   const source=$('source50'),mode=$('mode50'),count=$('hits50');
   source.value=String(sources[s.index]?.[0]===s.name?s.index:Math.max(0,sources.findIndex(a=>a[0]===s.name)));
   mode.value=s.mode;
+  function magic(){
+    const it=HS55.selected(f,m),a=HS55.offense(it,$('hunt551').checked);
+    $('huntBox551').hidden=!HS55.has(it,'Caçador');
+    $('magic551').textContent=[a.aim?'Ataque +1':'',a.bonus?'Dano +'+a.bonus:'',a.pen?'Penetração 10%':'',a.anti?'Antiarmadura +25%':'',a.rupture?'Contra DUR +25%':'',HS55.spell(it,'Caçador')?.target,HS55.spell(it,'Canalização Elemental')?.target].filter(Boolean).join(' · ');
+    return a
+  }
+  $('hunt551').onchange=magic;
   function sync(){
     const many=['seq','ind'].includes(mode.value);
     $('hitLabel50').hidden=$('critLabel50').hidden=count.disabled=!many;
     $('singleLabel50').hidden=many;
     $('weapon50').disabled=!sources[source.value][2];
-    if($('inv50'))$('inv50').disabled=$('weapon50').disabled;
+    if($('inv50'))$('inv50').disabled=$('weapon50').disabled;s.noWeapon=$('weapon50').disabled;magic();
   }
   function base(){
     const [name,dice,weapon]=sources[source.value];
@@ -62,7 +71,7 @@ window.Combate50=function(f,m,skills,parts,applyParts,rules,log,store){
   if($('inv50')){
     $('inv50').value=s.inv??'';
     $('inv50').onchange=e=>{
-      s.inv=e.target.value;
+      s.inv=e.target.value;$('hunt551').checked=false;
       if(s.inv!=='')$('weapon50').value=weapons[s.inv].weaponDice50;
       base()
     }
@@ -72,19 +81,23 @@ window.Combate50=function(f,m,skills,parts,applyParts,rules,log,store){
   for(const k of ['base','bonus','mod','hits'])$(k+'50').oninput=e=>{s[k]=e.target.value;store()};
   sync();
   $('out50').onsubmit=safe(()=>{
+    if(rules.kit?.attack().blocked)throw Error('O peso impede o esforço físico. Se a ação for mental, selecione Sem esforço físico.');
+    if(s.inv!==''&&s.inv!=null&&sources[source.value][2]&&m.kit55?.all.some(x=>x.kind==='weapon'&&x.i===f.inventoryItems.indexOf(weapons[s.inv])&&x.cur===0))throw Error('Esta arma quebrou. Escolha outra arma.');
     if(!rules.canAttack())return;
     if(HSMargem.dead(parts(),undead))throw Error('Morte definitiva. Não é possível realizar ataques.');
     const n=count.disabled?1:Number(count.value);
     const crits=count.disabled?($('single50').checked?[1]:[]):$('crits50').value.trim().split(/[,;\s]+/).filter(Boolean).map(Number);
     if(crits.some(x=>!Number.isInteger(x)||x<1||x>n))throw Error('Indique a posição de cada crítico entre os acertos informados.');
     if(!Number.isSafeInteger(Number(s.mod)))throw Error('Confira o modificador.');
-    const result=[];
+    const origem=$('origem51'),dobrar=origem.value==='erro';
+    const result=[],a=magic(),augmented={...s,bonus:[s.bonus,a.bonus].filter(Boolean).join(' + ')};
+    if(a.pen||a.anti||a.rupture)result.push([a.pen?'Penetração 10%':'',a.anti?'Antiarmadura +25%':'',a.rupture?'DUR +25%':''].filter(Boolean).join(' · '));
     for(let i=0;i<n;i++){
-      const crit=crits.includes(i+1),x=D.hit(s,i,crit);
+      const crit=crits.includes(i+1),x=D.hit(augmented,i,crit);
       const part=$('random50').checked?' · '+['Cabeça','Tronco','Braço esquerdo','Braço direito','Perna esquerda','Perna direita'][Math.floor(Math.random()*6)]:'';
-      result.push(`${i+1}º${part} · ${x.basic} ${x.extra>=0?'+':'−'} ${Math.abs(x.extra)}${crit?' (total ×2)':''} = ${x.total}`)
+      result.push(`${i+1}º${part} · ${x.basic} ${x.extra>=0?'+':'−'} ${Math.abs(x.extra)}${crit?' (total ×2)':''}${dobrar?' (oportunidade ×2)':''} = ${x.total*(dobrar?2:1)}`)
     }
-    s.result=s.name+' · '+D.modes[s.mode]+' · '+result.join(' / ');
+    s.result=(origem.value?origem.selectedOptions[0].textContent+' · ':'')+s.name+' · '+D.modes[s.mode]+' · '+result.join(' / ');
     rules.attack();log(s.result)
   });
   if(!$('dot50'))return;
@@ -97,7 +110,7 @@ window.Combate50=function(f,m,skills,parts,applyParts,rules,log,store){
     const key=name.toLocaleLowerCase('pt-BR');
     const left=$('treat50').checked?null:+$('turns50').value;
     const old=s.dots.find(x=>x.key===key&&x.region===region);
-    if(old){old.left=left;if(rank>old.rank)Object.assign(old,{rank,dice})}
+    if(old){old.left=old.left===null||left===null?null:Math.max(old.left,left);if(rank>old.rank)Object.assign(old,{rank,dice})}
     else s.dots.push({name,key,region,rank,dice,left});
     log((old?'Renovado · ':'Aplicação no próximo turno · ')+name)
   });
