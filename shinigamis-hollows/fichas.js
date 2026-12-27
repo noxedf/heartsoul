@@ -1618,12 +1618,12 @@
       (ganho ? " e " + ganho + " de HP máximo." : "."));
   }
 
-  function adequarHp() {
+  async function adequarHp() {
     var f = cur(); if (!f || f.hpRegra === 2) return;
     var hp = f.res.hp;
     var niveis = f.nivelHp - 1;
     var sugestao = 11 + 5 * niveis;
-    var resposta = window.prompt("Novo HP máximo aprovado pelo mestre (2d10 + 5 × " + niveis +
+    var resposta = await HSMenu84.input("Novo HP máximo aprovado pelo mestre (2d10 + 5 × " + niveis +
       ", mais os bônus específicos aplicáveis). A sugestão usa a média de 2d10 (11). O HP atual será ajustado proporcionalmente. Informe o máximo final:", String(sugestao));
     if (resposta === null) return;
     var maximo = Number(resposta.trim());

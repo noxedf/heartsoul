@@ -599,10 +599,10 @@ body[data-page="inicio"] .crumb,body[data-page="inicio"] .page-toc{display:none}
 <script src="icones-compendio.js?v=1"></script>
 <link rel="stylesheet" href="../css/portal.css?v=41">
 <script src="../js/theme-palette.js"></script>
-<script src="../js/theme.js"></script>
+<script src="../shared/ui84.js"></script><script src="../shared/cloud81.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script defer src="../js/firebase-config.js"></script><script defer src="../shared/public81.js"></script><script src="../js/theme.js"></script>
 <link rel="stylesheet" href="../shared/compendio.css"><link rel="stylesheet" href="polish.css?v=1">
 <script src="../shared/hub.js" defer></script>
-</head>
+<link rel="stylesheet" href="../shared/ui84.css"></head>
 <body>
 
 
@@ -3975,10 +3975,10 @@ $("anClear").addEventListener("click",function(){rf.textContent="?";rf.style.rem
 <script>document.querySelectorAll('[data-catalog]').forEach(function(b){b.addEventListener('click',function(){var input=document.getElementById(b.dataset.catalog);if(input){input.closest('.blk').scrollIntoView({block:'start'});input.focus({preventScroll:true});}});});</script>
 <script>
 /* ===== Navegação em modelo de compêndio (barra lateral, busca, A−/A+, progresso) ===== */
-(function () {
+(async function () {await HSCloud.ready;
   "use strict";
   function $(id) { return document.getElementById(id); }
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } }
+  function store(k, v) { try { if (v === undefined) return HSCloud.getItem(k); HSCloud.setItem(k, v); } catch (e) { return null; } }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function norm(t) { var o = ""; for (var i = 0; i < t.length; i++) { o += t.charAt(i).normalize("NFD").charAt(0).toLowerCase(); } return o; }
 
