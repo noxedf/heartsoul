@@ -117,7 +117,7 @@ s.masterId = folder ? folder.createdBy : null;
 renderGroups(allGroups, currentSearch, currentFolderFilter);
 if (ownerUid) await syncFolderMembership(ownerUid, oldFolderId, folderId || '');
 } catch (err) {
-alert('Erro ao mover a ficha de pasta: ' + err.message);
+HSMenu84.notice('Erro ao mover a ficha de pasta: ' + err.message);
 }
 }
 function renderFolderList() {
@@ -184,7 +184,7 @@ btn.disabled = false;
 async function deleteFolder(folderId) {
 const folder = allFolders.find(f => f.id === folderId);
 if (!folder) return;
-const sure = confirm(`Excluir a pasta "${folder.name}"? As fichas que estavam nela não serão apagadas, só ficarão sem pasta.`);
+const sure = await HSMenu84.ask(`Excluir a pasta "${folder.name}"? As fichas que estavam nela não serão apagadas, só ficarão sem pasta.`);
 if (!sure) return;
 try {
 // Importante: a regra de leitura de /sheets depende de "masterId" (não

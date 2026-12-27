@@ -85,7 +85,7 @@ async function start(mode,user,profile){
  if(!raw||typeof raw!=='object'||Array.isArray(raw))throw Error('Ficha inválida.');
  const f=F.normalize(raw);f.id=id||raw.id;
  const ctx={F,raw,f,record,id,owner,user,profile,back:owner?'minhas-fichas.html':'master.html#espiritual'};
- if(owner&&id)try{localStorage.setItem('hs14:'+user.uid+':last',JSON.stringify('sh:'+id))}catch{}
+ if(owner&&id)try{HSCloud.setItem('hs14:'+user.uid+':last',JSON.stringify('sh:'+id))}catch{}
  if(isEditor)await edit(ctx,params);else view(ctx);
  }catch(err){
  console.error(err);container.innerHTML='<div class="panel"><h2>Não foi possível abrir a ficha</h2><p role="alert"></p><a class="btn secondary" href="minhas-fichas.html">Minhas fichas</a></div>';
@@ -96,7 +96,7 @@ async function edit(ctx,params){
  const {F,f,id,user,profile,record,back,owner}=ctx;
  const key=HSVault.draftKey(user.uid,id,true),base=record?.json||null;
  let draft=owner?await HSVault.read(key).catch(()=>null):null;
- if(draft&&draft.base!==base){
+ if(draft&&draft.base!==await HSVault.stamp(base)){
  await HSVault.keep(user.uid,id,draft.data,'Recuperação',true);
  await HSVault.del(key);draft=null;
  F.msg('A ficha mudou. Seu rascunho anterior está no histórico.');
@@ -143,7 +143,7 @@ async function edit(ctx,params){
  salvar:x=>{
  if(!owner){status('Salve para aplicar as alterações.');return}
  writing=writing.then(()=>HSVault.keep(user.uid,id,x,'Rascunho',true,base))
- .then(()=>{if(!busy)status('Rascunho local salvo. Clique em Salvar ficha.')})
+ .then(()=>{if(!busy)status('Rascunho salvo na conta. Clique em Salvar ficha.')})
  .catch(()=>status('Rascunho indisponível. Salve a ficha.'));
  return writing;
  },
@@ -282,7 +282,7 @@ function view(ctx){
    el.querySelectorAll('.v-gal figure').forEach(fg=>{fg.hidden=!!c.dataset.cat&&fg.dataset.cat!==c.dataset.cat})}
  });
  $('deleteBtn').onclick=async()=>{
-  if(!confirm('Excluir a ficha de '+f.nome+'?'))return;
+  if(!await HSMenu84.ask('Excluir a ficha de '+f.nome+'?'))return;
   $('deleteBtn').disabled=true;
   try{await change(ctx,null);location.href=back}catch(e){$('deleteBtn').disabled=false;$('sheetActionMsg').textContent=e.message}
  };

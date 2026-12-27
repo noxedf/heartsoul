@@ -1,12 +1,12 @@
 /* Heartsoul v11 — animações. Carregue com defer. Não depende de Firebase.
-   Desligar: localStorage.setItem('hs-anim','off') (ou "reduzir movimento" no sistema). */
+   Desligar: HSCloud.setItem('hs-anim','off') (ou "reduzir movimento" no sistema). */
 (function () {
   'use strict';
   var root = document.documentElement;
   var reduced = false, off = false;
   try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
-  try { off = localStorage.getItem('hs-anim') === 'off'; } catch (e) {}
-  if (reduced || off) { root.classList.add('hs-noanim'); return; }
+  try { off = HSCloud.getItem('hs-anim') === 'off'; } catch (e) {}
+  if (reduced || off || location.pathname.endsWith('/ficha-editor.html')) { root.classList.add('hs-noanim'); return; }
 
   var path = (location.pathname.split('/').pop() || 'login.html').toLowerCase();
   var isMesa = path.indexOf('mesa') === 0;

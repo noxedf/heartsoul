@@ -3,27 +3,30 @@ const params = new URLSearchParams(location.search);
 const idParam = params.get('id');
 renderTopbar(profile);
 if(new URLSearchParams(location.search).get('tipo')==='sh')return HSSpirit.start('editor',user,profile);
-renderAttrs(); updateAttrPoolDisplay();
-renderSkills(); updateSkillPoolDisplay();
-renderRaceGrid();
+const layout=document.querySelector(".wizard-layout");layout.inert=true;
+const folders=initFolderUI();
+const sheet=idParam?db.collection('hsSheets').doc(idParam).get():null;
+sheet?.catch(()=>{});
+const draft=HSVault.read(HSVault.draftKey(user.uid,idParam));
+draft.catch(()=>{});
 renderBackgroundSelect();
 initTraitFilters();
-renderTraitCategories(''); renderChosenTraits(); updateTraitPoolDisplay();
-initInventoryUI();
-initNotesUI();
-await initFolderUI();
-await initComplementosUI();
+await folders;
+if(!idParam){
+ renderAttrs();updateAttrPoolDisplay();renderSkills();updateSkillPoolDisplay();
+ renderRaceGrid();renderTraitCategories('');renderChosenTraits();updateTraitPoolDisplay();
+ initInventoryUI();initNotesUI();initAppearanceUI();initInspirationUI();updateInspirationDisplay();
+ await initComplementosUI();
+}
 document.getElementById('fFolder').addEventListener('change', () => initComplementosUI());
-initAppearanceUI();
-initInspirationUI();
-updateInspirationDisplay();
+
 Editor49.init();Dano50.init();
 initAbilitiesUI();
-renderAbilities();
+if(!idParam)renderAbilities();
 initTechniquesUI();
-renderTechniques();
+if(!idParam)renderTechniques();
 initXPUI();
-renderResources();
+if(!idParam)renderResources();
 document.getElementById('fLevel').addEventListener('change', () => {
 state.level = HSProgress.level(document.getElementById('fLevel').value);
 applyXpLevelUp();
@@ -34,11 +37,11 @@ renderResources();
 });
 if (idParam) {
 editingSheetId = idParam;
-await loadExistingSheet(idParam, user, profile);
+await loadExistingSheet(idParam, user, profile,sheet);
 }
 if(idParam&&!protectedBase){document.getElementById('saveBtn').disabled=true;return}
-await startProtection(user,idParam);sourceHint74();
+await startProtection(user,idParam,draft);sourceHint74();
 if(window.Panel57)Panel57.setup();if(window.Panel59)Panel59.setup();if(window.Panel58)Panel58.setup();
 document.getElementById('saveBtn').addEventListener('click', () => saveSheet(user));
-window.dispatchEvent(new Event('editor:ready'));
+Prof81.setup();Editor82.setup();layout.inert=false;window.dispatchEvent(new Event('editor:ready'));
 });

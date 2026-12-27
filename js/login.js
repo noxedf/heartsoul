@@ -53,7 +53,7 @@ async function routeUser(user, asMaster = false, name = '') {
    message('Essa conta ainda não tem acesso de Mestre no Heart Soul. Entre como jogador ou fale com o administrador.');
    return;
   }
-  if(profile){let next='';try{next=sessionStorage.getItem('hsNext14')||''; sessionStorage.removeItem('hsNext14')}catch{} location.href=/^[a-z-]+\.html([?#].*)?$/.test(next)?next:'index.html'}
+  if(profile){const next=new URLSearchParams(location.search).get('next')||''; location.href=/^[a-z-]+\.html([?#].*)?$/.test(next)?next:'index.html'}
  } finally { routing = false; }
 }
 async function submit(button, action) {

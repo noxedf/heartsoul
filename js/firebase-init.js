@@ -1,6 +1,7 @@
 if(window.firebase)firebase.initializeApp(window.FIREBASE_CONFIG);
 const auth = window.firebase?.auth();
 const db = window.firebase?.firestore();
+window.HSCloud?.connect(auth,db);
 async function getUserProfile(uid) {
 const doc = await db.collection('hsUsers').doc(uid).get();
 return doc.exists ? doc.data() : null;
@@ -120,8 +121,7 @@ auth.onAuthStateChanged(async (user) => {
 responded = true;
 clearTimeout(connTimeout);
 if (!user) {
-try{sessionStorage.setItem('hsNext14',location.pathname.split('/').pop()+location.search+location.hash)}catch{}
-location.href = 'login.html';
+location.href='login.html?next='+encodeURIComponent(location.pathname.split('/').pop()+location.search+location.hash);
 return;
 }
 const profile = await getUserProfile(user.uid) || await ensureHeartProfile(user);
@@ -137,6 +137,7 @@ return;
 if (started) return;
 started = true;
 if(document.readyState!=="complete"&&!window.HSCover&&document.querySelector('script[src="shared/hub.js"]'))await new Promise(resolve=>document.addEventListener("DOMContentLoaded",resolve,{once:true}));
+await window.HSCloud?.ready;
 onReady(user, profile);
 });
 }
@@ -244,7 +245,7 @@ closeMenu();
 const badge = document.getElementById('patchNotesBadge');
 if (badge) {
 fetch('patch-notes.json').then(r => r.ok ? r.json() : []).then(notes => {
-if (Array.isArray(notes) && notes.length && notes[0].id !== localStorage.getItem('hsPatchNotesSeen')) {
+if (Array.isArray(notes) && notes.length && notes[0].id !== HSCloud.getItem('hsPatchNotesSeen')) {
 badge.classList.remove('hidden');
 }
 }).catch(() => {});
@@ -296,12 +297,12 @@ await deleteTableCascade(tableDoc.id);
 async function deleteOwnAccount() {
 const user = auth.currentUser;
 if (!user) return;
-const sure = confirm('Excluir seu perfil e fichas do Heart Soul? Se você for mestre, suas campanhas e mesas do Heart Soul também serão excluídas. Seu login compartilhado e seus dados nos outros RPGs serão mantidos. Esta ação não pode ser desfeita. Deseja continuar?');
+const sure = await HSMenu84.ask('Excluir seu perfil e fichas do Heart Soul? Se você for mestre, suas campanhas e mesas do Heart Soul também serão excluídas. Seu login compartilhado e seus dados nos outros RPGs serão mantidos. Esta ação não pode ser desfeita. Deseja continuar?');
 if (!sure) return;
 try {
 const providers = user.providerData.map(p => p.providerId);
 if (providers.includes('password')) {
-const password = prompt('Digite sua senha para confirmar a exclusão do perfil Heart Soul:');
+const password = await HSMenu84.password('Digite sua senha para confirmar a exclusão do perfil HeartSoul.');
 if (!password) return;
 const cred = firebase.auth.EmailAuthProvider.credential(user.email, password);
 await user.reauthenticateWithCredential(cred);
@@ -321,11 +322,11 @@ sheetsSnap.forEach(doc => batch.delete(doc.ref));
 await batch.commit();
 }
 await db.collection('hsUsers').doc(user.uid).delete();
+await HSMenu84.message('Seu perfil HeartSoul foi excluído. Seu login nos outros RPGs continua ativo.');
 await auth.signOut();
-alert('Seu perfil Heart Soul foi excluído. Seu login nos outros RPGs continua ativo.');
 location.href = 'login.html';
 } catch (err) {
 const wrongPass = err.code === 'auth/wrong-password' || err.code === 'auth/invalid-credential';
-alert('Erro ao excluir conta: ' + (wrongPass ? 'senha incorreta.' : err.message));
+HSMenu84.notice('Erro ao excluir conta: ' + (wrongPass ? 'senha incorreta.' : err.message));
 }
 }

@@ -90,10 +90,10 @@ window.Book56=(()=>{
     if(id==='clear')c.image='';
     if(id==='tab')tab=i;
     if(id==='add')c[tab].push(row(tab));
-    if(id==='drop'&&confirm('Remover registro?'))c[tab].splice(+i,1);
+    if(id==='drop'&&await HSMenu84.ask('Remover registro?'))c[tab].splice(+i,1);
     if(id==='copy')c[tab].push(structuredClone(c[tab][i]));
     if(['body','generate','recalc'].includes(id)){
-      if(!confirm('Recalcular os valores selecionados? A geração restaura HP e reservas.'))return;
+      if(!await HSMenu84.ask('Recalcular os valores selecionados? A geração restaura HP e reservas.'))return;
       if(id==='body'||id==='generate'&&c.shape!==(c.generatedShape||'Humanoide')&&c.shape!=='Personalizado'){H.body(c);c.generatedShape=c.shape}
       if(id!=='body'){
        c.level=Math.floor(H.clamp(c.level,1,100));
@@ -146,7 +146,7 @@ window.Book56=(()=>{
     if(id==='edit')editor(c,x=>save(x,t));
     if(id==='clone'){c.name+=' · variante';editor(c,x=>save(x))}
     if(id==='export')download(c);
-    if(id==='delete'&&confirm('Excluir somente o modelo '+c.name+'?')){await templates().doc(t.id).delete();await load()}
+    if(id==='delete'&&await HSMenu84.ask('Excluir somente o modelo '+c.name+'?')){await templates().doc(t.id).delete();await load()}
     if(id==='spawn'){
      const v=collect(d),n=H.nat(v['count'+i]);if(!n||n>40)throw Error('Adicione de 1 a 40 por lote.');
      await Encounter56.spawn(c,n,v['vary'+i],t.id);d.say(n+' adicionado(s) à cena.')

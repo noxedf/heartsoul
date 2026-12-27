@@ -66,6 +66,7 @@ const cleaned = items.map(s => s.trim()).filter(s => s.length > 0);
 return cleaned;
 }
 function autoExpandTextarea(el) {
+if (window.CSS?.supports?.('field-sizing', 'content')) { el.style.fieldSizing = 'content'; el.style.minHeight = '5em'; return; }
 el.style.height = 'auto';
 el.style.height = el.scrollHeight + 'px';
 }
@@ -81,6 +82,7 @@ const ARMOR_PARTS_LIST = [
 function ensureInventoryItemShape(it) {
 if (typeof it === 'string') return { name: it, weight: 0, qty: 1, consumable: false, effectType: '', effectValue: '', effectDesc: '', armor: false, armorEquipped: false, armorParts: {}, backpack: false, backpackEquipped: false, backpackBonus: 0, description: '', image: '' };
 return {
+...(it?.origin85?{origin85:it.origin85}:{}),
 name: (it && it.name) || '',
 weight: (it && it.weight !== undefined && it.weight !== null) ? it.weight : 0,
 qty: (it && it.qty !== undefined && it.qty !== null) ? it.qty : 1,
@@ -220,7 +222,7 @@ Editor55.bind(box,items);
 box.querySelectorAll('[data-quality50]').forEach(el=>el.onchange=()=>items[+el.dataset.quality50].quality50=el.value);
 box.querySelectorAll('[data-weapon50]').forEach(el=>el.oninput=()=>{
  const val=el.value.trim();items[+el.dataset.weapon50].weaponDice50=val;
- try{if(val)Dano50.parse(val);el.setCustomValidity('')}catch(e){el.setCustomValidity(e.message);el.reportValidity()}
+ try{if(val)Dano50.parse(val);el.setCustomValidity('')}catch(e){el.setCustomValidity(e.message);el.checkValidity()}
 });
 const refreshSubtotal = (i) => {
 const el = box.querySelector(`[data-inv-subtotal="${i}"]`);

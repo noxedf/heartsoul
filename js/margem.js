@@ -90,22 +90,22 @@ window.HSMargem = (() => {
    }).join('');
  }
  // Sorteios e confirmações ocorrem fora de transações que podem ser repetidas.
- function ask(button){
+ async function ask(button){
    const type=button.dataset.margin;
    if(type==='manual'||type==='roll'){
-     const n=type==='manual'?Number(prompt('Resultado final da Margem Distante (1 a 100)')):die(100);
+     const n=type==='manual'?Number(await HSMenu84.input('Resultado final da Margem Distante (1 a 100)')):die(100);
      if(!Number.isInteger(n)||n<1||n>100)return null;
      return {type:'roll',n,turns:die(4)+1};
    }
    if(type==='med'){
-     const read=(text)=>{const v=prompt(text,'0');return v===null?NaN:Number(v)};
-     const skill=read('Bônus de Medicina de quem presta o socorro');
+     const read=async (text)=>{const v=await HSMenu84.input(text,'0');return v===null?NaN:Number(v)};
+     const skill=await read('Bônus de Medicina de quem presta o socorro');
      if(!Number.isInteger(skill))return null;
-     const mod=read('Modificador do atributo escolhido pelo mestre (ex. Destreza). Use o modificador, não o atributo inteiro.');
+     const mod=await read('Modificador do atributo escolhido pelo mestre (ex. Destreza). Use o modificador, não o atributo inteiro.');
      if(!Number.isInteger(mod))return null;
      return {type,n:die(20),bonus:skill+mod};
    }
-   if(type==='magic'&&!confirm('Confirmar o uso de uma magia com efeito de estabilização? Registre o custo na ficha do conjurador.'))return null;
+   if(type==='magic'&&!await HSMenu84.ask('Confirmar o uso de uma magia com efeito de estabilização? Registre o custo na ficha do conjurador.'))return null;
    return {type,n:die(6)};
  }
  return {vital,status,dead,blocked,change,resolve,panel,ask,dc};

@@ -87,7 +87,7 @@ window.HS54=(()=>{
      if(!preview)for(const input of [base,...box.querySelectorAll('input')]){
        if(input.closest('[data-charge]')&&!k('enabled').checked)continue;
        if(!input.checkValidity()||!input.value.trim()){
-         box.open=true;input.closest('details').open=true;input.focus();alert('Confira os campos de evolução e os PH.');return;
+         box.open=true;const parent=input.closest('details');if(parent)parent.open=true;input.focus();HSMenu84.notice('Confira os campos de evolução e os PH.');return;
        }
      }
      const rows=(key,keys)=>Array.from(q(key).children,r=>Object.fromEntries(keys.map(x=>[x,['key','name'].includes(x)?get(r,x).value.trim():nat(get(r,x).value)])));
@@ -133,7 +133,7 @@ window.HS54=(()=>{
      }
      k('hours').value=4;
      function add(roll){
-       if([...el.querySelectorAll('input')].some(n=>!n.checkValidity()))return alert('Revise os valores de treinamento.');
+       if([...el.querySelectorAll('input')].some(n=>!n.checkValidity()))return HSMenu84.notice('Revise os valores de treinamento.');
        let earned=0,msg='Experiência narrativa';
        if(roll){
          const r=HS53.roll(+k('adv').value),mod=+k('mod').value,outcome=HS53.outcome(x.dc,mod,r.die);
@@ -143,7 +143,7 @@ window.HS54=(()=>{
        earned+=+k('story').value;k('story').value=0;x.pp+=earned;k('pp').value=x.pp;x.last=msg+' · +'+earned+' PP';refresh();
      }
      el.querySelector('[data-roll]').onclick=()=>add(true);el.querySelector('[data-add]').onclick=()=>add(false);
-     el.querySelector('[data-remove]').onclick=()=>{if(confirm('Excluir este projeto e seus PP?')){list.splice(i,1);projects()}};
+     el.querySelector('[data-remove]').onclick=async ()=>{if(await HSMenu84.ask('Excluir este projeto e seus PP?')){list.splice(i,1);projects()}};
      root.append(el);refresh();
    });
    document.getElementById('project54').onclick=()=>{list.push({name:'',level:0,dc:5,goal:3,pp:0,notes:''});projects();root.lastChild.querySelector('input').focus()};

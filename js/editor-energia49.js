@@ -13,6 +13,7 @@ const Editor49=(()=>{
  <div data-special><small>Defina o sacrifício por bloco. A opção mista cobra os dois recursos indicados. Um bloco incompleto também tem custo integral.</small>
  <div class="e49grid">${numeric('unit','Energia por bloco',1)}${select('pay','Sacrifício',H.resource)}${numeric('rate','Pontos por bloco',1)}${select('second','Segundo recurso',{'':'Nenhum',...H.resource})}${numeric('rate2','Pontos do segundo',1)}</div>
  <div data-amp>${numeric('extra','Amplificação · energia equivalente',1)}<label>Efeito da amplificação<textarea data-param="effect" rows="2" maxlength="500"></textarea></label></div></div><p data-preview class="hint"></p>`;
+ const preview=el.querySelector('[data-preview]');
  const fields=Object.fromEntries([...el.querySelectorAll('[data-param]')].map(x=>[x.dataset.param,x]));
  function refresh(){
  const mode=fields.mode.value;
@@ -23,7 +24,7 @@ const Editor49=(()=>{
  const p=H.profile(state.resources.energyXP,state);
  const t={dev54:HS54.forms[type]?.read(true)};
  const cost=(key,field)=>HS54.cost(t,key,H.nat(fields[field].value),p);
- el.querySelector('[data-preview]').textContent='Após reduções · '+cost('vigor','energy')+' de energia e '+cost('estamina','stamina')+' de estamina na ativação'+(fields.kind.value==='held'?' · '+cost('vigor','upkeep')+' de energia e '+cost('estamina','breath')+' de estamina por turno':'');
+ preview.textContent='Após reduções · '+cost('vigor','energy')+' de energia e '+cost('estamina','stamina')+' de estamina na ativação'+(fields.kind.value==='held'?' · '+cost('vigor','upkeep')+' de energia e '+cost('estamina','breath')+' de estamina por turno':'');
  }
  el.addEventListener('input',refresh);
  fields.pay.onchange=()=>{
@@ -36,14 +37,14 @@ const Editor49=(()=>{
  function read(){
  const c={};
  for(const [k,node] of Object.entries(fields)){
- if(node.type==='number'&&!node.closest('[hidden]')&&(!node.checkValidity()||node.value==='')){el.open=true;node.reportValidity();alert('Confira os custos numéricos.');return}
+ if(node.type==='number'&&!node.closest('[hidden]')&&(!node.checkValidity()||node.value==='')){el.open=true;HSMenu84.notice('Confira os custos numéricos.');return}
  c[k]=node.type==='number'?H.nat(node.value):node.value.trim();
  }
  c.sustain=c.kind==='held';
  if(!c.sustain)c.upkeep=c.breath=c.ccs=0;
  if(c.mode==='none')c.second='';
- if(c.second===c.pay){alert('Escolha outro recurso para a modalidade mista.');return}
- if(['amp','both'].includes(c.mode)&&!c.effect){alert('Descreva o efeito da amplificação.');return}
+ if(c.second===c.pay){HSMenu84.notice('Escolha outro recurso para a modalidade mista.');return}
+ if(['amp','both'].includes(c.mode)&&!c.effect){HSMenu84.notice('Descreva o efeito da amplificação.');return}
  if(c.mode==='none'&&!c.sustain&&!c.cc&&!c.energy&&!c.stamina&&c.use==='other')return null;
  return c;
  }
@@ -52,7 +53,7 @@ const Editor49=(()=>{
  const forms={};
  function draw(){
  const r=state.resources;
- $('e49editor').hidden=isDeadlyCardsActive();
+ $('loss81').hidden=$('e49editor').hidden=isDeadlyCardsActive();
  $('e49xp').value=H.nat(r.energyXP);
  $('e49loss').value=H.nat(r.vigorLoss);
  $('e49profile').innerHTML=H.summary(r.energyXP,state);

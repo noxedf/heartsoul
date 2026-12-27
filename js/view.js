@@ -229,7 +229,7 @@ ${it.image ? `<img src="${escapeHtml(SheetMedia.safeSource(it.image))}" data-she
 </div>
 ${HS55.warning(it,sheet.force55??sheet.attributes?.forca??0,constTotal)}${HS55.summary(it)}${it.consumable ? `
 <div class="inv-card-tags"><span class="effect-tag ${escapeHtml(it.effectType || '')}">${CONSUMABLE_EFFECT_LABELS_V[it.effectType] || '<i class="uic uic-flask" aria-hidden="true"></i> Consumível'}</span></div>
-${(it.effectValue || it.effectDesc) ? `<span class="item-effect-detail">${it.effectValue ? escapeHtml(it.effectValue) : ''}${it.effectValue && it.effectDesc ? ' · ' : ''}${it.effectDesc ? escapeHtml(it.effectDesc) : ''}</span>` : ''}
+${(it.effectValue || it.effectDesc) ? `<span class="item-effect-detail">${it.effectValue ? 'Valor: ' + escapeHtml(it.effectValue) : ''}${it.effectValue && it.effectDesc ? ' · ' : ''}${it.effectDesc ? escapeHtml(it.effectDesc) : ''}</span>` : ''}
 ` : ''}${it.armor ? `
 <div class="inv-card-tags"><span class="effect-tag armor"><i class="uic uic-shield" aria-hidden="true"></i> Armadura${it.armorEquipped ? ' (equipada)' : ' (guardada)'}</span></div>
 ${!it.gear55?.shield&&!it.gear55?.hp&&armorPartsSummaryV(it.armorParts) ? `<span class="item-effect-detail">${escapeHtml(armorPartsSummaryV(it.armorParts))}</span>` : ''}
@@ -238,10 +238,10 @@ ${!it.gear55?.shield&&!it.gear55?.hp&&armorPartsSummaryV(it.armorParts) ? `<span
 ${it.backpackBonus ? `<span class="item-effect-detail">+${escapeHtml(String(it.backpackBonus))} de capacidade de carga</span>` : ''}
 ` : ''}
 ${it.description ? `<p class="inv-card-desc">${escapeHtml(it.description)}</p>` : ''}
-<div class="inv-card-foot">
+${it.qty>1?`<div class="inv-card-foot">
 <span>Peso un. <b>${HS55.unit(it)}</b></span>
 <span>Subtotal <b>${HS55.mass([it])}</b></span>
-</div>
+</div>`:''}
 </article>`).join('')}</div>`
 : '<p class="hint" style="margin:0;">Nada registrado ainda.</p>';
 return `
@@ -474,7 +474,7 @@ const bgSkillsHtml = (s.backgroundSkills || []).length
 <div class="extra-skills-row">${s.backgroundSkills.map(n => `<span class="extra-skill-chip">${escapeHtml(n)}</span>`).join('')}</div>`
 : '';
 const skillsHtml = (s.skills || []).length
-? s.skills.map(sk => `<div class="sheet-item"><div class="si-head"><span class="si-name">${escapeHtml(sk.name)}${sk.fromGnome78?" · Aprendiz Acelerado":""}</span><span class="si-meta">+${HS49.nat(sk.points)}${!s.dcActive&&sk.points>cap74?' · acima do teto, revise no editor':''}</span></div></div>`).join('')
+? s.skills.map(sk => `<div class="sheet-item"><div class="si-head"><span class="si-name">${escapeHtml(sk.name)}${sk.fromGnome78?" · Aprendiz Acelerado":""}</span><span class="si-meta">+${HS49.nat(sk.points)}</span></div>${!s.dcActive&&sk.points>cap74?`<p class="skill-over">Acima do teto +${cap74}. Revise no editor.</p>`:''}</div>`).join('')
 : '<p class="hint" style="margin:0;">Nenhuma perícia registrada.</p>';
 const raceTraitCardHtml = (t) => {
 const { name, desc } = raceTraitNameDesc(t);
@@ -576,6 +576,10 @@ ${(res.projects54||[]).map(x=>'<p class="e49desc">'+escapeHtml(x.name||'Projeto'
 // quando foi salva; a função já devolve '' nesse caso.
 const complementosHtml = renderComplementosView(s);
 const sheetMainHtml = `
+<div class="panel" id="sec-proficiencias">
+<h2>Proficiências</h2>
+${window.Prof81?.view(s)||""}
+</div>
 <div class="panel" id="sec-pericias">
 <h2>Perícias</h2>
 ${s.dcActive?'':`<p class="hint">${HSProgress.skillSpent(s.skills)} de ${HSProgress.skillPool(s.level)} pontos distribuídos · Teto +${cap74}<br>Role 1d20 + modificador do atributo + bônus da perícia. <a href="livro-de-regras.html#/pericias-criacao">Consultar a regra</a></p>`}
@@ -584,6 +588,7 @@ ${bgSkillsHtml}
 </div>
 <div class="panel" id="sec-habilidades">
 <h2>Habilidades e Técnicas</h2>
+${canManage?'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"><a class="btn secondary small" href="ficha-editor.html?id='+encodeURIComponent(sheetId)+'#step-5">+ Habilidade</a><a class="btn secondary small" href="ficha-editor.html?id='+encodeURIComponent(sheetId)+'&amp;criar=tecnica#step-5">+ Técnica</a></div>':''}
 <div class="sheet-item-list">${abilitiesHtml}</div>
 <div class="sheet-section-title">Técnicas</div>
 <div class="sheet-item-list">${techniquesHtml}</div>
@@ -612,7 +617,9 @@ ${(() => {
 const bgFallback = s.backgroundId ? DATA_V.backgrounds.find(b => b.id === s.backgroundId) : null;
 const desc = s.backgroundDesc || (bgFallback && bgFallback.desc) || '';
 const atributos = s.backgroundAtributos || (bgFallback && bgFallback.atributos) || '';
-return !desc && !atributos ? '<p class="sheet-list">Sem descrição registrada para este antecedente.</p>' : `${desc ? `<p class="sheet-list">${escapeHtml(desc)}</p>` : ''}${atributos ? `<p class="sheet-list"><b style="color:var(--gold)">Atributos:</b> ${escapeHtml(atributos)}</p>` : ''}`;
+const b=bgFallback;
+const info=b?.knowledge?[[s.start86?.id===b.id?'Escolha inicial':'Recursos de criação',s.start86?.id===b.id?s.start86.label:'Consulte o inventário e a carteira da ficha.'],['Conhecimentos',b.knowledge.join(' · ')],['Ofício inicial',b.job&&b.job+' I'],['Contatos',b.contacts],['Gancho opcional',b.desvantagens]].filter(([,v])=>v).map(([label,value])=>`<p class="sheet-list"><strong>${escapeHtml(label)}</strong> · ${escapeHtml(value)}</p>`).join(''):'';
+return !desc && !atributos ? '<p class="sheet-list">Sem descrição registrada para este antecedente.</p>' : `${desc ? `<p class="sheet-list">${escapeHtml(desc)}</p>` : ''}${atributos ? `<p class="sheet-list"><b style="color:var(--gold)">Atributos:</b> ${escapeHtml(atributos)}</p>` : ''}${info}`;
 })()}
 </div>` : ''}
 ${(s.history || (s.inventoryItems && s.inventoryItems.length) || (s.notes && s.notes.length)) ? `<div class="panel" id="sec-detalhes">
@@ -637,6 +644,7 @@ ${complementosHtml}
 // que grudam no topo da coluna principal (ver .sheet-quicknav em
 // style.css) porque aqui são vários links, não 2 estados exclusivos.
 const quickNavItems = [
+['sec-proficiencias', 'Proficiências', 'book'],
 ['sec-pericias', 'Perícias', 'star5'],
 ['sec-habilidades', 'Habilidades', 'bolt'],
 ['sec-raca', 'Raça', 'shield'],
@@ -752,7 +760,7 @@ if (canManage) {
 document.getElementById('deleteBtn').addEventListener('click', async (event) => {
 const btn = event.currentTarget;
 if (btn.disabled) return;
-if (!confirm('Excluir esta ficha da nuvem? Para fichas próprias, a lixeira deste navegador guardará uma cópia.')) return;
+if (!await HSMenu84.ask('Excluir esta ficha da nuvem? Para fichas próprias, a lixeira da conta guardará uma cópia.')) return;
 btn.disabled = true;
 const msg = document.getElementById('sheetActionMsg');
 msg.textContent = 'Excluindo…';
@@ -784,7 +792,7 @@ if(document.getElementById('condition49')){
  const status=()=>{
  const get=k=>Number(el.querySelector('.gauge-'+k+' .gauge-num b')?.textContent)||0;
  const st=HS49.fatigue(get('sta'),res.estaminaMax),[en,pen]=HS49.strain(get('ene'),res.vigorMax);
- info.textContent=st.name+' · Físico −'+st.physical+' · Mental −'+st.mental+' · '+(s.energyType||'Energia')+' · '+en+(pen?' · Concentração −'+pen:'');
+ info.textContent=['Cansaço: '+st.name,st.physical?'Físico −'+st.physical:'',st.mental?'Mental −'+st.mental:'',(s.energyType||'Energia')+': '+en,pen?'Concentração −'+pen:''].filter(Boolean).join(' · ');
  };
  status();const ob=new MutationObserver(status);el.querySelectorAll('.gauge-num b').forEach(b=>ob.observe(b,{childList:true,characterData:true,subtree:true}));
 }
@@ -808,23 +816,29 @@ const sections = links
 .map(a => document.getElementById(a.dataset.target))
 .filter(Boolean);
 if (!sections.length) return;
-sheetQuickNavScrollHandler = function onScroll() {
+let frame87 = 0, last87 = '';
+const update87 = () => {
 if (!nav.getClientRects().length) return;
 const topbarHeight = document.querySelector('.topbar')?.getBoundingClientRect().height || 0;
-const offset = topbarHeight + nav.getBoundingClientRect().height + 20;
+const navHeight = nav.getBoundingClientRect().height;
+const offset = topbarHeight + (navHeight < 160 ? navHeight : 0) + 20; // no computador o menu é lateral e não cobre a página
+let current = sections[0];
+sections.forEach(sec => { if (sec.getBoundingClientRect().top <= Math.max(offset, (parseFloat(getComputedStyle(sec).scrollMarginTop) || 0) + (parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0)) + 4) current = sec; });
+const key = offset + '/' + topbarHeight + '/' + current.id;
+if (key === last87) return;
+last87 = key;
 document.documentElement.style.setProperty('--sheet-anchor-offset', offset + 'px');
 document.documentElement.style.setProperty('--sheet-nav-top', (topbarHeight + 8) + 'px');
-let current = sections[0];
-sections.forEach(sec => { if (sec.getBoundingClientRect().top <= offset) current = sec; });
 links.forEach(a => {
 const active = a.dataset.target === current.id;
 a.classList.toggle('active', active);
 if (active) a.setAttribute('aria-current', 'location'); else a.removeAttribute('aria-current');
 });
 };
+sheetQuickNavScrollHandler = () => { if (frame87) return; update87(); frame87 = requestAnimationFrame(() => { frame87 = 0; }); };
 window.addEventListener('scroll', sheetQuickNavScrollHandler, { passive: true });
 window.addEventListener('resize', sheetQuickNavScrollHandler);
-sheetQuickNavScrollHandler();
+update87(); // o primeiro destaque sai na hora
 }
 guardPage(null, async (user, profile) => {
 renderTopbar(profile);
@@ -849,7 +863,7 @@ if (isMaster && s.ownerId) {
 try { ownerProfile = await getUserProfile(s.ownerId); }
 catch (err) { console.warn('Perfil do jogador indisponível; exibindo a ficha.', err); }
 }
-if(isOwner)try{localStorage.setItem('hs14:'+user.uid+':last',JSON.stringify('hs:'+id))}catch{}
+if(isOwner)try{HSCloud.setItem('hs14:'+user.uid+':last',JSON.stringify('hs:'+id))}catch{}
 let last552=JSON.stringify(s),dirty552=false;
 renderSheet(s, ownerProfile, true, id, isMaster);
 const ref552=db.collection('hsSheets').doc(id);

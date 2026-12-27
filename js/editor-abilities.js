@@ -27,7 +27,7 @@ ${SheetMedia.card(a.image, a.name)}
 <b>${escapeHtml(a.name)}</b> <small>${Number(a.pointCost)||0} PH</small>
 ${a.actionType ? `<span class="atype">${escapeHtml(a.actionType)}</span>` : ''}
 ${costLabel ? `<span class="tcost">${escapeHtml(costLabel)}</span>` : ''}
-<button type="button" class="skill-remove" data-edit-ability="${i}" title="Editar" style="margin-left:auto;"><i class="uic uic-edit" aria-hidden="true"></i></button>
+<button type="button" class="chip82" data-copy82="${i}">Duplicar</button><button type="button" class="skill-remove" data-edit-ability="${i}" title="Editar" style="margin-left:auto;"><i class="uic uic-edit" aria-hidden="true"></i></button>
 <button type="button" class="skill-remove" data-remove-ability="${i}" title="Remover"><i class="uic uic-close" aria-hidden="true"></i></button>
 </div>
 ${window.HS58&&a.flow49?'<small>'+escapeHtml(HS58.label(state))+'</small>':''}${a.components58?'<p>'+escapeHtml(a.components58)+'</p>':''}${HS54.describe(a)}${HS49.describe(a.flow49)}${Dano50.describe(a.damage50)}${a.desc ? `<div class="ability-desc">${formatAbilityDesc(a.desc)}</div>` : ''}
@@ -51,6 +51,7 @@ function startAbilityEdit(index) {
 const a = state.abilities[index];
 if (!a) return;
 editingAbilityIndex = index;
+window.Editor82?.editing('Ability');
 Editor49.forms.Ability.load(a.flow49);Dano50.forms.Ability.load(a.damage50);
 HS54.forms.Ability.load(a);
 SheetMedia.setDraft("ability", a.image || "");
@@ -65,6 +66,7 @@ if (cancelBtn) cancelBtn.style.display = '';
 document.getElementById('newAbilityName').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function cancelAbilityEdit() {
+window.Editor82?.finish('Ability');
 Editor49.forms.Ability.load();Dano50.forms.Ability.load();
 HS54.forms.Ability.load();
 SheetMedia.setDraft("ability", "");
@@ -97,7 +99,7 @@ if (!name) return;
 if (SheetMedia.busy("ability")) return;
 const dev54=HS54.forms.Ability.read();if(!dev54)return;const pointCost=HS54.total(dev54);
 const prior=Number(state.abilities[editingAbilityIndex]?.pointCost)||0;
-if(HSProgress.spent(state)-prior+pointCost>Math.floor(charLevel()/2))return alert('Pontos de habilidade insuficientes.');
+if(HSProgress.spent(state)-prior+pointCost>Math.floor(charLevel()/2))return HSMenu84.notice('Pontos de habilidade insuficientes.');
 const flow49=Editor49.forms.Ability.read();if(flow49===undefined)return;
 const damage50=Dano50.forms.Ability.read();if(damage50===undefined)return;
 const ability = {dev54,damage50,flow49,pointCost,
@@ -114,7 +116,8 @@ state.abilities.push(ability);
 }
 cancelAbilityEdit();
 renderAbilities();
-nameEl.focus();
+window.Editor82?.finish('Ability',name);
+nameEl.focus({preventScroll:true});
 });
 const cancelBtn = document.getElementById('cancelAbilityEditBtn');
 if (cancelBtn) cancelBtn.addEventListener('click', cancelAbilityEdit);
@@ -246,10 +249,10 @@ if(holder){
 }
 const panel=document.getElementById('marginEditor48'),hp=state.resources.hp,u=state.raceId==='raca-undead';
 panel.innerHTML=HSMargem.panel(hp,u);
-panel.onclick=e=>{
+panel.onclick=async e=>{
  const b=e.target.closest('[data-margin]');if(!b)return;
- const act=HSMargem.ask(b);if(!act)return;
- try{const msg=HSMargem.resolve(hp,b.dataset.region,act,u);renderHpParts();alert(msg)}catch(err){alert(err.message)}
+ const act=await HSMargem.ask(b);if(!act)return;
+ try{const msg=HSMargem.resolve(hp,b.dataset.region,act,u);renderHpParts();HSMenu84.notice(msg)}catch(err){HSMenu84.notice(err.message)}
 };
 box.querySelectorAll('[data-hp]').forEach(inp => {
 inp.addEventListener('change', () => {
@@ -258,7 +261,7 @@ const max = state.resources.hp[k].max;
 let v = parseInt(inp.value) || 0;
 if (v > max) v = max;
 if(!inp.value.trim()){inp.value=hp[k].cur;return}
-try{HSMargem.change(hp,k,v-hp[k].cur,u)}catch(err){alert(err.message)}
+try{HSMargem.change(hp,k,v-hp[k].cur,u)}catch(err){HSMenu84.notice(err.message)}
 if(hp[k].prosthesis67)return renderHpParts();inp.value=hp[k].cur;panel.innerHTML=HSMargem.panel(hp,u);
 });
 });
@@ -538,7 +541,7 @@ ${SheetMedia.card(t.image, t.name)}
 <b>${escapeHtml(t.name)}</b>
 ${t.actionType ? `<span class="atype">${escapeHtml(t.actionType)}</span>` : ''}
 ${costLabel ? `<span class="tcost">${escapeHtml(costLabel)}</span>` : ''}
-<button type="button" class="skill-remove" data-edit-technique="${i}" title="Editar" style="margin-left:auto;"><i class="uic uic-edit" aria-hidden="true"></i></button>
+<button type="button" class="chip82" data-copy82="${i}">Duplicar</button><button type="button" class="skill-remove" data-edit-technique="${i}" title="Editar" style="margin-left:auto;"><i class="uic uic-edit" aria-hidden="true"></i></button>
 <button type="button" class="skill-remove" data-remove-technique="${i}" title="Remover"><i class="uic uic-close" aria-hidden="true"></i></button>
 </div>
 ${window.HS58&&t.flow49?'<small>'+escapeHtml(HS58.label(state))+'</small>':''}${t.components58?'<p>'+escapeHtml(t.components58)+'</p>':''}${HS54.describe(t)}${HS49.describe(t.flow49)}${Dano50.describe(t.damage50)}${t.desc ? `<div class="ability-desc">${formatAbilityDesc(t.desc)}</div>` : ''}
@@ -562,6 +565,7 @@ function startTechniqueEdit(index) {
 const t = state.techniques[index];
 if (!t) return;
 editingTechniqueIndex = index;
+window.Editor82?.editing('Technique');
 HS54.forms.Technique.load(t);Editor49.forms.Technique.load(t.flow49);Dano50.forms.Technique.load(t.damage50);
 SheetMedia.setDraft("technique", t.image || "");
 document.getElementById('newTechniqueName').value = t.name || '';
@@ -575,6 +579,7 @@ if (cancelBtn) cancelBtn.style.display = '';
 document.getElementById('newTechniqueName').scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
 function cancelTechniqueEdit() {
+window.Editor82?.finish('Technique');
 HS54.forms.Technique.load();Editor49.forms.Technique.load();Dano50.forms.Technique.load();
 SheetMedia.setDraft("technique", "");
 editingTechniqueIndex = null;
@@ -607,7 +612,7 @@ const flow49=Editor49.forms.Technique.read();if(flow49===undefined)return;
 const damage50=Dano50.forms.Technique.read();if(damage50===undefined)return;
 const dev54=HS54.forms.Technique.read();if(!dev54)return;
 const pointCost=HS54.total(dev54),prior=Number(state.techniques[editingTechniqueIndex]?.pointCost)||0;
-if(HSProgress.spent(state)-prior+pointCost>Math.floor(charLevel()/2))return alert('Pontos de habilidade insuficientes.');
+if(HSProgress.spent(state)-prior+pointCost>Math.floor(charLevel()/2))return HSMenu84.notice('Pontos de habilidade insuficientes.');
 const technique = {dev54,pointCost,damage50,flow49,
 image: SheetMedia.getDraft("technique"),
 name,
@@ -622,7 +627,8 @@ state.techniques.push(technique);
 }
 cancelTechniqueEdit();
 renderTechniques();
-nameEl.focus();
+window.Editor82?.finish('Technique',name);
+nameEl.focus({preventScroll:true});
 });
 const cancelBtn = document.getElementById('cancelTechniqueEditBtn');
 if (cancelBtn) cancelBtn.addEventListener('click', cancelTechniqueEdit);

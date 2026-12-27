@@ -235,7 +235,7 @@ async function setMyResourceField(sheetId,field,raw,relative=false){
     if(san&&next>0&&r.ruptura53?.fail<3)patch['resources.ruptura53']={days:0,fail:0};
     tx.update(ref,patch);
   })
- }catch(e){alert('Recurso não salvo. '+e.message)}
+ }catch(e){HSMenu84.notice('Recurso não salvo. '+e.message)}
  renderMyResourcesBox()
 }
 const ATTR_NAME_TO_KEY_QUICK = {
@@ -576,7 +576,7 @@ try {
 if (it.effectValue && it.effectValue.trim()) {
 const result = parseTableRollCommand(it.effectValue);
 if (result.error) {
-alert(`Dado/valor inválido no efeito de "${itemLabel}": ${result.error}`);
+HSMenu84.notice(`Dado/valor inválido no efeito de "${itemLabel}": ${result.error}`);
 return;
 }
 await db.collection('hsTables').doc(curTable.id).collection('rolls').add({
@@ -635,7 +635,7 @@ try{
    if(token)tx.update(token,{armor,updatedAt});
  });
  items.base552=JSON.stringify([cleaned,armor]);
-}catch(err){alert('Inventário não salvo. '+err.message)}
+}catch(err){HSMenu84.notice('Inventário não salvo. '+err.message)}
 renderMyInventoryBox();
 }
 async function enterBoardAsSheet(sheetId) {
@@ -690,7 +690,7 @@ db.collection('hsUsers').doc(curUser.uid).update({
 activeTables: firebase.firestore.FieldValue.arrayRemove(curTable.id)
 }).catch(() => {});
 } catch (err) {
-alert('Erro ao sair da mesa: ' + err.message);
+HSMenu84.notice('Erro ao sair da mesa: ' + err.message);
 }
 }
 async function addNpcToken() {
@@ -743,7 +743,7 @@ visionOn: !!template.visionOn, visionRadius: template.visionRadius || DEFAULT_VI
 updatedAt: firebase.firestore.FieldValue.serverTimestamp()
 });
 } catch (err) {
-alert('Erro ao adicionar da biblioteca: ' + err.message);
+HSMenu84.notice('Erro ao adicionar da biblioteca: ' + err.message);
 }
 }
 // -------------------------------------------------------------- TOKENS --
@@ -1212,7 +1212,7 @@ ${activeGroup === 'estado' ? `
 ${canManage ? `<button data-invisible-toggle="${t.id}" class="${t.invisible ? 'token-invisible-on' : ''}" title="${t.invisible ? 'Tornar visível de novo para os jogadores' : 'Tornar invisível: só o Mestre e o dono do token continuam vendo (meio transparente); os outros jogadores deixam de ver'}">${t.invisible ? '<i class="uic uic-invisible" aria-hidden="true"></i> Invisível' : '<i class="uic uic-ghost" aria-hidden="true"></i> Tornar invisível'}</button>` : ''}
 ${condEditable ? `
 <span class="tr-cond-add">
-<input type="text" list="condQuickList" class="cond-add-input" data-cond-input="${t.id}" placeholder="+ condição" maxlength="24" title="Digite ou escolha uma condição/status (ex.: Envenenado, Atordoado…)">
+<input type="text" data-list84="condQuickList" class="cond-add-input" data-cond-input="${t.id}" placeholder="+ condição" maxlength="24" title="Digite ou escolha uma condição/status (ex.: Envenenado, Atordoado…)">
 <button data-cond-add="${t.id}" title="Adicionar condição">+</button>
 </span>` : ''}
 ${canManage ? `<button data-remove="${t.id}">remover</button>` : ''}
@@ -1259,7 +1259,7 @@ const trip=e.target.closest("[data-journey59]");if(trip){Panel59.open(trip.datas
 const pact=e.target.closest('[data-bonds58]');if(pact){Panel58.open(pact.dataset.bonds58,isTableOwner());return}
 const form=e.target.closest('[data-forms57]');if(form){Panel57.open(form.dataset.forms57,isTableOwner());return}
 const adv=e.target.closest('[data-creature56]');
-if(adv){Encounter56.panel(adv.dataset.creature56).catch(e=>alert(e.message));return}
+if(adv){Encounter56.panel(adv.dataset.creature56).catch(e=>HSMenu84.notice(e.message));return}
 const kit=e.target.closest('[data-kit551]');
 if(kit){openKit551(kit.dataset.kit551);return}
 const wound=e.target.closest('[data-margin]');
@@ -1327,8 +1327,8 @@ const toBack = e.target.closest('[data-toback]');
 if (toBack) { sendTokenToBack(toBack.dataset.toback); return; }
 const remove = e.target.closest('[data-remove]');
 if (remove) {
-if(liveTokens[remove.dataset.remove]?.bond58){alert('Retire o vínculo pelo painel da ficha do invocador.');return}
-if(isTableOwner()&&liveTokens[remove.dataset.remove]?.creature56){Encounter56.remove(remove.dataset.remove).catch(e=>alert(e.message));return}
+if(liveTokens[remove.dataset.remove]?.bond58){HSMenu84.notice('Retire o vínculo pelo painel da ficha do invocador.');return}
+if(isTableOwner()&&liveTokens[remove.dataset.remove]?.creature56){Encounter56.remove(remove.dataset.remove).catch(e=>HSMenu84.notice(e.message));return}
 if (isTableOwner()) db.collection('hsTables').doc(curTable.id).collection('tokens').doc(remove.dataset.remove).delete();
 return;
 }
@@ -1515,11 +1515,11 @@ async function editWound552(id,key,edit){
  })
 }
 async function handleWound48(button){
- const id=button.closest('[data-wound-id]').dataset.woundId,act=HSMargem.ask(button);
+ const id=button.closest('[data-wound-id]').dataset.woundId,act=await HSMargem.ask(button);
  if(!act)return;
  const key=button.dataset.region;
- try{alert(await editWound552(id,key,(hp,t)=>HSMargem.resolve(hp,key,act,t.undead48)))}
- catch(err){alert(err.message)}
+ try{HSMenu84.notice(await editWound552(id,key,(hp,t)=>HSMargem.resolve(hp,key,act,t.undead48)))}
+ catch(err){HSMenu84.notice(err.message)}
 }
 async function setTokenHpPart(tokenId,partKey,field,rawValue){
  const value=Number(rawValue);
@@ -1530,7 +1530,7 @@ async function setTokenHpPart(tokenId,partKey,field,rawValue){
    if(field==='cur')HSMargem.change(hp,partKey,value-part.cur,t.undead48);
    else if(!t.sheetId){part.max=value;part.cur=Math.min(value,part.cur)}
   })
- }catch(err){alert(err.message);renderTokenListPanel()}
+ }catch(err){HSMenu84.notice(err.message);renderTokenListPanel()}
 }
 // Mesmos moldes de setTokenHpPart acima, para o HP de Armadura — usado pelo
 // mini-editor "" da lista de tokens (ajuste manual, ex.: armar um NPC à
@@ -1578,7 +1578,7 @@ input.value = '';
 flashXpFeedback(tokenId, amount);
 } catch (err) {
 console.error('Erro ao adicionar XP:', err);
-alert('Erro ao dar XP: ' + err.message);
+HSMenu84.notice('Erro ao dar XP: ' + err.message);
 } finally {
 input.disabled = false;
 }
@@ -1910,7 +1910,7 @@ kind: t.npc ? 'npc' : 'player'
 });
 });
 if (!any) return;
-try { await batch.commit(); } catch (err) { alert('Erro ao adicionar à iniciativa: ' + err.message); }
+try { await batch.commit(); } catch (err) { HSMenu84.notice('Erro ao adicionar à iniciativa: ' + err.message); }
 }
 // Entra (ou atualiza) na iniciativa com um token próprio ou só com um nome.
 async function upsertInitiativeEntry(opts) {
@@ -1931,7 +1931,7 @@ try {
 await initiativeRef().doc(id).set(data, { merge: true });
 return id;
 } catch (err) {
-alert('Erro ao entrar na iniciativa: ' + err.message);
+HSMenu84.notice('Erro ao entrar na iniciativa: ' + err.message);
 return null;
 }
 }
@@ -1970,7 +1970,7 @@ value: res.total,mod:totalMod,tie51:0,
 detail: res.detail
 }, { merge: true });
 } catch (err) {
-alert('Erro ao registrar a iniciativa: ' + err.message);
+HSMenu84.notice('Erro ao registrar a iniciativa: ' + err.message);
 return;
 }
 publishTableRoll(res, { label: `Iniciativa · ${e.name || 'Token'}` });
@@ -1997,13 +1997,13 @@ await initiativeRef().doc('_active').set({ activeId: null, round: initiativeRoun
 }
 async function clearInitiative() {
 if (!isTableOwner()) return;
-if (!confirm('Limpar toda a lista de iniciativa?')) return;
+if (!await HSMenu84.ask('Limpar toda a lista de iniciativa?')) return;
 try {
 const snap = await initiativeRef().get();
 const batch = db.batch();
 snap.forEach(d => batch.delete(d.ref));
 await batch.commit();
-} catch (err) { alert('Erro ao limpar iniciativa: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao limpar iniciativa: ' + err.message); }
 }
 let advancing57=false;
 async function nextInitiativeTurn() {
@@ -2027,8 +2027,8 @@ await db.runTransaction(async tx=>{
 });
 if(idx>=0&&nextIdx<=idx&&window.Panel57)await Panel57.round(code);
 if(idx>=0&&nextIdx<=idx&&window.Store58)await Store58.round(code);
-if(idx>=0&&nextIdx<=idx)await Encounter56.autoRound().catch(e=>alert('Confira as rodadas de criaturas. '+e.message));
-} catch (err) { console.error('Erro ao avançar turno:', err);alert(err.message) }finally{advancing57=false}
+if(idx>=0&&nextIdx<=idx)await Encounter56.autoRound().catch(e=>HSMenu84.notice('Confira as rodadas de criaturas. '+e.message));
+} catch (err) { console.error('Erro ao avançar turno:', err);HSMenu84.notice(err.message) }finally{advancing57=false}
 }
 async function resetInitiativeRounds() {
 if (!isTableOwner()) return;
@@ -2153,13 +2153,11 @@ if(tieButton)tieButton.onclick=async()=>{
  for(const v of new Set(list.map(x=>x.value))){
   const group=list.filter(x=>x.value===v);
   if(group.length<2)continue;
-  const seq=prompt('Iniciativa '+v+' · informe a ordem após desempate, separada por vírgulas.\n'+group.map((x,i)=>(i+1)+' · '+x.name).join('\n'),group.map((_,i)=>i+1).join(','));
-  if(seq===null)return;
-  const idx=seq.split(',').map(x=>Number(x)-1);
-  if(idx.length!==group.length||new Set(idx).size!==group.length||idx.some(i=>!Number.isInteger(i)||!group[i]))return alert('Use cada número da lista uma vez.');
+  const idx=await HSMenu84.order('Iniciativa '+v+' · desempate',group.map(x=>x.name));
+  if(!idx)return;
   idx.forEach((i,p)=>batch.update(initiativeRef().doc(group[i].id),{tie51:idx.length-p}));
  }
- try{await batch.commit()}catch(err){alert(err.message)}
+ try{await batch.commit()}catch(err){HSMenu84.notice(err.message)}
 };
 const mineTargetEl = document.getElementById('initMineTarget');
 const mineNameEl = document.getElementById('initMineName');

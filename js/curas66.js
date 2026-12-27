@@ -36,10 +36,10 @@ window.Cura66=(()=>{
   }
   function bind(){
    if(at('roll'))at('roll').onclick=()=>{
-    const msg=reason();if(msg)return alert(msg);
-    if(t.blood&&!at('fed').checked)return alert('Confirme a alimentação antes de usar a cura.');
+    const msg=reason();if(msg)return HSMenu84.notice(msg);
+    if(t.blood&&!at('fed').checked)return HSMenu84.notice('Confirme a alimentação antes de usar a cura.');
     const ally=at('target')?.value==='ally';
-    if(!ally&&!regions().length)return alert('Nenhuma região elegível precisa de cura.');
+    if(!ally&&!regions().length)return HSMenu84.notice('Nenhuma região elegível precisa de cura.');
     const dice=Array.from({length:t.count},()=>1+Math.floor(Math.random()*t.die));
     const total=Math.max(0,dice.reduce((a,v)=>a+v,t.mod+t.extra));
     if(t.cost)sta().a-=t.cost;
@@ -49,9 +49,9 @@ window.Cura66=(()=>{
    };
    if(at('heal'))at('heal').onclick=()=>{
     const a=m.cure66,hp=parts(),k=at('part').value,p=hp[k],n=t.blood?Number(at('amount').value):a.left;
-    if(a.turn!==m.round||!p||p.cur<0||!Number.isInteger(n)||n<=0||n>a.left)return alert('Confira a região e o saldo de cura.');
+    if(a.turn!==m.round||!p||p.cur<0||!Number.isInteger(n)||n<=0||n>a.left)return HSMenu84.notice('Confira a região e o saldo de cura.');
     const before=p.cur;
-    try{HSMargem.change(hp,k,n,false)}catch(e){return alert(e.message)}
+    try{HSMargem.change(hp,k,n,false)}catch(e){return HSMenu84.notice(e.message)}
     const gain=p.cur-before;if(gain<=0)return;
     apply(hp);a.left=t.blood&&regions().length?a.left-gain:0;log(t.name+' · '+p.name+' +'+gain+' HP')
    }

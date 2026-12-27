@@ -1,4 +1,6 @@
 guardPage(null, (user, profile) => {
+snapToGrid=HSCloud.getItem('mesaSnapGrid')!=='0';
+metersPerCell=parseFloat(HSCloud.getItem('mesaMetersPerCell'))||1;
 curUser = user;
 curProfile = profile;
 renderTopbar(profile);

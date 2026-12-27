@@ -97,14 +97,14 @@ if (metersInput) metersInput.addEventListener('change', () => {
 const v = parseFloat(metersInput.value);
 metersPerCell = (isFinite(v) && v > 0) ? v : 1;
 metersInput.value = metersPerCell;
-try { localStorage.setItem('mesaMetersPerCell', String(metersPerCell)); } catch (e) {}
+try { HSCloud.setItem('mesaMetersPerCell', String(metersPerCell)); } catch (e) {}
 renderTemplates();
 });
 updateToolToolbarActive();
 }
 function toggleSnapToGrid() {
 snapToGrid = !snapToGrid;
-try { localStorage.setItem('mesaSnapGrid', snapToGrid ? '1' : '0'); } catch (e) {}
+try { HSCloud.setItem('mesaSnapGrid', snapToGrid ? '1' : '0'); } catch (e) {}
 updateToolToolbarActive();
 }
 function updateToolToolbarActive() {
@@ -451,7 +451,7 @@ await db.collection('hsTables').doc(curTable.id).collection('drawings').doc(id).
 }
 async function clearAllDrawings() {
 if (!curTable.activeSceneId) return;
-if (!confirm('Apagar todos os desenhos desta cena?')) return;
+if (!await HSMenu84.ask('Apagar todos os desenhos desta cena?')) return;
 try {
 const snap = await db.collection('hsTables').doc(curTable.id).collection('drawings')
 .where('sceneId', '==', curTable.activeSceneId).get();
@@ -459,7 +459,7 @@ const batch = db.batch();
 snap.forEach(d => batch.delete(d.ref));
 await batch.commit();
 lastOwnDrawingId = null;
-} catch (err) { alert('Erro ao limpar desenhos: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao limpar desenhos: ' + err.message); }
 }
 function renderFog() {  }
 function listenFog() {  }
@@ -656,14 +656,14 @@ scheduleVisionRecompute();
 }
 async function clearAllWalls() {
 if (!curTable.activeSceneId) return;
-if (!confirm('Apagar todas as paredes desta cena?')) return;
+if (!await HSMenu84.ask('Apagar todas as paredes desta cena?')) return;
 try {
 const snap = await db.collection('hsTables').doc(curTable.id).collection('walls')
 .where('sceneId', '==', curTable.activeSceneId).get();
 const batch = db.batch();
 snap.forEach(d => batch.delete(d.ref));
 await batch.commit();
-} catch (err) { alert('Erro ao limpar paredes: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao limpar paredes: ' + err.message); }
 }
 async function regenerateWallsFromGrid(sceneId, grid, cols, rows) {
 const tableRef = db.collection('hsTables').doc(curTable.id);
@@ -842,14 +842,14 @@ scheduleVisionRecompute();
 }
 async function clearAllDoors() {
 if (!curTable.activeSceneId) return;
-if (!confirm('Apagar todas as portas desta cena?')) return;
+if (!await HSMenu84.ask('Apagar todas as portas desta cena?')) return;
 try {
 const snap = await db.collection('hsTables').doc(curTable.id).collection('doors')
 .where('sceneId', '==', curTable.activeSceneId).get();
 const batch = db.batch();
 snap.forEach(d => batch.delete(d.ref));
 await batch.commit();
-} catch (err) { alert('Erro ao limpar portas: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao limpar portas: ' + err.message); }
 }
 let roomPointerId = null;
 let roomStartPt = null;
@@ -993,14 +993,14 @@ scheduleVisionRecompute();
 }
 async function clearAllLights() {
 if (!curTable.activeSceneId) return;
-if (!confirm('Apagar todas as fontes de luz desta cena?')) return;
+if (!await HSMenu84.ask('Apagar todas as fontes de luz desta cena?')) return;
 try {
 const snap = await db.collection('hsTables').doc(curTable.id).collection('lights')
 .where('sceneId', '==', curTable.activeSceneId).get();
 const batch = db.batch();
 snap.forEach(d => batch.delete(d.ref));
 await batch.commit();
-} catch (err) { alert('Erro ao limpar luzes: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao limpar luzes: ' + err.message); }
 }
 function updateLightVisibility() {
 if (!Object.keys(liveLights).length) return;
@@ -1456,10 +1456,10 @@ await batch.commit();
 }
 async function resetExplorationMemory() {
 if (!curTable.activeSceneId || !isTableOwner()) return;
-if (!confirm('Resetar a memória de exploração desta cena pra todo mundo (Mestre e jogadores)? A névoa volta a cobrir tudo que já foi visto até agora — as paredes, portas e luzes continuam intactas.')) return;
+if (!await HSMenu84.ask('Resetar a memória de exploração desta cena pra todo mundo (Mestre e jogadores)? A névoa volta a cobrir tudo que já foi visto até agora — as paredes, portas e luzes continuam intactas.')) return;
 try {
 await clearSceneExplorationMemory(curTable.activeSceneId);
-} catch (err) { alert('Erro ao resetar memória de exploração: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao resetar memória de exploração: ' + err.message); }
 }
 function attachPingHandlers(wrap) {
 wrap.addEventListener('pointerdown', async (e) => {
@@ -1685,7 +1685,7 @@ renderTemplates();
 async function clearMyOrAllTemplates() {
 if (!curTable.activeSceneId) return;
 const isMaster = isTableOwner();
-if (!confirm(isMaster ? 'Apagar todas as áreas desta cena?' : 'Apagar suas áreas nesta cena?')) return;
+if (!await HSMenu84.ask(isMaster ? 'Apagar todas as áreas desta cena?' : 'Apagar suas áreas nesta cena?')) return;
 try {
 let q = db.collection('hsTables').doc(curTable.id).collection('templates')
 .where('sceneId', '==', curTable.activeSceneId);
@@ -1694,7 +1694,7 @@ const snap = await q.get();
 const batch = db.batch();
 snap.forEach(d => batch.delete(d.ref));
 await batch.commit();
-} catch (err) { alert('Erro ao limpar áreas: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao limpar áreas: ' + err.message); }
 }
 let boardPanPointerId = null;
 let boardPanStartX = 0, boardPanStartY = 0, boardPanStartPanX = 0, boardPanStartPanY = 0;
@@ -1893,7 +1893,7 @@ attachTemplateHandlers(wrap);
 const SIDE_PANEL_COLLAPSE_KEY = 'heartsoul_sidePanelCollapsed';
 const SIDE_PANEL_DEFAULT_COLLAPSED = { masterMapPanel: true, scenePanel: true, initiativePanel: true };
 function loadSidePanelCollapseState() {
-try { return JSON.parse(localStorage.getItem(SIDE_PANEL_COLLAPSE_KEY) || '{}'); }
+try { return JSON.parse(HSCloud.getItem(SIDE_PANEL_COLLAPSE_KEY) || '{}'); }
 catch (err) { return {}; }
 }
 function applySidePanelCollapseState() {
@@ -1910,7 +1910,7 @@ if (!panel || !panel.classList.contains('collapsed')) return;
 panel.classList.remove('collapsed');
 const saved = loadSidePanelCollapseState();
 saved[panelId] = false;
-try { localStorage.setItem(SIDE_PANEL_COLLAPSE_KEY, JSON.stringify(saved)); } catch (err) {  }
+try { HSCloud.setItem(SIDE_PANEL_COLLAPSE_KEY, JSON.stringify(saved)); } catch (err) {  }
 panel.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
 }
 function initSidePanelAccordion() {
@@ -1926,13 +1926,13 @@ if (!panel.id) return;
 const collapsed = panel.classList.toggle('collapsed');
 const saved = loadSidePanelCollapseState();
 saved[panel.id] = collapsed;
-try { localStorage.setItem(SIDE_PANEL_COLLAPSE_KEY, JSON.stringify(saved)); } catch (err) {  }
+try { HSCloud.setItem(SIDE_PANEL_COLLAPSE_KEY, JSON.stringify(saved)); } catch (err) {  }
 });
 applySidePanelCollapseState();
 }
 const SUB_PANEL_COLLAPSE_KEY = 'heartsoul_subPanelCollapsed';
 function loadSubPanelCollapseState() {
-try { return JSON.parse(localStorage.getItem(SUB_PANEL_COLLAPSE_KEY) || '{}'); }
+try { return JSON.parse(HSCloud.getItem(SUB_PANEL_COLLAPSE_KEY) || '{}'); }
 catch (err) { return {}; }
 }
 function subPanelHtml(id, icon, title, bodyHtml, defaultOpen) {
@@ -1960,16 +1960,16 @@ if (!panel) return;
 const collapsed = panel.classList.toggle('collapsed');
 const saved = loadSubPanelCollapseState();
 saved[id] = collapsed;
-try { localStorage.setItem(SUB_PANEL_COLLAPSE_KEY, JSON.stringify(saved)); } catch (err) {  }
+try { HSCloud.setItem(SUB_PANEL_COLLAPSE_KEY, JSON.stringify(saved)); } catch (err) {  }
 });
 }
 const RETRACT_KEY = 'heartsoul_retractPanels';
 function loadRetractState() {
-try { return JSON.parse(localStorage.getItem(RETRACT_KEY) || '{}'); }
+try { return JSON.parse(HSCloud.getItem(RETRACT_KEY) || '{}'); }
 catch (err) { return {}; }
 }
 function saveRetractState(state) {
-try { localStorage.setItem(RETRACT_KEY, JSON.stringify(state)); } catch (err) {  }
+try { HSCloud.setItem(RETRACT_KEY, JSON.stringify(state)); } catch (err) {  }
 }
 function initSidebarToggles() {
 const toolsPanel = document.getElementById('toolsPanel');

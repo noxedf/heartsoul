@@ -9,7 +9,7 @@
  const hex=c=>'#'+c.map(v=>Math.round(Math.max(0,Math.min(255,v))).toString(16).padStart(2,'0')).join('');
  const mix=(a,b,t)=>rgb(a).map((v,i)=>v*(1-t)+rgb(b)[i]*t);
  const light=c=>rgb(c).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0)/255;
- let saved=null;try{const v=JSON.parse(localStorage.getItem(KEY));if(valid(v))saved=v;}catch{}
+ let saved=null;try{const v=JSON.parse(HSCloud.getItem(KEY));if(valid(v))saved=v;}catch{}
  let draft=saved?{...saved}:{...defaults};
  function apply(p){
   const palette=p||defaults;
@@ -121,7 +121,7 @@
    list.innerHTML=checks.map(([name,fn,min])=>{const r=fn(draft),ok=r>=min;if(!ok)low=true;return `<li data-ok="${ok}"><span>${name}</span><b>${ok?'✓ Boa':'! Baixa'} · ${r.toFixed(1)}:1</b></li>`;}).join('');
    fixBtn.hidden=Math.min(contrast(draft.text,draft.background),contrast(draft.text,draft.surface))>=4.5;
    if(document.activeElement!==code)code.value=toCode(draft);
-   note.textContent=low?'Contraste baixo: o site pode ficar difícil de ler. Veja “Personalizar” para ajustar.':dirty()?(eff()||!saved?'Alterações ainda não salvas. Toque em Salvar tema para manter.':'Visual original na prévia. Toque em Salvar tema para confirmar.'):(saved?'Tema salvo neste navegador.':'Visual original do site.');
+   note.textContent=low?'Contraste baixo: o site pode ficar difícil de ler. Veja “Personalizar” para ajustar.':dirty()?(eff()||!saved?'Alterações ainda não salvas. Toque em Salvar tema para manter.':'Visual original na prévia. Toque em Salvar tema para confirmar.'):(saved?'Tema da conta.':'Visual original do site.');
   }
   function change(){draft[selected]=hsv(h,s,v);view();sync();}
   const enter=()=>{active=true;draft=saved?{...saved}:{...defaults};codeMsg.textContent='Cole o código de um amigo para usar o mesmo tema.';setTab('presets');};
@@ -151,8 +151,8 @@
   code.addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});
   code.addEventListener('blur',()=>{code.value=toCode(draft);});
   $('[data-reset]').addEventListener('click',()=>{draft={...defaults};view();sync();});
-  $('[data-save]').addEventListener('click',()=>{if(tab==='custom'&&!input.reportValidity())return;try{const out=eff();if(out)localStorage.setItem(KEY,JSON.stringify(out));else localStorage.removeItem(KEY);saved=out?{...out}:null;sync();}catch{note.textContent='Não foi possível salvar neste navegador. A prévia continua disponível; verifique as permissões de armazenamento.';}});
-  window.addEventListener('storage',e=>{if(e.key!==KEY&&e.key!==null)return;try{const was=dirty(),p=JSON.parse(e.newValue);saved=valid(p)?p:null;if(!active)apply(saved);else if(!was){draft=saved?{...saved}:{...defaults};view();sync();}}catch{}});
+  $('[data-save]').addEventListener('click',async()=>{if(tab==='custom'&&!input.checkValidity())return;try{const out=eff();if(!await (out?HSCloud.setItem(KEY,JSON.stringify(out)):HSCloud.removeItem(KEY)))return;saved=out?{...out}:null;sync();}catch{note.textContent='Não foi possível salvar o tema na conta.';}});
+  HSCloud.ready.then(()=>{const e={key:KEY,newValue:HSCloud.getItem(KEY)};if(e.key!==KEY&&e.key!==null)return;try{const was=dirty(),p=JSON.parse(e.newValue);saved=valid(p)?p:null;if(!active)apply(saved);else if(!was){draft=saved?{...saved}:{...defaults};view();sync();}}catch{}});
   setTab('presets');
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

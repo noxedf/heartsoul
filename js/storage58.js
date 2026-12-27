@@ -82,7 +82,7 @@ window.Store58=(()=>{
    seen.add(t.sheetId);
    try{await save(t.sheetId,null,s=>H.tick(s,code),true)}catch(e){bad.push(t.name+' · '+e.message)}
   }
-  if(bad.length)alert('Confira os vínculos.\n'+bad.join('\n'))
+  if(bad.length)HSMenu84.notice('Confira os vínculos.\n'+bad.join('\n'))
  }
  // Segredos nunca são serializados no documento da ficha nem no token.
  async function secrets(id,uid){

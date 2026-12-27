@@ -48,7 +48,7 @@
         btns[k].setAttribute('aria-selected', String(k === sys));
       });
       pill(sys);
-      try { localStorage.setItem(KEY, sys); } catch (e) { /* ok */ }
+      try { HSCloud.setItem(KEY, sys); } catch (e) { /* ok */ }
       if (!fromHash) history.replaceState(null, '', sys === 'sh' ? '#espiritual' : '#hs');
       if (!started[sys]) {
         started[sys] = true;
@@ -73,7 +73,7 @@
     addEventListener('hashchange', () => { const s = fromUrl(); if (s) show(s, true); });
     addEventListener('resize', () => pill(btns.sh.getAttribute('aria-selected') === 'true' ? 'sh' : 'hs'));
 
-    let saved = ''; try { saved = localStorage.getItem(KEY) || ''; } catch (e) { /* ok */ }
+    let saved = ''; try { saved = HSCloud.getItem(KEY) || ''; } catch (e) { /* ok */ }
     let first = fromUrl() || (can[saved] ? saved : '') || (can.hs ? 'hs' : 'sh');
     if (!can[first]) first = can.hs ? 'hs' : 'sh';
     show(first, true);

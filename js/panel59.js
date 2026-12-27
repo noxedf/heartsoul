@@ -87,7 +87,7 @@ window.Panel59=(()=>{
    Menus72.layout(d,'journey',s.characterName,tab);
    if(tab===5&&index<0){
     const input=d.querySelector('[data-k=nameSkill]');
-    input.setAttribute('list','skills74');input.placeholder='Escolha ou digite uma nova';
+    input.setAttribute('data-list84','skills74');input.placeholder='Escolha ou digite uma nova';
     input.insertAdjacentHTML('afterend','<datalist id="skills74">'+(s.skills||[]).map(sk=>'<option value="'+E(sk.name)+'">+'+E(sk.points)+'</option>').join('')+'</datalist>')
    }
    for(const el of d.querySelectorAll('[data-k]')){
@@ -118,17 +118,17 @@ window.Panel59=(()=>{
   }
 
   d.act=async(id,arg)=>{
-   if(id==='tab'||id==='cancel'){if(index>=0){if(id==='tab'&&!confirm('Sair da edição deste registro?'))return;clear('record')}
+   if(id==='tab'||id==='cancel'){if(index>=0){if(id==='tab'&&!await HSMenu84.ask('Sair da edição deste registro?'))return;clear('record')}
     if(arg!=null)tab=+arg;index=-1;return draw()}
    if(id==='save'){check(index<0,'Guarde o registro ou cancele a edição.');if(drafts.size){
      const labels=[...new Set([...drafts.keys()].map(k=>tabs[parseInt(k)]))];
-     if(!confirm('Há campos sem confirmar em '+labels.join(', ')+'. Descartar esses campos e salvar só as ações já registradas?'))return
+     if(!await HSMenu84.ask('Há campos sem confirmar em '+labels.join(', ')+'. Descartar esses campos e salvar só as ações já registradas?'))return
     }
     await save(s);d.close();return}
-   if(id==='edit'){if([...drafts.keys()].some(k=>k.startsWith(tab+'/record/'))&&!confirm('Descartar o novo registro em andamento?'))return;clear('record');index=+arg;return draw()}
+   if(id==='edit'){if([...drafts.keys()].some(k=>k.startsWith(tab+'/record/'))&&!await HSMenu84.ask('Descartar o novo registro em andamento?'))return;clear('record');index=+arg;return draw()}
    const v=collect(d),x=j.records[arg],note=v.memo||'';let msg='';
    const ints=(...a)=>check(a.every(n=>Number.isSafeInteger(n)&&n>=0),'Use números inteiros positivos ou zero.');
-   if(id==='remove'){if(!confirm('Remover este registro?'))return;j.records.splice(+arg,1);msg='Registro removido'}
+   if(id==='remove'){if(!await HSMenu84.ask('Remover este registro?'))return;j.records.splice(+arg,1);msg='Registro removido'}
    if(id==='record'){
     const z=collect(d.querySelector('#record59'));check(z.name.trim(),'Informe o nome do registro.');
     z.type??=recordTypes[tab];z.tab=tab;
@@ -140,13 +140,13 @@ window.Panel59=(()=>{
    if(id==='profit'||id==='pay'||id==='buy'){
     const n=id==='profit'?x.income-x.expense:id==='pay'?x.expense-x.income:-x.income;
     if(id==='buy')check(x.stock>0,'Sem estoque.');
-    if(!confirm('Lançar '+money(n)+' na carteira?'))return;
+    if(!await HSMenu84.ask('Lançar '+money(n)+' na carteira?'))return;
     cash(s,n);if(id==='pay'){x.expense=x.income;x.summary='Quitada · '+x.due}
     if(id==='buy'){x.stock--;x.summary=x.stock+' un. · '+money(x.income);(s.inventoryItems??=[]).push({name:x.name,qty:1,weight:0,description:x.notes})}
     msg=x.name+' · '+money(n)
    }
    if(id==='cash'){if(v.kind!=='Converter saldo'){ints(v.value);check(v.value>0,'Informe a quantia.')}else v.value=0;const n=v.kind==='Converter saldo'?0:v.value*10**coins.indexOf(v.coin)*(v.kind==='Receita'?1:-1);cash(s,n);msg=v.kind+' '+money(n)+' '+note}
-   if(id==='life'){ints(v.days,v.discount);const n=Math.max(0,days[life.indexOf(v.life)]*v.days-v.discount);if(!confirm('Debitar '+money(n)+'?'))return;cash(s,-n);j.life=v.life;msg=v.days+' dia(s) · '+v.life+' · '+money(-n)}
+   if(id==='life'){ints(v.days,v.discount);const n=Math.max(0,days[life.indexOf(v.life)]*v.days-v.discount);if(!await HSMenu84.ask('Debitar '+money(n)+'?'))return;cash(s,-n);j.life=v.life;msg=v.days+' dia(s) · '+v.life+' · '+money(-n)}
    if(id==='estimate'){ints(v.price,v.scrap);return d.say('Referência · '+money(v.wear==='Quebrado'?v.scrap:Math.floor(v.price*({Novo:8,Excelente:7,Bom:6,Desgastado:4,Danificado:2}[v.wear])/10)))}
    if(['deal','craft','create'].includes(id))check(Number.isInteger(v.die)&&v.die>=1&&v.die<=20,'Informe um d20 entre 1 e 20.');
    if(id==='deal'){ints(v.dc,v.bonus);check(v.bonus<=HSProgress.skillCap(s.level),'O bônus da perícia está limitado a +'+HSProgress.skillCap(s.level)+'.');const m=v.die+mod(s,'carisma')+v.bonus-v.dc;return d.say('Margem '+m+' · '+(m<=-10?'Negociação em risco':m<-4?'Desfavorável':m<0?'Oferta original':m<5?'Pequena concessão':m<10?'Concessão moderada':m<15?'Grande concessão':'Melhor acordo possível'))}
@@ -189,17 +189,17 @@ window.Panel59=(()=>{
     }
     tx.update(ref,patch)
    }),false,tab)
-  }catch(e){alert(e.message)}
+  }catch(e){HSMenu84.notice(e.message)}
  }
  function score(s,b){return Object.fromEntries(['velocidade','constituicao','carisma'].map(k=>[k,Math.min(150,(s.attributes?.[k]??1)+(s.attrManualBonus?.[k]||0)+(b[k]||0))]))}
  function card(id,s){const el=document.createElement('div');el.className='b56 card57';el.innerHTML=s?line((window.HSIcons?HSIcons.badge('compass','mind','lg'):'')+'<div class="push56"><small>Saldo · '+E(money(worth(s.resources?.economy)))+'</small><h3>Jornada</h3><p>Carteira, comércio, ofícios, viagens, recursos, treino e reputação.</p></div>'+btn('journey59','Abrir jornada',true)):btn('journey59','Jornada · comércio, treino e viagem',true);el.querySelector('button').onclick=()=>open(id);
   if(s)Menus72.shortcuts(el,[[2,'Ofícios'],[3,'Viagem'],[5,'Treino']],key=>open(id,key));return el}
  function setup(){
   const root=document.getElementById('editor57')||document.getElementById('training54');if(!root)return;
-  const el=card();root.after(el);el.querySelector('button').onclick=()=>{
+  const el=card();root.after(el);const launch=(tab=0)=>{
    const x=structuredClone(fields(state));x.resources={economy:x.economy};x.characterName=state.characterName;x.scores57=score(Forms57.projection(state),traitAttrBonuses());
-   manage(x,async y=>{state.journey59=y.journey59;state.skills=y.skills;state.resources.economy=y.resources.economy;state.inventoryItems=y.inventoryItems;renderSkills();updateSkillPoolDisplay();renderEconomy();if(typeof renderInventoryUI==='function'){state.inventoryItems=state.inventoryItems.map(ensureInventoryItemShape);renderInventoryUI();renderInventoryWeightSummary()}},true)
-  }
+   manage(x,async y=>{state.journey59=y.journey59;state.skills=y.skills;state.resources.economy=y.resources.economy;state.inventoryItems=y.inventoryItems;renderSkills();updateSkillPoolDisplay();renderEconomy();if(typeof renderInventoryUI==='function'){state.inventoryItems=state.inventoryItems.map(ensureInventoryItemShape);renderInventoryUI();renderInventoryWeightSummary()}Prof81.refresh();},true,tab)
+  };el.querySelector("button").onclick=()=>launch();document.getElementById("manage81").onclick=()=>launch(2)
  }
- return {open,card,setup,travel,train,craft,cash,worth}
+ return {ranks,rates,open,card,setup,travel,train,craft,cash,worth}
 })();

@@ -123,13 +123,13 @@ listBox.querySelectorAll('[data-cpl-del]').forEach(btn => {
 btn.addEventListener('click', async () => {
 const c = cplList.find(x => x.id === btn.dataset.cplDel);
 if (!c) return;
-if (!confirm(`Excluir o complemento "${c.nome}"? Fichas que já escolheram itens dele mantêm o que já foi salvo, mas ele some da lista de escolha.`)) return;
+if (!await HSMenu84.ask(`Excluir o complemento "${c.nome}"? Fichas que já escolheram itens dele mantêm o que já foi salvo, mas ele some da lista de escolha.`)) return;
 try {
 await deleteComplemento(cplFolderId, c.id);
 if (cplEditingId === c.id) { cplEditingId = null; formBox.innerHTML = ''; }
 await loadAndRenderComplementosList(box);
 } catch (err) {
-alert('Erro ao excluir: ' + err.message);
+HSMenu84.notice('Erro ao excluir: ' + err.message);
 }
 });
 });

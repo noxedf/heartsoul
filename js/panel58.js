@@ -58,7 +58,7 @@ window.Panel58=(()=>{
    if(id==='save'){
     for(const k of ['cost','upkeep','ccs','duration'])x[k]=H.num(x[k]);
     if(x.kind!=='Invocação')x.renew=false;
-    if(x.renew&&x.nature?.trim()&&!/energ|proje|manifest/i.test(x.nature)&&!confirm('Confirme que a técnica cria uma manifestação nova. Seres existentes conservam os ferimentos.'))return;
+    if(x.renew&&x.nature?.trim()&&!/energ|proje|manifest/i.test(x.nature)&&!await HSMenu84.ask('Confirme que a técnica cria uma manifestação nova. Seres existentes conservam os ferimentos.'))return;
     H.validate(x);await save(x);d.close();return
    }
    draw();d.querySelector('[data-do=skill]').scrollIntoView()
@@ -151,11 +151,11 @@ window.Panel58=(()=>{
    if(tab===6&&master){
     const old=priv[i];
     if(id==='secret')return privateEdit(old,async v=>{await S.secret(s.id,uid,v,old);await loadSecrets()});
-    if(id==='erase'&&confirm('Excluir este registro reservado?')){await B.templates().doc(old.key).delete();return loadSecrets()}
+    if(id==='erase'&&await HSMenu84.ask('Excluir este registro reservado?')){await B.templates().doc(old.key).delete();return loadSecrets()}
     if(id==='reveal'||id==='apply'){
-     const alias=prompt('Título visível na ficha');if(!alias?.trim())return;
-     const message=prompt('Escreva somente o que será revelado');if(message==null)return;
-     if(!confirm('Publicar em '+s.characterName+'?\n'+alias+' · '+message+(id==='apply'?'\n'+showMods(old.private58.attributes):'')))return;
+     const alias=await HSMenu84.input('Título visível na ficha');if(!alias?.trim())return;
+     const message=await HSMenu84.input('Escreva somente o que será revelado');if(message==null)return;
+     if(!await HSMenu84.ask('Publicar em '+s.characterName+'?\n'+alias+' · '+message+(id==='apply'?'\n'+showMods(old.private58.attributes):'')))return;
      return commit(t=>{
       if(id==='apply'){
        const entry=H.fresh(old.private58.kind==='Bênção'?'Bênção':'Maldição');
@@ -169,7 +169,7 @@ window.Panel58=(()=>{
    if(id==='profile'){const v=collect(d);return commit(t=>{t.codex58.profile=v;H.log(t.codex58,{name:H.label(t)},'Afinidades atualizadas')},true)}
    if(id==='round'){
     if(b.list.some(x=>x.token||x.pending))throw Error('Resolva as pendências ou avance a iniciativa na mesa vinculada.');
-    if(confirm('Processar uma rodada fora da mesa?'))await commit(t=>H.tick(t,crypto.randomUUID()));return
+    if(await HSMenu84.ask('Processar uma rodada fora da mesa?'))await commit(t=>H.tick(t,crypto.randomUUID()));return
    }
    const x=b.list[i];
    if(id==='new'||id==='edit'||id==='deal'){
@@ -184,14 +184,14 @@ window.Panel58=(()=>{
    }
    if(id==='fusion')return Panel57.open(s.id,master);
    if(id==='inspect')return Encounter56.panel(x.token);
-   if(id==='delete'&&!confirm('Excluir '+x.name+'?'))return;
-   if(id==='start'&&x.state==='Morto'&&S.owner()&&!confirm('Autorizar o retorno desta criatura após a recuperação?'))return;
+   if(id==='delete'&&!await HSMenu84.ask('Excluir '+x.name+'?'))return;
+   if(id==='start'&&x.state==='Morto'&&S.owner()&&!await HSMenu84.ask('Autorizar o retorno desta criatura após a recuperação?'))return;
    const request=id==='request'||id==='start'&&H.creature(x)&&!S.owner();
-   if(request&&!confirm('Enviar o pedido ao painel do mestre? A entrada e a retirada de tokens são confirmadas na mesa.'))return;
+   if(request&&!await HSMenu84.ask('Enviar o pedido ao painel do mestre? A entrada e a retirada de tokens são confirmadas na mesa.'))return;
    const conflict=id==='start'&&H.conflicts(b,x).length>0;
-   if(conflict&&!request&&(!master||!confirm('Há incompatibilidades. Autorizar o conflito como mestre?')))throw Error('A ativação requer decisão do mestre.');
-   if(id==='start'&&!request&&!confirm('Ativar '+x.name+'? Custo final de '+HS49.cost(H.num(x.cost),HS49.profile(s.resources.energyXP,s))+' de energia e '+x.ccs+' CCS.'))return;
-   if(id==='end'&&!confirm('Encerrar '+x.name+'?'))return;
+   if(conflict&&!request&&(!master||!await HSMenu84.ask('Há incompatibilidades. Autorizar o conflito como mestre?')))throw Error('A ativação requer decisão do mestre.');
+   if(id==='start'&&!request&&!await HSMenu84.ask('Ativar '+x.name+'? Custo final de '+HS49.cost(H.num(x.cost),HS49.profile(s.resources.energyXP,s))+' de energia e '+x.ccs+' CCS.'))return;
+   if(id==='end'&&!await HSMenu84.ask('Encerrar '+x.name+'?'))return;
    if(id==='status'){
     const sub=modal('Estado da manifestação');
     sub.page(F('next','Novo estado','Suprimido',['Adormecido','Suprimido','Selado','Purificado','Removido','Transferido','Transformado','Assimilado'])+text('reason','Condições e consequências',''),line(btn('ok','Confirmar',true)));
@@ -199,7 +199,7 @@ window.Panel58=(()=>{
    }
    let note='';
    if(['note','purify','death','violate','transfer','loss'].includes(id)){
-    note=prompt(({note:'Fato, evolução ou descoberta',purify:'Resultado da tentativa de purificação',death:'Consequências, rompimento e herança espiritual',violate:'Cláusula, resolução e consequências',transfer:'Quantidade positiva para enviar ou negativa para receber',loss:'Consequência da perda de controle'})[id],id==='loss'?x.loss:'');
+    note=await HSMenu84.input(({note:'Fato, evolução ou descoberta',purify:'Resultado da tentativa de purificação',death:'Consequências, rompimento e herança espiritual',violate:'Cláusula, resolução e consequências',transfer:'Quantidade positiva para enviar ou negativa para receber',loss:'Consequência da perda de controle'})[id],id==='loss'?x.loss:'');
     if(!note?.trim())return
    }
    if(x.pending&&['end','violate'].includes(id)&&!master)throw Error('Confirme a manutenção pendente.');
@@ -231,7 +231,7 @@ window.Panel58=(()=>{
   };draw()
  }
  async function open(id,master=false,tab=0){
-  try{const s=await S.read(id),uid=S.table()?curUser.uid:auth.currentUser?.uid;return manage(s,false,!!master&&!!uid,uid,tab)}catch(e){alert(e.message)}
+  try{const s=await S.read(id),uid=S.table()?curUser.uid:auth.currentUser?.uid;return manage(s,false,!!master&&!!uid,uid,tab)}catch(e){HSMenu84.notice(e.message)}
  }
  function card(s,id,master){
   const box=document.createElement('section');box.className='b56 card57';

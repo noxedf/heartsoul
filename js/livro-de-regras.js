@@ -2,11 +2,11 @@ const IC = window.HSIcons;
 (async function(){
 let CH = [];
 try {
-const resp = await fetch('regras.json?v=86');
+const resp = await fetch('regras.json?v=95');
 if(!resp.ok) throw new Error('regras.json: HTTP ' + resp.status);
 CH = await resp.json();
 } catch(err) {
-console.error('Não foi possível carregar regras.json?v=86', err);
+console.error('Não foi possível carregar regras.json?v=95', err);
 document.getElementById('content').innerHTML =
 '<div class="chat-empty">Não foi possível carregar o livro de regras. Verifique sua conexão e recarregue a página.</div>';
 return;
@@ -115,22 +115,23 @@ showActiveNav();
 scrim && scrim.addEventListener('click', closeSidebarMobile);
 const appEl = document.querySelector('.app');
 const sidebarToggle = document.getElementById('sidebarToggle');
-if(localStorage.getItem('livroSidebarCollapsed') === '1'){ appEl.classList.add('collapsed'); }
+await HSCloud.ready;
+if(HSCloud.getItem('livroSidebarCollapsed') === '1'){ appEl.classList.add('collapsed'); }
 sidebarToggle && sidebarToggle.addEventListener('click', () => {
 const collapsed = appEl.classList.toggle('collapsed');
-localStorage.setItem('livroSidebarCollapsed', collapsed ? '1' : '0');
+HSCloud.setItem('livroSidebarCollapsed', collapsed ? '1' : '0');
 sidebarToggle.querySelector('svg').style.transform = collapsed ? 'rotate(180deg)' : 'rotate(0deg)';
 });
 if(appEl.classList.contains('collapsed') && sidebarToggle){
 sidebarToggle.querySelector('svg').style.transform = 'rotate(180deg)';
 }
 const FONT_STEPS = [0.88, 1, 1.12, 1.26, 1.4];
-const storedFontStep = localStorage.getItem('livroFontStep');
+const storedFontStep = HSCloud.getItem('livroFontStep');
 let fontStepIdx = storedFontStep === null ? 1 : Number(storedFontStep);
 if(!Number.isInteger(fontStepIdx) || fontStepIdx < 0 || fontStepIdx >= FONT_STEPS.length) fontStepIdx = 1;
 function applyFontStep(){
 document.documentElement.style.setProperty('--font-scale', FONT_STEPS[fontStepIdx]);
-localStorage.setItem('livroFontStep', String(fontStepIdx));
+HSCloud.setItem('livroFontStep', String(fontStepIdx));
 }
 applyFontStep();
 document.getElementById('fontUp')?.addEventListener('click', () => {
@@ -241,10 +242,15 @@ return html;
 }
 function renderAntecedenteCard(s){
 const meta = [
-['Estilo de jogo', s.estilo],
-['Vantagens', s.vantagens],
-['Desvantagens', s.desvantagens],
-['Atributos', s.atributos],
+['Categoria e ambientação',s.estilo],
+['Atributos',s.atributos],
+
+['Ofício inicial',s.job&&s.job+' I'],
+['Conhecimentos',s.knowledge.join(' · ')],
+['Só dinheiro',s.cashLabel86],
+['Kit inicial',s.kitLabel86],
+['Contatos',s.contacts],
+['Gancho opcional',s.desvantagens],
 ].filter(([,v]) => v);
 const metaHtml = meta.map(([k,v]) => `<div class="ante-meta-item"><div class="mk">${escapeHtml(k)}</div><div class="mv">${escapeHtml(v)}</div></div>`).join('');
 const skillsHtml = (s.skills||[]).map(sk => `<span class="ante-skill-chip">${escapeHtml(sk)}</span>`).join('');
@@ -415,6 +421,10 @@ if(chapter.topics61){
 if(chapter.id === 'lore-mundo'){
 bodyHtml += renderLoreChapter(chapter);
 } else if(chapter.id === 'antecedentes' && chapter.subsections){
+const filter85=(key,label)=>`<label>${label} <select id="${key}85" style="font:inherit;padding:.45em;max-width:100%"><option value="">Todas</option>${[...new Set(chapter.subsections.map(b=>b[key]))].sort((a,b)=>a.localeCompare(b,'pt-BR')).map(t=>'<option>'+escapeHtml(t)+'</option>').join('')}</select></label>`;
+bodyHtml+=`<aside class="callout" style="display:flex;flex-wrap:wrap;gap:1em;align-items:center">
+<input aria-label="Buscar antecedentes" id="find85" autocomplete="off" placeholder="Nome, equipamento ou perícia" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.6em;border-radius:8px;width:100%;box-sizing:border-box">
+${filter85('category','Categoria')}${filter85('setting','Ambientação')}<small role="status" id="hits85"></small></aside>`;
 bodyHtml += `<div class="race-subnav">${chapter.subsections.map(s => `<span class="race-chip${s.id===subId?' active':''}" data-jump="${s.id}">${escapeHtml(s.title)}</span>`).join('')}</div>`;
 chapter.subsections.forEach(s => { bodyHtml += renderAntecedenteCard(s); });
 } else if(chapter.subsections){
@@ -450,6 +460,21 @@ ${prev ? `<div class="nav-footer-btn prev tn-${IC.chapterTone(prev.id)}" data-na
 ${next ? `<div class="nav-footer-btn next tn-${IC.chapterTone(next.id)}" data-nav="${next.id}">${IC.chapter(next.id,'md')}<div class="fk">Próximo <i class="uic uic-arrow-right" aria-hidden="true"></i></div><div class="ft">${escapeHtml(next.title)}</div></div>` : `<div></div>`}
 </div>`;
 content.innerHTML = html;
+if(chapter.id==='antecedentes'){
+ const fold=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const find=content.querySelector('#find85'),cat=content.querySelector('#category85'),setting=content.querySelector('#setting85');
+ const rows=chapter.subsections.map(b=>({b,card:document.getElementById('sub-'+b.id),chip:content.querySelector('[data-jump="'+b.id+'"]'),text:fold(Object.values(b).join(' '))}));
+ const filter=()=>{
+  const terms=fold(find.value).split(/\s+/);let n=0;
+  for(const {b,card,chip,text} of rows){
+   const show=(!cat.value||cat.value===b.category)&&(!setting.value||setting.value===b.setting)&&terms.every(t=>text.includes(t));
+   if(show)n++;
+   card.style.display=chip.style.display=show?'':'none';
+  }
+  content.querySelector('#hits85').textContent=n+' de '+rows.length;
+ };
+ find.oninput=cat.onchange=setting.onchange=filter;filter();
+}
 if(chapter.topics61){
  const search=content.querySelector('#find61'), select=content.querySelector('#book61');
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();

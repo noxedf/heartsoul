@@ -114,21 +114,21 @@ window.Panel57=(()=>{
    }));
    if(id==='on'&&x.pending)throw Error('Confirme primeiro as rodadas pendentes.');
    if(id==='off'&&x.pending)throw Error('Confirme a manutenção pendente antes de encerrar.');
-   if(id==='delete'&&!confirm('Excluir '+x.name+'?'))return;
-   if(id==='override'&&master&&!x.on&&x.parts.some(p=>p.vital&&p.cur===0)&&!confirm('Recuperar as regiões vitais da forma por decisão do mestre?'))return;
-   if(id==='override'&&(!master||!confirm(x.on?'Encerrar por decisão do mestre?':'Ativar sem custo e ignorar restrições de ativação?')))return;
-   if(id==='round'&&!confirm('Processar uma rodada fora da iniciativa? Evite avançar duas vezes.'))return;
-   if(id==='on'&&(!confirm('Ativar '+show(x)+'? '+[x.start,x.requirements].filter(Boolean).join(' · '))))return;
-   if(id==='off'&&!confirm('Encerrar '+show(x)+'? O dano permanece e pode incapacitar ou matar. '+(x.after||'')))return;
+   if(id==='delete'&&!await HSMenu84.ask('Excluir '+x.name+'?'))return;
+   if(id==='override'&&master&&!x.on&&x.parts.some(p=>p.vital&&p.cur===0)&&!await HSMenu84.ask('Recuperar as regiões vitais da forma por decisão do mestre?'))return;
+   if(id==='override'&&(!master||!await HSMenu84.ask(x.on?'Encerrar por decisão do mestre?':'Ativar sem custo e ignorar restrições de ativação?')))return;
+   if(id==='round'&&!await HSMenu84.ask('Processar uma rodada fora da iniciativa? Evite avançar duas vezes.'))return;
+   if(id==='on'&&(!await HSMenu84.ask('Ativar '+show(x)+'? '+[x.start,x.requirements].filter(Boolean).join(' · '))))return;
+   if(id==='off'&&!await HSMenu84.ask('Encerrar '+show(x)+'? O dano permanece e pode incapacitar ou matar. '+(x.after||'')))return;
    let counter;
    if(id==='timer'&&master){
-    const answer=prompt(x.on?'Rodadas restantes (0 para duração livre)':'Rodadas de recarga restantes',x.on?x.left:x.wait);
+    const answer=await HSMenu84.input(x.on?'Rodadas restantes (0 para duração livre)':'Rodadas de recarga restantes',x.on?x.left:x.wait);
     if(answer==null)return;
     if(!Number.isSafeInteger(+answer)||+answer<0)throw Error('Informe um número inteiro positivo ou zero.');
     counter=+answer
    }
    let delta=0;
-   if(id==='wound'){delta=H.n(prompt('Dano negativo ou cura positiva. Exemplo −5 ou 3'));if(!delta)return}
+   if(id==='wound'){delta=H.n(await HSMenu84.input('Dano negativo ou cura positiva. Exemplo −5 ou 3'));if(!delta)return}
    await commit(t=>{
     const g=t.forms57,y=g.list[i];
     if(id==='delete'){g.list.splice(i,1);H.log(g,y,'Excluída')}
@@ -204,11 +204,11 @@ window.Panel57=(()=>{
        const now=(await tx.get(ref(id))).data();if(!now?.forms57)return;
        tx.update(tr,{image:H.projection(now).appearanceImage||'',hp:now.resources.hp,formsLabel57:H.active(now.forms57).map(x=>x.name).join(' + '),updatedAt:stamp()})
       })))
-     }catch{alert('Ficha salva. Confira a sincronização do token ao reabrir a mesa.')}
+     }catch{HSMenu84.notice('Ficha salva. Confira a sincronização do token ao reabrir a mesa.')}
     }
     return s
    },s,master,shortcut)
-  }catch(e){alert('Transformações · '+e.message)}
+  }catch(e){HSMenu84.notice('Transformações · '+e.message)}
  }
  async function round(code){
   const errors=[];
@@ -223,7 +223,7 @@ window.Panel57=(()=>{
     })
    }catch(e){errors.push(t.name+' · '+e.message)}
   }
-  if(errors.length)alert('Confira as transformações destas fichas.\n'+errors.join('\n'))
+  if(errors.length)HSMenu84.notice('Confira as transformações destas fichas.\n'+errors.join('\n'))
  }
  function card(s,id,master){
   const f=s.forms57||H.empty(),box=document.createElement('div');box.className='b56 card57';

@@ -142,20 +142,20 @@ async function openKit551(tokenId,repairZone){
   };
   if(repairZone){
     const j=rows.findIndex(x=>x.active&&x.key===repairZone&&x.cur<x.max);
-    if(j<0)return dialog.remove(),alert('Nenhuma peça danificada nessa região. Confira o inventário.');
+    if(j<0)return dialog.remove(),HSMenu84.notice('Nenhuma peça danificada nessa região. Confira o inventário.');
     v.mode.value='repair';v.piece.value=String(j);v.points.value=String(rows[j].max-rows[j].cur);
   }
   form.oninput=preview;preview();
   form.onsubmit=async e=>{
    e.preventDefault();const opts=preview(),mode=v.mode.value;
-   if(mode==='damage'&&!v.zone.value)return alert('Região indisponível.');
+   if(mode==='damage'&&!v.zone.value)return HSMenu84.notice('Região indisponível.');
    const b=form.querySelector('[type=submit]');if(b.disabled)return;b.disabled=true;
    const r=await applyRollToBodyPart(tokenId,mode==='damage'?[v.zone.value]:[],mode,+v.points.value,opts);
-   if(r){dialog.close();alert('Ficha e token atualizados. '+r.wear.join(' · '))}
+   if(r){dialog.close();HSMenu84.notice('Ficha e token atualizados. '+r.wear.join(' · '))}
    else b.disabled=false
   };
   dialog.showModal();
- }catch(e){alert(e.code==='permission-denied'?'Este painel exige acesso à ficha do personagem.':e.message)}
+ }catch(e){HSMenu84.notice(e.code==='permission-denied'?'Este painel exige acesso à ficha do personagem.':e.message)}
 }
 async function applyRollToBodyPart(tokenId, partKeys, action, amount,options={}) {
 const critical=!options.expected&&action==='damage'&&partKeys.includes('cabeca')&&!!document.getElementById('pierce48')?.checked;
@@ -236,7 +236,7 @@ return { targetName: data.name || 'Token', results, hp, armor, wear, saved:!!she
 });
 return applied;
 } catch (err) {
-alert(err.message);console.error('Erro ao aplicar dano/cura no HP do alvo:', err);
+HSMenu84.notice(err.message);console.error('Erro ao aplicar dano/cura no HP do alvo:', err);
 return null;
 }
 }
@@ -353,11 +353,9 @@ document.getElementById('diceCmdInput').value = btn.dataset.quick;
 document.getElementById('diceCmdInput').focus();
 });
 });
-document.getElementById('saldoMesa53').onclick=()=>{
- const pair=prompt('Vantagens e desvantagens, separadas por espaço','2 1');
- if(pair===null)return;
- if(!/^\d+\s+\d+$/.test(pair.trim()))return alert('Use dois números inteiros. Exemplo 3 1.');
- const [a,b]=pair.trim().split(/\s+/).map(Number),net=a-b;
+document.getElementById('saldoMesa53').onclick=async ()=>{
+ const net=await HSMenu84.advantage();
+ if(net===null)return;
  const input=document.getElementById('diceCmdInput');
  input.value=net?(Math.abs(net)+1)+'#d20'+(net<0?'kl':'kh'):'d20';input.focus();
 };
@@ -429,7 +427,7 @@ rollsUnsub = () => { unsubPublic(); unsubMine(); };
 }
 const DICE_LOG_COLLAPSE_KEY = 'heartsoul_diceLogCollapsed';
 function isDiceLogCollapsed() {
-try { return localStorage.getItem(DICE_LOG_COLLAPSE_KEY) === '1'; }
+try { return HSCloud.getItem(DICE_LOG_COLLAPSE_KEY) === '1'; }
 catch (err) { return false; }
 }
 function applyDiceLogCollapsed(collapsed) {
@@ -452,7 +450,7 @@ if (!btn) return;
 applyDiceLogCollapsed(isDiceLogCollapsed());
 btn.addEventListener('click', () => {
 const collapsed = !isDiceLogCollapsed();
-try { localStorage.setItem(DICE_LOG_COLLAPSE_KEY, collapsed ? '1' : '0'); } catch (err) {}
+try { HSCloud.setItem(DICE_LOG_COLLAPSE_KEY, collapsed ? '1' : '0'); } catch (err) {}
 applyDiceLogCollapsed(collapsed);
 });
 }

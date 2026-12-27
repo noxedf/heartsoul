@@ -23,7 +23,7 @@ window.Dano50=(()=>{
    const basic=roll(base,rand), extra=mode==='seq'&&i>0?0:Number(mod)+roll(bonus||'0',rand);
    return {basic,extra,total:Math.max(0,basic+extra)*(crit?2:1)};
  }
- const describe=x=>x?'<p class="e49desc">'+esc((x.weapon?'Arma + ':'Dano direto · ')+x.dice+' · '+modes[x.mode])+'</p>':'';
+ const describe=x=>x?'<p class="e49desc">'+esc((x.weapon?'Arma + ':'Dano direto · ')+x.dice+' · '+(modes[x.mode]||modes.single))+'</p>':'';
  function setup(type){
    const el=document.getElementById('damage'+type);
    if(!el)return;
@@ -32,14 +32,15 @@ window.Dano50=(()=>{
    <label>Dados de dano<input data-d="dice" maxlength="100" placeholder="Ex. 2d8"></label>
    <label>Golpes<select data-d="mode">${opts(Object.entries(modes))}</select></label>
    <small>Deixe os dados vazios para efeitos sem dano. O atributo e os bônus são definidos no combate.</small>`;
-   const field=k=>el.querySelector('[data-d="'+k+'"]');
+   const inputs=Object.fromEntries(Array.from(el.querySelectorAll('[data-d]'),n=>[n.dataset.d,n]));
+   const field=k=>inputs[k];
    function suggest(){const p=T.skills[field('preset').value];if(p)field('dice').value=p[field('source').value==='weapon'?2:1]}
    field('source').onchange=field('preset').onchange=suggest;
    field('dice').oninput=()=>field('preset').value='';
    forms[type]={
      read(){
        const dice=field('dice').value.trim();if(!dice)return null;
-       try{parse(dice)}catch(e){el.open=true;field('dice').focus();alert(e.message);return}
+       try{parse(dice)}catch(e){el.open=true;field('dice').focus();HSMenu84.notice(e.message);return}
        return {dice,weapon:field('source').value==='weapon',mode:field('mode').value}
      },
      load(v){

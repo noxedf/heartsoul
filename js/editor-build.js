@@ -66,6 +66,9 @@ info.textContent = 'Nível '+charLevel()+' · '+attrPoolMax()+' pontos para dist
 function grantFreeSkill(name, sourceFlag) {
 const existing = state.skills.find(s => HSProgress.skillKey(s.name) === HSProgress.skillKey(name));
 if (existing) {
+if(sourceFlag==='fromBackground'&&!existing[sourceFlag]){
+ existing.points=Math.min(skillCapPerSkill(),existing.points+1);
+}
 existing[sourceFlag] = true;
 const floor = skillFreePoints(existing);
 existing.points = Math.max(existing.points,Math.min(skillCapPerSkill(),floor));
@@ -126,7 +129,7 @@ function renderGnome78(){
    const name=field.value.trim(),sk=state.skills.find(s=>HSProgress.skillKey(name)===HSProgress.skillKey(s.name));
    if(!name||sk?.points>=skillCapPerSkill()){
     field.setCustomValidity(name?'Perícia no teto. Escolha outra ou retire um ponto comprado.':'Informe o nome da perícia.');
-    field.reportValidity();return;
+    field.checkValidity();return;
    }
    if(sk){sk.fromGnome78=true;sk.points=Number(sk.points)+1}
    else grantFreeSkill(name,'fromGnome78');
@@ -172,9 +175,9 @@ renderSkills(); updateSkillPoolDisplay();
 });
 });
 list.querySelectorAll('[data-remove]').forEach(btn => {
-btn.addEventListener('click', () => {
+btn.addEventListener('click', async () => {
 const i=Number(btn.dataset.remove);
-if(state.skills[i].trained59&&!confirm('Excluir a perícia e perder o bônus obtido por treino?'))return;
+if(state.skills[i].trained59&&!await HSMenu84.ask('Excluir a perícia e perder o bônus obtido por treino?'))return;
 state.skills.splice(i,1);
 renderSkills(); updateSkillPoolDisplay();
 });
@@ -194,7 +197,7 @@ const name = input.value.trim();
 input.setCustomValidity('');
 if (!name) return;
 if (state.skills.some(s => HSProgress.skillKey(s.name) === HSProgress.skillKey(name))) {
-input.setCustomValidity('Essa perícia já está na lista. Use o botão + para aumentá-la.');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return;
+input.setCustomValidity('Essa perícia já está na lista. Use o botão + para aumentá-la.');input.checkValidity();input.oninput=()=>input.setCustomValidity('');return;
 }
 if(skillPoolSpent()>=skillPoolMax())return;
 state.skills.push({ name, points: 1 });
@@ -221,6 +224,7 @@ ${HSIcons.race(r.id,'lg')}
 grid.querySelectorAll('.race-card').forEach(card => {
 card.addEventListener('keydown', event => { if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); } });
 card.addEventListener('click', () => {
+if(state.raceId===card.dataset.race)return;
 state.raceId = card.dataset.race;
 if(state.raceId!=='raca-gnomo')state.skills.filter(s=>s.fromGnome78).forEach(s=>revokeFreeSkill(s.name,'fromGnome78'));
 renderSkills();updateSkillPoolDisplay();
@@ -371,78 +375,149 @@ w.textContent = chosen ? 'Variação escolhida.' : 'Escolha uma variação.';
 w.style.color = chosen ? 'var(--benign)' : 'var(--seal-bright)';
 }
 // ================= BACKGROUND =================
-// Filtro por "status" (atributo) do antecedente: reaproveita o mesmo parser
-// de bônus de atributo usado pelos traços (parseAttrBonusesFromText), já
-// que o campo "atributos" dos antecedentes usa o mesmo formato de texto
-// livre ("+2 Intelecto, +2 Foco.").
-function populateBackgroundOptions(attrFilter) {
-const sel = document.getElementById('fBackground');
-const prevValue = sel.value;
-sel.innerHTML = '<option value="">Nenhum antecedente</option>';
-DATA.backgrounds.forEach(b => {
-if (attrFilter && !Object.keys(parseAttrBonusesFromText(b.atributos)).includes(attrFilter)) return;
-const opt = document.createElement('option');
-opt.value = b.id; opt.textContent = b.name;
-sel.appendChild(opt);
-});
-if (Array.from(sel.options).some(o => o.value === prevValue)) {
-sel.value = prevValue;
-return;
+const fold85 = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+function populateBackgroundOptions(){
+ const el=id=>document.getElementById(id), sel=el('fBackground');
+ const attr=el('backgroundFilterAttr').value, category=el('category85').value, setting=el('setting85').value;
+ const terms=fold85(el('search85').value).split(/\s+/);
+ const opts=[new Option('Nenhum antecedente','')];
+ let count=0;
+ for(const b of DATA.backgrounds){
+  const text=fold85([b.name,b.job,...b.skills,...b.knowledge,...b.kit].join(' '));
+  const match=(!attr||parseAttrBonusesFromText(b.atributos)[attr])&&(!category||b.category===category)&&
+   (!setting||b.setting===setting)&&terms.every(t=>text.includes(t));
+  if(match)count++;
+  if(match||b.id===state.backgroundId)opts.push(new Option(b.name+(match?'':' (atual)'),b.id));
+ }
+ sel.replaceChildren(...opts);
+ sel.value=state.backgroundId||'';
+ el('count85').textContent=count+' de '+DATA.backgrounds.length+' · Os filtros mantêm sua escolha.';
 }
-sel.value = '';
-// Antecedente selecionado ficou fora do filtro: limpa a seleção pra não
-// deixar estado (perícias escolhidas etc.) preso a um antecedente que
-// não aparece mais no select.
-if (state.backgroundId) {
-clearAllBackgroundSkillsFromList();
-state.backgroundId = '';
-state.backgroundSkills = [];
-renderBackgroundDetail();
-renderSkills();
-updateSkillPoolDisplay();
-renderAttrs();
-renderResources();
+// Compare stable snapshots so edits and promotions survive a change of background.
+function mark85(record){
+ return {...record,origin85:sheetVersion(record)};
 }
+function keep85({origin85,...record}){
+ return !origin85||origin85!==sheetVersion(record);
 }
-function initBackgroundFilter() {
-const filterEl = document.getElementById('backgroundFilterAttr');
-if (!filterEl) return;
-if (filterEl.options.length <= 1) {
-ATTR_KEYS.forEach(([key, label]) => {
-filterEl.insertAdjacentHTML('beforeend', `<option value="${key}">${label}</option>`);
-});
+function trade85(name){
+ const key=fold85(name);
+ return ({ferreiro:'forja',alquimista:'alquimia',herbalista:'herbalismo',carpinteiro:'carpintaria',cozinheiro:'culinária',costureiro:'costura',ourives:'ourivesaria'})[key]||key;
 }
-filterEl.addEventListener('change', () => populateBackgroundOptions(filterEl.value));
+function benefits85(bg,change){
+ const j=state.journey59??={};
+ const jobs=j.records??=[], knowledge=j.knowledge81??=[];
+ if(change){
+  j.records=jobs.filter(keep85);
+  j.knowledge81=knowledge.filter(keep85);
+ }
+ if(bg&&(change||state.applied85!==bg.id)){
+  if(bg.job&&!j.records.some(r=>r.tab===2&&trade85(r.name)===trade85(bg.job))){
+   j.records.push(mark85({tab:2,type:'Profissão',name:bg.job,grade:'I',site:'Convencional',summary:'Grau I · Convencional',notes:''}));
+  }
+  for(const name of bg.knowledge){
+   if(!j.knowledge81.some(r=>fold85(r.name)===fold85(name)))j.knowledge81.push(mark85({name,grade:'Inicial',notes:''}));
+  }
+  state.applied85=bg.id;
+ }else if(!bg)state.applied85='';
+ if(!change)return;
+ Prof81.refresh(false);
 }
-function renderBackgroundSelect() {
-const sel = document.getElementById('fBackground');
-populateBackgroundOptions('');
-sel.addEventListener('change', () => {
-clearAllBackgroundSkillsFromList();
-state.backgroundId = sel.value;
-state.backgroundSkills = [];
-renderBackgroundDetail();
-renderSkills();
-updateSkillPoolDisplay();
-renderAttrs();
-renderResources();
-});
-initBackgroundFilter();
+function startChoices86(b){
+ return [
+  ['none','Sem recursos','Nenhum item ou moeda do antecedente',0],
+  ['cash','Só dinheiro',b.cashLabel86,b.cash86],
+  ['kit','Equipamentos',b.kitLabel86,b.kitCash86]
+ ];
+}
+function startingPanel86(b){
+ if(editingSheetId)return '<p class="hint">Inventário e saldo preservados. Os recursos iniciais são concedidos apenas na criação.</p>';
+ // Drafts created before the choice existed already contain the starter kit.
+ if(!state.start86){
+  const hasKit=state.inventoryItems?.some(i=>i.origin85);
+  state.start86={id:b.id,mode:hasKit?'kit':'none',amount:0,label:hasKit?b.kit.join(', '):'Sem recursos'};
+ }
+ return `<fieldset class="start86"><legend>Recursos iniciais</legend>
+ ${startChoices86(b).map(([mode,title,detail])=>`<label>
+ <input type="radio" name="start86" value="${mode}" ${state.start86.mode===mode?'checked':''}>
+ <span><strong>${title}</strong><small>${escapeHtml(detail)}</small></span></label>`).join('')}
+ <p class="hint" id="startStatus86" role="status">Escolha uma opção. Você pode trocar até salvar a ficha.</p></fieldset>`;
+}
+function chooseStart86(b,mode){
+ if(editingSheetId)return true;
+ const prev=state.start86;
+ if(prev?.id===b?.id&&prev?.mode===mode)return true;
+ const [,title,detail,amount]=b?startChoices86(b).find(row=>row[0]===mode):[null,'','',0];
+ const delta=amount-(prev?.amount||0);
+ const balance=Panel59.worth(ensureEconomy());
+ const status=document.getElementById('startStatus86');
+ if(delta&&(!Number.isSafeInteger(balance+delta)||balance+delta<0)){
+  if(status)status.textContent='O saldo já foi usado. Reponha as moedas iniciais na carteira para trocar de opção.';
+  return false;
+ }
+ if(delta)Panel59.cash(state,delta);
+ // Keep edits in the draft only. A kit that is no longer selected cannot enter the saved inventory.
+ const items=state.inventoryItems??=[];
+ const stash=state.kits86??={};
+ if(prev?.mode==='kit')stash[prev.id]=items.filter(i=>i.origin85);
+ const kept=state.inventoryItems=items.filter(i=>!i.origin85);
+ if(b&&mode==='kit'){
+  const kit=stash[b.id]??b.kit.map(name=>mark85(ensureInventoryItemShape({name,gear55:{enchants:[]}})));
+  for(const item of kit)if(!kept.some(i=>fold85(i.name)===fold85(item.name)))kept.push(item);
+  delete stash[b.id];
+ }
+ if(!kept.length)kept.push(ensureInventoryItemShape({}));
+ state.start86=b?{id:b.id,mode,amount,label:mode==='none'?title:title+' · '+detail}:null;
+ renderEconomy();renderInventoryUI();renderInventoryWeightSummary();
+ if(status)status.textContent=mode==='kit'?'Kit aplicado. Confira os pesos no inventário.':'Escolha aplicada. Confira o saldo na carteira.';
+ return true;
+}
+function renderBackgroundSelect(){
+ const el=id=>document.getElementById(id),sel=el('fBackground');
+ for(const [key,label] of ATTR_KEYS)el('backgroundFilterAttr').add(new Option(label,key));
+ for(const key of ['category','setting']){
+  for(const val of [...new Set(DATA.backgrounds.map(b=>b[key]))].sort((a,b)=>a.localeCompare(b,'pt-BR')))el(key+'85').add(new Option(val,val));
+ }
+ for(const id of ['category85','setting85','backgroundFilterAttr'])el(id).onchange=populateBackgroundOptions;
+ el('search85').oninput=populateBackgroundOptions;
+ el('clear85').onclick=()=>{
+  for(const id of ['category85','setting85','search85','backgroundFilterAttr'])el(id).value='';
+  populateBackgroundOptions();
+ };
+ populateBackgroundOptions();
+ sel.addEventListener('change',()=>{
+  if(sel.value===state.backgroundId)return;
+  if(!chooseStart86(DATA.backgrounds.find(b=>b.id===sel.value),'none')){
+   sel.value=state.backgroundId||'';return;
+  }
+  clearAllBackgroundSkillsFromList();
+  state.backgroundId=sel.value;
+  state.backgroundSkills=[];
+  benefits85(DATA.backgrounds.find(b=>b.id===sel.value),true);
+  populateBackgroundOptions();
+  renderBackgroundDetail();renderSkills();updateSkillPoolDisplay();renderAttrs();renderResources();
+ });
 }
 function renderBackgroundDetail() {
-const box = document.getElementById('backgroundDetail');
-if (!state.backgroundId) { box.innerHTML = ''; return; }
-const bg = DATA.backgrounds.find(b => b.id === state.backgroundId);
-box.innerHTML = `
+const box=document.getElementById('backgroundDetail');
+const bg=DATA.backgrounds.find(b=>b.id===state.backgroundId);
+if(!bg){box.innerHTML='';return}
+benefits85(bg,false);
+const legacy=state.backgroundSkills.filter(n=>!bg.skills.includes(n));
+box.innerHTML=`
 <div class="race-detail">
+<p class="hint">${escapeHtml(bg.estilo)}</p>
 <p>${escapeHtml(bg.desc)}</p>
-<p><b style="color:var(--gold)">Atributos:</b> ${escapeHtml(bg.atributos)}</p>
-<p><b style="color:var(--gold)">Vantagens:</b> ${escapeHtml(bg.vantagens)}</p>
-<p><b style="color:var(--gold)">Desvantagens:</b> ${escapeHtml(bg.desvantagens)}</p>
-<p style="font-style:italic; color:var(--ink-mute);">"${escapeHtml(bg.quote)}"</p>
-<div class="sheet-section-title">Perícias do Antecedente — escolha até 2 (viram Perícias Extras, já entram com 1 ponto sem custar da Reserva de Perícia, e dá pra investir pontos extras nelas na etapa 3)</div>
+<p><strong>${escapeHtml(bg.atributos)}</strong> ${bg.job?' · '+escapeHtml(bg.job)+' I':''}</p>
+<p>Conhecimentos · ${escapeHtml(bg.knowledge.join(' e '))}</p>
+${startingPanel86(bg)}
+<details><summary style="cursor:pointer">Contatos e história</summary>
+<p>Contatos · ${escapeHtml(bg.contacts)}</p>
+<p>Gancho opcional · ${escapeHtml(bg.desvantagens)}</p></details>
+<div class="sheet-section-title">Escolha até duas perícias · +1 gratuito em cada</div>
+${legacy.length?'<p class="hint">Escolhas antigas continuam válidas enquanto marcadas.</p>':''}
 <div class="bg-skill-grid">
-${bg.skills.map(name => `
+${[...bg.skills,...legacy].map(name => `
 <label class="trait-option bg-skill-option">
 <input type="checkbox" data-bgskill="${escapeHtml(name)}" ${state.backgroundSkills.includes(name) ? 'checked' : ''}>
 <span>${escapeHtml(name)}</span>
@@ -450,16 +525,27 @@ ${bg.skills.map(name => `
 </div>
 <p class="hint" id="bgSkillWarning" style="margin-top:8px;"></p>
 </div>`;
+box.querySelectorAll('[name=start86]').forEach(input=>input.onchange=()=>{
+ if(input.checked&&!chooseStart86(bg,input.value)){
+  box.querySelectorAll('[name=start86]').forEach(r=>r.checked=r.value===state.start86.mode);
+ }
+});
 box.querySelectorAll('input[data-bgskill]').forEach(chk => {
 chk.addEventListener('change', () => {
 const name = chk.dataset.bgskill;
 if (chk.checked) {
+if(state.skills.some(s=>HSProgress.skillKey(s.name)===HSProgress.skillKey(name)&&s.points>=skillCapPerSkill())){
+ chk.checked=false;
+ document.getElementById('bgSkillWarning').textContent=name+' já atingiu o limite deste nível. Escolha outra perícia ou redistribua um ponto.';
+ return;
+}
 if (state.backgroundSkills.length >= 2) { chk.checked = false; return; }
 state.backgroundSkills.push(name);
 addBackgroundSkillToList(name);
 } else {
 state.backgroundSkills = state.backgroundSkills.filter(n => n !== name);
 removeBackgroundSkillFromList(name);
+if(!bg.skills.includes(name))renderBackgroundDetail();
 }
 updateBgSkillWarning();
 renderSkills();
@@ -472,6 +558,7 @@ function updateBgSkillWarning() {
 const w = document.getElementById('bgSkillWarning');
 if (!w) return;
 const n = state.backgroundSkills.length;
+document.querySelectorAll('[data-bgskill]').forEach(chk=>chk.disabled=!chk.checked&&n>=2);
 w.textContent = n === 2 ? '2 perícias extras escolhidas.' : `Você pode escolher mais ${2 - n} perícia(s) extra(s) (opcional).`;
 w.style.color = n === 2 ? 'var(--benign)' : 'var(--ink-mute)';
 }
@@ -659,7 +746,7 @@ ${escapeHtml(cat.title)}
 <span class="tc-count">${items.length} traço${items.length === 1 ? '' : 's'}</span>
 </button>
 <div class="trait-cat-body" ${isOpen ? '' : 'style="display:none;"'}>
-${items.map(it => {
+${(isOpen?items:[]).map(it => {
 const selected = state.extraTraits.some(t => t.cat === catKey && t.name === it.name);
 const grantedSkill = parseTraitSkillFromText(it.desc);
 return `
@@ -795,6 +882,8 @@ updateTraitPoolDisplay();
 });
 }
 }
+let traitTimer81;
 document.getElementById('traitSearch').addEventListener('input', (e) => {
-renderTraitCategories(e.target.value);
+ clearTimeout(traitTimer81);
+ traitTimer81=setTimeout(()=>renderTraitCategories(e.target.value),120);
 });

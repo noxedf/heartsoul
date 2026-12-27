@@ -63,13 +63,13 @@ window.HSVitals=(function(){
           const el=root.querySelector('.body-map:not(.is-armor) .bp-'+part);
           if(el)paint({el,cur:el.querySelector('.sa-val b')},p.cur,p.max);
         }
-        if(updated.message)alert(updated.message);
-      }catch(err){alert(err.message)}
+        if(updated.message)HSMenu84.notice(updated.message);
+      }catch(err){HSMenu84.notice(err.message)}
       });
     }
-    if(panel)panel.onclick=e=>{
+    if(panel)panel.onclick=async e=>{
       const b=e.target.closest('[data-margin]');if(!b)return;
-      const act=HSMargem.ask(b);if(act)hpEdit(b.dataset.region,0,act);
+      const act=await HSMargem.ask(b);if(act)hpEdit(b.dataset.region,0,act);
     };
     root.querySelectorAll('.body-map:not(.is-armor) .bp').forEach(function(el){
       var k=(el.className.match(/bp-([a-z_]+)/)||[])[1],c=el.querySelector('.sa-val b'),m=el.querySelector('.sa-val small');if(!k||!m)return;

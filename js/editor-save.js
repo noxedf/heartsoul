@@ -97,6 +97,7 @@ if (SheetMedia.pending()) {
 flashMsg('bottomMsg', 'Aguarde o preparo das imagens antes de salvar.', true);
 return;
 }
+if(window.Editor82&&!Editor82.commit())return;
 collectFormIntoState();
 recalcArmorResources();const errors = validateAll();
 for(const item of state.inventoryItems||[]){
@@ -107,6 +108,7 @@ for(const item of state.inventoryItems||[]){
 const bottomMsg = document.getElementById('bottomMsg');
 if (errors.length > 0) {
 bottomMsg.innerHTML = `<div class="error-msg">${errors.map(escapeHtml).join('<br>')}</div>`;
+window.Editor82?.issues(bottomMsg,errors);
 bottomMsg.scrollIntoView({ behavior: 'smooth', block: 'center' });
 return;
 }
@@ -135,6 +137,8 @@ raceFixedTrait: (race && state.raceId === state.loadedRaceId && state.raceFixedT
 raceVariantTrait: raceVariantText,
 raceOptionalTraits: raceOptionalTraitTexts,
 raceTraitsBought: race ? currentRaceBoughtTexts(race) : [],
+start86: state.start86||null,
+applied85: state.applied85||"",
 backgroundId: state.backgroundId || null,
 backgroundName: background ? background.name : null,
 backgroundDesc: background ? background.desc : null,
@@ -153,7 +157,7 @@ history: state.history,
 appearanceImage: state.appearanceImage || '',
 scores57:Object.fromEntries(ATTR_KEYS.map(([k])=>[k,attrTotalValue(k)])),
 pack55:{forca:attrTotalValue('forca'),constituicao:attrTotalValue('constituicao'),mult:carryCapacityMultiplier(),add:carryConBonus()},
-inventoryItems: state.inventoryItems || [],
+inventoryItems: (state.inventoryItems || []).map(({origin85,...item})=>item),
 notes: state.notes || [],
 folderId: state.folderId || null,
 folderName: state.folderName || null,
@@ -212,10 +216,10 @@ saveBtn.disabled = false;
 saveBtn.textContent = 'Salvar Ficha';
 }
 }
-async function loadExistingSheet(id, user, profile) {
+async function loadExistingSheet(id, user, profile,request) {
 let doc;
 try {
-doc = await db.collection('hsSheets').doc(id).get();
+doc = await (request||db.collection('hsSheets').doc(id).get());
 } catch (err) {
 document.getElementById('topMsg').innerHTML = `<div class="error-msg">Ficha não encontrada ou você não tem permissão para editá-la.</div>`;
 return;
@@ -258,6 +262,8 @@ state.raceVariantChosen = vIdx >= 0 ? vIdx : null;
 } else {
 state.raceVariantChosen = null;
 }
+state.start86=s.start86||null;
+state.applied85=s.applied85||"";
 state.backgroundId = s.backgroundId || '';
 state.backgroundSkills = s.backgroundSkills || [];
 state.backgroundSkills.forEach(name => addBackgroundSkillToList(name));
@@ -296,11 +302,7 @@ renderSkills(); updateSkillPoolDisplay();
 renderRaceGrid(); renderRaceDetail();
 renderBackgroundDetail();
 renderTraitCategories(''); renderChosenTraits(); updateTraitPoolDisplay();
-renderAttrs(); updateAttrPoolDisplay();
-renderAbilities();
-renderTechniques();
-renderResources();
-updateXpHint();
+
 document.getElementById('headTitle').textContent = 'Editar: ' + s.characterName;
 document.getElementById('pageMode').textContent = 'Edição de Ficha';
 }

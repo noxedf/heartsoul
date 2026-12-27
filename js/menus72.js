@@ -6,9 +6,11 @@ window.Menus72=(()=>{
  journey:['M21 8H5a2 2 0 0 1 0-4h13v4M3 6v14h18V8m0 5h-6v3h6','M4 11v10h16V11M2 11l3-8h14l3 8H2M9 21v-6h6v6','M4 20l11-11m-5-5 4-2 8 8-3 3z','M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15','M12 2S4 12 4 15a8 8 0 0 0 16 0C20 12 12 2 12 2Z','M3 4q6-2 9 1 3-3 9-1v15q-6-2-9 1-3-3-9-1z M12 5v15','M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z']
  };
  function guard(d,dirty){
-  function check(e){
+  async function check(e){
    if(e.type==='click'&&!e.target.closest('[data-do=close]'))return;
-   if(dirty()&&!confirm('Há alterações sem salvar. Fechar e descartá-las?')){e.preventDefault();e.stopImmediatePropagation()}
+   if(!dirty())return;
+   e.preventDefault();e.stopImmediatePropagation();
+   if(await HSMenu84.ask('Há alterações sem salvar. Fechar e descartá-las?')&&d.open)d.close()
   }
   d.addEventListener('cancel',check);d.addEventListener('click',check,true)
  }

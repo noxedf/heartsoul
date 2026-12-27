@@ -51,7 +51,7 @@ window.Encounter56=(()=>{
   });
   rows.forEach(x=>x.rev++)
  }
- async function remove(id){if(confirm('Remover a cópia da mesa e seu histórico? O modelo permanece salvo.'))await write([await read(id)],[],null,true)}
+ async function remove(id){if(await HSMenu84.ask('Remover a cópia da mesa e seu histórico? O modelo permanece salvo.'))await write([await read(id)],[],null,true)}
  const people=()=>Object.values(liveTokens).filter(t=>t.sheetId&&isTokenInActiveScene(t)).filter((x,i,a)=>a.findIndex(y=>y.sheetId===x.sheetId)===i);
  const memberOptions=()=>people().map(t=>t.name+' · '+t.sheetId);
  function regionPanel(c){
@@ -102,31 +102,35 @@ window.Encounter56=(()=>{
       const natural=H.die(20),a=H.die(20)+H.num(v.attack),b=natural+H.num(v.def);
       const opts={tipo:({Corporal:'corpo',Esquiva:'esquiva',Aparar:'aparar',Bloqueio:v.shield?'escudo':'arma'})[v.style],ataque:a,defesa:b,dano:H.nat(v.raw),natural,alcance:v.reach,alvo:v.zone,membro:v.zone};
       let res=HSDefesa51.resolve(opts);
-      if(res.desempatar)res=HSDefesa51.resolve({...opts,empate:confirm('Empate em '+a+'. A defesa venceu o desempate?')});
+      if(res.desempatar){
+       const tie=await HSMenu84.pick('Empate em '+a+' · quem venceu?',['Defesa','Ataque']);
+       if(tie===null)return;
+       res=HSDefesa51.resolve({...opts,empate:tie===0});
+      }
       const dealt=res.valor;
       d.querySelector('[data-k=amount]').value=dealt;d.querySelector('[data-roll]').textContent='Ataque '+a+' · Defesa '+b+' · Dano '+dealt+(res.contra?' · Contra-ataque '+res.contra:'');d.oninput();return
     }
     if(id==='hit'||id==='heal'){
-      const msg=op(c,v,id==='heal');if(c.mode!=='Automático'&&!confirm(msg+'\nAplicar?'))return;
+      const msg=op(c,v,id==='heal');if(c.mode!=='Automático'&&!await HSMenu84.ask(msg+'\nAplicar?'))return;
       return commit(c,msg)
     }
     if(id==='regen')return commit(c,H.hit(c,{heal:true,index:+i,amount:p.regen}));
     if(id==='fate'){
-      const act=HSMargem.ask({dataset:{margin:k}});if(!act)return;
+      const act=await HSMargem.ask({dataset:{margin:k}});if(!act)return;
       return commit(c,p.name+' · '+HSMargem.resolve({tronco:p},'tronco',act,false))
     }
-    if(id==='phase'){if(!confirm('Confirmar alteração de fase?'))return;H.phase(c,phase)}
+    if(id==='phase'){if(!await HSMenu84.ask('Confirmar alteração de fase?'))return;H.phase(c,phase)}
     if(id==='ignore'){phase.ignored=!phase.ignored;H.log(c,'Gatilho revisto · '+phase.name)}
     if(id==='defer'){phase.defer=c.round;H.log(c,'Fase adiada · '+phase.name)}
     if(id==='use')H.use(c,s);
     if(id==='stop'){s.left=0;H.log(c,'Encerrada · '+s.name)}
     if(id==='round'){if(c.mode==='Manual'){c.round++;c.used=0;H.log(c,'Rodada manual '+c.round)}else H.turn(c)}
     if(id==='resource'){
-      const r=c.resources[i],amount=prompt('Novo valor de '+r.name+' (máximo '+r.max+')',r.cur);if(amount==null)return;
+      const r=c.resources[i],amount=await HSMenu84.input('Novo valor de '+r.name+' (máximo '+r.max+')',r.cur);if(amount==null)return;
       r.cur=H.clamp(amount,0,r.max);H.log(c,r.name+' · '+r.cur)
     }
     if(id==='restore'){
-     if(!confirm('Restaurar esta cópia pelo modelo atual? O registro de XP e as retiradas serão preservados.'))return;
+     if(!await HSMenu84.ask('Restaurar esta cópia pelo modelo atual? O registro de XP e as retiradas serão preservados.'))return;
      const t=(await templates().doc(x.model).get()).data();if(!t?.kind56)throw Error('Modelo original indisponível.');
      const restored=decode(t);restored.paid=c.paid||false;restored.loot=c.loot;restored.treasure=c.treasure;restored.history=c.history;
      return commit(restored,'Modelo restaurado')
@@ -160,7 +164,7 @@ window.Encounter56=(()=>{
    if(!targets.length)throw Error('Escolha o destinatário na cena.');
    if(id==='reveal'){
      if(!v.fact.trim())throw Error('Escreva a descoberta.');
-     if(!confirm('Revelar a '+targets.length+' personagem(ns)?\n'+v.subject+' · '+v.fact))return;
+     if(!await HSMenu84.ask('Revelar a '+targets.length+' personagem(ns)?\n'+v.subject+' · '+v.fact))return;
      const entry={name:v.subject,kind:v.kind,text:v.fact};
      H.log(c,'Descoberta · '+v.subject);
      await write([next],targets,(_,s)=>({discoveries56:[...s.discoveries56||[],entry]}));return next
@@ -168,7 +172,7 @@ window.Encounter56=(()=>{
    const q=H.nat(v.qty),p=c.parts.find(x=>x.name===it.part);
    if(!q||q>it.qty)throw Error('Quantidade indisponível.');
    if(it.kind==='Tesouro D100'&&!(c.treasure>=it.low&&c.treasure<=it.high))throw Error('Fora da faixa de espólios.');
-   if(!confirm((p&&p.cur<=0?'Região destruída. Confirme se o material ainda é aproveitável.\n':'')+'Transferir '+q+' × '+it.name+' para '+who+'?'))return;
+   if(!await HSMenu84.ask((p&&p.cur<=0?'Região destruída. Confirme se o material ainda é aproveitável.\n':'')+'Transferir '+q+' × '+it.name+' para '+who+'?'))return;
    if(id==='extract'){
      const die=H.die(20),result=die+H.num(v.bonus);H.log(c,'Extração · '+result+' contra '+it.dc);
      if(result<it.dc&&die!==20||die===1){H.log(c,'Falha na extração · '+result);await write([next]);return next}
@@ -235,12 +239,12 @@ window.Encounter56=(()=>{
      if(v.method!=='Personalizada'&&unpaid.some(x=>x.c.cat==='Entidade'&&(x.c.xpOverride==null||x.c.xpOverride==='')))throw Error('Configure o XP da entidade.');
      const paid=awards(unpaid,teamNow,v);
      if(!paid.some(x=>x.amount>0))throw Error('A distribuição está zerada.');
-     if(!confirm('Registrar '+v.outcome+' uma única vez?\n'+paid.map(x=>x.c.name+' · '+x.amount+' XP').join('\n')))return;
+     if(!await HSMenu84.ask('Registrar '+v.outcome+' uma única vez?\n'+paid.map(x=>x.c.name+' · '+x.amount+' XP').join('\n')))return;
      for(const x of unpaid){x.c.paid=true;H.log(x.c,v.outcome+' · '+paid.map(t=>t.c.name+' +'+t.amount).join(', '))}
      await write(unpaid,paid,(t,s)=>{if(s.level!==t.level)throw Error('Nível alterado. Atualize o encontro.');return {xp:firebase.firestore.FieldValue.increment(t.amount)}});
      d.close();return open()
     }
-    if(id!=='batch'||!confirm(v.action+' · '+target.length+' criatura(s)?'))return;
+    if(id!=='batch'||!await HSMenu84.ask(v.action+' · '+target.length+' criatura(s)?'))return;
     if(v.action==='Iniciativa'||v.action==='Mover'){
       const batch=db.batch();
       for(const x of target){

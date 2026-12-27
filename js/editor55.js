@@ -31,7 +31,7 @@ window.Editor55=(()=>{
      by('book55').innerHTML=book.map((g,i)=>`<article class="e49card">${input(g,'name','Material ou receita','text')}${input(g,'origin','Origem e raridade','text')}${area(g,'props','Propriedades, resistências e aplicações')}${area(g,'recipe','Componentes, proporções e tratamento')}${area(g,'history','Experimentos e descobertas')}<button type="button" data-remove="${i}">Excluir registro</button></article>`).join('');
      [...by('book55').children].forEach((el,i)=>{
        el.oninput=e=>book[i][e.target.dataset.g]=e.target.value;
-       el.querySelector('[data-g=name]').onchange=()=>spells();el.querySelector('button').onclick=()=>{if(confirm('Excluir este registro?')){book.splice(i,1);draw()}};
+       el.querySelector('[data-g=name]').onchange=()=>spells();el.querySelector('button').onclick=async ()=>{if(await HSMenu84.ask('Excluir este registro?')){book.splice(i,1);draw()}};
      });
    }
    by('add55').onclick=()=>{book.push({});draw();by('book55').lastChild.querySelector('input').focus()};draw();
@@ -137,10 +137,10 @@ window.Editor55=(()=>{
        panel.querySelector('output').textContent=value===''?'':delta>=0?'Sucesso · até '+(x.cur+points)+' / '+x.max+' (+'+points+')':delta>=-2?'Parcial · negocie a recuperação ou o custo adicional.':'Falha · avalie o risco com o mestre.';
      };
    });
-   box.querySelectorAll('button').forEach(b=>b.onclick=()=>{
-     const x=all[+b.dataset.fix],v=prompt('Valor atual após desgaste ou reparo aprovado pelo mestre · máximo '+x.max,x.cur);
+   box.querySelectorAll('button').forEach(b=>b.onclick=async ()=>{
+     const x=all[+b.dataset.fix],v=await HSMenu84.input('Valor atual após desgaste ou reparo aprovado pelo mestre · máximo '+x.max,x.cur);
      if(v==null||!v.trim())return;
-     if(!Number.isInteger(+v)||+v<0||+v>x.max)return alert('Valor fora dos limites.');
+     if(!Number.isInteger(+v)||+v<0||+v>x.max)return HSMenu84.notice('Valor fora dos limites.');
      x.cur=+v;H.sync(state.inventoryItems,all);renderInventoryUI();renderArmorParts();
    });
  }

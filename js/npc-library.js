@@ -267,12 +267,12 @@ errEl.classList.remove('hidden');
 }
 }
 async function deleteNpcLibraryTemplate(box, opts, id) {
-if (!confirm('Excluir este NPC da biblioteca? Isso não afeta tokens já colocados em mesas.')) return;
+if (!await HSMenu84.ask('Excluir este NPC da biblioteca? Isso não afeta tokens já colocados em mesas.')) return;
 try {
 await db.collection('hsNpcTemplates').doc(id).delete();
 if (npcLibEditingId === id) npcLibEditingId = null;
 await loadAndRenderNpcLibrary(box, opts);
 } catch (err) {
-alert('Erro ao excluir: ' + err.message);
+HSMenu84.notice('Erro ao excluir: ' + err.message);
 }
 }

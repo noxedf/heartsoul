@@ -470,7 +470,7 @@ renderChatMessages();
 async function deleteChatMessage(id) {
 const m = chatMessagesCache.find(x => x.id === id);
 if (!m) return;
-if (!confirm('Apagar esta mensagem? Isso não pode ser desfeito.')) return;
+if (!await HSMenu84.ask('Apagar esta mensagem? Isso não pode ser desfeito.')) return;
 try {
 await db.collection('hsTables').doc(curTable.id).collection('chatMessages').doc(id).delete();
 } catch (err) {

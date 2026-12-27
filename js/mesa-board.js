@@ -36,8 +36,8 @@ let templateShape = 'circle';
 let selectedTokenId = null;
 let handleDraggingTokenId = null;
 let multiSelectedIds = new Set();
-let snapToGrid = (localStorage.getItem('mesaSnapGrid') !== '0');
-let metersPerCell = parseFloat(localStorage.getItem('mesaMetersPerCell')) || 1;
+let snapToGrid = (HSCloud.getItem('mesaSnapGrid') !== '0');
+let metersPerCell = parseFloat(HSCloud.getItem('mesaMetersPerCell')) || 1;
 function formatCellsAndMeters(cells, suffix) {
 const meters = cells * metersPerCell;
 const cellWord = Math.abs(cells - 1) < 0.05 ? 'casa' : 'casas';
@@ -133,10 +133,10 @@ for (let i = 0; i < uid.length; i++) hash = (hash * 31 + uid.charCodeAt(i)) >>> 
 return USER_COLOR_PALETTE[hash % USER_COLOR_PALETTE.length];
 }
 function getStoredColor(uid) {
-try { return localStorage.getItem('mesaColor_' + uid) || null; } catch (e) { return null; }
+try { return HSCloud.getItem('mesaColor_' + uid) || null; } catch (e) { return null; }
 }
 function setStoredColor(uid, hex) {
-try { localStorage.setItem('mesaColor_' + uid, hex); } catch (e) {}
+try { HSCloud.setItem('mesaColor_' + uid, hex); } catch (e) {}
 }
 let activeWheelPopover = null;
 function closeColorWheel() {
@@ -337,7 +337,7 @@ errEl.classList.remove('hidden');
 });
 }
 async function deleteTable(tableId) {
-if (!confirm('Excluir esta mesa e remover todos os tokens dela? Isso não pode ser desfeito.')) return;
+if (!await HSMenu84.ask('Excluir esta mesa e remover todos os tokens dela? Isso não pode ser desfeito.')) return;
 try {
 const tokensSnap = await db.collection('hsTables').doc(tableId).collection('tokens').get();
 const scenesSnap = await db.collection('hsTables').doc(tableId).collection('scenes').get();
@@ -348,7 +348,7 @@ batch.delete(db.collection('hsTables').doc(tableId));
 await batch.commit();
 loadTables();
 } catch (err) {
-alert('Erro ao excluir mesa: ' + err.message);
+HSMenu84.notice('Erro ao excluir mesa: ' + err.message);
 }
 }
 function getActiveScene() {
@@ -488,14 +488,14 @@ errEl.classList.remove('hidden');
 async function setActiveScene(sceneId) {
 if (sceneId === curTable.activeSceneId) return;
 try { await db.collection('hsTables').doc(curTable.id).update({ activeSceneId: sceneId }); }
-catch (err) { alert('Erro ao trocar de cena: ' + err.message); }
+catch (err) { HSMenu84.notice('Erro ao trocar de cena: ' + err.message); }
 }
 async function toggleSceneDarkness() {
 const scene = getActiveScene();
 if (!scene || !isTableOwner()) return;
 try {
 await db.collection('hsTables').doc(curTable.id).collection('scenes').doc(scene.id).update({ darkness: !scene.darkness });
-} catch (err) { alert('Erro ao mudar a iluminação da cena: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao mudar a iluminação da cena: ' + err.message); }
 }
 async function renameScene(sceneId, name) {
 const clean = (name || '').trim() || 'Sem nome';
@@ -513,12 +513,12 @@ const scenesRef = db.collection('hsTables').doc(curTable.id).collection('scenes'
 batch.update(scenesRef.doc(a.id), { order: b.order });
 batch.update(scenesRef.doc(b.id), { order: a.order });
 await batch.commit();
-} catch (err) { alert('Erro ao reordenar cenas: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao reordenar cenas: ' + err.message); }
 }
 async function deleteScene(sceneId) {
 if (curScenes.length < 2) return;
 const scene = curScenes.find(s => s.id === sceneId);
-if (!confirm(`Excluir a cena "${(scene && scene.name) || ''}"? Os desenhos e a névoa dela também serão apagados. Isso não pode ser desfeito.`)) return;
+if (!await HSMenu84.ask(`Excluir a cena "${(scene && scene.name) || ''}"? Os desenhos e a névoa dela também serão apagados. Isso não pode ser desfeito.`)) return;
 try {
 const tableRef = db.collection('hsTables').doc(curTable.id);
 const visionMemRef = tableRef.collection('visionMemory').doc(sceneId);
@@ -544,11 +544,11 @@ const fallback = curScenes.find(s => s.id !== sceneId);
 if (fallback) batch.update(tableRef, { activeSceneId: fallback.id });
 }
 await batch.commit();
-} catch (err) { alert('Erro ao excluir cena: ' + err.message); }
+} catch (err) { HSMenu84.notice('Erro ao excluir cena: ' + err.message); }
 }
 async function openTable(tableId) {
 const doc = await db.collection('hsTables').doc(tableId).get();
-if (!doc.exists) { alert('Essa mesa não existe mais.'); loadTables(); return; }
+if (!doc.exists) { HSMenu84.notice('Essa mesa não existe mais.'); loadTables(); return; }
 curTable = { id: doc.id, ...doc.data() };
 document.getElementById('lobbyView').classList.add('hidden');
 document.getElementById('boardView').style.display = 'block';
@@ -694,7 +694,7 @@ body.innerHTML = rows.map(p => `
 }
 function listenTable() {
 tableUnsub = db.collection('hsTables').doc(curTable.id).onSnapshot(doc => {
-if (!doc.exists) { alert('O mestre encerrou esta mesa.'); closeTable(); return; }
+if (!doc.exists) { HSMenu84.notice('O mestre encerrou esta mesa.'); closeTable(); return; }
 curTable = { id: doc.id, ...doc.data() };
 document.getElementById('boardTitle').textContent = curTable.name;
 refreshBoardForActiveScene();

@@ -1,10 +1,10 @@
 /* Ficha view (HeartSoul e Shinigamis & Hollows): seções que recolhem + mini painel fixo ao rolar. Só enfeite. */
-(function(){
+(async function(){await HSCloud.ready;
  'use strict';
  var box=document.getElementById('content');if(!box)return;
  var key='hs21:fold:'+location.search,folds={};
- try{folds=JSON.parse(localStorage.getItem(key)||'{}')}catch(e){}
- function save(){try{localStorage.setItem(key,JSON.stringify(folds))}catch(e){}}
+ try{folds=JSON.parse(HSCloud.getItem(key)||'{}')}catch(e){}
+ function save(){try{HSCloud.setItem(key,JSON.stringify(folds))}catch(e){}}
  function panels(){return box.querySelectorAll('.sheet-main>.panel[id],.v-main>.v-panel[id]')}
  function fold(p,closed){
   p.classList.toggle('v21-closed',closed);
@@ -35,7 +35,7 @@
  }
  // mini painel fixo
  var hud=document.createElement('div');hud.className='v21-hud';hud.hidden=true;hud.setAttribute('aria-hidden','true');document.body.appendChild(hud);
- var tick=false;
+ var tick=false,drawn='';
  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
  function update(){
   tick=false;
@@ -46,9 +46,10 @@
    var l=x.querySelector('.top span,.gauge-label'),n=x.querySelector('.top b,.gauge-num'),f=x.querySelector('.bar i,.rb-fill');
    var p=f&&f.style.width?f.style.width:(x.style.getPropertyValue('--p')||'0%');
    var c=getComputedStyle(x).getPropertyValue('--ic')||'';
-   return '<div class="g"'+(c.trim()?' style="--ic:'+esc(c.trim())+'"':'')+'><span>'+esc(l?l.textContent:'')+'</span><b>'+esc(n?n.textContent.replace(/\s+/g,' '):'')+'</b><i style="--p:'+esc(p)+'"></i></div>';
+   var st=f&&f.parentNode.classList.contains('crit')?' is-crit':f&&f.parentNode.classList.contains('low')?' is-low':'';
+   return '<div class="g'+st+'"'+(c.trim()?' style="--ic:'+esc(c.trim())+'"':'')+'><span>'+esc(l?l.textContent:'')+'</span><b>'+esc(n?n.textContent.replace(/\s+/g,' '):'')+'</b><i style="--p:'+esc(p)+'"></i></div>';
   }).join('');
-  hud.innerHTML='<strong>'+esc(name)+'</strong>'+g;hud.hidden=false;
+  var html='<strong>'+esc(name)+'</strong>'+g;if(html!==drawn)hud.innerHTML=drawn=html;hud.hidden=false;
  }
  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
  enhance();
