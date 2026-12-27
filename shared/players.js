@@ -18,7 +18,8 @@ async function tables(uid){
  }
 }
 async function players(user,profile){
- const uid=user.uid, pref='hs14:'+uid+':',get=k=>{try{return JSON.parse(localStorage.getItem(pref+k))}catch{return null}},set=(k,v)=>{try{localStorage.setItem(pref+k,JSON.stringify(v))}catch{}};
+ await HSCloud.ready;
+ const uid=user.uid, pref='hs14:'+uid+':',get=k=>{try{return JSON.parse(HSCloud.getItem(pref+k))}catch{return null}},set=(k,v)=>{try{HSCloud.setItem(pref+k,JSON.stringify(v))}catch{}};
  const fav=new Set(get('fav')||[]),rows=[],warn=[],item=new URLSearchParams(location.search).get('add');
  if(home){
  $('welcome14').textContent='Olá, '+(profile?.name||user.displayName||'aventureiro').split(' ')[0];

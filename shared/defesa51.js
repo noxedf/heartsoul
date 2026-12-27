@@ -83,7 +83,7 @@ window.HSDefesa51=(()=>{
     }
     $('init').onclick=()=>{const d=d20();s.init='Iniciativa · '+d+' no d20 · total '+(d+num('velocidade')+num('initBonus'));save();log(s.init)};
     $('postura').onclick=()=>{
-      if($('acaoPrincipal').checked){alert('A Ação Principal já foi usada.');return}
+      if($('acaoPrincipal').checked){HSMenu84.notice('A Ação Principal já foi usada.');return}
       if(s.usada===m.round||HSMargem.dead(parts(),u)||rules.s.asleep||rules.s.collapse||rules.s.rested===m.round)return;
       $('acaoPrincipal').checked=true;save();s.usada=s.postura=m.round;log('Postura de Defesa · +3 até o primeiro revide ou próximo turno')
     };

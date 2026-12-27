@@ -140,30 +140,30 @@ window.HSStatus52=(()=>{
      $('max').value=4;draw();$('form').oninput=draw;
      $('form').onsubmit=e=>{
        e.preventDefault();const c=read();
-       if(!c.name)return alert('Dê um nome à condição.');
-       if(c.damage){try{if(Dano50.parse(c.damage).some(([sign,n])=>sign<0||!n))throw Error('Use dano positivo.')}catch(err){return alert(err.message)}}
-       if(c.id==='fogo'&&c.level===4&&c.zone==='sistema')return alert('Escolha a região incendiada para propagar as chamas.');
+       if(!c.name)return HSMenu84.notice('Dê um nome à condição.');
+       if(c.damage){try{if(Dano50.parse(c.damage).some(([sign,n])=>sign<0||!n))throw Error('Use dano positivo.')}catch(err){return HSMenu84.notice(err.message)}}
+       if(c.id==='fogo'&&c.level===4&&c.zone==='sistema')return HSMenu84.notice('Escolha a região incendiada para propagar as chamas.');
        const t=!c.immune&&val('method')==='roll'?test(c.dc,c.mod,c.grade,random(c.grade)):null;
        const msg=apply(s,c,m.round,t?.result===1);
        if(['sono','choque'].includes(c.id)&&s.list.some(x=>x.id===c.id&&x.level===4))rules.stopFocus();
        record([c.name,t?.text,msg].filter(Boolean).join(' · '))
      };
-     document.querySelectorAll('[data-status52]').forEach(b=>b.onclick=()=>{
+     document.querySelectorAll('[data-status52]').forEach(b=>b.onclick=async ()=>{
        const x=s.list[+b.dataset.index];if(!x)return;
        const op=b.dataset.status52,title=who(x);
        if(op==='end'){remove(x);return record(title+' · Encerrado')}
        if(op==='minus'||op==='wake')return record(title+' · '+lower(x,op==='wake'?2:1));
        if(op==='spread'){
          const choices=hp().map(([k])=>k).filter(k=>x.zone==='tronco'?k!=='tronco':k==='tronco');
-         if(!choices.length)return alert('Não há região adjacente disponível na ficha.');
-         const index=prompt('Escolha uma região adjacente pelo número.\n'+choices.map((k,i)=>(i+1)+' · '+region(k)).join('\n'),'1');
-         if(!index||!choices[Number(index)-1])return;
-         const c=prepare({...x,zone:choices[Number(index)-1],level:2,crit:false,left:3,spread:null,tried:null});
+         if(!choices.length)return HSMenu84.notice('Não há região adjacente disponível na ficha.');
+         const index=await HSMenu84.pick('Região adjacente',choices.map(k=>region(k)));
+         if(index===null)return;
+         const c=prepare({...x,zone:choices[index],level:2,crit:false,left:3,spread:null,tried:null});
          const t=test(c.dc,c.mod,c.grade,random(c.grade));x.spread=m.round;
          return record('Propagação · '+region(c.zone)+' · '+t.text+' · '+apply(s,c,m.round,t.result===1))
        }
        if(op==='med'){
-         const n=prompt('Modificador total de Medicina com atributo','0');if(n===null||!Number.isFinite(+n))return;
+         const n=await HSMenu84.input('Modificador total de Medicina com atributo','0');if(n===null||!Number.isFinite(+n))return;
          const t=test(5+5*x.level,+n,0,random(0));if(t.result)remove(x);
          return record(title+' · Medicina · '+t.text+(t.result?' · Estancado':' · Falha'))
        }

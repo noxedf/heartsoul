@@ -1,20 +1,29 @@
-// A recuperação local nunca regrava o documento original.
 window.HSVault=(()=>{
- let opening;
- function request(mode,run){
- if(!opening) opening=new Promise((ok,no)=>{
- const req=indexedDB.open('hs-backups-14',1);
- req.onupgradeneeded=()=>req.result.createObjectStore('copies',{keyPath:'key'}).createIndex('user','uid');
- req.onerror=()=>no(req.error);req.onsuccess=()=>ok(req.result);
- });
- return opening.then(database=>new Promise((ok,no)=>{
- const tx=database.transaction('copies',mode),r=run(tx.objectStore('copies'));
- tx.oncomplete=()=>ok(r.result);tx.onabort=()=>no(tx.error);tx.onerror=()=>no(tx.error);
- }));
+ const copies=()=>HSCloud.collection('copies');
+ const ref=k=>copies().doc(HSCloud.id(k));
+ const unpack=d=>{const {payload,...r}=d.data();return {...r,data:JSON.parse(payload)}};
+ async function all(uid,id){
+  const q=id===undefined?copies():copies().where('id','==',id);
+  return (await q.get()).docs.map(unpack).filter(r=>r.uid===uid).sort((a,b)=>b.time-a.time)
  }
- const all=uid=>request('readonly',s=>s.index('user').getAll(uid)).then(rows=>rows.sort((a,b)=>b.time-a.time));
- const del=k=>request('readwrite',s=>s.delete(k));
- const read=k=>request('readonly',s=>s.get(k));
+ const writes=new Map();
+ async function del(k){await writes.get(k)?.catch(()=>{});await ref(k).delete()}
+ async function read(k){const d=await ref(k).get();return d.exists?unpack(d):null}
+ async function stamp(base){
+  if(!base)return null;
+  const hash=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(base));
+  return Array.from(new Uint8Array(hash),v=>v.toString(16).padStart(2,'0')).join('')
+ }
+ function put(r){
+  const {data,...meta}=r;
+  const task=(writes.get(r.key)||Promise.resolve()).catch(()=>{}).then(async()=>{
+   meta.base=await stamp(meta.base);
+   await ref(r.key).set({...meta,payload:JSON.stringify(data)})
+  }).finally(()=>{if(writes.get(r.key)===task)writes.delete(r.key)});
+  writes.set(r.key,task);return task
+ }
+ window.HSMenu84?.beforeLeave(()=>writes.size,()=>Promise.all([...writes.values()]));
+ window.addEventListener('beforeunload',e=>{if(writes.size){e.preventDefault();e.returnValue=''}});
  const draftKey=(uid,id,sh=false)=>JSON.stringify([uid,sh?'shdraft':'draft',id||'new']);
  function clean(f){
  const x=JSON.parse(JSON.stringify(f));
@@ -24,9 +33,9 @@ window.HSVault=(()=>{
  async function keep(uid,id,f,type='Versão',sh=false,base=null){
  const time=Date.now(),key=type==='Rascunho'?draftKey(uid,id,sh):JSON.stringify([uid,sh,id,time,Math.random()]);
  const data=sh?JSON.parse(JSON.stringify(f)):clean(f);
- await request('readwrite',s=>s.put({key,uid,id,type,sh,data,time,base}));
+ await put({key,uid,id:id||null,type,sh,data,time,base});
  if(type==='Versão'){
- const prior=(await all(uid)).filter(r=>r.sh===sh&&r.id===id&&r.type===type);
+ const prior=(await all(uid,id)).filter(r=>r.sh===sh&&r.id===id&&r.type===type);
  await Promise.all(prior.slice(5).map(r=>del(r.key)));
  }
  }
@@ -36,16 +45,16 @@ window.HSVault=(()=>{
  }
  async function panel(uid,profile,el,force=false){
  if(!el.hidden&&!force){el.hidden=true;return}
- el.hidden=false;el.innerHTML='<h3>Histórico e lixeira</h3><p>Cópias deste navegador. Limpar os dados do site apaga as cópias. A restauração cria outra ficha, sem vínculo com campanha.</p>';
+ el.hidden=false;el.innerHTML='<h3>Histórico e lixeira</h3><p>Cópias privadas da sua conta. A restauração cria outra ficha, sem vínculo com campanha.</p>';
  try{
  const rows=await all(uid);
- if(!rows.length)el.insertAdjacentHTML('beforeend','<p>Nenhuma cópia local.</p>');
+ if(!rows.length)el.insertAdjacentHTML('beforeend','<p>Nenhuma cópia da conta.</p>');
  for(const r of rows){
  const row=document.createElement('div');row.className='split14 section14';
  const draft=r.type==='Rascunho';
  row.innerHTML='<span></span><div class="row14"><button class="restore">'+(draft&&!r.sh?'Abrir editor':'Restaurar cópia')+'</button><button class="remove">Remover</button></div>';
  row.querySelector('span').textContent=r.type+' · '+(r.data.nome||r.data.characterName||'Sem nome')+' · '+new Date(r.time).toLocaleString('pt-BR');
- row.querySelector('.remove').onclick=async()=>{if(confirm('Remover esta cópia local?')){await del(r.key);panel(uid,profile,el,true)}};
+ row.querySelector('.remove').onclick=async()=>{if(await HSMenu84.ask('Remover esta cópia da conta?')){await del(r.key);panel(uid,profile,el,true)}};
  row.querySelector('.restore').onclick=async e=>{
  if(draft&&!r.sh){location.href='ficha-editor.html'+(r.id?'?id='+encodeURIComponent(r.id):'');return}
  e.target.disabled=true;
@@ -59,11 +68,11 @@ window.HSVault=(()=>{
  const ref=await db.collection('hsSheets').add({...clean(r.data),ownerId:uid,createdAt:now,updatedAt:now,folderName:null,folderId:null,masterId:null});
  location.href='ficha-view.html?id='+ref.id;
  }
- }catch(err){e.target.disabled=false;alert('Não foi possível restaurar a cópia. '+err.message)}
+ }catch(err){e.target.disabled=false;HSMenu84.notice('Não foi possível restaurar a cópia. '+err.message)}
  };
  el.append(row);
  }
- }catch{el.insertAdjacentHTML('beforeend','<p>Armazenamento local indisponível.</p>')}
+ }catch{el.insertAdjacentHTML('beforeend','<p>Histórico da conta indisponível.</p>')}
  }
- return {read,keep,del,draftKey,download,panel};
+ return {stamp,read,keep,del,draftKey,download,panel};
 })();

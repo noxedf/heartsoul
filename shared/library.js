@@ -1,4 +1,4 @@
-(()=>{
+(async()=>{await HSCloud.ready;
  const $=id=>document.getElementById(id),q=$('libraryQuery'),cat=$('category14'),rar=$('rarity14'),view=$('view14'),modal=$('detail14'),list=$('libraryResults'),more=$('more14'),status=$('libraryStatus');
  const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),params=new URLSearchParams(location.search);
  const names={heartsoul:'HeartSoul',shinigamis:'Shinigamis & Hollows',murim:'Murim'};
@@ -25,12 +25,12 @@
  const prefix='books15-'+system+'-';
  function saved(k,ids){
    try{
-     const raw=localStorage.getItem(prefix+k)??localStorage.getItem('books14-'+k)??'[]';
+     const raw=HSCloud.getItem(prefix+k)??HSCloud.getItem('books14-'+k)??'[]';
      const parsed=JSON.parse(raw);
      return Array.isArray(parsed)?parsed.filter(id=>ids.has(id)):[];
    }catch{return []}
  }
- function save(k,v){try{localStorage.setItem(prefix+k,JSON.stringify(v))}catch{}}
+ function save(k,v){try{HSCloud.setItem(prefix+k,JSON.stringify(v))}catch{}}
  function recent(x){historyList=[x.id,...historyList.filter(i=>i!==x.id)].slice(0,30);save('history',historyList)}
  function element(tag,t,cls){const el=document.createElement(tag);el.textContent=t;if(cls)el.className=cls;return el}
  function label(x){return [names[x.system],x.category,x.n?'Nº '+x.n:x.rarity].filter(Boolean).join(' · ')}
@@ -72,7 +72,7 @@
  q.value=params.get('q')||'';q.oninput=change;cat.onchange=rar.onchange=view.onchange=change;
  $('libraryForm').onsubmit=e=>{e.preventDefault();change()};
  more.onclick=()=>{limit+=24;render()};
- fetch('shared/library-'+system+'.json'+(system==='heartsoul'?'?v=86':'')).then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(rows=>{
+ fetch('shared/library-'+system+'.json'+(system==='heartsoul'?'?v=95':'')).then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(rows=>{
  if(!rows.length||rows.some(row=>row.system!==system))throw Error('book');
  const ids=new Set(rows.map(x=>x.id));
  stars=saved('stars',ids);historyList=saved('history',ids);

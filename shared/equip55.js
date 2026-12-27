@@ -82,15 +82,15 @@ window.Fight55=function(f,m,log,store){
    const energy=m.bars.find(b=>b.k==='vigor');
    $('kit').querySelectorAll('[data-bank]').forEach(b=>b.onclick=()=>{
      const i=+b.dataset.bank,qty=Number(document.getElementById('transfer'+i).value),delta=qty*Number(b.dataset.step);
-     if(!available(i)||!energy||!Number.isInteger(qty)||qty<1||energy.a-delta<0||energy.a-delta>energy.m||data.stored[i]+delta<0||data.stored[i]+delta>20)return alert('Confira a integridade, a quantidade e o espaço disponível.');
+     if(!available(i)||!energy||!Number.isInteger(qty)||qty<1||energy.a-delta<0||energy.a-delta>energy.m||data.stored[i]+delta<0||data.stored[i]+delta>20)return HSMenu84.notice('Confira a integridade, a quantidade e o espaço disponível.');
      data.stored[i]+=delta;energy.a-=delta;report('Reservatório · '+items[i].name+' · '+data.stored[i]+' / 20');
    });
-   $('kit').querySelectorAll('[data-mend]').forEach(b=>b.onclick=()=>{
+   $('kit').querySelectorAll('[data-mend]').forEach(b=>b.onclick=async ()=>{
      const x=data.all[+b.dataset.mend],a=H.spell(items[x.i],'Autorreparação');
      if(!a||!H.n(a.restore)||x.cur>=x.max)return;
      const price=H.n(a.price);
-     if(price&&(!energy||energy.a<price))return alert('Energia insuficiente.');
-     if(!x.cur&&!confirm('O mestre autorizou a restauração desta peça quebrada?'))return;
+     if(price&&(!energy||energy.a<price))return HSMenu84.notice('Energia insuficiente.');
+     if(!x.cur&&!await HSMenu84.ask('O mestre autorizou a restauração desta peça quebrada?'))return;
      if(price)energy.a-=price;
      x.cur=Math.min(x.max,x.cur+H.n(a.restore));report('Autorreparação · '+items[x.i].name+' · '+x.cur+'/'+x.max);
    });
@@ -101,10 +101,10 @@ window.Fight55=function(f,m,log,store){
    };
    if($('lift'))$('lift').onclick=()=>{
      const kg=H.round(num('kg')*num('mode')),v=H.effort(kg,p.cap);
-     if(!kg||v.i===7||p.blocked)return alert('Confira o peso, a carga e os limites especiais com o mestre.');
+     if(!kg||v.i===7||p.blocked)return HSMenu84.notice('Confira o peso, a carga e os limites especiais com o mestre.');
      if(!v.i)return report('Dentro da capacidade · esforço natural');
      const cost=Math.ceil(sta?.m*v.start/100);
-     if(!sta||sta.a<cost)return alert('Estamina insuficiente.');
+     if(!sta||sta.a<cost)return HSMenu84.notice('Estamina insuficiente.');
      const d=HS53.roll(0).die,total=d+Number($('mod').value);
      sta.a-=cost;
      const result=HS53.outcome(v.dc,Number($('mod').value),d);

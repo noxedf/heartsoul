@@ -17,12 +17,12 @@ const paths={
 };
 const icon=k=>'<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>';
 window.HSIcon=icon;
-// As capas são preferências de apresentação por conta e por dispositivo.
+// As capas são preferências de apresentação por conta.
 window.HSCover=(target,uid,id,editable=false)=>{
  if(!target)return;
  const key=JSON.stringify(['cover14',uid,id]);
  const choices=[['Sem capa',''],['Lua cheia','shinigamis-hollows/banner.webp'],['Fortaleza','shinigamis-hollows/bg.webp'],['Arcanjo','assets/races/raca-nephilim-angelical.webp'],['Dragão','assets/races/raca-draconato-crom-tico.webp'],['Floresta','assets/races/raca-elfo.webp'],['Espírito','assets/races/raca-soulbeast.webp']];
- let current=0;try{current=Number(localStorage.getItem(key))||0}catch{}
+ let current=0;try{current=Number(HSCloud.getItem(key))||0}catch{}
  function apply(){
  target.querySelector(':scope > .cover14')?.remove();
  if(!choices[current]?.[1])return;
@@ -32,9 +32,9 @@ window.HSCover=(target,uid,id,editable=false)=>{
  if(!editable||target.querySelector(':scope > .coverPicker14'))return;
  const picker=document.createElement('details');picker.className='coverPicker14';
  const title=document.createElement('summary');title.textContent='Personalizar capa';picker.append(title);
- const select=document.createElement('select');select.setAttribute('aria-label','Capa neste navegador');
+ const select=document.createElement('select');select.setAttribute('aria-label','Capa da conta');
  choices.forEach(([label],i)=>select.add(new Option(label,i)));select.value=current;
- select.onchange=()=>{current=Number(select.value);apply();try{localStorage.setItem(key,current)}catch{title.textContent='Não foi possível guardar a capa'}};
+ select.onchange=()=>{current=Number(select.value);apply();try{HSCloud.setItem(key,current)}catch{title.textContent='Não foi possível guardar a capa'}};
  picker.append(select);target.append(picker);
 };
 

@@ -5,7 +5,7 @@ guardPage(null,async user=>{
  const key=JSON.stringify(['fight14',user.uid,sh,id]),ref=db.collection(sh?'shFichas':'hsSheets').doc(id);
  const url=sh?'ficha-view.html?tipo=sh&id='+encodeURIComponent(id):'ficha-view.html?id='+encodeURIComponent(id);
  try{
- const doc=await ref.get();if(!doc.exists)throw Error('Ficha indisponível.');
+ const [doc]=await Promise.all([ref.get(),HSCloud.load(key)]);if(!doc.exists)throw Error('Ficha indisponível.');
  const raw=sh?doc.data():Catalog59.migrate(doc.data()),f=sh?JSON.parse(raw.json):{...(window.Forms57?Forms57.projection(raw):raw)};
  const energy49=!sh&&!f.dcActive;
  if(energy49){
@@ -54,7 +54,7 @@ guardPage(null,async user=>{
  const formsKey=JSON.stringify([...(f.forms57?.list.filter(x=>x.on).map(x=>[x.id,x.order])||[]),...(window.HS58?HS58.effects(f).map(x=>[x.id,x.state,x.skills]):[])]);
  const fresh=()=>({formsKey,bars:structuredClone(bars),base:stamp(bars),round:1,effects:[],fav:[],log:[],mod:0});
  let model=fresh(),problem='';
- try{const prev=JSON.parse(localStorage.getItem(key));if(prev){
+ try{const prev=JSON.parse(HSCloud.getItem(key));if(prev){
    if(prev.base===JSON.stringify(bars.map(v=>[v.k,v.a,v.m]))&&!bars.some(b=>b.margin))prev.base=stamp(bars);
    if((prev.formsKey||"[]")===formsKey&&bars.every(b=>b.prosthesis67===prev.bars.find(x=>x.k===b.k)?.prosthesis67))model=prev
  }}catch{}
@@ -71,14 +71,14 @@ guardPage(null,async user=>{
  if(rules)model.baseMind53=JSON.stringify(f.resources.ruptura53||{});
  const mind=rules?Mente53(f,model,log):null;
  const status=rules?HSStatus52.create(f,model,parts,applyParts,rules,log,store):null;
- function store(){try{localStorage.setItem(key,JSON.stringify(model))}catch{problem='Sem espaço para salvar a sessão neste navegador.'}}
+ function store(){try{HSCloud.setItem(key,JSON.stringify(model))}catch{problem='Falha ao sincronizar a sessão.'}}
  function log(msg){model.log.unshift('R'+model.round+' · '+msg);model.log.length=Math.min(80,model.log.length);store();render()}
  const signed=n=>n>=0?'+'+n:String(n);
- function roll(label){const a=kit?.attack()||{penalty:0,disCount:0};if(kit){const it=HS55.selected(f,model);if(it&&kit.data.all.some(x=>x.i===f.inventoryItems.indexOf(it)&&!x.cur))return alert('Arma quebrada. Selecione outra.');if(HS55.has(it,'Precisão'))a.penalty+=1}
- if(a.blocked)return alert('Carga impede esforço físico.');if(rules&&!rules.canAttack())return;if(rules)rules.attack();const r=HS53.roll(number($('adv14')?.value)-a.disCount),d=r.die;log(label+' · '+r.text+' '+signed(model.mod+a.penalty)+' = '+(d+model.mod+a.penalty))}
+ function roll(label){const a=kit?.attack()||{penalty:0,disCount:0};if(kit){const it=HS55.selected(f,model);if(it&&kit.data.all.some(x=>x.i===f.inventoryItems.indexOf(it)&&!x.cur))return HSMenu84.notice('Arma quebrada. Selecione outra.');if(HS55.has(it,'Precisão'))a.penalty+=1}
+ if(a.blocked)return HSMenu84.notice('Carga impede esforço físico.');if(rules&&!rules.canAttack())return;if(rules)rules.attack();const r=HS53.roll(number($('adv14')?.value)-a.disCount),d=r.die;log(label+' · '+r.text+' '+signed(model.mod+a.penalty)+' = '+(d+model.mod+a.penalty))}
  function render(){
  const stale=model.base!==stamp(bars)||kit?.stale();
- root.innerHTML='<div class="split14"><a href="'+url+'">← Voltar à ficha</a><button id="reset14">Reiniciar pela ficha</button></div><div class="section14"><span class="tag14">Modo de combate · Sessão local</span><h1>'+esc(f.nome||f.characterName)+'</h1><p>Recursos e desgaste só são gravados ao aplicar à ficha. Os contadores comuns são lembretes de duração.</p><p class="notice14" role="status">'+esc(problem||(stale?'A ficha mudou. Revise a sessão e reinicie pela ficha antes de aplicar.':''))+'</p></div>'+
+ root.innerHTML='<div class="split14"><a href="'+url+'">← Voltar à ficha</a><button id="reset14">Reiniciar pela ficha</button></div><div class="section14"><span class="tag14">Modo de combate · Sessão da conta</span><h1>'+esc(f.nome||f.characterName)+'</h1><p>Recursos e desgaste só são gravados ao aplicar à ficha. Os contadores comuns são lembretes de duração.</p><p class="notice14" role="status">'+esc(problem||(stale?'A ficha mudou. Revise a sessão e reinicie pela ficha antes de aplicar.':''))+'</p></div>'+
  '<div class="pair14"><section class="stack14"><div class="box14"><div class="split14"><h2>Recursos</h2><label>Valor <input type="number" id="amount14" min="1" max="999999" value="'+(model.amount||1)+'" style="width:96px"></label></div>'+
  model.bars.map((b,i)=>'<div class="split14"><strong>'+esc(b.name)+' · '+b.a+' / '+b.m+'</strong><div class="row14"><button data-minus="'+i+'">− '+(b.k==='rei'||b.k==='vigor'||b.k==='estamina'||b.k==='sanity'?'Gastar':'Dano')+'</button><button data-plus="'+i+'">+ Recuperar</button></div></div><progress max="'+b.m+'" value="'+Math.max(0,b.a)+'"></progress>').join('')+
  (!sh?HSMargem.panel(parts(),undead)+(parts().cabeca?'<button type="button" id="pierce48">Crítico perfurante na cabeça</button><p>Informe em Valor o dano final do golpe, já com o crítico. Use este botão uma vez em vez de Dano.</p>':''):'')+
@@ -91,20 +91,20 @@ guardPage(null,async user=>{
  $('amount14').oninput=e=>model.amount=Math.max(1,Math.min(999999,Math.floor(number(e.target.value))));
  $('mod14').oninput=e=>{model.mod=Math.trunc(number(e.target.value));store()};
  $('roll14').onclick=()=>roll('Ataque');
- $('reset14').onclick=()=>{if(confirm('Descartar esta sessão local e recarregar os valores da ficha?')){localStorage.removeItem(key);location.reload()}};
- $('next14').onclick=()=>{if(kit?.data.lift&&kit.data.lift.last!==model.round)return alert('Sustente ou solte o peso antes de avançar.');if(rules&&!rules.next())return;if(def)def.next();model.round++;const ended=model.effects.filter(x=>--x.turns<=0);model.effects=model.effects.filter(x=>x.turns>0);const ticks=damage?[...damage.tick(),...status.tick()]:[];log([ended.length?'Fim de '+ended.map(x=>x.name).join(', '):'Início da rodada',...ticks].join(' · '))};
+ $('reset14').onclick=async()=>{if(await HSMenu84.ask('Descartar esta sessão da conta e recarregar os valores da ficha?')){if(await HSCloud.removeItem(key))location.reload()}};
+ $('next14').onclick=()=>{if(kit?.data.lift&&kit.data.lift.last!==model.round)return HSMenu84.notice('Sustente ou solte o peso antes de avançar.');if(rules&&!rules.next())return;if(def)def.next();model.round++;const ended=model.effects.filter(x=>--x.turns<=0);model.effects=model.effects.filter(x=>x.turns>0);const ticks=damage?[...damage.tick(),...status.tick()]:[];log([ended.length?'Fim de '+ended.map(x=>x.name).join(', '):'Início da rodada',...ticks].join(' · '))};
  $('effect14').onsubmit=e=>{e.preventDefault();const name=$('type14').value+' · '+$('name14').value;model.effects.push({name,turns:+$('turns14').value});log(name)};
  if(rules)rules.bind();cure?.bind();if(damage)damage.bind();if(def)def.bind(status);if(status)status.bind();mind?.bind();kit?.bind();
  if($('apply14'))$('apply14').onclick=apply;
  }
- root.onclick=e=>{
+ root.onclick=async e=>{
  const d=e.target.closest('button')?.dataset;if(!d)return;
- if(rules&&d.e49){try{rules.press(d.e49)}catch(err){alert(err.message)}return}
+ if(rules&&d.e49){try{await rules.press(d.e49)}catch(err){HSMenu84.notice(err.message)}return}
  if(!sh){
    const hp=parts();
    try{
      if(d.margin){
-       const act=HSMargem.ask(e.target.closest('button'));if(!act)return;
+       const act=await HSMargem.ask(e.target.closest('button'));if(!act)return;
        const msg=HSMargem.resolve(hp,d.region,act,undead);applyParts(hp);log(msg);return;
      }
      const crit=e.target.id==='pierce48', b=crit?model.bars.find(v=>v.k==='cabeca'):model.bars[d.minus??d.plus];
@@ -115,7 +115,7 @@ guardPage(null,async user=>{
        if(hit)kit.commit(hit);
        applyParts(hp);if(rules)rules.damage(b,old);if(status&&b.a<old)status.wake();log((crit?'Crítico perfurante · ':'')+b.name+' '+signed(b.a-old)+(hit?kit.desc(hit):''));return;
      }
-   }catch(err){alert(err.message);return}
+   }catch(err){HSMenu84.notice(err.message);return}
  }
  if('minus'in d||'plus'in d){const b=model.bars[d.minus??d.plus],old=b.a;b.a=Math.max(0,Math.min(b.m,b.a+(d.plus!=null?1:-1)*(model.amount||1)));if(b.k==="sanity")mind?.reset();log(b.name+' '+signed(b.a-old))}
  if('use'in d)roll(skills[d.use].name);
@@ -123,7 +123,7 @@ guardPage(null,async user=>{
  if('end'in d)log('Fim de '+model.effects.splice(+d.end,1)[0].name);
  };
  async function apply(){
- if(model.base!==stamp(bars)||kit?.stale()||!confirm('Atualizar recursos e desgaste dos equipamentos na ficha?'))return;
+ if(model.base!==stamp(bars)||kit?.stale()||!await HSMenu84.ask('Atualizar recursos e desgaste dos equipamentos na ficha?'))return;
  root.inert=true;
  try{
  const edited=structuredClone(sh?f.res:f.resources);

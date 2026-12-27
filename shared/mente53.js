@@ -62,7 +62,7 @@ function Mente53(f,m,log){
      const r=HS53.roll(net('s')),v=r.die+num('will');s.days++;if(v<20)s.fail++;
      record('Dia '+s.days+' · Vontade '+v+' contra CD 20 · '+s.fail+' falhas');
    };
-   if(el('clear'))el('clear').onclick=()=>{if(confirm('O mestre autorizou a remoção da Loucura permanente?')){s.days=s.fail=0;record('Intervenção excepcional registrada')}};
+   if(el('clear'))el('clear').onclick=async ()=>{if(await HSMenu84.ask('O mestre autorizou a remoção da Loucura permanente?')){s.days=s.fail=0;record('Intervenção excepcional registrada')}};
  }
  return {panel,bind,reset};
 }

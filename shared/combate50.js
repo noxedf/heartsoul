@@ -6,7 +6,7 @@ window.Combate50=function(f,m,skills,parts,applyParts,rules,log,store){
  const s=m.damage50??={dots:[],weapon:'1d8',mod:f.controlMods49?.forca??Math.floor(((+f.attributes?.forca||1)+(+f.attrManualBonus?.forca||0))/5),mode:'single',base:'1d8',bonus:'',name:'Arma',hits:1};
  const weapons=(Array.isArray(f.inventoryItems)?f.inventoryItems:[]).filter(it=>it?.weaponDice50&&!it.consumable&&!it.armor&&!it.backpack&&(it.qty??1)>0);
  const sources=[['Arma','',true],...T.body.map(([name,d])=>[name,d,false]),...skills.filter(v=>v.damage50).map(v=>[v.name,v.damage50.dice,v.damage50.weapon,v.damage50.mode])];
- const safe=fn=>e=>{e.preventDefault();try{fn(e)}catch(err){alert(err.message)}};
+ const safe=fn=>e=>{e.preventDefault();try{fn(e)}catch(err){HSMenu84.notice(err.message)}};
  function panel(){
   const hp=regions();
   return `<div class="box14 stack14" id="damage50"><h2>Rolagem de dano</h2>

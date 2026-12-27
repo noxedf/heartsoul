@@ -95,27 +95,27 @@ window.Combate49=function(f,m,skills,parts,applyParts,log){
    if(['amp','both'].includes(c.mode))html+=button('amp:'+t.i,'Amplificar',!!short);
    return html+'</div>';
  }
- function cast(i,type){
+ async function cast(i,type){
    const t=skills[i],c=t.flow49;
    if(!c)return;
-   if(t.components58&&!confirm('Requisitos atendidos? '+t.components58))return;
-   if(c.use==='attack'&&!canAttack())return;if(m.kit55&&m.kit55.arm!=='none'&&HS55.profile(f).blocked)return alert('Carga excessiva. Para ações sem esforço físico, ajuste a região no painel de equipamento.');
+   if(t.components58&&!await HSMenu84.ask('Requisitos atendidos? '+t.components58))return;
+   if(c.use==='attack'&&!canAttack())return;if(m.kit55&&m.kit55.arm!=='none'&&HS55.profile(f).blocked)return HSMenu84.notice('Carga excessiva. Para ações sem esforço físico, ajuste a região no painel de equipamento.');
    const held=s.active.find(v=>v.charge&&v.index===i);
-   if(held&&(s.lost||s.checks.length))return alert('Resolva a concentração antes de liberar a carga.');
-   if(c.cc>cap()||focus()-(held?.ccs||0)+c.ccs>p.ccs)return alert('CC ou CCS insuficiente.');
-   if(c.sustain&&s.active.some(v=>!v.charge&&v.index===i))return alert('Manifestação já ativa.');
+   if(held&&(s.lost||s.checks.length))return HSMenu84.notice('Resolva a concentração antes de liberar a carga.');
+   if(c.cc>cap()||focus()-(held?.ccs||0)+c.ccs>p.ccs)return HSMenu84.notice('CC ou CCS insuficiente.');
+   if(c.sustain&&s.active.some(v=>!v.charge&&v.index===i))return HSMenu84.notice('Manifestação já ativa.');
    const amount=cost(t,'vigor',c.energy),short=Math.max(0,amount-(ene()?.a||0));
-   if(short&&(type!=='comp'||!['comp','both'].includes(c.mode)))return alert('Energia insuficiente.');
+   if(short&&(type!=='comp'||!['comp','both'].includes(c.mode)))return HSMenu84.notice('Energia insuficiente.');
    if(type==='amp'&&!['amp','both'].includes(c.mode))return;
    const due={estamina:c.stamina||0,vigor:amount-short};
    for(const [key,n] of H.payments(c,type==='amp'?c.extra:short))due[key]=(due[key]||0)+n;
    const bill=Object.entries(due).map(([k,n])=>[k,k==='vigor'?n:cost(t,k,n)]).filter(([,n])=>n>0);
    for(const [k,n] of bill){
      const b=get(k==='limit'?'vigor':k);
-     if(!b||(!Object.hasOwn(parts(),k)&&n>(k==='limit'?b.m:b.a)))return alert('Recurso insuficiente ou não configurado · '+(H.resource[k]||'Energia'));
+     if(!b||(!Object.hasOwn(parts(),k)&&n>(k==='limit'?b.m:b.a)))return HSMenu84.notice('Recurso insuficiente ou não configurado · '+(H.resource[k]||'Energia'));
    }
    const desc=bill.map(([k,n])=>n+' '+(H.resource[k]||'energia')).join(', ');
-   if(!confirm(t.name+' · '+c.cc+' CC e '+c.ccs+' CCS. '+desc+(type==='amp'?' · '+c.effect:'')+'\nConfirmar o uso?'))return;
+   if(!await HSMenu84.ask(t.name+' · '+c.cc+' CC e '+c.ccs+' CCS. '+desc+(type==='amp'?' · '+c.effect:'')+'\nConfirmar o uso?'))return;
    const hp=parts();
    for(const [k,n] of bill)if(hp[k])HSMargem.change(hp,k,-n,undead);
    for(const [k,n] of bill){
@@ -131,25 +131,25 @@ window.Combate49=function(f,m,skills,parts,applyParts,log){
    log(t.name+' · '+(type==='comp'?'Compensação':type==='amp'?'Amplificação · '+c.effect:'Ativação')+' · '+desc+' · '+c.cc+' CC');
  }
  function canAttack(){
-   if(s.rested===m.round||s.asleep||s.collapse){alert('Ação ofensiva indisponível neste turno.');return false}
+   if(s.rested===m.round||s.asleep||s.collapse){HSMenu84.notice('Ação ofensiva indisponível neste turno.');return false}
    return true;
  }
- function press(action){
+ async function press(action){
    const [type,key]=action.split(':'),n=Number(key),st=sta();
    const val=id=>document.getElementById(id)?.value;
    const num=id=>Math.trunc(+val(id)||0);
    if(type==='charge'){
      const t=skills[n],v=t?.dev54?.charge;
-     if(!v||s.active.some(x=>x.index===n)||s.asleep||s.collapse)return alert('Carga indisponível.');
+     if(!v||s.active.some(x=>x.index===n)||s.asleep||s.collapse)return HSMenu84.notice('Carga indisponível.');
      const energy=cost(t,'vigor',v.energy),stamina=cost(t,'estamina',v.stamina);
-     if(energy>(ene()?.a||0)||stamina>(sta()?.a||0)||v.cc>cap()||focus()+v.ccs>p.ccs)return alert('Recursos, CC ou CCS insuficientes.');
-     if(!confirm('Investir '+energy+' de energia e '+stamina+' de estamina no carregamento?'))return;
+     if(energy>(ene()?.a||0)||stamina>(sta()?.a||0)||v.cc>cap()||focus()+v.ccs>p.ccs)return HSMenu84.notice('Recursos, CC ou CCS insuficientes.');
+     if(!await HSMenu84.ask('Investir '+energy+' de energia e '+stamina+' de estamina no carregamento?'))return;
      if(energy)ene().a-=energy;if(stamina)sta().a-=stamina;s.used+=v.cc;
      s.active.push({index:n,name:t.name,ccs:v.ccs,charge:true,energy,stamina,upkeep:0,breath:0});
      return log(t.name+' · carregamento iniciado · '+energy+' energia e '+stamina+' estamina');
    }
    if(type==='release'||type==='cancel'){
-     if(s.lost||s.checks.length)return alert('Resolva a concentração.');
+     if(s.lost||s.checks.length)return HSMenu84.notice('Resolva a concentração.');
      const i=type==='cancel'?n:s.active.findIndex(v=>v.index===n&&v.charge);
      const v=s.active[i];if(!v?.charge)return;
      if(type==='cancel'){
@@ -166,35 +166,35 @@ window.Combate49=function(f,m,skills,parts,applyParts,log){
    }
    if(type==='check'){
      const skill=Number(val('skill49')||0);
-     if(!Number.isInteger(skill)||skill<0||skill>skillCap74)return alert('Use um bônus de perícia entre 0 e +'+skillCap74+'. O teste continua pendente.');
+     if(!Number.isInteger(skill)||skill<0||skill>skillCap74)return HSMenu84.notice('Use um bônus de perícia entre 0 e +'+skillCap74+'. O teste continua pendente.');
      const b=get('sanity'),st=HS53.stage(b?.a??1,b?.m||1);
      const q=s.checks.shift(),d=HS53.roll(num('saldo49')-(st.i===3||st.i===4?1:0)).die,v=d-st.conc-st.pen(val('mind49'))+num('attr49')+num('skill49')+Number(HS55.active(f,m,'Estabilização'))-fatigue().mental-strain()[1];
      s.lost=v<q.cd;return log('Concentração · '+val('mind49')+' · '+d+' → '+v+' / CD '+q.cd+(s.lost?' · falha':' · sucesso'));
    }
-   if(s.asleep||s.collapse)return alert('Resolva o colapso ou receba socorro.');
+   if(s.asleep||s.collapse)return HSMenu84.notice('Resolva o colapso ou receba socorro.');
    if(type==='rest'){
      const b=get(key);if(s.rested===m.round||s.attack===m.round||s.rests[key]>=2||b.a>=b.m)return;
      const bonus71=key==='estamina'&&s.rests[key]===0&&f.extraTraits?.some(t=>t.name==='Resistência Condicionada'&&t.cat==='physical_benign'&&t.desc?.includes('Na primeira vez em cada combate que usar Recuperar o Fôlego'))?2:0;
      const d=die(4),gain=Math.min(b.m-b.a,pct(b,10)+d+bonus71);
      s.rested=m.round;s.rests[key]++;b.a+=gain;return log(b.name+' +'+gain+' · 1d4 = '+d+(bonus71?' · Resistência Condicionada (+2 até o máximo)':''));
    }
-   if(type==='move'&&m.kit55&&HS55.profile(f).blocked)return alert('Carga impede movimento.');
+   if(type==='move'&&m.kit55&&HS55.profile(f).blocked)return HSMenu84.notice('Carga impede movimento.');
    if(type==='move'&&st.a>=move55()&&(s.metres||0)<5){const price=move55();st.a-=price;s.metres=(s.metres||0)+1;return log('Movimento +1 m · −'+price+' Estamina')}
    if(type==='last'&&hasTrait&&!s.last&&st.a*10<=3*st.m&&st.a>pct(st,10)&&s.impulse!==m.round){
      s.last=m.round;st.a-=pct(st,10);return log('Último Fôlego · uma rodada');
    }
    if(type==='imp'){
-     const t=val('test49'),x=boost55(n,st),a=effort55(m.kit55?.arm==='legs');if(a.blocked)return alert('A carga impede esforço físico.');
-     if(t==='Ataque físico'){if(!canAttack())return;const it=HS55.selected(f,m);if(it&&m.kit55?.all.some(x=>x.i===f.inventoryItems.indexOf(it)&&!x.cur))return alert('A arma quebrou.');if(HS55.has(it,'Precisão'))a.penalty++;s.attack=m.round}
+     const t=val('test49'),x=boost55(n,st),a=effort55(m.kit55?.arm==='legs');if(a.blocked)return HSMenu84.notice('A carga impede esforço físico.');
+     if(t==='Ataque físico'){if(!canAttack())return;const it=HS55.selected(f,m);if(it&&m.kit55?.all.some(x=>x.i===f.inventoryItems.indexOf(it)&&!x.cur))return HSMenu84.notice('A arma quebrou.');if(HS55.has(it,'Precisão'))a.penalty++;s.attack=m.round}
      if(n&&(!x.can||s.impulse===m.round||s.last===m.round))return;
      if(n){st.a-=x.price;s.impulse=m.round}
      const d=a.disCount?HS53.roll(-a.disCount).die:die(20),mod=num('bonus49')+n-fatigue().physical+a.penalty;
      return log(t+' · '+d+' '+signed(mod)+' = '+(d+mod)+(n?' · impulso +'+n+' · −'+x.price+' Estamina':''));
    }
-   if(['cast','amp','comp'].includes(type))cast(n,type);
+   if(['cast','amp','comp'].includes(type))await cast(n,type);
  }
  function next(){
-   if(s.lost||s.checks.length||s.collapse){alert('Resolva a concentração ou o colapso antes de avançar.');return false}
+   if(s.lost||s.checks.length||s.collapse){HSMenu84.notice('Resolva a concentração ou o colapso antes de avançar.');return false}
    s.used=0;s.metres=0;
    const ended=[];
    s.active=s.active.filter(v=>{
