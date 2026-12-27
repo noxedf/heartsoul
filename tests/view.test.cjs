@@ -82,7 +82,11 @@ async function run(){
   check(partial.doc.querySelector('.bp-braco_esq b').textContent==='2'&&partial.doc.querySelector('.bp-braco_dir b').textContent==='6','Migração parcial preserva o lado individual e recupera o ausente');
   const bg=await load({...fixture,backgroundId:'ante-arquivista',backgroundDesc:'Descrição personalizada'});
   check(bg.doc.querySelector('#sec-antecedente').textContent.includes('+2 Intelecto'),'Bônus do antecedente aparece com descrição personalizada');
-  check(bg.doc.querySelector('#sec-antecedente').textContent.includes('Conhecimentos'),'Conhecimentos do antecedente aparecem na ficha');
+  check(!bg.doc.querySelector('#sec-antecedente').textContent.includes('Conhecimentos'),'Conhecimentos do antecedente ficam ocultos na ficha');
+  const oldBg=await load({...fixture,backgroundId:'ante-medico',backgroundName:'Médico',backgroundDesc:'Nos plantões, você aprendeu a ouvir o que mudou desde a última consulta.'});
+  check(oldBg.doc.querySelector('#sec-antecedente').textContent.includes('Médico de Próteses Arcanas')&&oldBg.doc.querySelector('#sec-antecedente').textContent.includes('rejeição de um implante'),'Atualiza o texto padrão anterior');
+  const customBg=await load({...fixture,backgroundId:'ante-medico',backgroundName:'Médico',backgroundDesc:'História da minha campanha'});
+  check(customBg.doc.querySelector('#sec-antecedente').textContent.includes('História da minha campanha'),'Preserva a descrição personalizada');
   const owner=await load(fixture,{uid:'player'});
   check(!owner.doc.querySelector('#tabMestre'),'Jogador não recebe controles do Mestre');
   const unrelatedMaster=await load({...fixture,ownerId:'master',masterId:'other'});

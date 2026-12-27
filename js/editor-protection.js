@@ -36,7 +36,7 @@ async function startProtection(user,id,request){
  }catch{state=previous;editorPending=true;status.textContent='Rascunho indisponível. Salve manualmente antes de sair.'}
  }
  function changed(e){
- if(e.type==='click'&&(e.target.closest('.guide82,.footer82,.tabs82,#starter83 .row82:first-of-type')||e.target.closest('#manage81,#traitFilterToggle')||!e.target.closest('button:not([data-cat-toggle]),.trait-pick,.race-card,[role=button]')))return;
+ if(e.type==='click'&&(e.target.closest('.guide82,.footer82,.tabs82,#starter83 .row82:first-of-type')||e.target.closest('#manage81,#craft88,#traitFilterToggle')||!e.target.closest('button:not([data-cat-toggle]),.trait-pick,.race-card,[role=button]')))return;
  if(editorStopped||editorWriting||!e.target.closest('.wizard-layout')||e.target.id==='saveBtn')return;
  editorPending=true;clearTimeout(draftTimer);draftTimer=setTimeout(backup,1100);
  }

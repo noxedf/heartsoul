@@ -63,7 +63,7 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
  },sample);
  const d=p.locator('dialog[open]').last(),click=async x=>{await d.locator('[data-do="'+x+'"]').click();await p.waitForTimeout(90);console.log(x,await d.locator('output').first().textContent())},field=k=>d.locator('[data-k="'+k+'"]');
  await field('value').fill('1478');await click('cash');
- await click('tab:2');await field('name').fill('Forja');await field('grade').selectOption('V');await field('site').selectOption('Avançado');await click('record');
+ await click('tab:2');await field('name').fill('Forja');await field('grade').selectOption('V');await click('record');await click('tab:7');await field('site').selectOption('Avançado');
  await field('die').fill('16');await field('item').fill('Espada');await click('create');
  await click('tab:3');await click('travel');
  await click('tab:4');await field('food').fill('3');await field('water').fill('6');await click('consume');

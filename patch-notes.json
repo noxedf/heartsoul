@@ -1,5 +1,19 @@
 [
   {
+    "id": "2026-12-27-v88",
+    "date": "2026-12-27",
+    "title": "HeartSoul v88 · Antecedentes e ofícios",
+    "tags": [
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "26 antecedentes foram reescritos para sociedades de alta magia, alta tecnologia ou ambas.",
+      "A ficha deixou de exibir e conceder Conhecimentos.",
+      "Em Jornada, registre seus ofícios com nome, grau e notas. Em Fabricação, escolha o ambiente por projeto. Sem oficina, o ajuste padrão é zero."
+    ]
+  },
+  {
     "id": "2026-12-26-v79",
     "date": "2026-12-26",
     "title": "HeartSoul v79 · Elfo Negro e talentos raciais",

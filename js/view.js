@@ -44,6 +44,118 @@ s.resources.armor = Object.fromEntries(BODY_PARTS_V.map(([k]) => [k, partValue(s
 if (s.resources.sanityCur != null) s.resources.sanityCur = numberV(s.resources.sanityCur);
 const bg = DATA_V.backgrounds.find(b => b.id === s.backgroundId);
 if (bg) {
+// Atualiza apenas os textos padrão da v87. Preserva a história escrita pelo jogador.
+const previous = {
+ "ante-estudante": [
+  "Estudante",
+  2508427823
+ ],
+ "ante-medico": [
+  "Médico",
+  696692806
+ ],
+ "ante-policial": [
+  "Policial",
+  2530329153
+ ],
+ "ante-programador": [
+  "Programador",
+  3973149567
+ ],
+ "ante-jornalista": [
+  "Jornalista",
+  4209816629
+ ],
+ "ante-mecanico": [
+  "Mecânico",
+  10551498
+ ],
+ "ante-atleta": [
+  "Atleta",
+  2732288711
+ ],
+ "ante-cientista": [
+  "Cientista",
+  866524853
+ ],
+ "ante-bombeiro": [
+  "Bombeiro",
+  2799011244
+ ],
+ "ante-engenheiro": [
+  "Engenheiro",
+  1415845178
+ ],
+ "ante-empresario": [
+  "Empresário",
+  1951751990
+ ],
+ "ante-fotografo": [
+  "Fotógrafo",
+  568925555
+ ],
+ "ante-radialista": [
+  "Radialista",
+  4240306683
+ ],
+ "ante-atendente-de-locadora": [
+  "Atendente de Locadora",
+  1739072202
+ ],
+ "ante-tecnico-de-informatica": [
+  "Técnico de Informática",
+  824020850
+ ],
+ "ante-eletricista": [
+  "Eletricista",
+  1191846550
+ ],
+ "ante-taxista": [
+  "Taxista",
+  208943778
+ ],
+ "ante-entregador-de-bicicleta": [
+  "Entregador de Bicicleta",
+  2154863958
+ ],
+ "ante-enfermeiro": [
+  "Enfermeiro",
+  1125649011
+ ],
+ "ante-veterinario": [
+  "Veterinário",
+  4253996937
+ ],
+ "ante-psicologo": [
+  "Psicólogo",
+  3527591124
+ ],
+ "ante-advogado": [
+  "Advogado",
+  2405361346
+ ],
+ "ante-assistente-social": [
+  "Assistente Social",
+  2982953150
+ ],
+ "ante-arqueologo": [
+  "Arqueólogo",
+  1594231838
+ ],
+ "ante-operador-de-som": [
+  "Operador de Som",
+  3262915746
+ ],
+ "ante-musico-de-garagem": [
+  "Músico de Garagem",
+  2632209365
+ ]
+}[bg.id];
+if(previous){
+ if(s.backgroundName===previous[0])s.backgroundName=bg.name;
+ const fingerprint=Array.from(String(s.backgroundDesc||'')).reduce((h,c)=>(31*h+c.codePointAt(0))>>>0,0);
+ if(fingerprint===previous[1])s.backgroundDesc=bg.desc;
+}
 ['backgroundName', 'backgroundDesc', 'backgroundAtributos'].forEach((k, i) => {
 if (!s[k]) s[k] = bg[['name', 'desc', 'atributos'][i]] || '';
 });
@@ -618,7 +730,7 @@ const bgFallback = s.backgroundId ? DATA_V.backgrounds.find(b => b.id === s.back
 const desc = s.backgroundDesc || (bgFallback && bgFallback.desc) || '';
 const atributos = s.backgroundAtributos || (bgFallback && bgFallback.atributos) || '';
 const b=bgFallback;
-const info=b?.knowledge?[[s.start86?.id===b.id?'Escolha inicial':'Recursos de criação',s.start86?.id===b.id?s.start86.label:'Consulte o inventário e a carteira da ficha.'],['Conhecimentos',b.knowledge.join(' · ')],['Ofício inicial',b.job&&b.job+' I'],['Contatos',b.contacts],['Gancho opcional',b.desvantagens]].filter(([,v])=>v).map(([label,value])=>`<p class="sheet-list"><strong>${escapeHtml(label)}</strong> · ${escapeHtml(value)}</p>`).join(''):'';
+const info=b?.skills?[[s.start86?.id===b.id?'Escolha inicial':'Recursos de criação',s.start86?.id===b.id?s.start86.label:'Consulte o inventário e a carteira da ficha.'],['Ofício inicial',b.job&&b.job+' I'],['Contatos',b.contacts],['Gancho opcional',b.desvantagens]].filter(([,v])=>v).map(([label,value])=>`<p class="sheet-list"><strong>${escapeHtml(label)}</strong> · ${escapeHtml(value)}</p>`).join(''):'';
 return !desc && !atributos ? '<p class="sheet-list">Sem descrição registrada para este antecedente.</p>' : `${desc ? `<p class="sheet-list">${escapeHtml(desc)}</p>` : ''}${atributos ? `<p class="sheet-list"><b style="color:var(--gold)">Atributos:</b> ${escapeHtml(atributos)}</p>` : ''}${info}`;
 })()}
 </div>` : ''}

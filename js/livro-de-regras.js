@@ -2,11 +2,11 @@ const IC = window.HSIcons;
 (async function(){
 let CH = [];
 try {
-const resp = await fetch('regras.json?v=95');
+const resp = await fetch('regras.json?v=98');
 if(!resp.ok) throw new Error('regras.json: HTTP ' + resp.status);
 CH = await resp.json();
 } catch(err) {
-console.error('Não foi possível carregar regras.json?v=95', err);
+console.error('Não foi possível carregar regras.json?v=98', err);
 document.getElementById('content').innerHTML =
 '<div class="chat-empty">Não foi possível carregar o livro de regras. Verifique sua conexão e recarregue a página.</div>';
 return;
@@ -246,7 +246,7 @@ const meta = [
 ['Atributos',s.atributos],
 
 ['Ofício inicial',s.job&&s.job+' I'],
-['Conhecimentos',s.knowledge.join(' · ')],
+
 ['Só dinheiro',s.cashLabel86],
 ['Kit inicial',s.kitLabel86],
 ['Contatos',s.contacts],

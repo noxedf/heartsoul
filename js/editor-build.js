@@ -383,7 +383,7 @@ function populateBackgroundOptions(){
  const opts=[new Option('Nenhum antecedente','')];
  let count=0;
  for(const b of DATA.backgrounds){
-  const text=fold85([b.name,b.job,...b.skills,...b.knowledge,...b.kit].join(' '));
+  const text=fold85([b.name,b.job,...b.skills,b.setting,...b.kit].join(' '));
   const match=(!attr||parseAttrBonusesFromText(b.atributos)[attr])&&(!category||b.category===category)&&
    (!setting||b.setting===setting)&&terms.every(t=>text.includes(t));
   if(match)count++;
@@ -406,17 +406,14 @@ function trade85(name){
 }
 function benefits85(bg,change){
  const j=state.journey59??={};
- const jobs=j.records??=[], knowledge=j.knowledge81??=[];
+ const jobs=j.records??=[];
  if(change){
   j.records=jobs.filter(keep85);
-  j.knowledge81=knowledge.filter(keep85);
+
  }
  if(bg&&(change||state.applied85!==bg.id)){
   if(bg.job&&!j.records.some(r=>r.tab===2&&trade85(r.name)===trade85(bg.job))){
-   j.records.push(mark85({tab:2,type:'Profissão',name:bg.job,grade:'I',site:'Convencional',summary:'Grau I · Convencional',notes:''}));
-  }
-  for(const name of bg.knowledge){
-   if(!j.knowledge81.some(r=>fold85(r.name)===fold85(name)))j.knowledge81.push(mark85({name,grade:'Inicial',notes:''}));
+   j.records.push(mark85({tab:2,type:'Ofício',name:bg.job,grade:'I',summary:'Grau I',notes:''}));
   }
   state.applied85=bg.id;
  }else if(!bg)state.applied85='';
@@ -509,7 +506,6 @@ box.innerHTML=`
 <p class="hint">${escapeHtml(bg.estilo)}</p>
 <p>${escapeHtml(bg.desc)}</p>
 <p><strong>${escapeHtml(bg.atributos)}</strong> ${bg.job?' · '+escapeHtml(bg.job)+' I':''}</p>
-<p>Conhecimentos · ${escapeHtml(bg.knowledge.join(' e '))}</p>
 ${startingPanel86(bg)}
 <details><summary style="cursor:pointer">Contatos e história</summary>
 <p>Contatos · ${escapeHtml(bg.contacts)}</p>

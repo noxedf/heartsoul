@@ -70,7 +70,7 @@ async function run(){
  assert.ok(saved,el('bottomMsg').textContent);
  assert.equal(saved.start86.mode,'kit');
  assert.equal(saved.applied85,'ante-ferreiro-de-aldeia');
- assert.equal(saved.journey59.knowledge81.length,2);
+ assert.equal(saved.journey59.knowledge81,undefined);
  assert.ok(saved.inventoryItems.some(i=>i.name==='Martelo de ferreiro'&&!i.origin85));
  assert.equal(saved.backgroundSkills[0],'Forjamento');
  assert.equal(saved.abilities.length,3);

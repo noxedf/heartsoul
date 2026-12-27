@@ -39,7 +39,7 @@ async function run(){
   assert.ok(b.cash86>b.kitCash86&&b.kitCash86>=0);
   assert.equal(new Set(b.skills).size,8);
   assert.equal(Object.values(w.parseAttrBonusesFromText(b.atributos)).reduce((a,b)=>a+b,0),4,b.name);
-  assert.equal(b.knowledge.length,2);
+  assert.ok(!('knowledge' in b));
  }
  const choose=id=>{el('fBackground').value=id;fire(el('fBackground'),'change')};
  const select=mode=>click('[name=start86][value='+mode+']');
@@ -59,14 +59,14 @@ async function run(){
  get("state.skills.push({name:'Mineração',points:2})");
  choose('ante-ferreiro-de-aldeia');
  assert.deepEqual(errors,[]);
- assert.equal(get('state.journey59.knowledge81.length'),2);
+ assert.equal(get('state.journey59.knowledge81'),undefined);
  assert.equal(get('state.journey59.records[0].name'),'Forja');
  click('[data-bgskill="Mineração"]');click('[data-bgskill="Reparação"]');
  assert.equal(get("state.skills.find(x=>x.name==='Mineração').points"),3);
  assert.equal(d.querySelectorAll('[data-bgskill]:disabled').length,6);
  el('search85').value='medico';fire(el('search85'));
  assert.equal(el('fBackground').value,'ante-ferreiro-de-aldeia');
- assert.ok([...el('fBackground').options].some(o=>o.text==='Médico'));
+ assert.ok([...el('fBackground').options].some(o=>o.text==='Médico de Próteses Arcanas'));
  el('clear85').click();select('kit');assert.equal(balance(),3);
  get("state.journey59.records[0].grade='III';state.inventoryItems.find(x=>x.name==='Martelo de ferreiro').weight=2;state.inventoryItems=state.inventoryItems.map(ensureInventoryItemShape)");
  choose('ante-medico');
@@ -79,7 +79,7 @@ async function run(){
  select('kit');assert.equal(balance(),3);
  assert.equal(get('state.journey59.records.length'),1);
  assert.equal(get('state.journey59.records[0].grade'),'III');
- assert.equal(get('state.journey59.knowledge81.length'),2);
+ assert.equal(get('state.journey59.knowledge81'),undefined);
  assert.equal(get("state.inventoryItems.filter(i=>i.name==='Martelo de ferreiro').length"),1);
  get("editingSheetId='one';state.inventoryItems=[]");
  choose('ante-programador');assert.equal(get('state.inventoryItems.length'),0);assert.equal(balance(),3);assert.equal(d.querySelector('[name=start86]'),null);
