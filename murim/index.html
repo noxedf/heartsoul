@@ -25,7 +25,7 @@
 <meta name="theme-color" content="#0c1112">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect x='6' y='6' width='88' height='88' rx='10' fill='%23c8412c'/%3E%3Ctext x='50' y='72' font-size='64' text-anchor='middle' fill='%23f7e9e2' font-family='serif'%3E%E6%AD%A6%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Shippori+Mincho:wght@400;600;700;800&display=swap">
-<script>try{var t=localStorage.getItem("murim-theme");if(false)document.documentElement.dataset.theme=t}catch(e){}</script>
+
 <style>
 :root{--h1:#1d2c2b;--h2:#101819;--m1:#2b4442;--m2:#1b2e2d;--m3:#121e1f;--okc:#7fdba3;--ink:#0c1112;--stone:#131a1b;--stone2:#1a2324;--rule:#27322f;--rule2:#34423f;--bone:#ece7da;--txt:#cbc9bd;--mut:#8e9a94;--seal:#c8412c;--seal-hi:#e2593f;--mist:#a9c2ba;--pos:#86c9b4;--neg:#f2907a;--oth:#e8c56e;--gold:#e8c56e;
  --row:var(--stone);--card:var(--stone);--ink2:var(--bone);--line:var(--rule);--teal:var(--pos);--amb:var(--seal-hi);
@@ -461,10 +461,10 @@ button.chip.at,button.chip.ex{display:inline-flex;margin:0;font-size:.85rem;font
 </style>
 <link rel="stylesheet" href="../css/portal.css?v=41">
 <script src="../js/theme-palette.js"></script>
-<script src="../js/theme.js"></script>
+<script src="../shared/ui84.js"></script><script src="../shared/cloud81.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script><script defer src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script><script defer src="../js/firebase-config.js"></script><script defer src="../shared/public81.js"></script><script src="../js/theme.js"></script>
 <link rel="stylesheet" href="../shared/compendio.css">
 <script src="../shared/hub.js" defer></script>
-</head>
+<link rel="stylesheet" href="../shared/ui84.css"></head>
 <body>
 <noscript><div style="max-width:640px;margin:48px auto;padding:0 20px;color:#cbc9bd;font:16px/1.6 system-ui,sans-serif"><h1 style="color:#ece7da;font:700 2rem/1.2 Georgia,serif">Murim Login</h1><p>Este site precisa de JavaScript para mostrar as abas <b>Destinos</b>, <b>Sistema</b> (cultivo, treinamento, cultivo duplo e mantra duplo, com calculadoras) e <b>Materiais</b> (metais, madeiras, pedras, cristais e outros materiais do mundo murim).</p><p>Ative o JavaScript no navegador e recarregue a página.</p></div></noscript>
 <canvas id="qi" aria-hidden="true"></canvas>
@@ -2612,7 +2612,7 @@ function th(){document.documentElement.style.setProperty('--tabh',tb.offsetHeigh
 th();addEventListener('resize',th);if(document.fonts)document.fonts.ready.then(th);
 const tbtn=document.getElementById('thm');
 function tl(){const l=document.documentElement.dataset.theme==='light';tbtn.textContent=l?'Tema escuro':'Tema claro';const m=document.querySelector('meta[name=theme-color]');if(m)m.content=l?'#e9eeeb':'#0c1112'}
-tbtn.onclick=()=>{const l=document.documentElement.dataset.theme==='light';const n=l?'dark':'light';document.documentElement.dataset.theme=n;try{localStorage.setItem('murim-theme',n)}catch(e){}tl()};
+HSCloud.ready.then(()=>{const t=HSCloud.getItem('murim-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;tl()});tbtn.onclick=()=>{const l=document.documentElement.dataset.theme==='light';const n=l?'dark':'light';document.documentElement.dataset.theme=n;try{HSCloud.setItem('murim-theme',n)}catch(e){}tl()};
 tl();
 const sn=document.getElementById('sn');if(!sn)return;
 const btns=[...sn.querySelectorAll('button')];

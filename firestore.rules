@@ -330,6 +330,11 @@ service cloud.firestore {
     }
 
     // Perfis de usuário (jogador ou mestre)
+    match /hsPrivate/{uid}/{group}/{entry} {
+      allow read, write: if request.auth != null && request.auth.uid == uid
+        && group in ['preferences', 'sessions', 'copies'];
+    }
+
     match /hsUsers/{userId} {
       allow read: if hsSignedIn() && (request.auth.uid == userId || hsMaster());
       // Toda conta nova nasce "player" — ninguém consegue criar o próprio
