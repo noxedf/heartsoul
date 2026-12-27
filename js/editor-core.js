@@ -197,6 +197,7 @@ let m;
 while ((m = namedRe.exec(text))) {
 if (m[2].toLowerCase() === energyType.toLowerCase()) flat += parseInt(m[1], 10);
 }
+if (['Aura','Fé'].includes(energyType) && /Se usar Aura ou Fé, recebe \+1 ponto adicional da energia correspondente/i.test(text)) flat++;
 const anyRe = /\+(\d+)\s*pontos?\s+adicionais\s+da\s+energia\s+de\s+sua\s+classe/gi;
 while ((m = anyRe.exec(text))) flat += parseInt(m[1], 10);
 const pctMatch = text.match(/reservat[oó]rio\s+de\s+energia\s+de\s+classe[^.]*?(\d+)%\s+maior/i);
@@ -227,10 +228,10 @@ return ATTR_POOL_BASE + ATTR_PER_LEVEL * (charLevel() - 1);
 }
 function skillPoolMax() {
 if (typeof isDeadlyCardsActive === 'function' && isDeadlyCardsActive()) return dcCaps().skill;
-return SKILL_POOL_BASE + Math.floor(charLevel()/5);
+return HSProgress.skillPool(charLevel());
 }
 function skillCapPerSkill() {
-return 3 + Math.floor(charLevel()/25);
+return HSProgress.skillCap(charLevel());
 }
 function traitPoolMax() {
 if (typeof isDeadlyCardsActive === 'function' && isDeadlyCardsActive()) return dcCaps().trait;
@@ -293,10 +294,10 @@ return sum + w * (isNaN(q) ? 1 : q);
 }
 function weightStatus(total,capacity){return HS55.load(total,capacity)}
 function skillFreePoints(s) {
-return Number(!!s.fromBackground)+Number(!!s.fromTrait)+(s.trained59||0);
+return HSProgress.skillFree(s);
 }
 function skillPoolSpent() {
-return state.skills.reduce((sum, s) => sum + Math.max(0, s.points - skillFreePoints(s)), 0);
+return HSProgress.skillSpent(state.skills);
 }
 function traitPoolSpent() {
 const extraCost = state.extraTraits.reduce((sum, t) => sum + t.cost, 0);

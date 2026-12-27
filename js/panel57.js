@@ -8,9 +8,10 @@ window.Panel57=(()=>{
  const show=x=>[x.name,x.stage].filter(Boolean).join(' · ');
  const portrait=x=>x.image?'<img class="portrait57" src="'+E(x.image)+'" alt="">':'';
  const formStatus=x=>x.on?'Ativa · '+(x.left?x.left+' rodada(s)':'sem limite'):(x.wait?'Recarga · '+x.wait:'Disponível');
- const label=x=>line(portrait(x)+'<div class="push56"><h3>'+E(show(x))+'</h3><small>'+E([x.origin,x.mode,formStatus(x)].filter(Boolean).join(' · '))+'</small></div>');
+ const label=(x,action='')=>line(portrait(x)+'<div class="push56"><h3>'+E(show(x))+'</h3><small>'+E([x.origin,x.mode,formStatus(x)].filter(Boolean).join(' · '))+'</small></div>'+action);
  function edit(original,save){
-  const d=startDialog('Configurar transformação'),x=structuredClone(original);
+  const d=startDialog('Configurar forma'),x=structuredClone(original);
+  Menus72.guard(d,()=>JSON.stringify(x)!==JSON.stringify(original));
   const field=(k,title,t)=>F(k,title,x[k],t);
   function draw(){
    const opened=[...d.querySelectorAll('details')].map(e=>e.open);
@@ -18,12 +19,13 @@ window.Panel57=(()=>{
     '<p>Formas da mesma linha se substituem. Para acumular formas distintas, deixe a linha em branco. Bônus da mesma origem usam o maior valor por atributo ou região.</p>'+
     field('desc','Descrição e evolução','area')+line(portrait(x)+'<label>Retrato temporário<input type="file" id="portrait57" accept="image/png,image/jpeg,image/webp"></label>'+(x.image?btn('clear','Remover retrato'):''))+
     section('Ativação e controle',grid(field('start','Ativação',actions)+field('end','Encerramento',actions)+field('control','Controle',['Absoluto','Condicionado','Instável','Parcial','Descontrole total'])+field('block','Incompatíveis · nomes ou origens por vírgula'))+field('requirements','Gatilhos, testes e requisitos','area')+field('after','Consequências ao encerrar','area'),true)+
-    section('Custos, duração e recarga',grid([['energy','Energia inicial'],['stamina','Estamina inicial'],['upEnergy','Energia por manutenção'],['upStamina','Estamina por manutenção'],['cc','CC ao ativar'],['ccs','CCS ocupada'],['duration','Rodadas · 0 sem limite'],['cool','Rodadas de recarga']].map(([k,l])=>field(k,l,'n')).join(''))+'<p>Ativar conta como a primeira rodada. A manutenção é paga apenas ao continuar. A forma termina se faltar recurso.</p>')+
+    section('Custos, duração e recarga',grid([['energy','Energia inicial'],['stamina','Estamina inicial'],['upEnergy','Energia por manutenção'],['upStamina','Estamina por manutenção'],['cc','CC ao ativar'],['ccs','CCS ocupada'],['duration','Rodadas · 0 sem limite'],['cool','Rodadas de recarga']].map(([k,l])=>field(k,l,'n')).join(''))+'<p>Informe os custos finais, com os descontos já aplicados. Ativar conta como a primeira rodada. A manutenção é paga apenas ao continuar. A forma termina se faltar recurso.</p>')+
     section('Atributos',grid(Object.entries(H.stats).map(([k,l])=>F('attributes.'+k,l,x.attributes[k],'signed')).join('')))+
     section('HP regional e temporário','<p>O aumento de máximo preserva os ferimentos. HP temporário recebe dano primeiro e não é recuperado pela cura.</p>'+Object.entries(H.regions).map(([k,l])=>grid(F('hp.'+k,l+' · aumento',x.hp[k],'n')+F('temp.'+k,'Temporário',x.temp[k],'n'))).join(''))+
     section('Anatomia adicional',x.parts.map((p,i)=>'<article>'+grid(F('parts.'+i+'.name','Região',p.name)+F('parts.'+i+'.max','HP máximo',p.max,'n')+F('parts.'+i+'.target','Transferir dano ao sair',H.regions[p.transfer]||'Manter na forma',['Manter na forma',...names])+F('parts.'+i+'.vital','Vital para a forma',p.vital,'check'))+btn('dropPart:'+i,'Excluir região')+'</article>').join('')+btn('part','Adicionar região')+'<p>Perder uma região vital adicional encerra esta forma. Escolha se o ferimento permanece nela ou passa ao corpo original.</p>')+
     section('Habilidades exclusivas',x.skills.map((p,i)=>'<article>'+grid(F('skills.'+i+'.name','Nome',p.name)+F('skills.'+i+'.energy','Energia',p.energy,'n')+F('skills.'+i+'.stamina','Estamina',p.stamina,'n')+F('skills.'+i+'.cc','CC',p.cc,'n'))+F('skills.'+i+'.desc','Efeito',p.desc,'area')+btn('dropSkill:'+i,'Excluir habilidade')+'</article>').join('')+btn('skill','Adicionar habilidade')),
     line(btn('save','Salvar transformação',true)));
+   Menus72.guide(d);
    d.querySelectorAll('details').forEach((t,i)=>{if(opened[i]!=null)t.open=opened[i]});
   }
   d.oninput=e=>{
@@ -57,34 +59,45 @@ window.Panel57=(()=>{
    draw();if(['part','skill'].includes(id))d.querySelector('[data-do="'+id+'"]').scrollIntoView({block:'center'})
   };draw()
  }
- function manage(f,save,s=null,master=false){
-  const d=startDialog('Transformações'),playing=!!s;
+ function manage(f,save,s=null,master=false,shortcut){
+  const d=startDialog('Formas'),playing=!!s;
   function draw(){
    const cap=HS49.profile(s?.resources?.energyXP,s),r=s?.resources||{},a=H.active(f);
-   const intro=playing?'<p>'+E(s.characterName)+' · Energia '+(r.vigorCur??0)+' · Estamina '+(r.estaminaCur??0)+' · CC '+f.cc+'/'+cap.cc+' · CCS '+(H.slots(f)+(window.HS58&&s?HS58.slots(s):0))+'/'+cap.ccs+'</p>':'<p>Configure e salve a ficha. Ative as formas na visualização da ficha ou na mesa.</p>';
+   const intro=playing?Menus72.stats([['Energia',r.vigorCur??0],['Estamina',r.estaminaCur??0],['CC usada',f.cc+'/'+cap.cc],['CCS usada',(H.slots(f)+(window.HS58&&s?HS58.slots(s):0))+'/'+cap.ccs]]):'<p>Configure e salve a ficha. Ative as formas na visualização da ficha ou na mesa.</p>';
    const rows=f.list.map((x,i)=>{
-    const bad=a.filter(y=>x!==y&&H.conflicts(x,y));
+    const bad=a.filter(y=>x!==y&&H.conflicts(x,y)&&!(x.line?.trim()&&y.line?.trim().toLowerCase()===x.line.trim().toLowerCase()));
     const replacement=a.filter(y=>x!==y&&x.line&&y.line?.trim().toLowerCase()===x.line.trim().toLowerCase());
     const mods=Object.entries(H.stats).filter(([k])=>x.attributes[k]).map(([k,l])=>l+' '+(x.attributes[k]>0?'+':'')+x.attributes[k]);
     const body=Object.entries(H.regions).filter(([k])=>x.hp[k]||x.temp[k]).map(([k,l])=>l+' +'+(x.hp[k]||0)+' HP · temporário '+(x.on?r.hp?.[k]?.shields57?.[x.id]||0:x.temp[k]||0));
-    return '<article class="'+(x.on?'on57':'')+'">'+label(x)+
+    return '<article class="'+(x.on?'on57':'')+'">'+label(x,(playing?btn((x.on?'off:':'on:')+i,x.on?'Encerrar':'Ativar',!x.on):''))+
+     (playing?Menus72.balance(r,x):'')+
+     Menus72.stats([['Ativação',H.pos(x.energy)+' energia · '+H.pos(x.stamina)+' estamina'],['Por manutenção',H.pos(x.upEnergy)+' energia · '+H.pos(x.upStamina)+' estamina'],['Conjuração',H.pos(x.cc)+' CC · '+H.pos(x.ccs)+' CCS'],['Duração / recarga',(x.duration?x.duration+' rod.':'Livre')+' / '+H.pos(x.cool)+' rod.']])+
      '<p>'+E([x.nature,x.control,x.desc,x.requirements].filter(Boolean).join(' · '))+'</p>'+
-     '<p>'+E(x.start)+' → '+E(x.end)+'<br>Energia / Estamina · início '+H.pos(x.energy)+' / '+H.pos(x.stamina)+' · manutenção '+H.pos(x.upEnergy)+' / '+H.pos(x.upStamina)+'<br>CC '+H.pos(x.cc)+' · CCS '+H.pos(x.ccs)+' · Duração '+(x.duration||'livre')+' · Recarga '+H.pos(x.cool)+'</p>'+
+     '<p>Ativar · '+E(x.start)+' &nbsp; Encerrar · '+E(x.end)+'</p>'+
      '<p>'+E([...mods,...body].join(' · '))+'</p>'+
      (bad.length?'<p class="bad56">Incompatível com '+E(bad.map(show).join(', '))+'</p>':'')+
      (replacement.length?'<p>Substitui '+E(replacement.map(show).join(', '))+'</p>':'')+
      (x.after?'<p>Ao sair · '+E(x.after)+'</p>':'')+
      x.parts.map((p,j)=>{const h=r.hp?.[H.extra(x,j)];return line('<b>'+E(p.name)+(p.vital?' ◆':'')+' · '+(h?.cur??p.cur??p.max)+' / '+p.max+'</b>'+(playing&&x.on?btn('wound:'+i+':'+j,'Dano ou cura'):''))}).join('')+
      x.skills.map(t=>'<p><b>'+E(t.name)+'</b> · '+E(t.desc)+'</p>').join('')+
-     line((playing?btn((x.on?'off:':'on:')+i,x.on?'Encerrar':'Ativar',!x.on):'')+
+     line(
       (!x.on?btn('edit:'+i,'Editar')+btn('delete:'+i,'Excluir'):'')+
       (playing&&x.pending?btn('pending:'+i,'Confirmar rodada · '+x.pending):'')+
       (playing&&x.mode==='Manual'&&(x.on||x.wait)?btn('step:'+i,'Processar uma rodada'):'')+
       (master?btn('override:'+i,'Intervenção do mestre')+(x.on||x.wait?btn('timer:'+i,'Ajustar contador'):''):''))+'</article>'
    }).join('');
-   d.show(intro+(playing?section('Como as rodadas avançam','<p>Automática acompanha a iniciativa. Semiautomática aguarda confirmação. Manual só avança pelo botão da forma. Fora da mesa, use Avançar rodada uma vez.</p>'):'')+(rows||'<p class="empty61">Nenhuma transformação ainda. Crie a primeira forma para ativá-la por aqui.</p>')+
+   d.show(intro+'<h3>Minhas formas · '+f.list.length+'</h3>'+(playing?section('Como as rodadas avançam','<p>Automática acompanha a iniciativa. Semiautomática aguarda confirmação. Manual só avança pelo botão da forma. Fora da mesa, use Avançar rodada uma vez.</p>'):'')+(rows||'<p class="empty61">Você ainda está na forma original. Use “Criar forma” para definir a transformação, seus custos e seus bônus.</p>')+
     section('Histórico · '+f.history.length,f.history.map(h=>'<p>R'+h.turn+' · '+E(h.name)+' — '+E(h.msg)+'</p>').join('')||'<p>Nenhuma alteração.</p>'),
-    line(btn('new','Criar forma',true)+(playing?btn('round','Avançar rodada fora da mesa')+btn('reload','Atualizar'):'')))
+    line(btn('new','Criar forma',true)+(playing?btn('round','Avançar rodada fora da mesa')+btn('reload','Atualizar'):'')));
+   Menus72.layout(d,'forms',s?.characterName||'Editor da ficha');
+   Menus72.filter(d,f.list.map(x=>[show(x),x.on]),'forms');
+   const tip=d.querySelector('main>details');
+   if(playing) d.querySelector('main>details:last-child').before(tip);
+   if(!f.list.length){
+    const empty=d.querySelector('.empty61');empty.innerHTML='<h3>Forma original</h3><p>Crie sua primeira transformação e configure custos, bônus e duração.</p>';
+    empty.append(d.querySelector('footer [data-do=new]'));
+    if(!playing)d.querySelector('footer').hidden=true
+   }
   }
   async function commit(op){
    const next=await save(op);f=next.forms57;if(playing)s=next;draw();
@@ -96,7 +109,7 @@ window.Panel57=(()=>{
    if(id==='new'||id==='edit')return edit(x||H.fresh(),v=>commit(t=>{
     const l=t.forms57.list;
     if(l.some(y=>y.id!==v.id&&y.name.trim().toLowerCase()===v.name.trim().toLowerCase()&&y.stage===v.stage))throw Error('Escolha outro nome ou estágio.');
-    if(x)l[i]=v;else l.push(v);
+    if(x)l[i]=v;else l.push(v);if(d.search73)delete d.search73.forms;
     H.log(t.forms57,v,x?'Ajustada':'Criada')
    }));
    if(id==='on'&&x.pending)throw Error('Confirme primeiro as rodadas pendentes.');
@@ -133,6 +146,8 @@ window.Panel57=(()=>{
     }
    })
   };draw();
+  if(shortcut==='new')d.querySelector('[data-do=new]').click();
+  if(shortcut==='history'){const t=d.querySelector('main>details:last-child');t.open=true;t.querySelector('summary').focus();t.scrollIntoView({block:'start'})}
   if(playing){
    const doc=ref(s.id);
    if(typeof doc.onSnapshot==='function'){
@@ -141,7 +156,7 @@ window.Panel57=(()=>{
      const latest=snap.data();
      if(sig(latest)===sig(s)&&JSON.stringify(latest.resources)===JSON.stringify(s.resources))return;
      if([...document.querySelectorAll('dialog[open]')].at(-1)!==d){d.say('A ficha mudou. Atualize antes de prosseguir.',true);return}
-     s={...latest,id:s.id};f=s.forms57||H.empty();const y=d.scrollTop;draw();d.scrollTop=y
+     s={...latest,id:s.id};f=s.forms57||H.empty();const y=d.querySelector('main').scrollTop;draw();d.querySelector('main').scrollTop=y
     },()=>d.say('Falha na atualização em tempo real. Use Atualizar.',true));
     d.addEventListener('close',()=>stop(),{once:true})
    }
@@ -174,7 +189,7 @@ window.Panel57=(()=>{
   });
   return result
  }
- async function open(id,master=false){
+ async function open(id,master=false,shortcut){
   try{
    let s=(await ref(id).get()).data();if(!s||s.dcActive)throw Error('Ficha HeartSoul indisponível.');
    s.id=id;s.forms57??=H.empty();
@@ -192,7 +207,7 @@ window.Panel57=(()=>{
      }catch{alert('Ficha salva. Confira a sincronização do token ao reabrir a mesa.')}
     }
     return s
-   },s,master)
+   },s,master,shortcut)
   }catch(e){alert('Transformações · '+e.message)}
  }
  async function round(code){
@@ -214,10 +229,11 @@ window.Panel57=(()=>{
   const f=s.forms57||H.empty(),box=document.createElement('div');box.className='b56 card57';
   const a=H.active(f);
   const hp=Object.entries(s.resources?.hp||{}).filter(([,p])=>p.shields57||p.name57).map(([k,p])=>p.name57?p.name57+' '+p.cur+'/'+p.max:H.regions[k]+' · '+Object.values(p.shields57).reduce((a,b)=>a+b,0)+' temporários');
-  box.innerHTML=line((window.HSIcons?window.HSIcons.badge('morph','rose','lg'):'')+'<div class="push56"><small>FORMAS ATIVAS · '+a.length+'</small><h3>'+E(a.map(show).join(' + ')||'Forma original')+'</h3></div>'+btn('open57','Transformações',true))+
+  box.innerHTML=line((window.HSIcons?window.HSIcons.badge('morph','rose','lg'):'')+'<div class="push56"><small>'+E(a.map(show).join(' + ')||'Forma original')+'</small><h3>Formas</h3><p>Crie e ative transformações. Confira custos, duração e recarga.</p></div>'+btn('open57','Gerenciar formas',true))+
     (hp.length?'<p>'+E(hp.join(' · '))+'</p>':'')+
     (s.path57?section('Trajetória de classe',Object.entries(s.path57).filter(([,v])=>v).map(([k,v])=>'<p><b>'+E(k==='events'?'Eventos':'Nv. '+k)+'</b> · '+E(v)+'</p>').join('')):'');
-  box.querySelector('button').onclick=()=>open(id,master);return box
+  box.querySelector('button').onclick=()=>open(id,master);
+  Menus72.shortcuts(box,[['new','+ Criar forma'],['history','Histórico']],key=>open(id,master,key));return box
  }
  function setup(){
    const box=document.getElementById('editor57');if(!box)return;

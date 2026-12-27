@@ -72,7 +72,7 @@
  q.value=params.get('q')||'';q.oninput=change;cat.onchange=rar.onchange=view.onchange=change;
  $('libraryForm').onsubmit=e=>{e.preventDefault();change()};
  more.onclick=()=>{limit+=24;render()};
- fetch('shared/library-'+system+'.json'+(system==='heartsoul'?'?v=75':'')).then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(rows=>{
+ fetch('shared/library-'+system+'.json'+(system==='heartsoul'?'?v=86':'')).then(r=>{if(!r.ok)throw Error('index');return r.json()}).then(rows=>{
  if(!rows.length||rows.some(row=>row.system!==system))throw Error('book');
  const ids=new Set(rows.map(x=>x.id));
  stars=saved('stars',ids);historyList=saved('history',ids);

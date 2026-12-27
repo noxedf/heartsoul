@@ -300,13 +300,15 @@ maxRerolls = maxRerolls === undefined ? 2 : maxRerolls;
 const res = state.resources;
 const die = res[dieField];
 const levelBonus = levelBonusField ? (res[levelBonusField] || 0) : 0;
+const extraStamina71=boxId==='estaminaBox'&&!state.dcActive&&state.extraTraits?.some(t=>t.name==='Resistência Condicionada'&&t.cat==='physical_benign'&&t.desc?.includes('+2 de Estamina máxima.'))?2:0;
 const energyBonus = energyBonusEnabled ? traitEnergyBonus() : null;
 function applyEnergyBonus(base) {
-if (!energyBonus) return base;
+if (!energyBonus) return base+extraStamina71;
 const withFlat = base + energyBonus.flat;
 return Math.max(0,withFlat + Math.floor(withFlat * energyBonus.percent / 100) - (energyBonusEnabled?HS49.nat(res.vigorLoss):0));
 }
 function energyBonusLabel() {
+if(extraStamina71)return ' + 2 (Resistência Condicionada)';
 if (!energyBonus || (!energyBonus.flat && !energyBonus.percent)) return '';
 const parts = [];
 if (energyBonus.flat) parts.push(`+${energyBonus.flat}`);
@@ -316,7 +318,7 @@ return ` + ${parts.join(' ')} (traço)`;
 const diceLabel = diceCount > 1 ? `${diceCount}d${sides}` : `1d${sides}`;
 const rollTheDice = () => (diceCount > 1 ? rollDice(diceCount, sides) : rollDie(sides));
 if (die === null || die === undefined) {
-if (!editingSheetId) {
+if (!editingSheetId || (!state.dcActive && !res[rollsField] && !res[curField.max] && !res[curField.cur] && !res[levelRollsField])) {
 if (!attrKey && !noAttrOk) {
 box.innerHTML = `
 <div class="resource-row">
@@ -444,9 +446,9 @@ const dc = typeof isDeadlyCardsActive === 'function' && isDeadlyCardsActive();
 const estaminaHint = document.getElementById('estaminaHint');
 if (estaminaHint) estaminaHint.textContent = dc
 ? 'Na criação (Deadly-Cards), role 2d10 + Constituição para definir seu máximo (você pode rolar novamente até 2 vezes no total).'
-: 'Na criação, role 1d15 + Constituição para definir seu máximo (você pode rolar novamente até 2 vezes no total). Depois de criada a ficha, o dado fica fixo, mas o total volta a subir junto com a Constituição quando ela evoluir, mais o bônus acumulado do dado de nível (1d10 a cada 5 níveis).';
+: 'Role 1d15 + Constituição. Antes de salvar, você pode repetir a rolagem uma vez. Depois, o dado fica fixo. Some a Constituição atual e 1d10 a cada 5 níveis.';
 const vigorTitle = document.getElementById('vigorSectionTitle');
-if (vigorTitle) vigorTitle.textContent = dc ? dcEnergyLabel(state.dcAssimilacao) : 'Energia';
+if (vigorTitle) vigorTitle.textContent = dc ? dcEnergyLabel(state.dcAssimilacao) : (state.energyType||'Energia');
 const vigorHint = document.getElementById('vigorHint');
 if (vigorHint) vigorHint.textContent = dc
 ? `Na criação, role 3d6 para definir o máximo de ${dcEnergyLabel(state.dcAssimilacao)} (você tem direito a 3 rerolls — depois disso, o resultado fica travado).`

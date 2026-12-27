@@ -2,11 +2,11 @@ const IC = window.HSIcons;
 (async function(){
 let CH = [];
 try {
-const resp = await fetch('regras.json?v=76');
+const resp = await fetch('regras.json?v=86');
 if(!resp.ok) throw new Error('regras.json: HTTP ' + resp.status);
 CH = await resp.json();
 } catch(err) {
-console.error('Não foi possível carregar regras.json?v=76', err);
+console.error('Não foi possível carregar regras.json?v=86', err);
 document.getElementById('content').innerHTML =
 '<div class="chat-empty">Não foi possível carregar o livro de regras. Verifique sua conexão e recarregue a página.</div>';
 return;
@@ -110,6 +110,7 @@ scrim.classList.remove('show');
 menuBtn && menuBtn.addEventListener('click', () => {
 sidebar.classList.toggle('open');
 scrim.classList.toggle('show');
+showActiveNav();
 });
 scrim && scrim.addEventListener('click', closeSidebarMobile);
 const appEl = document.querySelector('.app');
@@ -161,9 +162,15 @@ const group = document.getElementById('navgroup-' + chapterId);
 if(group && subId){
 document.querySelectorAll('.nav-group').forEach(g => g.classList.remove('expanded'));
 group.classList.add('expanded');
-const activeEl = group.querySelector('.nav-sub-item.active');
-if(activeEl) activeEl.scrollIntoView({block:'nearest'});
 }
+showActiveNav();
+}
+// Rola só o menu lateral até o capítulo ou tópico aberto, sem mexer na página.
+function showActiveNav(){
+const el = sidebarNav.querySelector('.nav-sub-item.active') || sidebarNav.querySelector('.nav-chapter.active');
+if(!el) return;
+const box = sidebarNav.getBoundingClientRect(), r = el.getBoundingClientRect();
+if(r.top < box.top || r.bottom > box.bottom) sidebarNav.scrollTop += r.top - box.top - (box.height - r.height) / 2;
 }
 function paraIsLabel(p){
 return p.length < 60 && /[:：]$/.test(p.trim());
@@ -219,13 +226,13 @@ if(headingsOut) headingsOut.push({ id: uniq, text });
 { const hg = IC.section(text, content.dataset.chapter); html += `<h4 class="mini-heading has-ic tn-${hg.t}" id="${uniq}">${IC.badge(hg.g, hg.t, 'xs')}<span>${escapeHtml(text)}</span></h4>`; }
 } else if(m){
 const [, name, , cost, rest] = m;
-{ const eg = IC.guess(name, rest, ictx); html += `<div class="entry cost tn-${eg.t}${nature ? ' ' + nature : ''}"><div class="entry-head">${IC.badge(eg.g, eg.t, 'sm')}<span class="entry-name">${escapeHtml(name.trim())}</span><span class="entry-cost">${escapeHtml(cost.trim())}</span></div><div class="entry-body">${mdBold(rest.trim())}</div></div>`; }
+{ const eg = IC.guess(name, rest, ictx); html += `<div class="entry cost tn-${eg.t}${nature ? ' ' + nature : ''}"><div class="entry-head">${IC.badge(eg.g, eg.t, 'sm')}<span class="entry-name">${escapeHtml(name.trim())}</span><span class="entry-cost">${escapeHtml(cost.trim())}</span></div><div class="entry-body">${mdBold(rest.trim()).replace(/^Ônus · (.*?) Bônus · (.*)$/,'<span class="onus76"><b>Ônus</b> · $1</span> <span class="bonus76"><b>Bônus</b> · $2</span>')}</div></div>`; }
 } else if(paraIsLabel(p)){
 { const lg = IC.guess(p.replace(/\*/g,''), null, ictx); html += `<p class="label-line has-ic">${IC.badge(lg.g, lg.t, 'xs')}<span>${mdBold(p)}</span></p>`; }
 } else if(n){
 const [, name, rest] = n;
 { const eg = IC.guess(name, rest, ictx); const note = /^(Exemplo|Observação|Lembrete|Nota\b|Importante|Exceção)/.test(name) ? ' note' : '';
-html += `<div class="entry tn-${eg.t}${note}${nature ? ' ' + nature : ''}"><div class="entry-head">${IC.badge(eg.g, eg.t, 'sm')}<span class="entry-name">${escapeHtml(name.trim())}</span></div><div class="entry-body">${mdBold(rest.trim())}</div></div>`; }
+html += `<div class="entry tn-${eg.t}${note}${nature ? ' ' + nature : ''}"><div class="entry-head">${IC.badge(eg.g, eg.t, 'sm')}<span class="entry-name">${escapeHtml(name.trim())}</span></div><div class="entry-body">${mdBold(rest.trim()).replace(/^Ônus · (.*?) Bônus · (.*)$/,'<span class="onus76"><b>Ônus</b> · $1</span> <span class="bonus76"><b>Bônus</b> · $2</span>')}</div></div>`; }
 } else {
 html += `<p>${mdBold(p)}</p>`;
 }
@@ -400,8 +407,8 @@ if(chapter.topics61){
  bodyHtml+=`<aside class="callout" style="display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)">
  <label for="find61">Buscar por nome ou efeito</label>
  <input type="search" id="find61" placeholder="Ex. Memória Muscular" style="font:inherit;color:inherit;background:transparent;border:1px solid currentColor;padding:.6em;border-radius:8px;width:100%;box-sizing:border-box">
- <label for="book61">Filtrar os novos traços por tema</label>
- <select id="book61" style="font:inherit;max-width:100%;padding:.55em;border-radius:8px"><option value="">Catálogo completo</option><option value="*">Todos os novos</option>
+ <label for="book61">Filtrar por revisão ou tema da Leva 61</label>
+ <select id="book61" style="font:inherit;max-width:100%;padding:.55em;border-radius:8px"><option value="">Catálogo completo</option><option value="*">Leva 61 completa</option><option value="v71">Revisados na v71 (67)</option><option value="v75">Simplificados na v75 (71)</option><option value="v76">Malignos · ônus e bônus (121)</option><option value="v77">Equilíbrio por custo · v77 (62)</option>
  ${themes.map(k=>'<option>'+escapeHtml(k)+'</option>').join('')}</select>
  <small id="hits61" role="status"></small></aside>`;
 }
@@ -447,14 +454,15 @@ if(chapter.topics61){
  const search=content.querySelector('#find61'), select=content.querySelector('#book61');
  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
  const entries=[...content.querySelectorAll('.entry.cost')].map(el=>{
- const topic=chapter.topics61[el.querySelector('.entry-name').textContent];
- return {el,topic,text:norm(el.textContent+' '+(topic||''))};
+ const traitName=el.querySelector('.entry-name').textContent.trim();
+ const topic=chapter.topics61[traitName],revised=chapter.revised71?.includes(traitName);
+ return {el,topic,revised,price:chapter.revised77?.includes(traitName),simple:chapter.revised75?.includes(traitName),text:norm(el.textContent+' '+(topic||''))};
  });
  const update=()=>{
   const q=norm(search.value),theme=select.value;
   let hits=0;
-  for(const {el,topic,text} of entries){
-    const ok=(!theme||(theme==='*'?!!topic:theme===topic))&&text.includes(q);
+  for(const {el,topic,revised,price,simple,text} of entries){
+    const ok=(!theme||(theme==='v77'?price:theme==='v76'?!!el.querySelector('.onus76'):theme==='v75'?simple:theme==='v71'?revised:theme==='*'?!!topic:theme===topic))&&text.includes(q);
     el.style.display=ok?'':'none';if(ok)hits++;
   }
   content.querySelectorAll('.subsection-title').forEach(title=>{

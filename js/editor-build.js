@@ -64,26 +64,23 @@ info.textContent = 'Nível '+charLevel()+' · '+attrPoolMax()+' pontos para dist
 }
 }
 function grantFreeSkill(name, sourceFlag) {
-const existing = state.skills.find(s => s.name.toLowerCase() === name.toLowerCase());
+const existing = state.skills.find(s => HSProgress.skillKey(s.name) === HSProgress.skillKey(name));
 if (existing) {
 existing[sourceFlag] = true;
 const floor = skillFreePoints(existing);
-if (existing.points < floor) existing.points = floor;
+existing.points = Math.max(existing.points,Math.min(skillCapPerSkill(),floor));
 } else {
 state.skills.push({ name, points: 1, [sourceFlag]: true });
 }
 }
 function revokeFreeSkill(name, sourceFlag) {
-const idx = state.skills.findIndex(s => s[sourceFlag] && s.name.toLowerCase() === name.toLowerCase());
+const idx = state.skills.findIndex(s => s[sourceFlag] && HSProgress.skillKey(s.name) === HSProgress.skillKey(name));
 if (idx === -1) return;
 const s = state.skills[idx];
 s[sourceFlag] = false;
-const otherFlag = sourceFlag === 'fromBackground' ? 'fromTrait' : 'fromBackground';
-if (!s[otherFlag]&&!s.trained59) {
-state.skills.splice(idx, 1);
-} else {
-s.points = Math.max(skillFreePoints(s), s.points - 1);
-}
+// Só a contribuição retirada deixa de valer. Preserve os pontos comprados e treinados.
+s.points = Math.max(Math.min(skillFreePoints(s),skillCapPerSkill()), s.points - 1);
+if (s.points<=0) state.skills.splice(idx,1);
 }
 function addBackgroundSkillToList(name) { grantFreeSkill(name, 'fromBackground'); }
 function removeBackgroundSkillFromList(name) { revokeFreeSkill(name, 'fromBackground'); }
@@ -109,20 +106,53 @@ ${state.backgroundSkills.map(name => `<span class="extra-skill-chip">${escapeHtm
 </div>
 <p class="hint" style="margin:-8px 0 18px;">Elas também são perícias e já entram com 1 ponto grátis (2, se a mesma perícia também vier de um Traço) — distribua pontos extras nelas na lista abaixo (marcadas como "Antecedente"), respeitando sempre o teto por perícia.</p>`;
 }
+function renderGnome78(){
+ const box=document.getElementById('gnome78');
+ if(!box)return;
+ box.hidden=state.raceId!=='raca-gnomo';
+ if(box.hidden){box.replaceChildren();return}
+ const chosen=state.skills.find(s=>s.fromGnome78);
+ box.innerHTML=chosen?
+  `<p class="hint">Aprendiz Acelerado · +1 em ${escapeHtml(chosen.name)} dentro do teto.</p><button type="button" class="btn secondary">Remover ponto racial</button>`:
+  `<p class="hint">Aprendiz Acelerado · Escolha uma perícia profissional ou de conhecimento, nova ou existente. O ponto racial respeita o teto e fica fora do saldo comum.</p><div class="field-row"><input id="gnomeSkill78" aria-label="Perícia profissional ou de conhecimento" placeholder="Ex.: Forjamento"><button type="button" class="btn secondary">Aplicar +1 racial</button></div>`;
+ const btn=box.querySelector('button'), field=box.querySelector('input');
+ if(field){
+  field.oninput=()=>field.setCustomValidity('');
+  field.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();btn.click()}};
+ }
+ btn.onclick=()=>{
+  if(chosen)revokeFreeSkill(chosen.name,'fromGnome78');
+  else{
+   const name=field.value.trim(),sk=state.skills.find(s=>HSProgress.skillKey(name)===HSProgress.skillKey(s.name));
+   if(!name||sk?.points>=skillCapPerSkill()){
+    field.setCustomValidity(name?'Perícia no teto. Escolha outra ou retire um ponto comprado.':'Informe o nome da perícia.');
+    field.reportValidity();return;
+   }
+   if(sk){sk.fromGnome78=true;sk.points=Number(sk.points)+1}
+   else grantFreeSkill(name,'fromGnome78');
+  }
+  renderSkills();updateSkillPoolDisplay();
+ };
+}
 function renderSkills() {
+renderGnome78();
 renderBackgroundSkillsBox();
 const list = document.getElementById('skillsList');
+const cap=skillCapPerSkill(), available=skillPoolMax()-skillPoolSpent();
+const add=document.getElementById('addSkillBtn');
+add.disabled=available<=0;
+add.title=available<=0?'Sem pontos livres. Redistribua os pontos ou use Jornada → Treino.':'Usa 1 ponto de perícia';
 if (state.skills.length === 0) {
 list.innerHTML = `<p class="hint" style="margin:0 0 10px;">Nenhuma perícia adicionada ainda.</p>`;
 } else {
 list.innerHTML = state.skills.map((s, i) => `
 <div class="skill-row">
-<span>${escapeHtml(s.name)} ${s.trained59?' · treino +'+s.trained59:''} ${s.fromBackground ? '<span class="tag benign" style="margin-left:6px;">Antecedente</span>' : ''}${s.fromTrait ? '<span class="tag benign" style="margin-left:6px;">Traço</span>' : ''}</span>
+<span>${escapeHtml(s.name)} ${s.fromGnome78?" · Gnomo +1":""} ${s.trained59?' · treino +'+s.trained59:''} ${s.fromBackground ? '<span class="tag benign" style="margin-left:6px;">Antecedente</span>' : ''}${s.fromTrait ? '<span class="tag benign" style="margin-left:6px;">Traço</span>' : ''}</span>
 <div class="skill-pts">
-<button type="button" data-i="${i}" data-dir="-1">−</button>
+<button type="button" data-i="${i}" data-dir="-1" aria-label="Reduzir ${escapeHtml(s.name)}" ${s.points<=Math.min(cap,skillFreePoints(s))?'disabled':''}>−</button>
 <span class="val">${s.points}</span>
-<button type="button" data-i="${i}" data-dir="1">+</button>
-${(s.fromBackground || s.fromTrait) ? '' : `<button type="button" class="skill-remove" data-remove="${i}"><i class="uic uic-close" aria-hidden="true"></i></button>`}
+<button type="button" data-i="${i}" data-dir="1" aria-label="Aumentar ${escapeHtml(s.name)}" ${s.points>=cap||available<=0?'disabled':''}>+</button>
+${(s.fromBackground || s.fromTrait || s.fromGnome78) ? '' : `<button type="button" class="skill-remove" data-remove="${i}"><i class="uic uic-close" aria-hidden="true"></i></button>`}
 </div>
 </div>`).join('');
 }
@@ -136,14 +166,16 @@ if (s.points >= skillCapPerSkill()) return;
 if (skillPoolSpent() >= skillPoolMax()) return;
 s.points++;
 } else {
-if (s.points > skillFreePoints(s)) s.points--;
+if (s.points > Math.min(skillCapPerSkill(),skillFreePoints(s))) s.points--;
 }
 renderSkills(); updateSkillPoolDisplay();
 });
 });
 list.querySelectorAll('[data-remove]').forEach(btn => {
 btn.addEventListener('click', () => {
-state.skills.splice(parseInt(btn.dataset.remove), 1);
+const i=Number(btn.dataset.remove);
+if(state.skills[i].trained59&&!confirm('Excluir a perícia e perder o bônus obtido por treino?'))return;
+state.skills.splice(i,1);
 renderSkills(); updateSkillPoolDisplay();
 });
 });
@@ -154,15 +186,17 @@ const el = document.getElementById('skillPoolCount');
 el.textContent = remaining;
 el.classList.toggle('over', remaining < 0);
 const info = document.getElementById('skillLimitInfo');
-if (info) info.textContent = `Limite no nível ${charLevel()}: ${skillPoolMax()} pontos para gastar, máximo de +${skillCapPerSkill()} por perícia.`;
+if (info) info.textContent = `Nível ${charLevel()} · ${skillPoolSpent()} de ${skillPoolMax()} pontos usados · Teto +${skillCapPerSkill()} por perícia. Traço, antecedente e treino contam para o teto sem consumir pontos.`+(remaining<=0?' Para aprender outra, redistribua pontos ou use Jornada → Treino.':'');
 }
 document.getElementById('addSkillBtn').addEventListener('click', () => {
 const input = document.getElementById('newSkillName');
 const name = input.value.trim();
+input.setCustomValidity('');
 if (!name) return;
-if (state.skills.some(s => s.name.toLowerCase() === name.toLowerCase())) {
-input.value = ''; return;
+if (state.skills.some(s => HSProgress.skillKey(s.name) === HSProgress.skillKey(name))) {
+input.setCustomValidity('Essa perícia já está na lista. Use o botão + para aumentá-la.');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return;
 }
+if(skillPoolSpent()>=skillPoolMax())return;
 state.skills.push({ name, points: 1 });
 input.value = '';
 renderSkills(); updateSkillPoolDisplay();
@@ -188,6 +222,8 @@ grid.querySelectorAll('.race-card').forEach(card => {
 card.addEventListener('keydown', event => { if(event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); } });
 card.addEventListener('click', () => {
 state.raceId = card.dataset.race;
+if(state.raceId!=='raca-gnomo')state.skills.filter(s=>s.fromGnome78).forEach(s=>revokeFreeSkill(s.name,'fromGnome78'));
+renderSkills();updateSkillPoolDisplay();
 state.raceOptionalChosen = [];
 state.raceTraitsBought = [];
 state.raceVariantChosen = null;
@@ -509,7 +545,7 @@ element: elemEl ? elemEl.value : '',
 };
 }
 function traitMatchesFilters(it, filters) {
-if(filters.topic && (!it.topic61 || (filters.topic!=='*'&&it.topic61!==filters.topic)))return false;
+if(filters.topic==="v77"?!it.revised77:filters.topic==="v76"?!it.desc.startsWith("Ônus · "):filters.topic==="v75"?!it.revised75:filters.topic==="v71"?!it.revised71:filters.topic && (!it.topic61 || (filters.topic!=='*'&&it.topic61!==filters.topic)))return false;
 if (filters.cost !== null && it.cost !== filters.cost) return false;
 if (filters.attr && !traitGrantedAttrs(it.desc).includes(filters.attr)) return false;
 if (filters.testOnly && !traitHasTestBonus(it.desc)) return false;
@@ -601,7 +637,7 @@ wrap.innerHTML = TRAIT_CATS.map(([catKey, kind]) => {
 const cat = DATA.traits[catKey];
 const items = cat.items.filter(it => {
 if (f) {
-const hay = it.__searchHay || (it.__searchHay = normalizeSearchText(it.name + ' ' + it.desc+' '+(it.topic61||'')));
+const hay = it.__searchHay || (it.__searchHay = normalizeSearchText(it.name + ' ' + it.desc+' '+(it.topic61||'')+(it.revised71?' revisados v71':'')));
 if (!hay.includes(f)) return false;
 }
 return traitMatchesFilters(it, filters);
@@ -633,7 +669,7 @@ return `
 <span class="tcost">Custo ${it.cost}</span>
 </div>
 ${it.topic61?'<small class="hint">'+escapeHtml(it.topic61)+'</small>':''}
-<div class="tdesc">${escapeHtml(it.desc)}</div>
+<div class="tdesc">${escapeHtml(it.desc).replace(/^Ônus · (.*?) Bônus · (.*)$/,'<span class="onus76"><b>Ônus</b> · $1</span> <span class="bonus76"><b>Bônus</b> · $2</span>')}</div>
 ${grantedSkill ? `<div class="hint" style="margin:6px 0 0;"><i class="uic uic-target" aria-hidden="true"></i> Concede a perícia <b>${escapeHtml(grantedSkill)}</b> com 1 ponto grátis.</div>` : ''}
 </div>`;
 }).join('')}

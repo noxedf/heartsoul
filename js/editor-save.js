@@ -1,3 +1,15 @@
+let savedEnergy74='';
+function sourceHint74(){
+ const field=document.getElementById('fEnergy'),hint=document.getElementById('sourceHint74');
+ if(!field||!hint)return;
+ const dc=typeof isDeadlyCardsActive==='function'&&isDeadlyCardsActive();
+ const fixed=!dc&&editingSheetId&&savedEnergy74;
+ field.disabled=!!fixed;
+ if(fixed)field.value=state.energyType=savedEnergy74;
+ hint.hidden=dc;
+ const attr=HSProgress.sourceAttr[field.value];
+ hint.textContent=(attr?'Reserva inicial de '+field.value+' = 1d12 + '+attr+'. ':'')+(fixed?'A fonte é permanente, mesmo ao evoluir de classe.':'Escolha uma única fonte. Ela fica definida ao salvar a ficha.');
+}
 function collectFormIntoState() {
 state.characterName = document.getElementById('fCharName').value;
 const dcActiveNow = typeof isDeadlyCardsActive === 'function' && isDeadlyCardsActive();
@@ -27,7 +39,7 @@ if (!state.notes.length) state.notes = [];
 }
 function populateFormFromState() {
 document.getElementById('fCharName').value = state.characterName || '';
-document.getElementById('fEnergy').value = state.energyType || '';
+document.getElementById('fEnergy').value = state.energyType || '';sourceHint74();
 document.getElementById('fLevel').value = state.level || 1;
 document.getElementById('fHand').value = state.hand || 'Destro';
 document.getElementById('fHeight').value = state.height || '';
@@ -170,6 +182,7 @@ await db.runTransaction(async tx=>{
  const current=await tx.get(ref);
  if(!current.exists||sheetVersion(current.data())!==protectedBase)throw Error('A ficha mudou em outro dispositivo ou na mesa. Reabra o editor para comparar ou recuperar o rascunho como outra ficha.');
  before=current.data();sheetOwnerUid=before.ownerId;
+ if(!before.dcActive&&!payload.dcActive&&Object.hasOwn(HSProgress.sourceAttr,before.energyType)&&payload.energyType!==before.energyType)throw Error('Mantenha a energia original da ficha ('+before.energyType+').');
  if(before.forms57?.list.some(x=>x.on)){
  for(const [key,h] of Object.entries(before.resources.hp)){
   if(key.startsWith('forma_'))payload.resources.hp[key]=h;
@@ -217,6 +230,7 @@ protectedBase=sheetVersion(doc.data());
 const s=HSProgress.read(doc.data());
 state.inspirationPaid=s.inspirationPaid;
 state.characterName = s.characterName;
+savedEnergy74=!s.dcActive&&Object.hasOwn(HSProgress.sourceAttr,s.energyType)?s.energyType:'';
 state.energyType = s.energyType;
 state.level = s.level;
 state.hand = s.hand || 'Destro';

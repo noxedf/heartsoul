@@ -3,6 +3,7 @@ const errors = [];
 if (!state.characterName.trim()) errors.push('Dê um nome ao personagem.');
 const dcActive = typeof isDeadlyCardsActive === 'function' && isDeadlyCardsActive();
 if (!state.energyType) errors.push(dcActive ? 'Energia (Porcentagem) não definida — recarregue a página.' : 'Escolha uma energia (Aura, Mana ou Fé).');
+if (!dcActive && ATTR_KEYS.some(([k])=>!Number.isSafeInteger(state.attributes[k])||state.attributes[k]<1)) errors.push('Cada atributo base começa em 1. Aplique penalidades no ajuste manual.');
 if (!dcActive && ATTR_KEYS.some(([k])=>state.attributes[k]>HSProgress.cap(charLevel()))) errors.push('Redistribua os atributos acima do teto natural de '+HSProgress.cap(charLevel())+'.');
 if (HSProgress.spent(state)>Math.floor(charLevel()/2)) errors.push('Revise os pontos gastos em habilidades.');
 if (attrPoolSpent() > attrPoolMax()) errors.push('Você gastou mais pontos de atributo do que tem.');

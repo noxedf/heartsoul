@@ -1,6 +1,6 @@
 window.Panel58=(()=>{
  const H=HS58,S=Store58,B=Book56,{E,btn,field:F,line,grid,section,collect}=B;
- const tools=['Energia','Invocações','Vínculos','Maldições e bênçãos','Contratos','Histórico','Reservado'];
+ const tools=['Afinidades','Invocações','Vínculos','Efeitos','Contratos','Histórico','Mestre'];
  const tabOf=x=>x.kind==='Invocação'?1:H.creature(x)?2:H.curse(x)?3:4;
  const heads=['Energia e afinidades','Invocações','Familiares e companheiros','Maldições e bênçãos','Contratos e pactos','Histórico e descobertas','Somente o mestre'];
  const modal=title=>{
@@ -41,7 +41,7 @@ window.Panel58=(()=>{
     special=grid(f('nature','Natureza')+f('parties','Partes envolvidas')+f('exclusive','Exclusividade · mesmo grupo gera alerta')+f('terms','Duração narrativa'))+a('clauses','Cláusulas públicas e obrigações')+a('sacrifice','Restrições, riscos e contrapartidas')+a('breach','Consequências por violação')+a('remove','Rescisão e renegociação')+
     section('Modificadores por violação',attrs(x.penalty,'bad.')+'<p>Substituem os benefícios durante a violação. O mestre confirma a interpretação da cláusula.</p>');
    }
-   d.page('<p>Dados visíveis a quem acessa a ficha. Use Reservado para os segredos do mestre.</p>'+grid(f('name','Nome')+f('mode','Automação',H.modes))+special+
+   d.page('<p>Dados visíveis a quem acessa a ficha. Os segredos ficam na seção Mestre.</p>'+grid(f('name','Nome')+f('mode','Automação',H.modes))+special+
     a('description','Efeitos e benefícios')+grid(f('origin','Origem dos bônus')+f('block','Incompatíveis por nome, separados por vírgula'))+
     section('Energia, concentração e duração',grid(f('cost','Energia inicial','n')+f('upkeep','Energia por manutenção','n')+f('ccs','CCS ocupada','n')+f('duration','Rodadas · 0 sem limite','n'))+'<p>Informe o custo antes do desconto de proficiência. A primeira rodada conta na duração.</p>',true)+
     section('Modificadores ativos',attrs(x.attributes,'attr.'))+
@@ -71,6 +71,7 @@ window.Panel58=(()=>{
  }
  function row(s,x,play,master){
   const b=s.codex58,i=b.list.indexOf(x),act=(id,l,main=false)=>btn(id+':'+i,l,main);
+  const profile74=HS49.profile(s.resources?.energyXP,s),price74=n=>HS49.cost(H.num(n),profile74);
   const on=H.isOn(x),c=x.body,others=H.conflicts(b,x),can=!x.token||S.owner()&&x.table===S.table();
   const details=[x.nature,x.grade,x.intensity&&'Intensidade '+x.intensity,x.difficulty,x.parties,x.terms,x.description,x.link,x.orders,x.clauses,x.sacrifice,x.breach,x.conditions,x.evolution,x.remove,x.legacy,x.fusion&&'Forma conjunta · '+x.fusion,showMods(x.state==='Violado'?x.penalty:x.attributes),x.skills.map(t=>t.name).join(', ')].filter(Boolean);
   let more='';
@@ -82,7 +83,8 @@ window.Panel58=(()=>{
   return '<article class="'+(on?'active58':'')+'">'+line('<div class="push56"><small>'+E(x.kind+' · '+x.state+' · '+x.mode)+'</small><h3>'+E(x.name)+'</h3></div>')+
    (x.request?'<p class="bad56">Pedido ao mestre · '+E(x.request)+'</p>':'')+
    (others.length?'<p class="bad56">Conflito com '+E(others.map(y=>y.name).join(', '))+'</p>':'')+
-   '<p>Energia · '+x.cost+' inicial / '+x.upkeep+' por rodada · '+x.ccs+' CCS · '+(on?x.left:x.duration||0)+' rodada(s) '+((on?x.left:x.duration)?'':'· sem limite')+'</p>'+
+   Menus72.stats([['Energia inicial',price74(x.cost)],['Por rodada',price74(x.upkeep)],['CCS',x.ccs],[on?'Restante':'Duração',(on?x.left:x.duration)?(on?x.left:x.duration)+' rod.':'Livre']])+
+   (profile74.off&&(x.cost||x.upkeep)?'<p>Proficiência aplicada · custos base de '+H.num(x.cost)+' na ativação e '+H.num(x.upkeep)+' por rodada.</p>':'')+
    (details.length?section('Propriedades e condições',details.map(v=>'<p>'+E(v)+'</p>').join('')):'')+more+
    line((play?(can?act(on?'end':'start',on?(c?'Retirar':'Encerrar'):(c?'Invocar':'Ativar'),true):act('request','Solicitar retirada')):'')+
     (play&&x.pending&&can?act('step','Confirmar rodada · '+x.pending):'')+
@@ -93,18 +95,21 @@ window.Panel58=(()=>{
     (play?act('note','Registrar evento'):'')+(master&&x.request?act('deny','Recusar pedido'):''))+'</article>'
  }
 
- async function manage(initial,local=false,master=false,uid=''){
-  let s=initial,b=s.codex58??=H.empty(),tab=0,priv=[];
+ async function manage(initial,local=false,master=false,uid='',tab=0){
+  let s=initial,b=s.codex58??=H.empty(),priv=[];
   const d=modal('Energia e vínculos');
+  let draft=null;
+  Menus72.guard(d,()=>!!draft);
+  d.addEventListener('input',e=>{if(tab===0&&e.target.matches('[data-k]')){draft=collect(d);d.querySelector('.status72').textContent='Afinidades por salvar'}});
   const reload=async()=>{if(!local){s=await S.read(s.id);b=s.codex58}draw()};
   function draw(){
    const visible=b.list.filter(x=>tabOf(x)===tab);
    let body='<h3>'+heads[tab]+'</h3>';
    if(tab===0){
     const fields=energyFields[s.energyType]||[];
-    body+=profile(s)+fields.map(([k,l,t])=>F(k,l,b.profile[k],t)).join('')+
-     (fields.length?line(btn('profile','Salvar afinidades',true)):'')+
-     '<p class="hint61">O grau orienta o domínio. O mestre decide exceções e requisitos. O despertar de Aura depende do autoconhecimento.</p>';
+    body+=profile(s)+'<div class="affinity72">'+fields.map(([k,l,t])=>F(k,l,(draft||b.profile)[k],t)).join('')+'</div>'+
+     (fields.length?'':'<p>Escolha Aura, Mana ou Fé no editor da ficha para configurar suas afinidades.</p>')+
+     '<p class="hint61">CC indica a capacidade de conjuração. CCS mostra quanta concentração simultânea já está em uso. O mestre define requisitos e exceções.</p>';
    }else if(tab===5){
     body+=b.history.map(h=>'<p><b>R'+h.turn+' · '+E(h.name)+'</b> — '+E(h.msg)+'</p>').join('')||'<p class="empty61">Nenhum evento ainda.</p>';
    }else if(tab===6){
@@ -116,15 +121,28 @@ window.Panel58=(()=>{
    }
    const nav=heads.map((_,i)=>i===6&&!master?'':btn('tab:'+i,tools[i]+(b.list.some(x=>tabOf(x)===i&&(x.request||x.pending))?' •':''),i===tab)).join('');
    d.page(body,local?'<small>Salve a ficha para concluir.</small>':line(btn('refresh','Atualizar')+(!S.table()?btn('round','Rodada fora da mesa'):'')),line(nav));
-   const selected=d.querySelector('header .primary56');if(selected)selected.parentElement.scrollLeft=Math.max(0,selected.offsetLeft-45);
+   Menus72.layout(d,'energy',s.characterName,tab);
+   if(tab>0&&tab<5)Menus72.filter(d,visible.map(x=>[x.name+' '+x.kind,H.isOn(x)]),tab);
+   if(!tab){
+    const band=d.querySelector('.band58');
+    band.insertAdjacentHTML('afterend','<h3>Minhas afinidades</h3>');
+    const hint=d.querySelector('.hint61');
+    if(hint)hint.outerHTML=section('O que são CC e CCS?',hint.outerHTML)
+   }
+   const foot=d.querySelector('footer');
+   foot.insertAdjacentHTML('afterbegin','<span class="status72" role="status">'+(draft?'Afinidades por salvar':'')+'</span>');
+   if(!tab&&energyFields[s.energyType])foot.insertAdjacentHTML('beforeend',btn('profile',local?'Aplicar à ficha':'Salvar afinidades',true));
+   const tips={mimic:'Ex. fogo, gelo ou sorte',nature:'O que sua aura imita e quais são seus limites?',awakening:'Que experiência mudou sua aura?',natural:'Quais elementos você manifesta com facilidade?',learned:'O que aprendeu com a prática?',study:'Anote estudos e aplicações de magia.',belief:'O que sustenta sua fé?',domains:'Ex. proteção, luz ou fogo',faith:'Quais milagres mudaram e como recuperá-los?'};
+   for(const el of d.querySelectorAll('.affinity72 [data-k]'))el.placeholder=tips[el.dataset.k]||'';
+   
    d.scrollTop=0
   }
-  async function commit(fn){
+  async function commit(fn,profileSaved=false){
    if(local){
     const t={...s,codex58:structuredClone(b)};fn(t);t.codex58.rev++;S.size(t);s=t;
     state.codex58=t.codex58;document.getElementById('fClass').dispatchEvent(new Event('input',{bubbles:true}))
    }else s=await S.save(s.id,b.rev,fn);
-   b=s.codex58;draw();d.say(b.history[0]?.msg||'Salvo')
+   if(profileSaved)draft=null;b=s.codex58;draw();d.say(b.history[0]?.msg||'Salvo')
   }
   async function loadSecrets(){priv=await S.secrets(s.id,uid);draw()}
   d.act=async(id,i)=>{
@@ -148,7 +166,7 @@ window.Panel58=(()=>{
     }
     return
    }
-   if(id==='profile'){const v=collect(d);return commit(t=>{t.codex58.profile=v;H.log(t.codex58,{name:H.label(t)},'Afinidades atualizadas')})}
+   if(id==='profile'){const v=collect(d);return commit(t=>{t.codex58.profile=v;H.log(t.codex58,{name:H.label(t)},'Afinidades atualizadas')},true)}
    if(id==='round'){
     if(b.list.some(x=>x.token||x.pending))throw Error('Resolva as pendências ou avance a iniciativa na mesa vinculada.');
     if(confirm('Processar uma rodada fora da mesa?'))await commit(t=>H.tick(t,crypto.randomUUID()));return
@@ -212,16 +230,17 @@ window.Panel58=(()=>{
    })
   };draw()
  }
- async function open(id,master=false){
-  try{const s=await S.read(id),uid=S.table()?curUser.uid:auth.currentUser?.uid;return manage(s,false,!!master&&!!uid,uid)}catch(e){alert(e.message)}
+ async function open(id,master=false,tab=0){
+  try{const s=await S.read(id),uid=S.table()?curUser.uid:auth.currentUser?.uid;return manage(s,false,!!master&&!!uid,uid,tab)}catch(e){alert(e.message)}
  }
  function card(s,id,master){
   const box=document.createElement('section');box.className='b56 card57';
   const rows=H.list(s),shown=rows.filter(H.isOn);
-  box.innerHTML=line((window.HSIcons?window.HSIcons.badge('triad','arcane','lg'):'')+'<div class="push56"><small>ENERGIA · '+E(H.label(s))+'</small><h3>'+E(s.energyType||'Afinidades')+' · '+shown.length+' ativo(s)</h3><p>'+E(H.capability(s))+'</p></div>'+btn('book58','Energia e vínculos',true))+
+  box.innerHTML=line((window.HSIcons?window.HSIcons.badge('triad','arcane','lg'):'')+'<div class="push56"><small>'+E(s.energyType||'Afinidades')+' · '+E(H.label(s))+'</small><h3>Energia</h3><p>Afinidades, invocações, vínculos, maldições e contratos.</p></div>'+btn('book58','Gerenciar energia',true))+
    (shown.length?'<p>'+E(shown.map(x=>x.name+' · '+x.state).join(' / '))+'</p>':'')+
    (rows.some(x=>x.request||x.pending)?'<p class="bad56">Há solicitações ou rodadas pendentes.</p>':'');
-  box.querySelector('button').onclick=()=>open(id,master);return box
+  box.querySelector('button').onclick=()=>open(id,master);
+  Menus72.shortcuts(box,[[1,'Invocações'],[2,'Vínculos'],[3,'Efeitos']],key=>open(id,master,key));return box
  }
  function setup(){
   for(const k of ['newAbilityDesc','newTechniqueDesc']){

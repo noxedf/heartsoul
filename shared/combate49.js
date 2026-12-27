@@ -4,6 +4,7 @@ window.Combate49=function(f,m,skills,parts,applyParts,log){
  if(f.forms57&&window.Forms57)p.ccs=Math.max(0,p.ccs-Forms57.slots(f.forms57));
  if(window.HS58)p.ccs=Math.max(0,p.ccs-HS58.slots(f));
  const s=m.energy49??={used:0,active:[],rests:{estamina:0,vigor:0},checks:[],loss:H.nat(f.resources?.vigorLoss)};
+ const skillCap74=window.HSProgress?.skillCap(HSProgress.read(f).level);
  const hasTrait=f.extraTraits?.some(t=>t.name==='Último Fôlego');
  const get=k=>m.bars.find(b=>b.k===k),sta=()=>get('estamina'),ene=()=>get('vigor');
  const die=n=>1+Math.floor(Math.random()*n);
@@ -59,7 +60,7 @@ window.Combate49=function(f,m,skills,parts,applyParts,log){
    else if(s.checks.length){
      const q=s.checks[0];
      html+=`<div class="e49card"><strong>Concentração · ${esc(q.name)} · CD ${q.cd}</strong>
-     <div class="e49grid"><label>Atributo<select id="mind49"><option value="foco">Foco</option><option value="vontade">Vontade</option></select></label><label>Modificador<input id="attr49" type="number" value="${attr('foco')}"></label><label>Perícia aplicável<input id="skill49" type="number" value="0"></label><label>Saldo de vantagens além da Sanidade<input id="saldo49" type="number" value="0"></label></div>
+     <div class="e49grid"><label>Atributo<select id="mind49"><option value="foco">Foco</option><option value="vontade">Vontade</option></select></label><label>Modificador<input id="attr49" type="number" value="${attr('foco')}"></label><label>Perícia · até +${skillCap74}<input id="skill49" type="number" min="0" max="${skillCap74}" value="0"></label><label>Saldo de vantagens além da Sanidade<input id="saldo49" type="number" value="0"></label></div>
      <small>Estabilização +${Number(HS55.active(f,m,'Estabilização'))} já incluída. Confira os demais bônus. Penalidade total de ${fat.mental+pen}.</small>${button('check','Testar concentração')}</div>`;
    }
    html+='</div><div class="box14"><h2>Fôlego e esforço</h2>';
@@ -164,6 +165,8 @@ window.Combate49=function(f,m,skills,parts,applyParts,log){
      return log('Vontade · '+d+' → '+v+(s.asleep?' · desmaio':' · consciente'));
    }
    if(type==='check'){
+     const skill=Number(val('skill49')||0);
+     if(!Number.isInteger(skill)||skill<0||skill>skillCap74)return alert('Use um bônus de perícia entre 0 e +'+skillCap74+'. O teste continua pendente.');
      const b=get('sanity'),st=HS53.stage(b?.a??1,b?.m||1);
      const q=s.checks.shift(),d=HS53.roll(num('saldo49')-(st.i===3||st.i===4?1:0)).die,v=d-st.conc-st.pen(val('mind49'))+num('attr49')+num('skill49')+Number(HS55.active(f,m,'Estabilização'))-fatigue().mental-strain()[1];
      s.lost=v<q.cd;return log('Concentração · '+val('mind49')+' · '+d+' → '+v+' / CD '+q.cd+(s.lost?' · falha':' · sucesso'));
@@ -171,8 +174,9 @@ window.Combate49=function(f,m,skills,parts,applyParts,log){
    if(s.asleep||s.collapse)return alert('Resolva o colapso ou receba socorro.');
    if(type==='rest'){
      const b=get(key);if(s.rested===m.round||s.attack===m.round||s.rests[key]>=2||b.a>=b.m)return;
-     const d=die(4),gain=Math.min(b.m-b.a,pct(b,10)+d);
-     s.rested=m.round;s.rests[key]++;b.a+=gain;return log(b.name+' +'+gain+' · 1d4 = '+d);
+     const bonus71=key==='estamina'&&s.rests[key]===0&&f.extraTraits?.some(t=>t.name==='Resistência Condicionada'&&t.cat==='physical_benign'&&t.desc?.includes('Na primeira vez em cada combate que usar Recuperar o Fôlego'))?2:0;
+     const d=die(4),gain=Math.min(b.m-b.a,pct(b,10)+d+bonus71);
+     s.rested=m.round;s.rests[key]++;b.a+=gain;return log(b.name+' +'+gain+' · 1d4 = '+d+(bonus71?' · Resistência Condicionada (+2 até o máximo)':''));
    }
    if(type==='move'&&m.kit55&&HS55.profile(f).blocked)return alert('Carga impede movimento.');
    if(type==='move'&&st.a>=move55()&&(s.metres||0)<5){const price=move55();st.a-=price;s.metres=(s.metres||0)+1;return log('Movimento +1 m · −'+price+' Estamina')}

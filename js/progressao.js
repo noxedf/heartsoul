@@ -5,6 +5,13 @@ window.HSProgress = (() => {
   const marks = [20,40,60,80,100];
   const stage = n => ['Despertar','Ascensão','Domínio','Maestria','Transcendência','Apogeu'][Math.floor(level(n)/20)];
   const cap = n => Math.min(100, Math.max(10, Math.floor(level(n)/5)*5+10));
+  const skillCap = n => 3 + Math.floor(level(n)/25);
+  const skillPool = n => 6 + Math.floor(level(n)/5);
+  const skillKey = value => String(value??'').normalize('NFC').trim().replace(/\s+/g,' ').toLowerCase();
+  const skillFree = sk => Number(!!sk.fromBackground)+Number(!!sk.fromTrait)+Number(!!sk.fromGnome78)+int(sk.trained59);
+  const skillSpent = list => (list||[]).reduce((sum,sk)=>sum+Math.max(0,int(sk.points)-skillFree(sk)),0);
+  const initiative = (speed,sheet) => Math.floor(Math.max(0,Math.min(150,Number(speed)||0))/5)+(window.Catalog59?.initiative(sheet)||0);
+  const sourceAttr = {'Aura':'Constituição','Mana':'Intelecto','Fé':'Vontade'};
   const inspiration = n => Math.floor(level(n)/5)+3*Math.floor(level(n)/20);
   const spent = s => [...(s.abilities||[]),...(s.techniques||[])].reduce((sum,a)=>sum+int(a?.pointCost),0);
   function advance(s) {
@@ -44,5 +51,5 @@ window.HSProgress = (() => {
     const pct=d<=-20?0:d<=-15?10:d<=-10?25:d<=-6?50:d<=-3?75:d<=2?100:d<=5?125:d<=9?150:d<=14?175:200;
     return Math.floor((25+5*level(target))*(threats[kind]??legacy[kind]??0)*pct/100);
   }
-  return {level,need,marks,stage,cap,inspiration,spent,advance,read,threats,arcs,missions,deeds,enemy};
+  return {initiative,skillCap,skillPool,skillKey,skillFree,skillSpent,sourceAttr,level,need,marks,stage,cap,inspiration,spent,advance,read,threats,arcs,missions,deeds,enemy};
 })();

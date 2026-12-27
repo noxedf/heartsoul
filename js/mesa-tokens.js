@@ -1840,7 +1840,7 @@ function iniciativa51(tok){
  let sheet=tok?.sheetId&&mySheets.find(s=>s.id===tok.sheetId);if(sheet&&window.Forms57)sheet=Forms57.projection(sheet);
  if(!sheet||sheet.dcActive)return {};
  const dex51=Math.min(150,(+sheet.attributes?.velocidade||1)+(+sheet.attrManualBonus?.velocidade||0)+(traitAttrBonusesQuick(sheet).velocidade||0));
- return {dex51,mod:attrModQuick(dex51)+(window.Catalog59?.initiative(sheet)||0)}
+ return {dex51,mod:HSProgress.initiative(dex51,sheet)}
 }
 function sortedInitiativeList() {
 return Object.values(liveInitiative).sort((a, b) => {

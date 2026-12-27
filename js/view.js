@@ -467,12 +467,14 @@ const bonusFull = `base ${base}${tb ? ` ${tb>=0?'+':''}${tb} bônus` : ''}${mb ?
 const bonusNote = (tb || mb) ? `<div class="ap-note" title="${bonusFull}">${bonusFull}</div>` : '';
 return `<div class="sum-attr attr-plate attr-${k}"><div class="sa-name">${label}</div><div class="sa-val">${total}</div><div class="ap-mod" title="Modificador">${modTxt}</div>${bonusNote}</div>`;
 }).join('');
+const initiative74=HSProgress.initiative(s.attributes.velocidade+traitBonuses.velocidade+s.attrManualBonus.velocidade,s);
+const cap74=HSProgress.skillCap(s.level);
 const bgSkillsHtml = (s.backgroundSkills || []).length
 ? `<div class="sheet-section-title">Perícias Extras (Antecedente)</div>
 <div class="extra-skills-row">${s.backgroundSkills.map(n => `<span class="extra-skill-chip">${escapeHtml(n)}</span>`).join('')}</div>`
 : '';
 const skillsHtml = (s.skills || []).length
-? s.skills.map(sk => `<div class="sheet-item"><div class="si-head"><span class="si-name">${escapeHtml(sk.name)}</span><span class="si-meta">+${sk.points}</span></div></div>`).join('')
+? s.skills.map(sk => `<div class="sheet-item"><div class="si-head"><span class="si-name">${escapeHtml(sk.name)}${sk.fromGnome78?" · Aprendiz Acelerado":""}</span><span class="si-meta">+${HS49.nat(sk.points)}${!s.dcActive&&sk.points>cap74?' · acima do teto, revise no editor':''}</span></div></div>`).join('')
 : '<p class="hint" style="margin:0;">Nenhuma perícia registrada.</p>';
 const raceTraitCardHtml = (t) => {
 const { name, desc } = raceTraitNameDesc(t);
@@ -485,7 +487,7 @@ const raceBoughtHtml = (s.raceTraitsBought || []).map(raceTraitCardHtml).join(''
 const traitsHtml = (s.extraTraits || []).length
 ? s.extraTraits.map(t => {
 const malign = /(?:^|_)malign$/.test(t.cat || '');
-return `<div class="sheet-item ${malign ? 'malign' : 'benign'}"><div class="si-head">${HSIcons.entry(t.name, t.desc, 'sm')}<span class="si-name">${escapeHtml(t.name)}</span><span class="tag ${malign ? 'malign' : 'benign'}">${malign ? 'Maligno' : 'Benigno'}</span></div><div class="si-desc">${escapeHtml(t.desc)}</div></div>`;
+return `<div class="sheet-item ${malign ? 'malign' : 'benign'}"><div class="si-head">${HSIcons.entry(t.name, t.desc, 'sm')}<span class="si-name">${escapeHtml(t.name)}</span><span class="tag ${malign ? 'malign' : 'benign'}">${malign ? 'Maligno' : 'Benigno'}</span></div><div class="si-desc">${escapeHtml(t.desc).replace(/^Ônus · (.*?) Bônus · (.*)$/,'<span class="onus76"><b>Ônus</b> · $1</span> <span class="bonus76"><b>Bônus</b> · $2</span>')}</div></div>`;
 }).join('')
 : '<p class="hint" style="margin:0;">Nenhum traço adicional.</p>';
 const traitLimit = 6 + (s.traitBonusFromInspiration || 0);
@@ -518,7 +520,11 @@ return `<div class="sum-attr bp bp-${k}${broken ? ' is-broken' : ''}" title="${l
 const econ = res.economy || { bronze: 0, prata: 0, ouro: 0, platina: 0 };
 const sanityMaxV = Math.max(1,(+res.sanityBonus53||0)+10 + attrModV(Math.min(150,(s.attributes.vontade || 0) + (traitBonuses.vontade || 0) + (manualBonus.vontade || 0))));
 const sanityCurV=Math.max(0,Math.min(sanityMaxV,res.sanityCur??sanityMaxV));
-const energyLabelV = s.dcActive ? (s.energyType || 'Porcentagem') : 'Energia';
+const energyLabelV = s.dcActive ? (s.energyType || 'Porcentagem') : (s.energyType||'Energia');
+const pending74=['hpDieRolls','estaminaLevelRolls','vigorLevelRolls'].map((key,i)=>{
+ const n=Math.max(0,Math.floor(s.level/5)-HS49.nat(res[key]));
+ return n?n+' de '+['HP','estamina','energia'][i]:''
+}).filter(Boolean);
 const portraitHtml = `
 <div class="sheet-portrait">
 ${s.appearanceImage
@@ -531,9 +537,11 @@ ${portraitHtml}
 <div class="panel">
 <h2>Atributos</h2><p class="hint">Teto natural ${HSProgress.cap(s.level)} · Inspiração ${s.inspirationPoints} · PH livres ${Math.floor(s.level/2)-HSProgress.spent(s)}</p>
 <div class="attr-plates">${attrHtml}</div>
+${s.dcActive?'':`<p class="hint"><b>Iniciativa · 1d20 + ${initiative74}</b><br>Inclui Velocidade e traços automáticos. Some os ajustes da cena, habilidades e equipamentos uma só vez.</p>`}
 </div>
 <div class="panel">
 <h2>Recursos</h2>
+${!s.dcActive&&pending74.length?`<p class="hint"><b>Dados de nível pendentes</b> · ${pending74.join(' · ')}. Confira as rolagens no editor antes de atualizar os máximos.</p>`:''}
 <div class="res-cols">
 <div class="res-col res-body">
 <div class="sheet-section-title">HP por partes do corpo</div>
@@ -570,6 +578,7 @@ const complementosHtml = renderComplementosView(s);
 const sheetMainHtml = `
 <div class="panel" id="sec-pericias">
 <h2>Perícias</h2>
+${s.dcActive?'':`<p class="hint">${HSProgress.skillSpent(s.skills)} de ${HSProgress.skillPool(s.level)} pontos distribuídos · Teto +${cap74}<br>Role 1d20 + modificador do atributo + bônus da perícia. <a href="livro-de-regras.html#/pericias-criacao">Consultar a regra</a></p>`}
 ${bgSkillsHtml}
 <div class="sheet-item-list">${skillsHtml}</div>
 </div>

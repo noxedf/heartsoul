@@ -6,8 +6,15 @@ guardPage(null,async user=>{
  const url=sh?'ficha-view.html?tipo=sh&id='+encodeURIComponent(id):'ficha-view.html?id='+encodeURIComponent(id);
  try{
  const doc=await ref.get();if(!doc.exists)throw Error('Ficha indisponível.');
- const raw=sh?doc.data():Catalog59.migrate(doc.data()),f=sh?JSON.parse(raw.json):(window.Forms57?Forms57.projection(raw):raw);
+ const raw=sh?doc.data():Catalog59.migrate(doc.data()),f=sh?JSON.parse(raw.json):{...(window.Forms57?Forms57.projection(raw):raw)};
  const energy49=!sh&&!f.dcActive;
+ if(energy49){
+  f.controlMods49={...f.controlMods49};
+  for(const key of Object.keys(Forms57.stats)){
+   const total=f.scores57?.[key]??((+f.attributes?.[key]||1)+(+f.attrManualBonus?.[key]||0));
+   f.controlMods49[key]??=Math.floor(Math.min(150,Math.max(0,total))/5)
+  }
+ }
  const owner=(sh?raw.ownerUid:f.ownerId)===user.uid;
  const names={cabeca:'Cabeça',tronco:'Tronco',pernas:'Pernas',bracos:'Braços',braco_esq:'Braço esquerdo',braco_dir:'Braço direito',perna_esq:'Perna esquerda',perna_dir:'Perna direita'};
  const bars=[],skills=[],number=v=>Number.isFinite(Number(v))?Number(v):0;
