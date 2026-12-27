@@ -22,13 +22,14 @@ global.HSMargem=window.HSMargem;
 require('../js/evolucao54.js');global.HS54=window.HS54;
 require('../js/equip55.js');global.HS55=window.HS55;
 require('../shared/combate49.js');
-global.confirm=()=>true;
+global.HSMenu84={ask:async()=>true,notice:msg=>{throw Error(msg)}};
+(async()=>{
 global.alert=msg=>{throw Error(msg)};
 for(const ccs of [0,1]){
  const model={round:1,log:[],bars:[{k:'estamina',a:100,m:100},{k:'vigor',a:100,m:100},{k:'sanity',a:10,m:10}]};
  const flow49={mode:'amp',cc:2,ccs,energy:40,stamina:0,unit:2,pay:'limit',rate:1,extra:10,effect:'Aumenta o alcance',sustain:true,upkeep:5,breath:2};
  const c=window.Combate49({resources:{energyXP:3000}},model,[{name:'Teste',flow49}],()=>({}),()=>{},()=>{});
- c.press('amp:0');
+ await c.press('amp:0');
  assert.equal(model.bars[1].a,68);
  assert.equal(model.bars[1].m,95);
  assert.equal(c.s.used,2);
@@ -39,3 +40,5 @@ for(const ccs of [0,1]){
  assert.equal(model.bars[0].a,98);
 }
 console.log('Amplificação e manutenção com e sem CCS OK');
+
+})().catch(err=>{console.error(err);process.exitCode=1});

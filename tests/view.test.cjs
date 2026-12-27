@@ -20,7 +20,7 @@ async function setup(sheet=fixture,options={}){
  const dom=new JSDOM(fs.readFileSync(path.join(root,'ficha-view.html'),'utf8'),{url:'https://heartsoul.test/ficha-view.html?id=test',runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window, errors=[],writes=[];
  w.addEventListener('error',e=>errors.push(e.error));
- w.fetch=async()=>({ok:true,json:async()=>[]});w.confirm=()=>true;
+ w.fetch=async()=>({ok:true,json:async()=>[]});w.HSMenu84={ask:async()=>true,notice:()=>{}};
  const stored=JSON.parse(JSON.stringify(sheet));
  const uid=options.uid||'master';
  const db={collection(name){return {doc(id){return {
@@ -82,6 +82,7 @@ async function run(){
   check(partial.doc.querySelector('.bp-braco_esq b').textContent==='2'&&partial.doc.querySelector('.bp-braco_dir b').textContent==='6','Migração parcial preserva o lado individual e recupera o ausente');
   const bg=await load({...fixture,backgroundId:'ante-arquivista',backgroundDesc:'Descrição personalizada'});
   check(bg.doc.querySelector('#sec-antecedente').textContent.includes('+2 Intelecto'),'Bônus do antecedente aparece com descrição personalizada');
+  check(bg.doc.querySelector('#sec-antecedente').textContent.includes('Conhecimentos'),'Conhecimentos do antecedente aparecem na ficha');
   const owner=await load(fixture,{uid:'player'});
   check(!owner.doc.querySelector('#tabMestre'),'Jogador não recebe controles do Mestre');
   const unrelatedMaster=await load({...fixture,ownerId:'master',masterId:'other'});
@@ -93,7 +94,7 @@ async function run(){
   // Geometria simulada: evita confundir offsetTop local com posição na janela.
   const nav=doc.querySelector('#sheetQuickNav');nav.getClientRects=()=>[{}];nav.getBoundingClientRect=()=>({height:50});
   doc.querySelector('.topbar').getBoundingClientRect=()=>({height:80});
-  doc.querySelectorAll('.sheet-main>.panel').forEach((sec,i)=>{sec.getBoundingClientRect=()=>({top:i===0?-200:i===1?100:700+i*100})});
+  doc.querySelectorAll('.sheet-main>.panel').forEach((sec,i)=>{sec.getBoundingClientRect=()=>({top:sec.id==='sec-habilidades'?100:['sec-proficiencias','sec-pericias'].includes(sec.id)?-200:700+i*100})});
   doc.querySelector('[data-tab=jogador]').click();w.dispatchEvent(new w.Event('scroll'));
   check(doc.querySelector('.sheet-quicknav a[aria-current=location]').dataset.target==='sec-habilidades','Atalho ativo segue a posição visual da seção');
   check(doc.documentElement.style.getPropertyValue('--sheet-anchor-offset')==='150px','Offset considera altura real do menu e cabeçalho');

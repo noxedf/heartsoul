@@ -3,7 +3,7 @@ const src=fs.readFileSync(__dirname+'/../js/mesa-dice.js','utf8');
 const checkbox={checked:false},alerts=[];
 const state={hp:{cabeca:{max:20,cur:20},tronco:{cur:18,max:18}},armor:{cabeca:{cur:3,max:3}}};
 const ref={collection:()=>ref,doc:()=>ref};
-const ctx={window:{},console,curTable:{id:'x'},alert:s=>alerts.push(s),document:{getElementById:()=>checkbox},firebase:{firestore:{FieldValue:{serverTimestamp:()=>0}}},db:{...ref,runTransaction:f=>f({get:()=>({exists:true,data:()=>structuredClone(state)}),update:(_,data)=>Object.assign(state,data)})}};
+const ctx={window:{},console,curTable:{id:'x'},HSMenu84:{notice:s=>alerts.push(s)},document:{getElementById:()=>checkbox},firebase:{firestore:{FieldValue:{serverTimestamp:()=>0}}},db:{...ref,runTransaction:f=>f({get:()=>({exists:true,data:()=>structuredClone(state)}),update:(_,data)=>Object.assign(state,data)})}};
 vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(__dirname+'/../js/margem.js','utf8'),ctx);ctx.HSMargem=ctx.window.HSMargem;
 vm.runInContext(src.slice(0,src.indexOf('const TABLE_QUICK_DICE')),ctx);

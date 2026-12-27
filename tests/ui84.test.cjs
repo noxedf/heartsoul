@@ -1,0 +1,41 @@
+const {JSDOM}=require('jsdom'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const root=path.resolve(__dirname,'..');
+const dom=new JSDOM('<body><select aria-label="Escolha de energia"><option>Aura</option><option>Mana</option><option disabled>Fé</option></select><input id="required" required><input type="color"><dialog id="prev" open><button data-do="close">Fechar</button></dialog></body>',{runScripts:'outside-only',pretendToBeVisual:true});
+const w=dom.window,d=w.document,q=s=>d.querySelector(s),all=s=>[...d.querySelectorAll(s)],tick=()=>new Promise(r=>setImmediate(r));
+const key=(el,key)=>el.dispatchEvent(new w.KeyboardEvent('keydown',{key,bubbles:true,cancelable:true}));
+w.HTMLDialogElement.prototype.showModal=function(){this.open=true};
+w.HTMLDialogElement.prototype.close=function(){this.open=false;this.dispatchEvent(new w.Event('close'))};
+w.alert=w.confirm=w.prompt=()=>{throw Error('Janela nativa')};
+w.Book56={E:String};
+for(const file of ['shared/ui84.js','js/ui-icons.js','js/menus72.js','js/margem.js'])w.eval(fs.readFileSync(path.join(root,file),'utf8'));
+const ui=w.HSMenu84;
+async function test(){
+ const sel=q('select');let inputs=0,changes=0;
+ sel.oninput=()=>inputs++;sel.onchange=()=>changes++;
+ sel.click();assert.equal(q('.hs84 h2').textContent,'Escolha de energia');
+ assert.ok(all('.hs84option')[2].disabled);
+ all('.hs84option')[1].click();await tick();
+ assert.equal(sel.value,'Mana');assert.equal(inputs,1);assert.equal(changes,1);
+ key(sel,'ArrowDown');key(q('.hs84option'),'Escape');await tick();assert.equal(sel.value,'Mana');
+ const dynamic=d.createElement('select');d.body.append(dynamic);
+ for(let i=0;i<15;i++)dynamic.add(new w.Option(i===10?'Constituição':String(i),String(i)));
+ dynamic.click();const search=q('.hs84 input');search.value='constituicao';search.dispatchEvent(new w.Event('input'));
+ assert.equal(all('.hs84option').length,1);key(search,'Enter');await tick();assert.equal(dynamic.value,'10');
+ const a=ui.ask('Excluir <img src=x>?');assert.ok(!q('.hs84 img'));q('.hs84foot button').click();assert.equal(await a,false);
+ const b=ui.ask('Excluir a ficha?');q('.hs84danger').click();assert.equal(await b,true);
+ const p=ui.password('Senha');assert.equal(q('.hs84 input').type,'password');key(q('.hs84 input'),'Escape');assert.equal(await p,null);
+ const c=ui.input('Nome','Lia');key(q('.hs84 input'),'Enter');assert.equal(await c,'Lia');
+ const guard=q('#prev');w.Menus72.guard(guard,()=>true);
+ q('[data-do=close]').click();q('.hs84foot button').click();await tick();assert.ok(guard.open);
+ q('[data-do=close]').click();q('.hs84danger').click();await tick();assert.ok(!guard.open);
+ const order=ui.order('Desempate',['A','B','C']);q('.hs84order button:last-child').click();q('.hs84primary').click();assert.deepEqual([...(await order)],[1,0,2]);
+ const adv=ui.advantage();q('.hs84order button:last-child').click();q('.hs84primary').click();assert.equal(await adv,2);
+ const pick=ui.pick('Região',['Pé','Tronco']);q('.hs84option').click();assert.equal(await pick,0);
+ const med=w.HSMargem.ask({dataset:{margin:'med'}});q('.hs84 input').value='3';q('.hs84primary').click();await tick();q('.hs84 input').value='2';q('.hs84primary').click();assert.equal((await med).bonus,5);
+ const color=q('input[type=color]');color.click();q('.hs84colors button').click();q('.hs84primary').click();await tick();assert.equal(color.value,'#a78bfa');
+ q('#required').checkValidity();await tick();assert.ok(q('.hs84error'));
+ const first=ui.message('Primeiro'),second=ui.message('Segundo');assert.equal(all('.hs84').length,1);
+ q('.hs84primary').click();await tick();assert.equal(q('.hs84 p').textContent,'Segundo');q('.hs84primary').click();await Promise.all([first,second]);
+ assert.equal(all('.hs84').length,0);console.log('Menus, confirmação, seleção, teclado, fila, validação, margem e painel aninhado OK')
+}
+test().catch(e=>{console.error(e);process.exitCode=1}).finally(()=>w.close());
