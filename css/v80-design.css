@@ -1,0 +1,84 @@
+/* HeartSoul v80 — unificação visual. Carregada por último em todas as telas.
+   Só aparência: usa os tokens do tema escolhido e não altera estrutura nem dados. */
+@font-face{font-family:"HS Display";font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"HS Display";font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"HS Display";font-weight:600;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"HS Display";font-weight:600;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"HS Display";font-weight:700;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"HS Display";font-weight:700;font-display:swap;src:url(../shinigamis-hollows/fonts/shippori-mincho-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"HS Texto";font-weight:400;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"HS Texto";font-weight:400;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-ext-400-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"HS Texto";font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"HS Texto";font-weight:500;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-ext-500-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"HS Texto";font-weight:600;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"HS Texto";font-weight:600;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+@font-face{font-family:"HS Texto";font-weight:700;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-700-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-2193}
+@font-face{font-family:"HS Texto";font-weight:700;font-display:swap;src:url(../shinigamis-hollows/fonts/hanken-grotesk-latin-ext-700-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+1E00-1EFF}
+
+:root{--v80-titulo:"HS Display",Georgia,serif;--v80-texto:"HS Texto",system-ui,sans-serif;
+  --v80-linha:color-mix(in srgb,var(--hs-pri,#b99cff) 20%,transparent)}
+
+/* ---------- Tipografia única ---------- */
+html body,body.portal-page,body .hs-ui,body button,body input,body select,body textarea{font-family:var(--v80-texto)}
+body h1,body h2,body h3,body .brand-title,body .portal-page h1,body .hs-ui h1,body .hs-ui h2,
+body .page-head h1,body .portal-main h1,body .hs-ui .hero14 h1,body .auth-page h1{font-family:var(--v80-titulo)!important;text-wrap:balance}
+body h1{font-weight:700;letter-spacing:-.01em}
+body h2,body h3{font-weight:600;letter-spacing:0}
+body p{text-wrap:pretty}
+
+/* ---------- Legibilidade: rótulos miúdos ---------- */
+body .eyebrow,body .portal-kicker,body .tag14,body .world-kicker{font-size:11.5px;letter-spacing:.14em}
+body .portal-small,body .hint,body .brand-sub{font-size:12.5px;line-height:1.6}
+
+/* ---------- Botões e campos ---------- */
+body :is(.btn,.action14,.portal-button){min-height:44px;border-radius:12px;font-weight:600;transition:transform .16s,filter .16s,border-color .16s,background-color .16s}
+body :is(.btn,.action14,.portal-button):active{transform:scale(.98)}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]),select,textarea){border-radius:12px;transition:border-color .16s,box-shadow .16s}
+body :is(input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea):focus-visible{border-color:var(--hs-pri,#b99cff);box-shadow:0 0 0 3px var(--v80-linha);outline:2px solid transparent}
+body :is(a,button,summary):focus-visible{outline:2px solid var(--hs-pri,#b99cff);outline-offset:3px}
+
+/* ---------- Envio de arquivo (Perfil) ---------- */
+body .panel input[type=file]{display:block;width:100%;height:auto;min-height:0;box-sizing:border-box;padding:10px;margin:0 0 10px;line-height:1.4;
+  border:1px dashed color-mix(in srgb,var(--hs-pri,#b99cff) 40%,transparent);border-radius:14px;background:transparent}
+body .panel input[type=file]::file-selector-button{min-height:38px;margin-right:12px;padding:8px 16px;border:1px solid var(--v80-linha);border-radius:10px;
+  background:var(--v80-linha);color:inherit;font:600 13px var(--v80-texto);cursor:pointer}
+body .panel input[type=file]+.hint{margin-top:0}
+
+/* ---------- Atalhos do topo no Perfil ---------- */
+body>.hs-ui[style*="text-align:center"]{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;padding:0 16px}
+
+/* ---------- Superfícies ---------- */
+body :is(.panel,.box14,.world-card){border-radius:18px}
+body :is(.world-card,.quick14 a){transition:transform .18s,border-color .18s,box-shadow .18s}
+@media (hover:hover){body :is(.world-card,.quick14 a):hover{border-color:var(--hs-pri,#b99cff);box-shadow:0 14px 34px -18px var(--hs-pri,#b99cff)}}
+
+/* ---------- Rolagem e seleção ---------- */
+html{scrollbar-color:color-mix(in srgb,var(--hs-pri,#b99cff) 45%,transparent) transparent}
+::selection{background:color-mix(in srgb,var(--hs-pri,#b99cff) 38%,transparent)}
+
+@media (prefers-reduced-motion:reduce){body :is(.btn,.action14,.portal-button,.world-card,.quick14 a){transition:none}}
+
+/* ---------- Celular: menu inferior legível sobre o conteúdo ---------- */
+@media (max-width:900px){
+  body .hub-header .hs-nav{background:color-mix(in srgb,var(--hs-surface,#16131f) 100%,transparent)!important}
+  body h1{line-height:1.12}
+}
+
+@media (max-width:480px){
+  body>.hs-ui[style*="text-align:center"]{gap:8px;padding:0 12px;flex-wrap:nowrap}
+  body>.hs-ui[style*="text-align:center"] .action14{flex:1;padding-inline:10px;font-size:13px}
+}
+
+/* ---------- Ficha: textos de ajuda sobrepostos (margem negativa herdada) ---------- */
+body :is(.attr-plates,select,button,summary)+.hint{margin-top:10px}
+
+/* ---------- Ficha: a linha da silhueta não atravessa os cartões de HP ---------- */
+html body .body-map .bp{background-color:var(--hs-surface,#16131f)}
+
+/* ---------- Compêndio: links de tópico param logo abaixo das barras (o recuo era somado duas vezes) ---------- */
+html:has(#sidebarNav){scroll-padding-top:0!important}
+html:has(#sidebarNav) #content :is(.subsection-title,h4.mini-heading,.ante-card,.entry,.home-part,[id^="sub-"],[id^="h-"],[id^="part-"]){scroll-margin-top:86px!important}
+@media (max-width:1000px){html:has(#sidebarNav) #content :is(.subsection-title,h4.mini-heading,.ante-card,.entry,.home-part,[id^="sub-"],[id^="h-"],[id^="part-"]){scroll-margin-top:132px!important}}
+
+/* ---------- Cabeçalho do site: o texto não aparece por trás ---------- */
+body .hub-header{background:var(--portal-background,#09090f)!important}

@@ -26,6 +26,7 @@ const ctx={window:{},mySheets:[{id:'hero',attributes:{destreza:5,velocidade:28},
  a:{value:19,dex51:22,name:'A'},b:{value:19,dex51:30,name:'B'},c:{value:21,name:'C'}
 }};
 vm.createContext(ctx);
+vm.runInContext(require('node:fs').readFileSync(__dirname+'/../js/progressao.js','utf8'),ctx);ctx.HSProgress=ctx.window.HSProgress;
 vm.runInContext(src.slice(src.indexOf('const ATTR_NAME_TO_KEY_QUICK'),src.indexOf('function textDoublesCarryQuick'))+src.slice(src.indexOf('function iniciativa51'),src.indexOf('function initiativeRef')),ctx);
 assert.equal(ctx.iniciativa51({sheetId:'hero'}).mod,6);
 assert.equal(ctx.sortedInitiativeList().map(x=>x.name).join(''),'CAB');

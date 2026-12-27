@@ -46,6 +46,30 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
  p.on('response',r=>{if(r.url().startsWith(base)&&r.status()>=400)errors.push('Recurso indisponível '+r.url())});
 
  await go('ficha-editor.html');await p.waitForSelector('#stage47');
+ await p.evaluate(()=>{
+  const click=q=>document.querySelector(q).click(), race=id=>click('.race-card[data-race="raca-'+id+'"]');
+  const verify=(ok,msg)=>{if(!ok)throw Error(msg)};
+  const add=()=>{document.querySelector('#gnomeSkill78').value='Forjamento';click('#gnome78 button')};
+  race('elfo-negro');
+  const base79=traitAttrBonuses();
+  verify(base79.foco===3&&base79.intelecto===2&&base79.velocidade===1,'Herança das Profundezas');
+  click('#raceDetail [data-opt="3"]');
+  verify(traitAttrBonuses().velocidade===3,'Reflexos do Submundo');
+  click('#raceDetail [data-opt="1"]');
+  verify(traitAttrBonuses().intelecto===4,'Magia das Sombras');
+  const negro=DATA.races.find(r=>r.id===state.raceId);
+  verify(Catalog59.dodge({raceOptionalTraits:currentRaceOptionalTexts(negro)})===1,'Esquiva racial');
+  const spent=skillPoolSpent();race('gnomo');
+  verify(traitAttrBonuses().destreza===1,'Destreza racial');
+  add();verify(skillPoolSpent()===spent&&state.skills.find(s=>s.fromGnome78).points===1,'Ponto livre');
+  const sk=state.skills.find(s=>s.fromGnome78);
+  sk.points=3;renderSkills();click('#gnome78 button');verify(sk.points===2,'Retirada');
+  sk.points=3;renderSkills();add();verify(!sk.fromGnome78&&sk.points===3,'Teto');
+  sk.points=2;renderSkills();add();verify(sk.points===3&&skillPoolSpent()===spent+2,'Perícia existente');
+  race('meio-orc');verify(sk.points===2&&!sk.fromGnome78&&traitAttrBonuses().forca===1,'Troca de raça');
+  race('meio-an-o');verify(traitAttrBonuses().constituicao===1,'Constituição racial');
+ });
+ await go('ficha-editor.html');await p.waitForSelector('#stage47');
  const out=await p.evaluate(()=>{
   const el=id=>document.getElementById(id), filter=el('topic61');
   const select=topic=>{filter.value=topic;filter.dispatchEvent(new Event('change'));return document.querySelectorAll('.trait-pick').length};
@@ -55,12 +79,29 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
   select('*');
   const click=name=>document.querySelector('.trait-pick[data-name="'+name+'"]').click();
   const text=()=>el('e49profile').innerText||el('e49profile').textContent;
-  const before=text();
+  select('v77');
+  const baseline=traitAttrBonuses();
+  click('Marca do Abismo');
+  const marked=traitAttrBonuses();
+  if(traitPoolSpent()!==4)throw Error('Custo da Marca');
+  for(const k of ['forca','vontade','constituicao','carisma','destreza','foco','intelecto','velocidade']){
+   if((marked[k]||0)-(baseline[k]||0)!==(k==='vontade'?0:2))throw Error('Marca do Abismo '+k);
+  }
+  click('Marca do Abismo');
+  if(traitPoolSpent()!==0)throw Error('Remoção da Marca');
+  select('v71');state.resources.estaminaDie=10;renderResources();
+  const start=state.resources.estaminaMax;
+  click('Resistência Condicionada');
+  const extra=state.resources.estaminaMax-start;
+  const trained=structuredClone(state.extraTraits[0]);
+  click('Resistência Condicionada');
+  if(extra!==2||state.resources.estaminaMax!==start)throw Error('Estamina');
+  select('*');const before=text();
   click('Concentração Fragmentada');const after=text();
   click('Tremores Involuntários');click('Memória Muscular');click('Passo de Bordo');
   const spent=traitPoolSpent(),ok=hasMalignTrait();
   click('Primeira Impressão');const cap=traitPoolSpent();
-  const x=testRecords.hsSheets.one;x.extraTraits=structuredClone(state.extraTraits);x.resources.energyXP=300;
+  const x=testRecords.hsSheets.one;x.extraTraits=structuredClone(state.extraTraits);x.resources.energyXP=300;x.extraTraits.pop();x.extraTraits.push(trained);x.resources.estaminaCur=50;x.resources.estaminaMax=100;
   sessionStorage.setItem('records',JSON.stringify(testRecords));
   click('Concentração Fragmentada');const removed=text();
   el('traitFilterClearBtn').click();const cleared=document.querySelectorAll('.trait-pick').length;
@@ -70,14 +111,22 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
   return {counts,bad,spent,cap,ok,before,after,removed,cleared,mana,aura};
  });
  console.log(out);
- assert.deepEqual(out.counts,[371,143,14,18,11,14,18,11,13,11,11,22]);assert.equal(out.cleared,371);
+ assert.deepEqual(out.counts,[371,143,67,71,121,62,14,18,11,14,18,11,13,11,11,22]);assert.equal(out.cleared,371);
  assert.deepEqual(out.bad,[]);assert.equal(out.spent,6);assert.equal(out.cap,6);assert.ok(out.ok);
  assert.notEqual(out.after,out.before);assert.equal(out.before,out.removed);
  assert.deepEqual(out.mana,[2,0]);assert.deepEqual(out.aura,[0,2]);
  await go('combate.html?tipo=hs&id=one');await p.waitForSelector('#next14');
  assert.match(await p.locator('body').textContent(),/CCS livre\s*3\/3/);
+ await p.evaluate(()=>Math.random=()=>0);
+ await p.click('[data-e49="rest:estamina"]');await p.click('#next14');await p.click('[data-e49="rest:estamina"]');
+ await p.click('#apply14');await p.getByText('Recursos aplicados à ficha.',{exact:true}).first().waitFor();
+ assert.equal(await p.evaluate(()=>testRecords.hsSheets.one.resources.estaminaCur),74);
  await go('livro-de-regras.html#/tracos-catalogo');await p.waitForSelector('.entry.cost');
  assert.equal(await p.locator('.entry.cost').count(),371);
+ await p.selectOption('#book61','v77');assert.equal(await p.locator('.entry.cost:visible').count(),62);
+ await p.selectOption('#book61','v76');assert.equal(await p.locator('.entry.cost:visible .bonus76').count(),121);
+ await p.selectOption('#book61','v75');assert.equal(await p.locator('.entry.cost:visible').count(),71);
+ await p.selectOption('#book61','v71');assert.equal(await p.locator('.entry.cost:visible').count(),67);
  await p.selectOption('#book61','*');assert.equal(await p.locator('.entry.cost:visible').count(),143);
  await p.fill('#find61','memoria muscular');assert.equal(await p.locator('.entry.cost:visible').count(),1);
  await p.fill('#find61','');await p.selectOption('#book61','');assert.equal(await p.locator('.entry.cost:visible').count(),371);

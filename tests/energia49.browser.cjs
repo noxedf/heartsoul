@@ -53,6 +53,9 @@ const firestoreModule=['initializeFirestore','memoryLocalCache','doc','getDoc','
  check((await p.innerText('#fight14')).includes('4/5'),'ccs');
  await p.fill('#amount14','4');await p.click('[data-minus="0"]');
  check((await p.innerText('#fight14')).includes('CD 10'),'concentration');
+ await p.fill('#skill49','4');await click('check');
+ check(await p.locator('#skill49').isVisible(),'Perícia acima do teto não consome o teste');
+ await p.fill('#skill49','3');
  await p.selectOption('#mind49','vontade');await p.fill('#attr49','20');await click('check');
  await click('imp:4');
  check(await p.isDisabled('[data-e49="imp:1"]'),'one impulse');
