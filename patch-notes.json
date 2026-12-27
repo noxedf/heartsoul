@@ -1,5 +1,145 @@
 [
   {
+    "id": "2026-12-26-v79",
+    "date": "2026-12-26",
+    "title": "HeartSoul v79 · Elfo Negro e talentos raciais",
+    "tags": [
+      "Raças",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "Elfo Negro começa com +3 Foco, +2 Intelecto e +1 Velocidade. Reflexos do Submundo mantém +2 Velocidade e acrescenta +1 em Esquiva. Toque Venenoso passa a 1d6 de dano adicional uma vez por combate.",
+      "Magia das Sombras permite mover e ajustar o globo por até 20 minutos. Resistência Arcana concede +2 na defesa ou resistência contra magia, uma vez por teste. Arma da Nobreza e Máscara da Nobreza Sombria mantêm os bônus existentes.",
+      "Crascker pode rastrear pelo olfato em baixa visibilidade e repetir uma falha de perseguição. Fada pode criar uma ilusão por cena e usar camuflagem em ruas e construções. Kinguian prepara o jato com uma ação de suporte e amplia o vínculo para água doce.",
+      "O editor preserva as escolhas raciais com as descrições oficiais anteriores. A mesa inclui o bônus de Esquiva no cálculo. Efeitos condicionais são resolvidos durante a partida."
+    ]
+  },
+  {
+    "id": "2026-12-26-v78",
+    "date": "2026-12-26",
+    "title": "HeartSoul v78 · Heranças raciais",
+    "tags": [
+      "Raças",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "20 traços de sete raças revisados. A criação mantém um traço fixo e dois opcionais.",
+      "Humano orienta um aliado. Meio-Elfo pode tentar uma abordagem diferente após uma falha de perícia. Elfo detecta melhor emboscadas.",
+      "Meio-Orc recebe +1 Força. Meio-Anão recebe +1 Constituição. Anão ganha estabilidade no chão.",
+      "Gnomo recebe +1 Destreza e melhora o improviso. Em Perícias, use Aprendiz Acelerado para aplicar o ponto racial já previsto na criação. Se já o registrou manualmente, retire a duplicata.",
+      "Os bônus fixos entram na ficha. Resolva os efeitos situacionais na mesa."
+    ]
+  },
+  {
+    "id": "2026-12-26-v77",
+    "date": "2026-12-26",
+    "title": "HeartSoul v77 · Equilíbrio por custo",
+    "tags": [
+      "Traços",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "24 traços benignos e 38 malignos ajustados. Nomes e custos preservados. Consulte o filtro Equilíbrio por custo na ficha e no compêndio.",
+      "Marca do Abismo volta a conceder +2 em todos os atributos exceto Vontade e 3 PV sempre que causar dano a um inimigo. Permanece a penalidade de −2 em testes de Vontade contra influências demoníacas e efeitos de medo. Sem custo de Sanidade ou limite por combate.",
+      "Os atributos fixos são recalculados ao abrir fichas com descrições anteriores do catálogo. Aplique cura e efeitos condicionais na mesa."
+    ]
+  },
+  {
+    "id": "2026-12-26-v76",
+    "date": "2026-12-26",
+    "title": "HeartSoul v76 · Ônus e bônus dos traços malignos",
+    "tags": [
+      "Traços",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "O filtro Malignos reúne 32 traços físicos, 32 mentais e 57 especiais. Cada escolha apresenta a limitação e a compensação. Os nomes e custos continuam iguais.",
+      "Marca do Abismo limita a cura e cobra Sanidade. Convicção Absoluta exige rolagem. Tremores Involuntários oferece precisão com apoio.",
+      "Ao reabrir uma ficha, confira os efeitos revisados. Ajustes condicionais e custos de ativação são aplicados na mesa."
+    ]
+  },
+  {
+    "id": "2026-12-26-v75",
+    "date": "2026-12-26",
+    "title": "HeartSoul v75 · Traços com condições mais simples",
+    "tags": [
+      "Traços",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "Revisamos 71 traços gerais e Bênção da Aurora dos Nephilim Angelicais. Nomes, categorias e custos continuam iguais. Procure Simplificados na v75 nos filtros de traços gerais.",
+      "Preço de Conjunto vale ao negociar preços e trocas. Rastro Familiar reconhece uma fonte já observada. Memória de Trilha funciona em trajetos conhecidos mesmo em outro dia.",
+      "Bênção da Aurora permite remover uma condição de nível 2 ou inferior após um descanso, uma vez por sessão. Fome das Profundezas mantém o custo de 5 HP e dispensa a verificação de lua cheia."
+    ]
+  },
+  {
+    "id": "2026-12-26-v74",
+    "date": "2026-12-26",
+    "title": "HeartSoul v74 · Ficha e compêndio",
+    "tags": [
+      "Ficha",
+      "Mesa",
+      "Perícias"
+    ],
+    "changes": [
+      "A ficha mostra a iniciativa, o teto das perícias e os dados de nível pendentes. Fichas salvas mantêm sua fonte de energia.",
+      "Remover uma fonte de perícia preserva pontos investidos. O treino sugere perícias existentes e mostra os PP restantes. O teto também vale na negociação.",
+      "Os vínculos exibem o custo com a proficiência aplicada. Formas usam custos finais. Afinidade Elemental Superior também concede o ponto de Aura ou Fé."
+    ]
+  },
+  {
+    "id": "2026-12-26-v73",
+    "date": "2026-12-26",
+    "title": "HeartSoul v73 · Atalhos na ficha",
+    "tags": [
+      "Ficha",
+      "Jornada",
+      "Energia",
+      "Formas"
+    ],
+    "changes": [
+      "Abra invocações, vínculos, efeitos, viagens, treino e criação de formas direto pela ficha.",
+      "Busque formas e vínculos pelo nome e filtre os que estão em uso. Confira a energia e a estamina após pagar os custos de uma forma.",
+      "A carteira mostra o saldo previsto e avisa se faltar dinheiro antes de registrar uma despesa."
+    ]
+  },
+  {
+    "id": "2026-12-26-v72",
+    "date": "2026-12-26",
+    "title": "HeartSoul v72 · Energia, Jornada e Formas",
+    "tags": [
+      "Ficha",
+      "Mesa",
+      "Navegação"
+    ],
+    "changes": [
+      "Energia e Jornada mostram as seções disponíveis sem exigir rolagem lateral. Os campos de afinidade e os lançamentos em preparo ficam na janela ao alternar seções.",
+      "Jornada mostra o saldo e avisa quando falta confirmar uma ação ou salvar a jornada.",
+      "Formas separa os custos de ativação e manutenção e oferece atalhos para configurar a transformação."
+    ]
+  },
+  {
+    "id": "2026-12-26-v71",
+    "date": "2026-12-26",
+    "title": "HeartSoul v71 · Traços com novos usos",
+    "tags": [
+      "Traços",
+      "Ficha",
+      "Compêndio"
+    ],
+    "changes": [
+      "Dos 371 traços gerais, 67 ganharam usos, condições mais claras ou benefícios adicionais. Nomes, custos e categorias continuam iguais. Selecione Revisados na v71 nos filtros da ficha ou do Catálogo de Traços.",
+      "Estômago de Ferro permite repetir uma falha contra algo ingerido por descanso longo. Leitura de Largada também ajuda em perseguições. Protótipo Econômico permite descobrir uma incompatibilidade antes da montagem.",
+      "Resistência Condicionada acrescenta 2 à Estamina máxima calculada e mais 2 na primeira recuperação de fôlego do combate, até o máximo. Abra e salve a ficha antiga para atualizar a reserva calculada.",
+      "A revisão preserva os textos personalizados. Aplique os efeitos situacionais apenas quando o gatilho descrito ocorrer."
+    ]
+  },
+  {
     "id": "2026-12-26-v70",
     "date": "2026-12-26",
     "title": "HeartSoul v70 · Ficha, compêndio e histórico",

@@ -39,14 +39,14 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 
 ### Benignos
 
-- **Curva Fechada** (1) — Ao correr por um corredor livre, faça uma curva de até 90 graus sem o teste exigido apenas pela mudança de direção. Respeite o deslocamento disponível.
+- **Curva Fechada** (1) — Em uma corrida ou perseguição, faça uma curva de até 90 graus em caminho livre sem testar a mudança de direção. Receba +2 em testes de Velocidade para manter o ritmo ao dobrar uma esquina ou desviar de obstáculos. Respeite o deslocamento e a ação de movimento.
 - **Passo de Bordo** (1) — Em uma plataforma que se move sob seus pés, receba +2 em testes de Velocidade para acompanhar o movimento e continuar de pé.
-- **Ritmo de Escolta** (1) — Se acompanhar alguém mais lento durante todo o movimento, essa pessoa recebe +2 para acompanhar você em uma passagem cronometrada.
+- **Ritmo de Escolta** (1) — Se acompanhar um aliado mais lento lado a lado, conceda a ele +2 em testes de Velocidade para acompanhar o grupo, atravessar uma passagem a tempo ou escapar de uma perseguição. Use o ritmo do mais lento. Nenhum dos dois recebe movimento extra.
 - **Saída do Chão** (2) — Uma vez por combate, levante-se durante sua ação de movimento e use o deslocamento restante como se tivesse gasto apenas 1 metro para levantar.
 - **Janela Estreita** (1) — Receba +2 em testes de Velocidade para cruzar uma passagem antes que ela se feche.
 - **Passada Alta** (1) — Uma vez por rodada, ignore o custo adicional do primeiro metro de entulho baixo. Armadilhas continuam ativas.
 - **Freio de Emergência** (2) — Uma vez por combate, reduza em 2 metros um empurrão recebido se tiver onde firmar os pés. O dano permanece.
-- **Leitura de Largada** (1) — Ao observar uma corrida antes de competir na mesma pista, receba +2 no primeiro teste de Velocidade da prova.
+- **Leitura de Largada** (1) — Ao observar uma pista antes de competir, receba +2 no primeiro teste de Velocidade da corrida. Em perseguições, receba o mesmo bônus no primeiro teste para alcançar alguém ou abrir distância ao perceber a largada. Uma vez por disputa.
 
 ### Malignos
 
@@ -63,10 +63,10 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 
 - **Memória Muscular** (1) — Depois de executar com sucesso uma tarefa manual, receba +2 em Destreza para repeti-la com o mesmo molde e ferramentas na cena. Exclui ataques.
 - **Leitura pelo Toque** (1) — Identifique pelo tato a orientação de uma peça conhecida e encaixe-a sem penalidade por falta de luz. A peça precisa estar ao alcance.
-- **Nó de Soltura** (1) — Ao preparar uma amarra, escolha uma ponta de liberação. Quem conhecer a ponta pode desfazer o nó sem teste quando tiver a corda em mãos.
-- **Pulso de Escriba** (1) — Receba +2 em Destreza para reproduzir à mão um diagrama à vista, mesmo sem entender seu conteúdo.
+- **Nó de Soltura** (1) — Ao preparar uma amarra, escolha uma ponta de liberação. Quem conhecer a ponta e puder alcançá-la desfaz o nó sem teste. Receba +2 em testes de Destreza para liberar uma carga presa ou soltar uma pessoa de cordas sob pressão.
+- **Pulso de Escriba** (1) — Receba +2 em testes de Destreza para copiar diagramas, mapas, inscrições ou circuitos à vista. Ao comparar original e cópia, perceba se falta algum traço. Você não precisa entender o conteúdo e a cópia não reproduz poderes.
 - **Recuperar o Encaixe** (2) — Uma vez por sessão, repita um teste falho de Destreza ao montar um mecanismo delicado. Use o segundo resultado e pague o tempo da nova tentativa.
-- **Pinça Improvisada** (1) — Use duas hastes finas como pinça em tarefas comuns sem penalidade de ferramenta improvisada. Instrumentos especializados continuam necessários.
+- **Pinça Improvisada** (1) — Duas hastes finas substituem uma pinça em tarefas comuns. Receba +2 em testes de Destreza para recuperar objetos em frestas ou manipular peças minúsculas com ferramentas improvisadas. Instrumentos especializados continuam necessários.
 
 ### Malignos
 
@@ -82,12 +82,12 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 
 - **Fôlego de Resgate** (1) — Receba +2 em Constituição para transportar uma pessoa ferida por uma distância prolongada. Respeite o limite de carga.
 - **Reserva de Calor** (2) — Uma vez por descanso longo, repita um teste de Constituição contra exposição ao frio após ficar imóvel por uma cena. Mantenha o segundo resultado.
-- **Recuperação Assistida** (1) — Quando estiver consciente e puder orientar quem o trata, conceda +2 ao teste de Medicina para imobilizar uma fratura sua.
-- **Estômago de Viajante** (1) — Receba +2 em Constituição contra enjoo de viagem. O benefício também vale em veículos aéreos.
+- **Recuperação Assistida** (1) — Se estiver consciente e puder orientar quem o trata, conceda +2 em um teste de Medicina para imobilizar uma fratura, tratar uma ferida ou estabilizar uma região sua. Uma vez por cena, escolha o teste antes da rolagem. A cura continua separada.
+- **Estômago de Viajante** (1) — Receba +2 em testes de Constituição contra enjoo de viagem, manobras bruscas e mal-estar por comida ou água desconhecida. Se alguém adoecer durante a viagem, receba +2 em Medicina para distinguir enjoo de outro mal. Identificar um veneno ainda exige investigação.
 - **Sinais Persistentes** (2) — Uma vez por descanso longo, conceda +2 ao primeiro teste de Medicina para estabilizar uma região vital sua em HP negativo. A CD permanece igual.
-- **Sono de Campanha** (1) — Durma sentado com apoio sem perder os benefícios de um descanso completo. Duração e segurança continuam necessárias.
-- **Ritmo Respiratório** (1) — Receba +2 em Constituição para manter esforço contínuo em grandes altitudes depois de uma cena de aclimatação.
-- **Guarda do Ferido** (1) — Ao proteger fisicamente um ferido da chuva ou do frio, conceda +2 ao teste dele contra exposição enquanto permanecer ao seu lado.
+- **Sono de Campanha** (1) — Você pode descansar sentado com apoio, mesmo em transporte estável. Uma vez por descanso, receba +2 em Foco para despertar ao primeiro sinal de perigo. O tempo de repouso e as regras de interrupção continuam valendo.
+- **Ritmo Respiratório** (1) — Depois de uma cena de aclimatação, receba +2 em testes de Constituição contra ar rarefeito. Também receba +2 para manter esforço prolongado em subidas ou enquanto prende a respiração. Os dois bônus não se somam.
+- **Guarda do Ferido** (1) — Quando usar seu corpo ou equipamento para abrigar um ferido ao seu lado, conceda +2 nos testes dele contra exposição ao ambiente. Ao ajudar no resgate, receba +2 para transportá-lo por terreno difícil. Respeite a carga máxima.
 
 ### Malignos
 
@@ -103,51 +103,51 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 ### Benignos
 
 - **Ouvido de Forja** (1) — Receba +2 em Foco para identificar pelo som fissuras numa peça metálica durante a inspeção.
-- **Acabamento de Joalheiro** (1) — Receba +2 em Destreza para gravar detalhes ornamentais em peças pequenas. O acabamento não altera o dano.
-- **Caderno de Lotes** (1) — Ao registrar materiais e etapas de uma fabricação, receba +2 para localizar a origem de uma falha em outra peça do mesmo lote.
+- **Acabamento de Joalheiro** (1) — Receba +2 em testes de Destreza para gravar detalhes ou ajustar encaixes pequenos em joias, selos e mecanismos. Uma vez por projeto, identifique antes da montagem se duas peças que você acabou de ajustar ainda têm folga. A gravação por si só não aumenta o dano.
+- **Caderno de Lotes** (1) — Ao registrar materiais e etapas de fabricação, receba +2 para localizar falhas em peças do mesmo lote. Ao consultar o registro em uma nova fabricação, identifique antes do teste se um ingrediente ou componente difere do original.
 - **Avaliador de Sucata** (1) — Ao desmontar um item quebrado, identifique antes do teste um componente que ainda pode ser reaproveitado, se houver.
 - **Nariz de Alquimista** (1) — Receba +2 para reconhecer por cheiro um ingrediente conhecido em uma poção aberta, sem precisar prová-la.
-- **Protótipo Econômico** (2) — Uma vez por jornada, construa uma maquete de estudo com sobras comuns disponíveis. Teste nela uma articulação ou encaixe antes da fabricação definitiva. A maquete não funciona como item de uso.
+- **Protótipo Econômico** (2) — Uma vez por jornada, use sobras comuns para montar uma maquete e testar um encaixe ou articulação antes da fabricação. O mestre aponta uma incompatibilidade observável, se houver. Receba vantagem no primeiro teste de montagem dessa parte no projeto final. A maquete não substitui o item.
 - **Mestre de Bancada** (1) — Ao demonstrar uma etapa que domina, conceda +2 ao teste de um aprendiz para reproduzi-la sob sua supervisão. Uma vez por projeto.
 - **Correção de Projeto** (2) — Uma vez por descanso longo, repita um teste falho de planejamento antes de consumir materiais. Use o segundo resultado. A fabricação e a qualidade são resolvidas normalmente.
 
 ### Malignos
 
 - **Sensibilidade à Fuligem** (1) — Sofra −2 em inspeções visuais numa oficina com fumaça densa. Ventilação ou proteção adequada elimina a penalidade.
-- **Perfeccionismo de Oficina** (1) — Ao encontrar um defeito cosmético em trabalho seu, sofra −2 para avaliar a função da peça até corrigir o detalhe ou pedir uma segunda opinião.
+- **Perfeccionismo de Oficina** (1) — Receba +2 em testes para detectar defeitos de acabamento ou indícios de reparo disfarçado. Ao encontrar um defeito cosmético em trabalho seu, sofra −2 para avaliar a função da peça até corrigir o detalhe ou pedir outra opinião.
 - **Receita Rígida** (1) — Sofra −2 ao substituir um ingrediente previsto na receita pela primeira vez. Registre o resultado para evitar a penalidade nas próximas tentativas com essa mistura.
-- **Escala Viciada** (1) — Escolha uma unidade de medida habitual. Sofra −2 em projetos com outro padrão até preparar uma tabela de conversão.
+- **Escala Viciada** (1) — Escolha uma unidade de medida habitual. Receba +2 em testes para estimar medidas nesse padrão sem instrumentos. Em projetos com outro padrão, sofra −2 até preparar uma tabela de conversão.
 - **Bancada Solitária** (1) — Sofra −2 quando outra pessoa manusear a mesma peça durante sua etapa de fabricação. O trabalho em etapas separadas continua normal.
 
 ## Próteses e adaptação
 
 ### Benignos
 
-- **Compatibilidade Artificial** (1) — Receba +2 em testes de adaptação a uma prótese nova. O mestre ainda define o tempo e os requisitos da instalação.
-- **Encaixe Familiar** (1) — Escolha uma prótese sua já adaptada. Recolocar o mesmo modelo intacto no mesmo encaixe dispensa uma nova adaptação se a conexão estiver íntegra.
-- **Compensação de Peso** (1) — Receba +2 em equilíbrio durante a adaptação a uma prótese assimétrica. O peso total permanece igual.
-- **Leitura de Desgaste** (1) — Ao inspecionar sua prótese após uma cena, identifique se o defeito está no encaixe, na alimentação ou na estrutura.
+- **Compatibilidade Artificial** (1) — Receba +2 em testes de adaptação a uma prótese nova. Depois de se adaptar, receba +2 para manter o controle da peça quando houver interferência ou impacto. A peça precisa estar funcional.
+- **Encaixe Familiar** (1) — Recolocar um modelo já adaptado no mesmo encaixe íntegro dispensa nova adaptação. Receba +2 em testes para localizar e corrigir uma falha de montagem nesse modelo, inclusive ao auxiliar outro usuário.
+- **Compensação de Peso** (1) — Receba +2 em testes de equilíbrio ao adaptar-se a uma prótese assimétrica ou transportar uma carga desigual. O benefício continua após a adaptação ao cruzar terreno irregular com a prótese. O peso e o limite de carga permanecem iguais.
+- **Leitura de Desgaste** (1) — Ao inspecionar uma prótese, identifique se a falha está no encaixe, na alimentação ou na estrutura. Receba +2 no primeiro teste de reparo dessa falha. O usuário precisa permitir o exame. Materiais e tempo de reparo continuam necessários.
 - **Comando de Reserva** (2) — Uma vez por cena, ao perder o sinal de controle de uma prótese funcional, mantenha a última posição dela por uma rodada. Requer HP e alimentação suficientes.
-- **Sensibilidade de Encaixe** (1) — Você percebe ao toque se uma prótese energética compatível está recebendo energia. Receba +2 para localizar uma falha na conexão.
+- **Sensibilidade de Encaixe** (1) — Ao tocar uma prótese ou ferramenta energética compatível, perceba se recebe energia e ganhe +2 em testes para localizar a falha na conexão. Identificar a falha não restaura a peça nem fornece energia.
 
 ### Malignos
 
 - **Rejeição Artificial** (1) — Sofra −2 em testes de adaptação a componentes artificiais novos. O efeito termina para cada peça assim que a adaptação é concluída.
 - **Retorno de Impacto** (2) — Quando uma prótese conectada aos nervos chega a 0 HP, sofra −2 no próximo teste de concentração até o fim da rodada seguinte. Enquanto a conexão estiver intacta, receba +2 em Foco para perceber vibrações pelo contato da prótese com uma superfície.
 - **Encaixe Sensível** (1) — Após imersão, sofra −2 em precisão com uma prótese de encaixe exposto até secar a conexão.
-- **Membro Fantasma** (1) — Quando sua prótese falha, sofra −2 na primeira tarefa que precisar executar com o membro oposto na mesma cena.
+- **Membro Fantasma** (1) — Quando uma prótese falha, sofra −2 na primeira tarefa que precisar executar com o membro oposto na cena. A sensação persistente do movimento concede +2 no primeiro teste para localizar a falha na própria peça.
 - **Ruído de Sintonia** (1) — Sua prótese energética emite um zumbido durante a manutenção. Sofra −2 em Furtividade enquanto a mantiver ativa em ambiente silencioso.
 
 ## Exploração e ambiente
 
 ### Benignos
 
-- **Passagem de Lama** (1) — Receba +2 em Velocidade para atravessar solo encharcado sem ficar preso. O custo do terreno permanece.
-- **Leitor de Marés** (1) — Após observar uma costa por uma cena, receba +2 para estimar quando uma passagem ficará coberta pela água.
+- **Passagem de Lama** (1) — Receba +2 em testes de Velocidade para atravessar lama, areia fofa ou neve sem ficar preso. Se estiver em solo firme, conceda +2 a um aliado ao ajudá-lo a sair desse terreno. O custo de deslocamento permanece.
+- **Leitor de Marés** (1) — Ao observar água em movimento, receba +2 em Foco para escolher um ponto de travessia ou prever uma corrente perigosa. Após observar uma costa por uma cena, estime quando a água cobrirá uma passagem.
 - **Memória de Trilha** (1) — Ao retornar por caminho percorrido no mesmo dia, identifique a última bifurcação conhecida mesmo que os rastros tenham sido apagados.
-- **Abrigo de Ocasião** (1) — Durante uma parada, reconheça qual dos abrigos visíveis protege melhor contra o vento atual. Perigos escondidos exigem investigação.
-- **Guia de Caravana** (1) — Receba +2 em Foco para perceber que alguém ficou para trás durante uma marcha sob sua orientação.
-- **Olhos de Navegante** (1) — Receba +2 para se orientar por corpos celestes conhecidos quando os marcos terrestres estiverem ocultos.
+- **Abrigo de Ocasião** (1) — Ao parar, reconheça o abrigo visível que melhor protege contra o tempo atual. Receba +2 em Sobrevivência para montar ou reforçar um abrigo para o grupo. Perigos ocultos ainda exigem investigação.
+- **Guia de Caravana** (1) — Receba +2 em Foco para perceber quando alguém se separa da caravana. Ao constatar uma ausência, receba +2 no primeiro teste para localizar os rastros de quem ficou para trás antes que o grupo retome a marcha.
+- **Olhos de Navegante** (1) — Receba +2 para se orientar por astros conhecidos ou identificar pontos cardeais pelas sombras quando houver luz natural. Em céu aberto, estime quanto falta para o amanhecer ou anoitecer local.
 
 ### Malignos
 
@@ -167,10 +167,10 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 - **Voz de Palco** (1) — Sua fala alcança sem teste a última fila de um salão comum. Receba +2 em Carisma para manter a atenção de uma plateia disposta.
 - **Preço de Conjunto** (1) — Receba +2 em Carisma para negociar um lote de três ou mais mercadorias distintas com o mesmo vendedor.
 - **Pedido de Desculpas** (1) — Ao oferecer reparação concreta por um erro seu, receba +2 em Carisma para reabrir o diálogo com a parte prejudicada.
-- **Hospitalidade** (1) — Ao partilhar abrigo e comida, receba +2 em Carisma para convencer um hóspede a contar notícias públicas de sua região.
-- **Etiqueta de Corte** (1) — Após observar uma cerimônia completa, reconheça a ordem de precedência e a forma de tratamento das autoridades presentes.
+- **Hospitalidade** (1) — Ao partilhar alimento ou abrigo, receba +2 em Carisma para obter notícias locais, pedir orientação ou negociar hospedagem para o grupo. O interlocutor precisa estar disposto a conversar.
+- **Etiqueta de Corte** (1) — Após observar uma cerimônia, reconheça precedência e formas de tratamento. Receba +2 em Carisma para fazer apresentações, pedir uma audiência ou corrigir uma gafe em um ambiente formal cujo protocolo você conhece.
 - **Porta Aberta** (2) — Uma vez por sessão, peça a um contato disposto que apresente você a alguém do círculo dele. A apresentação não garante favores ou acesso restrito.
-- **Cantiga de Trabalho** (1) — Ao conduzir um grupo disposto numa tarefa ritmada, receba +2 em Carisma para sincronizar o esforço coletivo.
+- **Cantiga de Trabalho** (1) — Ao conduzir um grupo disposto por meio de uma cantiga ou contagem ritmada, receba +2 em Carisma para coordenar a tarefa. Uma vez por cena, conceda +2 a um participante para executar sua parte no esforço coletivo. Exclui ataques e conjurações.
 
 ### Malignos
 
@@ -188,10 +188,10 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 ### Benignos
 
 - **Concentração Fragmentada** (3) — Seu limite de CCS aumenta em 1. A capacidade de conjuração e os custos continuam iguais. Aplique o aumento uma única vez.
-- **Ponto de Retorno** (1) — Marque mentalmente a última etapa de uma tarefa longa. Após uma interrupção breve, identifique a etapa exata que precisa retomar.
+- **Ponto de Retorno** (1) — Após uma interrupção breve, identifique a etapa exata de uma tarefa que precisa retomar. Receba +2 no primeiro teste para retomar a pesquisa, o reparo ou a fabricação na mesma cena. O efeito não recupera recursos gastos ou uma manifestação encerrada.
 - **Filtro de Ruído** (1) — Receba +2 em testes de concentração com Foco quando a distração for uma conversa ou música ao redor.
 - **Âncora Pessoal** (2) — Escolha um objeto afetivo. Uma vez por descanso longo, enquanto o segurar, repita um teste de Vontade contra uma ilusão. Use o novo resultado.
-- **Palavra de Vigília** (1) — Combine uma frase com um aliado. Receba +2 em Vontade para perceber uma ordem mental contraditória ao ouvir dele a frase combinada.
+- **Palavra de Vigília** (1) — Combine uma frase com um aliado. Uma vez por cena, ao ouvi-la, receba +2 em Vontade para reconhecer uma ordem mental, resistir a uma ilusão ou recuperar-se de confusão. O efeito precisa permitir um teste.
 - **Atenção Alternada** (1) — Ao vigiar dois pontos fixos visíveis, receba +2 em Foco para notar uma mudança no ponto que acabou de voltar a observar.
 
 ### Malignos
@@ -208,12 +208,12 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 
 - **Assinatura Velada** (1) — Receba +2 para ocultar o rastro da sua energia depois de encerrar uma manifestação visível. Quem presenciou o uso conserva a lembrança.
 - **Rastro Familiar** (1) — Após observar a mesma fonte de energia em duas cenas, receba +2 em Foco para reconhecer vestígios dela.
-- **Dissipação Guiada** (2) — Uma vez por combate, ao encerrar voluntariamente uma manifestação, escolha um objeto adjacente para poupar de um efeito residual seu. O dano já causado permanece.
+- **Dissipação Guiada** (2) — Uma vez por combate, ao encerrar voluntariamente uma manifestação, poupe um aliado ou objeto adjacente de um efeito residual dessa manifestação que ocorreria ao encerrá-la. O dano já sofrido permanece.
 - **Sintonia de Oficina** (1) — Ao testar um artefato compatível com sua energia, identifique se ele está descarregado, danificado ou apenas inativo. A função precisa ser descoberta à parte.
-- **Contorno Nítido** (1) — Receba +2 em testes de controle para desenhar símbolos com uma emissão que já domina. A inscrição desaparece ao encerrar a emissão.
+- **Contorno Nítido** (1) — Receba +2 em testes de controle para traçar linhas, contornos ou símbolos com uma emissão que já domina. Você pode sobrepor o traçado a uma superfície para revelar desalinhamentos visíveis, como as bordas de uma placa solta. Respeite os custos e propriedades da emissão.
 - **Válvula de Escape** (2) — Uma vez por descanso longo, repita um teste falho para controlar uma sobrecarga prevista na habilidade. Mantenha o novo resultado e todos os custos.
-- **Marca de Autoria** (1) — Ao concluir uma manifestação, deixe nela um sinal reconhecível por quem conhece sua assinatura. O sinal dura enquanto o efeito existir.
-- **Tom de Sintonia** (1) — Escolha um sinal perceptível da sua energia. Um aliado treinado com você consegue distinguir início e fim de sua canalização enquanto perceber o sinal.
+- **Marca de Autoria** (1) — Ao criar uma manifestação, deixe um sinal que seus aliados reconhecem. Enquanto ela durar, você percebe se alguém adulterou o sinal ou alterou a estrutura marcada ao examiná-la. Receba +2 em Foco para determinar o que mudou.
+- **Tom de Sintonia** (1) — Combine sinais com aliados que possam perceber a sua energia. Ao iniciar ou encerrar uma canalização, transmita um aviso curto combinado, como recuar ou esperar. Uma vez por cena, um aliado que reconheça o aviso recebe +2 em Foco para identificar o perigo indicado.
 - **Diagnóstico de Fluxo** (1) — Receba +2 em Foco para localizar o ponto de interrupção num circuito de energia acessível.
 - **Molde Persistente** (2) — Uma vez por cena, receba vantagem ao reconstruir uma forma energética simples que você mesmo desfez na cena. Pague novamente a ativação e a manutenção.
 
@@ -232,28 +232,28 @@ A conversão concede 1 ponto de traço a cada 3 de Inspiração. Subir um estág
 
 ### Benignos
 
-- **Tinta Lunar** (1) — Uma vez por noite, escreva uma frase que só aparece ao luar. O texto dura até o próximo amanhecer.
+- **Tinta Lunar** (1) — Uma vez por noite, deixe uma frase ou um percurso de até dez marcas que só aparecem ao luar ou sob luz refletida por um espelho. O registro dura até o próximo amanhecer. Quem conhece o código recebe +2 para seguir a rota marcada.
 - **Testemunha de Vidro** (2) — Uma vez por descanso longo, toque um espelho intacto para ver por um instante a última pessoa refletida antes de você. A imagem é silenciosa.
-- **Chave de Sonho** (1) — Antes de dormir, escolha uma lembrança sua. Durante o sonho, percorra novamente o que percebeu na cena, sem descobrir fatos que ignorava.
+- **Chave de Sonho** (1) — Antes de dormir, escolha uma lembrança. No sonho, reveja somente o que percebeu na cena. Ao despertar, recorde a ordem dos fatos e receba +2 no primeiro teste para refazer o trajeto ou repetir uma sequência de gestos observada.
 - **Farol de Casa** (1) — Marque um lar durante um descanso longo. Ao ar livre no mesmo plano, saiba em que direção ele fica. Só existe uma marca por vez.
 - **Mensagem de Orvalho** (2) — Uma vez por dia, grave até dez palavras em uma folha. A pessoa nomeada ouve a mensagem ao tocá-la antes do próximo amanhecer.
-- **Sombra de Bolso** (1) — Sua sombra pode reproduzir um gesto seu quando recebe um sinal combinado na mesma cena. Ela não move objetos.
+- **Sombra de Bolso** (1) — Sua sombra repete um gesto seu ao receber um sinal combinado na mesma cena. Uma vez por cena, receba +2 em um teste de distração ou comunicação silenciosa usando esse gesto. A sombra precisa estar visível e não move objetos.
 - **Memória da Soleira** (2) — Uma vez por descanso longo, toque uma porta para descobrir quantas vezes ela foi aberta desde o último amanhecer. A leitura não identifica os visitantes.
 - **Fio de Encontro** (1) — Ao trocar voluntariamente um fio com alguém, ambos percebem quando estão no mesmo edifício. O elo termina ao romper um dos fios ou criar outro elo.
 - **Voz na Concha** (1) — Uma vez por cena, guarde numa concha um som ambiente de até cinco segundos. Ao aproximá-la do ouvido, reproduza o som uma vez e apague o registro.
-- **Estrela Cativa** (2) — Uma vez por descanso longo, fixe uma luz visível apenas ao seu grupo num ponto ao alcance. Ela dura uma cena e serve como referência em escuridão comum.
-- **Calendário Vivo** (1) — Ao tocar uma planta viva, descubra se ela floresceu na estação atual e se sofreu falta de água recentemente.
-- **Retrato Ausente** (2) — Uma vez por sessão, ao posar para uma imagem, escolha deixar sua figura desfocada no registro. O cenário e as demais pessoas continuam visíveis.
+- **Estrela Cativa** (2) — Uma vez por descanso longo, marque um ponto ao alcance com uma luz que apenas o grupo vê por uma cena. Em escuridão comum, névoa ou fumaça leve, os aliados recebem vantagem ao se orientar até a marca. A luz não revela criaturas ocultas ou caminhos através de paredes.
+- **Calendário Vivo** (1) — Ao tocar uma planta viva, perceba se floresceu na estação atual e se sofreu falta de água ou dano recente. Receba +2 em testes para localizar uma fonte de água ou seguir rastros de passagem pela vegetação.
+- **Retrato Ausente** (2) — Uma vez por sessão, escolha deixar sua figura irreconhecível em registros visuais produzidos durante uma cena, inclusive os feitos sem sua colaboração. O cenário e as outras pessoas continuam visíveis. Observadores presentes e gravações de voz reconhecem você normalmente.
 
 ### Malignos
 
 - **Reflexo Atrasado** (1) — Seu reflexo se move com um instante de atraso. Quem observar você num espelho recebe +2 para reconhecer seu disfarce.
 - **Sombra Sincera** (2) — Ao mentir deliberadamente sob luz direta, sua sombra faz um gesto de negação. Quem perceber o gesto recebe +2 para contestar a mentira. Uma vez por cena, se o interlocutor já conhecer o fenômeno, receba vantagem para convencê-lo de uma afirmação verdadeira sob luz direta.
-- **Geada de Sono** (1) — Durante seu sono, uma camada de gelo fino cobre o que estiver ao alcance das mãos. Quem investigar o abrigo recebe +2 para descobrir onde você dormiu.
-- **Voz Dobrada** (1) — Em locais consagrados, sua voz produz um segundo tom. Sofra −2 para imitar a voz de outra pessoa nesses locais.
+- **Geada de Sono** (1) — Enquanto dorme, você cobre os objetos próximos com geada fina. Quem examina o abrigo recebe +2 para descobrir onde você dormiu. Ao despertar, você percebe quais desses objetos foram movidos depois que a geada se formou.
+- **Voz Dobrada** (1) — Em locais consagrados, sua voz produz um segundo tom. Sofra −2 para imitar outra voz nesses locais. Receba +2 em Carisma para fazer sua voz se destacar em um cântico ou chamar a atenção em uma cerimônia.
 - **Pegadas de Cinza** (1) — Ao atravessar uma soleira encantada, deixe uma marca de cinza visível até o fim da cena. O efeito denuncia a passagem, sem identificar seu destino.
 - **Nome Ressonante** (1) — Ao ouvir seu nome verdadeiro, objetos de vidro próximos vibram. Sofra −2 para esconder sua presença de quem conhece o fenômeno.
-- **Bússola Invertida** (1) — Instrumentos comuns de orientação apontam para você quando segurados em suas mãos. Entregue o instrumento a outra pessoa para obter uma leitura normal.
-- **Lágrimas de Tinta** (1) — Quando chora, você mancha o que toca até lavar as mãos. Receba +1 para produzir uma marca duradoura e sofra −2 ao ocultar a emoção.
-- **Eco do Último Sino** (1) — Ao ouvir um sino, escute o último toque por mais um turno. Sofra −2 em percepção auditiva durante esse intervalo.
-- **Visitante dos Sonhos** (1) — Escolha um vínculo voluntário. Ao dormir perto dessa pessoa, deixe escapar em voz alta uma frase de seu sonho. Ela pode reconhecer o assunto se conhecer a lembrança.
+- **Bússola Invertida** (1) — Bússolas comuns apontam para você quando as segura. Você precisa de outra pessoa para usá-las normalmente. Uma vez por cena, ao tocar uma bússola comum, perceba se ela já estava sob uma interferência externa antes do toque.
+- **Lágrimas de Tinta** (1) — Quando chora, você mancha o que toca até lavar as mãos. Sofra −2 para ocultar a emoção. A tinta deixa marcas que resistem à chuva por um dia. Receba +2 para registrar ou seguir sinais feitos com ela.
+- **Eco do Último Sino** (1) — Após ouvir um sino, sofra −2 em percepção auditiva por um turno. Você reconhece esse sino se voltar a ouvi-lo e recebe +2 em Foco para localizar a direção de sinos, alarmes ou badaladas conhecidas.
+- **Visitante dos Sonhos** (1) — Escolha um vínculo voluntário. Se dormirem próximos, uma frase do seu sonho escapa em voz alta e pode ser ouvida por terceiros. Ao despertar, vocês podem compartilhar uma imagem breve do sonho e recebem +2 no primeiro teste conjunto para interpretar a pista. Uma vez por descanso longo.

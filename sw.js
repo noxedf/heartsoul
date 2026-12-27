@@ -1,6 +1,23 @@
 // Unified static shell. Authentication and Firestore requests are never cached.
-const CACHE_NAME = 'heartsoul-universos-v77::' + self.registration.scope;
+const CACHE_NAME = 'heartsoul-universos-v89::' + self.registration.scope;
 const APP_SHELL = [
+'./js/livro-de-regras.js?v=87',
+'./css/v80-design.css?v=82','./shinigamis-hollows/fonts/shippori-mincho-latin-ext-500-normal.woff2','./shinigamis-hollows/fonts/shippori-mincho-latin-600-normal.woff2','./shinigamis-hollows/fonts/shippori-mincho-latin-ext-600-normal.woff2','./shinigamis-hollows/fonts/shippori-mincho-latin-ext-700-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-400-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-500-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-600-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-700-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-700-normal.woff2',
+'./js/data/races.js?v=86','./js/catalog59.js?v=86','./js/livro-de-regras.js?v=86','./shared/library.js?v=86','./shared/library-heartsoul.json?v=86','./regras.json?v=86','./patch-notes.json?v=86',
+
+'./js/data/races.js?v=85','./js/progressao.js?v=85','./js/catalog59.js?v=85','./js/editor-build.js?v=85','./js/view.js?v=85','./js/livro-de-regras.js?v=85','./shared/library.js?v=85','./shared/library-heartsoul.json?v=85','./regras.json?v=85','./patch-notes.json?v=85',
+
+'./js/data/traits.js?v=84','./js/catalog59.js?v=84','./js/editor-build.js?v=84','./js/view.js?v=84','./js/livro-de-regras.js?v=84','./shared/library.js?v=84','./shared/library-heartsoul.json?v=84','./regras.json?v=84','./patch-notes.json?v=84','./css/tracos76.css?v=84',
+
+'./js/data/traits.js?v=83','./js/catalog59.js?v=83','./js/editor-build.js?v=83','./js/view.js?v=83','./js/livro-de-regras.js?v=83','./shared/library.js?v=83','./shared/library-heartsoul.json?v=83','./regras.json?v=83','./patch-notes.json?v=83','./css/tracos76.css?v=83',
+
+'./js/data/traits.js?v=82','./js/data/races.js?v=82','./js/catalog59.js?v=82','./js/editor-build.js?v=82','./js/livro-de-regras.js?v=82','./shared/library.js?v=82','./shared/library-heartsoul.json?v=82','./regras.json?v=82','./patch-notes.json?v=82',
+
+'./shared/combate49.js?v=81','./shared/combat.js?v=81',
+'./js/editor-abilities.js?v=81','./js/editor-build.js?v=81','./js/editor-core.js?v=81','./js/editor-init.js?v=81','./js/editor-misc.js?v=81','./js/editor-save.js?v=81','./js/mesa-tokens.js?v=81','./js/panel57.js?v=81','./js/panel58.js?v=81','./js/panel59.js?v=81','./js/progressao.js?v=81','./js/view.js?v=81','./patch-notes.json?v=81',
+'./js/menus72.js?v=80','./css/menus72.css?v=80','./js/panel57.js?v=80','./js/panel58.js?v=80','./js/panel59.js?v=80','./patch-notes.json?v=80',
+'./js/data/traits.js?v=78','./js/catalog59.js?v=78','./js/editor-build.js?v=78','./js/editor-abilities.js?v=78','./shared/combate49.js?v=78','./js/livro-de-regras.js?v=78','./shared/library.js?v=78','./shared/library-heartsoul.json?v=78','./regras.json?v=78','./patch-notes.json?v=78',
+
 './css/ajustes70.css','./shared/library.js?v=77',
 './js/data/races.js?v=76','./js/data/backgrounds.js?v=76','./shared/players.js?v=76',
 './js/catalog59.js?v=76','./js/data/traits.js?v=76','./js/editor-build.js?v=75','./js/editor-core.js?v=75','./js/editor-energia49.js?v=75','./js/editor-init.js?v=75','./js/energia49.js?v=75','./js/forms57.js?v=75','./js/livro-de-regras.js?v=75','./js/mesa-tokens.js?v=75','./js/pact58.js?v=75','./js/panel57.js?v=75','./js/panel58.js?v=75','./js/view.js?v=75','./patch-notes.json?v=75','./regras.json?v=76','./shared/combate49.js?v=75','./shared/library-heartsoul.json?v=76','./shared/library.js?v=75',
