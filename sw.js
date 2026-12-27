@@ -1,6 +1,10 @@
 // Unified static shell. Authentication and Firestore requests are never cached.
-const CACHE_NAME = 'heartsoul-universos-v89::' + self.registration.scope;
+const CACHE_NAME = 'heartsoul-universos-v97::' + self.registration.scope;
 const APP_SHELL = [
+'./js/editor-build.js?v=95','./js/editor-misc.js?v=97','./js/editor-save.js?v=95','./js/data/backgrounds.js?v=95','./js/view.js?v=97','./js/livro-de-regras.js?v=95','./shared/library.js?v=95','./regras.json?v=95','./shared/library-heartsoul.json?v=95',
+'./shared/ui84.js','./shared/ui84.css',
+'./js/editor82.js?v=93','./css/editor82.css?v=93',
+'./shared/cloud81.js','./shared/public81.js','./js/proficiencias81.js','./shared/import81.js',
 './js/livro-de-regras.js?v=87',
 './css/v80-design.css?v=82','./shinigamis-hollows/fonts/shippori-mincho-latin-ext-500-normal.woff2','./shinigamis-hollows/fonts/shippori-mincho-latin-600-normal.woff2','./shinigamis-hollows/fonts/shippori-mincho-latin-ext-600-normal.woff2','./shinigamis-hollows/fonts/shippori-mincho-latin-ext-700-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-400-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-500-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-600-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-700-normal.woff2','./shinigamis-hollows/fonts/hanken-grotesk-latin-ext-700-normal.woff2',
 './js/data/races.js?v=86','./js/catalog59.js?v=86','./js/livro-de-regras.js?v=86','./shared/library.js?v=86','./shared/library-heartsoul.json?v=86','./regras.json?v=86','./patch-notes.json?v=86',
@@ -18,7 +22,7 @@ const APP_SHELL = [
 './js/menus72.js?v=80','./css/menus72.css?v=80','./js/panel57.js?v=80','./js/panel58.js?v=80','./js/panel59.js?v=80','./patch-notes.json?v=80',
 './js/data/traits.js?v=78','./js/catalog59.js?v=78','./js/editor-build.js?v=78','./js/editor-abilities.js?v=78','./shared/combate49.js?v=78','./js/livro-de-regras.js?v=78','./shared/library.js?v=78','./shared/library-heartsoul.json?v=78','./regras.json?v=78','./patch-notes.json?v=78',
 
-'./css/ajustes70.css','./shared/library.js?v=77',
+'./css/ajustes70.css','./css/ajustes87.css','./shared/library.js?v=77',
 './js/data/races.js?v=76','./js/data/backgrounds.js?v=76','./shared/players.js?v=76',
 './js/catalog59.js?v=76','./js/data/traits.js?v=76','./js/editor-build.js?v=75','./js/editor-core.js?v=75','./js/editor-energia49.js?v=75','./js/editor-init.js?v=75','./js/energia49.js?v=75','./js/forms57.js?v=75','./js/livro-de-regras.js?v=75','./js/mesa-tokens.js?v=75','./js/pact58.js?v=75','./js/panel57.js?v=75','./js/panel58.js?v=75','./js/view.js?v=75','./patch-notes.json?v=75','./regras.json?v=76','./shared/combate49.js?v=75','./shared/library-heartsoul.json?v=76','./shared/library.js?v=75',
 
@@ -52,7 +56,7 @@ const APP_SHELL = [
   './js/editor-core.js?v=47',
   './js/editor-init.js?v=47',
   './js/editor-misc.js?v=50',
-  './js/editor-protection.js?v=47',
+  './js/editor-protection.js?v=93',
   './js/editor-save.js?v=47',
   './js/data/races.js?v=47',
   './js/view.js?v=47',
@@ -72,7 +76,7 @@ const APP_SHELL = [
   './js/editor-labels.js',
   './js/view.js?v=33',
   './css/ficha-view.bundle.css?v=32',
-  './css/espiritual.css','./css/sh-view.css','./css/v21-ficha.css','./js/v21-ficha.js?v=28','./js/v20-ficha.js','./css/sh-editor.css','./js/espiritual.js?v=41','./master-espiritual.html','./js/master-espiritual.js',
+  './css/espiritual.css','./css/sh-view.css','./css/v21-ficha.css','./js/v21-ficha.js?v=97','./js/v20-ficha.js','./css/sh-editor.css','./js/espiritual.js?v=41','./master-espiritual.html','./js/master-espiritual.js',
   './shared/spirit-data.js',
   "./shared/play.css","./shared/home.js","./shared/players.js","./shared/vault.js","./shared/combat.js","./shared/session.js","./ferramentas.html","./combate.html",
   
@@ -157,7 +161,7 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET' || url.origin !== scope.origin || !url.pathname.startsWith(scope.pathname)) return;
   const isPage = event.request.mode === 'navigate' || /\.html$/.test(url.pathname) || url.pathname === scope.pathname;
   const keep = response => {
-    if (response && response.ok && response.status === 200 && response.type === 'basic') {
+    if (!url.searchParams.has("id") && !url.searchParams.has("next") && response && response.ok && response.status === 200 && response.type === 'basic') {
       const copy = response.clone();
       event.waitUntil(caches.open(CACHE_NAME).then(c => c.put(event.request, copy)).catch(() => {}));
     }
@@ -166,7 +170,7 @@ self.addEventListener('fetch', event => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
     /* Páginas: rede primeiro (o conteúdo novo chega logo), cache só se estiver sem conexão. */
-    if (isPage) {
+    if (isPage || url.pathname.endsWith(".js")) {
       try { return keep(await fetch(event.request)); }
       catch {
         const cached = await cache.match(event.request,{ignoreSearch:url.pathname===new URL('biblioteca.html',scope).pathname});

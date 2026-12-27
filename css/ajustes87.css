@@ -1,0 +1,59 @@
+/* v87 · correções visuais da ficha */
+
+/* Ficha: aviso de perícia acima do teto, fora do losango */
+html body #sec-pericias .skill-over{margin:8px 0 0;font-size:12px;line-height:1.4;color:var(--seal-bright,#ff8f8f)}
+
+/* Ficha: traços e descrições começam com maiúscula */
+html body #sec-raca .si-desc::first-letter,html body #sec-raca .trait-rich-body::first-letter,
+html body .fixed-trait .trait-rich-body::first-letter{text-transform:uppercase}
+
+/* Ficha: estado mental e de cansaço como avisos discretos */
+html body p:has(>#mentalStage53),html body #condition49{margin:0;padding:8px 12px;border-radius:10px;
+ border:1px solid color-mix(in srgb,currentColor 14%,transparent);background:color-mix(in srgb,currentColor 4%,transparent);
+ font-size:12.5px;line-height:1.5}
+html body #condition49:empty{display:none}
+
+/* Editor: HP de armadura (o número ficava escondido pelo preenchimento) */
+html body .inv-armor-part input.inv-armor-part-input{width:100%;max-width:84px;min-width:0;padding:0 4px;
+ text-align:center;-moz-appearance:textfield;appearance:textfield}
+html body .inv-armor-part input.inv-armor-part-input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+/* Editor: "Grátis" e custo sem quebrar no meio */
+html body.editor-page .tcost{white-space:nowrap;overflow-wrap:normal;flex-shrink:0}
+html body.editor-page :has(>.tcost){flex-wrap:wrap}
+
+/* Editor: traço fixo com respiro */
+html body.editor-page .fixed-trait{padding:12px 14px}
+
+/* Editor: dados de vida das Mudanças de Classe em grade */
+html body #hpMilestonesBox .resource-row{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;align-items:end}
+html body #hpMilestonesBox .resource-label{grid-column:1/-1}
+html body #hpMilestonesBox .resource-row>div{margin:0!important;justify-content:space-between}
+html body #hpMilestonesBox label{margin:0;white-space:nowrap}
+
+/* Editor: seletor de imagem do item sem texto cortado */
+html body .inv-extra-row .inv-image-field{width:100%;max-width:260px;min-width:0}
+html body .inv-image-field .inv-image-uploader,html body .inv-image-controls{width:100%;min-width:0}
+html body .inv-image-controls input[type=file]{width:100%;min-width:0}
+
+/* Ficha: o aviso de teto ocupa a linha inteira do cartão */
+html body #sec-pericias .sheet-item:has(>.skill-over){display:block}
+html body #sec-pericias .sheet-item>.skill-over{width:100%}
+
+/* Barra fixa: recurso baixo não aparece mais em verde */
+html body .v21-hud .g.is-low{--ic:#e0a83e}
+html body .v21-hud .g.is-crit{--ic:#ef5b5b}
+
+/* Desempenho: seções fora da tela não são desenhadas até chegarem perto */
+html body #content .sheet-main>.panel[id],html body.editor-page .wizard-layout .panel[id^="step-"]{content-visibility:auto;contain-intrinsic-size:auto 600px}
+@media print{html body #content .sheet-main>.panel[id],html body.editor-page .panel{content-visibility:visible}}
+
+/* Desempenho no celular: sem os brilhos que o aparelho redesenha a cada rolagem */
+@media (max-width:900px),(pointer:coarse){
+ html body::before,html body .v23-aurora{display:none}
+ html body #content .uic,html body #content svg,html body #content h1,html body #content h2::before,html body #content .sa-name::before,
+ html body.editor-page .wizard-layout .uic,html body.editor-page .wizard-layout svg{filter:none}
+}
+
+/* Atalhos de seção: a margem era somada duas vezes e a seção parava no meio da tela */
+html body #content .sheet-main>.panel[id]{scroll-margin-top:0}
